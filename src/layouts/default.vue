@@ -1,5 +1,15 @@
 <template>
   <div>
+    <div>
+      <nuxt-link to="/">Home</nuxt-link>
+      <nuxt-link to="/artists">Artist</nuxt-link>
+      <nuxt-link to="/exhibitions">Exhibitions</nuxt-link>
+      <nuxt-link to="/auctions">Auctions</nuxt-link>
+      <nuxt-link to="/press">Press</nuxt-link>
+      <nuxt-link to="/submissions">Submissions</nuxt-link>
+      <nuxt-link to="/about">About Us</nuxt-link>
+      <nuxt-link to="/cms">cms</nuxt-link>
+    </div>
     <nuxt />
   </div>
 </template>
