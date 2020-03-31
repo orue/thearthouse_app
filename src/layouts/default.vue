@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div>
+    <div class="navbar">
       <nuxt-link to="/">Home</nuxt-link>
       <nuxt-link to="/artists">Artist</nuxt-link>
       <nuxt-link to="/exhibitions">Exhibitions</nuxt-link>

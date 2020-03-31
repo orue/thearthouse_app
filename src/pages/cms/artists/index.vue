@@ -7,7 +7,7 @@
 
 <script>
 export default {
-  layout: 'cms_layout',
+  layout: 'dashboard',
   data() {
     return {
       artists: [

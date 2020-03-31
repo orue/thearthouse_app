@@ -1,19 +1,10 @@
 <template>
   <section class="main-view">
     <div class="container-scroller">
+      <CmsSidebar />
       <CmsHeader />
-      <div class="container-fluid page-body-wrapper">
-        <CmsSidebar />
-        <div class="main-panel">
-          <div class="content-wrapper">
-            <nuxt />
-          </div>
-          <!-- content wrapper ends -->
-          <CmsFooter />
-        </div>
-        <!-- main panel ends -->
-      </div>
-      <!-- page-body-wrapper ends -->
+      <nuxt />
+      <CmsFooter />
     </div>
   </section>
 </template>
