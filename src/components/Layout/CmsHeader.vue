@@ -1,23 +1,13 @@
 <template>
-  <div>
-    <h3>Header</h3>
-  </div>
+  <b-navbar
+    id="template-header"
+    class="default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row"
+  ></b-navbar>
 </template>
 
 <script>
 export default {
-  name: 'CmsHeader',
-  methods: {
-    toggleSidebar: () => {
-      document.querySelector('body').classList.toggle('sidebar-icon-only')
-    },
-    toggleMobileSidebar: () => {
-      document.querySelector('#sidebar').classList.toggle('active')
-    },
-    togglesettingsPannel: () => {
-      document.querySelector('#right-sidebar').classList.toggle('open')
-    }
-  }
+  name: 'CmsHeader'
 }
 </script>
 

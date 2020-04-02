@@ -35,7 +35,7 @@ module.exports = {
    */
   buildModules: [
     // Doc: https://github.com/nuxt-community/eslint-module
-    '@nuxtjs/eslint-module'
+    // '@nuxtjs/eslint-module'
   ],
   /*
    ** Nuxt.js modules
@@ -44,16 +44,25 @@ module.exports = {
     // Doc: https://bootstrap-vue.js.org
     'bootstrap-vue/nuxt',
     // Doc: https://axios.nuxtjs.org/usage
-    '@nuxtjs/axios'
+    '@nuxtjs/axios',
+    '@nuxtjs/proxy'
   ],
   /*
    ** Axios module configuration
    ** See https://axios.nuxtjs.org/options
    */
-  axios: {},
-  /*
-   ** Build configuration
-   */
+  //todo: Change Axios properties to true
+  axios: {
+    // credentials: false,
+    // proxy: true
+  },
+  //todo: Change /API/ urls
+  // proxy: {
+  //   '/api/': {
+  //     target: 'https://thearthouse-api-fb23f.firebaseapp.com/v2/',
+  //     pathRewrite: { '^/api/': '' }
+  //   }
+  // },
   build: {
     extractCSS: true,
     /*

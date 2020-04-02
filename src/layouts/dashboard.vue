@@ -1,12 +1,21 @@
 <template>
-  <section class="main-view">
+  <div id="app">
     <div class="container-scroller">
-      <CmsSidebar />
       <CmsHeader />
-      <nuxt />
-      <CmsFooter />
+      <div class="container-fluid page-body-wrapper">
+        <CmsSidebar />
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <nuxt />
+          </div>
+          <!-- content wrapper ends -->
+          <CmsFooter />
+        </div>
+        <!-- main panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
     </div>
-  </section>
+  </div>
 </template>
 
 <script>
