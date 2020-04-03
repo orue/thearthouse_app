@@ -1,0 +1,49 @@
+/* === Import Bootstrap functions and variables === */
+@import '../../../node_modules/bootstrap/scss/functions';
+@import '../../../node_modules/bootstrap/scss/variables';
+
+/*-------------------------------------------------------------------*/
+/* === Import template variables === */
+@import 'variables';
+
+/* === SCSS Compass Functions === */
+@import '../../../node_modules/compass-mixins/lib/compass';
+@import '../../../node_modules/compass-mixins/lib/animate';
+
+/*-------------------------------------------------------------------*/
+/* === Boostrap Main SCSS === */
+@import '../../../node_modules/bootstrap/scss/bootstrap';
+@import '../../../node_modules/bootstrap-vue/src/index.scss';
+
+/* === Template mixins === */
+@import 'mixins/animation';
+@import 'mixins/accordions';
+@import 'mixins/background';
+@import 'mixins/badges';
+@import 'mixins/blockqoute';
+@import 'mixins/breadcrumbs';
+@import 'mixins/buttons';
+@import 'mixins/cards';
+@import 'mixins/misc';
+@import 'mixins/no-ui-slider';
+@import 'mixins/pagination';
+@import 'mixins/text';
+@import 'mixins/popovers';
+@import 'mixins/tabs';
+@import 'mixins/tooltips';
+
+/*-------------------------------------------------------------------*/
+/* === Core Styles === */
+@import 'reset';
+// @import "fonts";
+@import 'functions';
+@import 'sidebar';
+@import 'navbar';
+// @import "typography";
+@import 'misc';
+@import 'footer';
+@import 'utilities';
+@import 'background';
+
+@import 'layout';
+@import 'animation';
