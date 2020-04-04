@@ -4,14 +4,12 @@
     class="default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row"
     toggleable="lg"
   >
-    <div
-      class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center"
-    >
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
       <router-link class="navbar-brand brand-logo mr-5" to="/">
-        <img src="@/assets/images/logo.svg" alt="logo" />
+        <img src alt="logo" />
       </router-link>
       <router-link class="navbar-brand brand-logo-mini" to="/">
-        <img src="@/assets/images/logo-mini.svg" alt="logo" />
+        <img src alt="logo" />
       </router-link>
     </div>
     <div class="navbar-menu-wrapper d-flex align-items-center ml-auto ml-lg-0">
@@ -25,10 +23,7 @@
       <div class="nav-search d-none d-lg-block">
         <form action="#">
           <div class="input-group">
-            <div
-              id="navbar-search-icon"
-              class="input-group-prepend hover-cursor"
-            >
+            <div id="navbar-search-icon" class="input-group-prepend hover-cursor">
               <span id="search" class="input-group-text">
                 <i class="ti-search"></i>
               </span>
@@ -55,10 +50,7 @@
               aria-expanded="false"
             >
               <div class="nav-profile-img">
-                <img
-                  src="https://via.placeholder.com/36X36"
-                  alt="image"
-                />Welcome UserName
+                <img src="https://via.placeholder.com/36X36" alt="image" />Welcome UserName
               </div>
             </span>
           </template>

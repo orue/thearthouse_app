@@ -29,7 +29,7 @@ module.exports = {
   /*
    ** Plugins to load before mounting the App
    */
-  plugins: [{ src: '~/plugins/filters.js' }],
+  plugins: [],
   /*
    ** Nuxt.js dev-modules
    */
