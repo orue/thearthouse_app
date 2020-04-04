@@ -302,8 +302,8 @@ $breadcrumb-margin-bottom: 1rem;
 $breadcrumb-font-size: $default-font-size;
 $breadcrumb-bg: transparent;
 $breadcrumb-border-color: $border-color;
-// $breadcrumb-divider-color: $gray-600;
-// $breadcrumb-active-color: $gray-700;
+$breadcrumb-divider-color: $gray-600;
+$breadcrumb-active-color: $gray-700;
 $breadcrumb-divider: '/';
 
 // custom styles
@@ -318,38 +318,38 @@ $breadcrumb-item-bg: #dbe3e6;
 
 ////////// MODALS VARIABLES //////////
 
-// $modal-inner-padding: 0.937rem;
-// $modal-dialog-margin: 10px;
-// $modal-dialog-margin-y-sm-up: 30px;
-// // $modal-title-line-height: $line-height-base;
-// $modal-content-bg: $white;
-// $modal-content-box-shadow-xs: 0 3px 9px rgba($black, 0.5);
-// $modal-content-box-shadow-sm-up: 0 5px 15px rgba($black, 0.5);
+$modal-inner-padding: 0.937rem;
+$modal-dialog-margin: 10px;
+$modal-dialog-margin-y-sm-up: 30px;
+$modal-title-line-height: $line-height-base;
+$modal-content-bg: $white;
+$modal-content-box-shadow-xs: 0 3px 9px rgba($black, 0.5);
+$modal-content-box-shadow-sm-up: 0 5px 15px rgba($black, 0.5);
 
-// $modal-backdrop-bg: $black;
-// $modal-backdrop-opacity: 0.5;
+$modal-backdrop-bg: $black;
+$modal-backdrop-opacity: 0.5;
 
-// $modal-header-border-color: $border-color;
-// $modal-content-border-color: $border-color;
-// $modal-footer-border-color: $border-color;
+$modal-header-border-color: $border-color;
+$modal-content-border-color: $border-color;
+$modal-footer-border-color: $border-color;
 
-// $modal-header-border-width: $border-width;
-// $modal-content-border-width: $border-width;
-// $modal-footer-border-width: $border-width;
+$modal-header-border-width: $border-width;
+$modal-content-border-width: $border-width;
+$modal-footer-border-width: $border-width;
 
-// $modal-header-padding-x: 26px;
-// $modal-header-padding-y: 25px;
+$modal-header-padding-x: 26px;
+$modal-header-padding-y: 25px;
 
-// $modal-body-padding-x: 26px;
-// $modal-body-padding-y: 35px;
+$modal-body-padding-x: 26px;
+$modal-body-padding-y: 35px;
 
-// $modal-footer-padding-x: 31px;
-// $modal-footer-padding-y: 15px;
+$modal-footer-padding-x: 31px;
+$modal-footer-padding-y: 15px;
 
-// $modal-lg: 90%;
-// $modal-md: 500px;
-// $modal-sm: 300px;
-// $modal-transition: transform 0.4s ease;
+$modal-lg: 90%;
+$modal-md: 500px;
+$modal-sm: 300px;
+$modal-transition: transform 0.4s ease;
 
 ////////// MODALS VARIABLES //////////
 

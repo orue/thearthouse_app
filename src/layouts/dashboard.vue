@@ -1,21 +1,19 @@
 <template>
-  <div id="app">
+  <section class="main-view">
     <div class="container-scroller">
       <CmsHeader />
       <div class="container-fluid page-body-wrapper">
         <CmsSidebar />
         <div class="main-panel">
           <div class="content-wrapper">
-            <nuxt />
+            <nuxt-child />
           </div>
-          <!-- content wrapper ends -->
           <CmsFooter />
         </div>
         <!-- main panel ends -->
       </div>
-      <!-- page-body-wrapper ends -->
     </div>
-  </div>
+  </section>
 </template>
 
 <script>
@@ -32,5 +30,11 @@ export default {
 }
 </script>
 <style lang="scss">
+@import '../../node_modules/@mdi/font/css/materialdesignicons.min.css';
+@import '../../node_modules/font-awesome/css/font-awesome.min.css';
+@import '../../node_modules/simple-line-icons/css/simple-line-icons.css';
+@import '../../node_modules/ti-icons/css/themify-icons.css';
+@import '../../node_modules/sweetalert2/dist/sweetalert2.min.css';
+@import '../../node_modules/vue-snotify/styles/material.scss';
 @import '../assets/scss/style.scss';
 </style>

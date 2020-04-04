@@ -10,44 +10,44 @@
         </li>
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/artists/">
-            <i class="ti-settings menu-icon"></i>
+            <i class="ti-user menu-icon"></i>
             <span class="menu-title">Artists</span>
           </nuxt-link>
         </li>
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/artworks/">
-            <i class="ti-export menu-icon"></i>
+            <i class="ti-image menu-icon"></i>
             <span class="menu-title">Artworks</span>
           </nuxt-link>
         </li>
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/orders/">
-            <i class="ti-bell menu-icon"></i>
+            <i class="ti-shopping-cart menu-icon"></i>
             <span class="menu-title">Orders</span>
           </nuxt-link>
         </li>
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/auctions/">
-            <i class="ti-bell menu-icon"></i>
+            <i class="ti-hand-stop menu-icon"></i>
             <span class="menu-title">Auctions</span>
           </nuxt-link>
         </li>
 
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/exhibitions/">
-            <i class="ti-eraser menu-icon"></i>
+            <i class="ti-gallery menu-icon"></i>
             <span class="menu-title">Exhibitions</span>
           </nuxt-link>
         </li>
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/press/">
-            <i class="ti-eraser menu-icon"></i>
+            <i class="ti-announcement menu-icon"></i>
             <span class="menu-title">Press</span>
           </nuxt-link>
         </li>
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/settings/">
-            <i class="ti-pencil-alt2 menu-icon"></i>
+            <i class="ti-settings menu-icon"></i>
             <span class="menu-title">Settings</span>
           </nuxt-link>
         </li>

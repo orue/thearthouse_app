@@ -14,7 +14,6 @@
           class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"
         >
           cms v1.0
-          <i class="mdi mdi-heart text-danger"></i>
         </span>
       </div>
     </footer>
