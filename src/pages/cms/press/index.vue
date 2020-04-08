@@ -7,19 +7,22 @@
             <h4 class="card-title">Press releases</h4>
             <b-table
               id="table-list"
+              :fields="fields"
               :items="items"
               responsive
               :per-page="perPage"
               :current-page="currentPage"
-              :fields="fields"
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
             >
               <template v-slot:cell(status)="data">
                 <span v-html="data.value"></span>
               </template>
-              <template v-slot:cell(action)="data">
-                <span v-html="data.value"></span>
+              <template v-slot:cell(action)>
+                <button class="btn btn-outline-primary px-4 py-1">
+                  <i class="ti-eye text-primary mr-2"></i>
+                  <a href="/">View</a>
+                </button>
               </template>
             </b-table>
             <b-pagination
@@ -61,25 +64,19 @@ export default {
           title: 'A - Lorem Ipsum is simply dummy text',
           publishedDate: '25/09/2018',
           Author: 'Carlos',
-          status: '<label class="badge badge-info">Published</label>',
-          action:
-            '<button class="btn btn-outline-primary px-4 py-1"><i class="ti-eye text-primary mr-2"></i>View</button>'
+          status: '<label class="badge badge-info">Published</label>'
         },
         {
           title: 'B - Lorem Ipsum is simply dummy text',
           publishedDate: '25/09/2017',
           Author: 'Mike',
-          status: '<label class="badge badge-warning">Draft</label>',
-          action:
-            '<button class="btn btn-outline-primary px-4 py-1"><i class="ti-eye text-primary mr-2"></i>View</button>'
+          status: '<label class="badge badge-warning">Draft</label>'
         },
         {
           title: 'C - Lorem Ipsum is simply dummy text',
           publishedDate: '25/09/2020',
           Author: 'Rebecca',
-          status: '<label class="badge badge-info">Published</label>',
-          action:
-            '<button class="btn btn-outline-primary px-4 py-1"><i class="ti-eye text-primary mr-2"></i>View</button>'
+          status: '<label class="badge badge-info">Published</label>'
         }
       ]
     }

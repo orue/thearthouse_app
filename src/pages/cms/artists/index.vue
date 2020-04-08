@@ -18,8 +18,11 @@
               <template v-slot:cell(status)="data">
                 <span v-html="data.value"></span>
               </template>
-              <template v-slot:cell(action)="data">
-                <span v-html="data.value"></span>
+              <template>
+                <button class="btn btn-outline-primary px-4 py-1">
+                  <i class="ti-eye text-primary mr-2"></i>
+                  <a href="/">View</a>
+                </button>
               </template>
             </b-table>
             <b-pagination
@@ -50,10 +53,23 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: 'name', sortable: true },
-        { key: 'action', sortable: false }
+        { key: 'name', label: '', sortable: true },
+        { key: 'action', lable: '', sortable: false }
       ],
-      items: []
+      items: [
+        {
+          represented: false,
+          gender: 'female',
+          dateOfBirth: '1989-01-12',
+          nationality: 'American',
+          coverImageUrl:
+            'http://icons.iconarchive.com/icons/jonathan-rey/simpsons/256/Maggie-Simpson-icon.png',
+          email: 'maggie@simpsons.net',
+          name: 'Maggie Simpson',
+          artworksCount: 20,
+          id: 'Blz93jEO9bJSPQrThFHo'
+        }
+      ]
     }
   },
   computed: {

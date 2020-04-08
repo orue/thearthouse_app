@@ -1,5 +1,9 @@
 <template>
-  <div class="container">
-    <h1>Artists List</h1>
+  <div>
+    <h1>Artists</h1>
   </div>
 </template>
+
+<script>
+export default {}
+</script>

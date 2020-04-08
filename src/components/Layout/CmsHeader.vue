@@ -6,10 +6,10 @@
   >
     <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
       <router-link class="navbar-brand brand-logo mr-5" to="/">
-        <img src alt="logo" />
+        <img src="@/static/logo.png" alt="logo" />
       </router-link>
       <router-link class="navbar-brand brand-logo-mini" to="/">
-        <img src alt="logo" />
+        <img src="@/static/mini-logo.png" alt="logo" />
       </router-link>
     </div>
     <div class="navbar-menu-wrapper d-flex align-items-center ml-auto ml-lg-0">
@@ -50,7 +50,8 @@
               aria-expanded="false"
             >
               <div class="nav-profile-img">
-                <img src="https://via.placeholder.com/36X36" alt="image" />Welcome UserName
+                Welcome UserName
+                <img src="https://via.placeholder.com/36X36" alt="image" />
               </div>
             </span>
           </template>
