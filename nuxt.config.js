@@ -21,7 +21,7 @@ module.exports = {
   /*
    ** Customize the progress-bar color
    */
-  loading: { color: '#fff' },
+  loading: { color: '#DF8023', height: '5px' },
   /*
    ** Global CSS
    */

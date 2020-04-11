@@ -15,9 +15,7 @@
       <div class="col-md-3 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <p class="card-title text-md-center text-xl-left">
-              Number of Artists
-            </p>
+            <p class="card-title text-md-center text-xl-left">Number of Artists</p>
             <div
               class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
             >
@@ -30,9 +28,7 @@
       <div class="col-md-3 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <p class="card-title text-md-center text-xl-left">
-              Number of Artworks
-            </p>
+            <p class="card-title text-md-center text-xl-left">Number of Artworks</p>
             <div
               class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
             >
@@ -50,9 +46,7 @@
               class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
             >
               <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">10</h3>
-              <i
-                class="ti-shopping-cart icon-md text-muted mb-0 mb-md-3 mb-xl-0"
-              ></i>
+              <i class="ti-shopping-cart icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
             </div>
             <p class="mb-0 mt-2 text-success">
               10.00%
@@ -66,16 +60,12 @@
       <div class="col-md-3 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <p class="card-title text-md-center text-xl-left">
-              Total Items on Auctions
-            </p>
+            <p class="card-title text-md-center text-xl-left">Total Items on Auctions</p>
             <div
               class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
             >
               <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">5</h3>
-              <i
-                class="ti-hand-stop icon-md text-muted mb-0 mb-md-3 mb-xl-0"
-              ></i>
+              <i class="ti-hand-stop icon-md text-muted mb-0 mb-md-3 mb-xl-0"></i>
             </div>
           </div>
         </div>
