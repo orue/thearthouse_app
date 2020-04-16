@@ -7,10 +7,14 @@
             <h4 class="font-weight-bold">Artworks</h4>
           </div>
           <div class="col-12 col-xl-7">
-            <div class="d-flex align-items-center justify-content-between flex-wrap">
+            <div
+              class="d-flex align-items-center justify-content-between flex-wrap"
+            >
               <div class="border-right pr-4 mb-3 mb-xl-0"></div>
               <div class="mb-3 mb-xl-0">
-                <button class="btn btn-warning rounded-0 text-white">Add works</button>
+                <button class="btn btn-warning rounded-0 text-white">
+                  Add works
+                </button>
               </div>
             </div>
           </div>
@@ -58,7 +62,7 @@
 <script>
 export default {
   layout: 'dashboard',
-  data: function() {
+  data: function () {
     return {
       sortBy: 'name',
       perPage: 10,
@@ -75,7 +79,7 @@ export default {
         { key: 'priceDisplay', lable: 'Display', sortable: false },
         { key: 'listingOptions', sortable: false },
         { key: 'isPublished', lable: 'Published', sortable: false },
-        { key: 'action', lable: ' ', sortable: false }
+        { key: 'action', lable: ' ', sortable: false },
       ],
       items: [
         {
@@ -105,24 +109,24 @@ export default {
                 'https://storage.cloud.google.com/arthouse-cms-content/artists/f7PO4ydvoJjQtj90NsFy/artworks/kJ6GWOU9aLpBJ8viIpj1/20190221_194646.jpg',
               artistId: 'f7PO4ydvoJjQtj90NsFy',
               artworkId: 'kJ6GWOU9aLpBJ8viIpj1',
-              imageSequence: 2
+              imageSequence: 2,
             },
             {
               imageSequence: 1,
               url:
                 'https://storage.cloud.google.com/arthouse-cms-content/artists/f7PO4ydvoJjQtj90NsFy/artworks/kJ6GWOU9aLpBJ8viIpj1/drawing2.jpg',
               artistId: 'f7PO4ydvoJjQtj90NsFy',
-              artworkId: 'kJ6GWOU9aLpBJ8viIpj1'
-            }
-          ]
-        }
-      ]
+              artworkId: 'kJ6GWOU9aLpBJ8viIpj1',
+            },
+          ],
+        },
+      ],
     }
   },
   computed: {
     rows() {
       return this.items.length
-    }
-  }
+    },
+  },
 }
 </script>

@@ -67,16 +67,16 @@ const itemsTwo = [
     age: 89,
     first_name: 'Geneva',
     last_name: 'Wilson',
-    _rowVariant: 'danger'
+    _rowVariant: 'danger',
   },
   {
     Status: true,
     age: 40,
     first_name: 'Thor',
     last_name: 'Macdonald',
-    _cellVariants: { Status: 'success', age: 'info', first_name: 'warning' }
+    _cellVariants: { Status: 'success', age: 'info', first_name: 'warning' },
   },
-  { Status: false, age: 29, first_name: 'Dick', last_name: 'Dunlap' }
+  { Status: false, age: 29, first_name: 'Dick', last_name: 'Dunlap' },
 ]
 export default {
   name: 'BasicTables',
@@ -88,32 +88,32 @@ export default {
           isActive: true,
           age: 40,
           first_name: 'Dickerson',
-          last_name: 'Macdonald'
+          last_name: 'Macdonald',
         },
         { isActive: false, age: 21, first_name: 'Larsen', last_name: 'Shaw' },
         { isActive: false, age: 89, first_name: 'Geneva', last_name: 'Wilson' },
-        { isActive: true, age: 38, first_name: 'Jami', last_name: 'Carney' }
+        { isActive: true, age: 38, first_name: 'Jami', last_name: 'Carney' },
       ],
       fields: [
         {
           key: 'first_name',
           label: 'Person first name',
-          sortable: true
+          sortable: true,
         },
         {
           key: 'last_name',
           label: 'Person last name',
-          sortable: true
+          sortable: true,
         },
         {
           key: 'age',
           label: 'Person age',
           sortable: true,
           // Variant applies to the whole column, including the header and footer
-          variant: 'success'
-        }
-      ]
+          variant: 'success',
+        },
+      ],
     }
-  }
+  },
 }
 </script>

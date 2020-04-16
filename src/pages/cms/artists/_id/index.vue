@@ -6,6 +6,6 @@
 
 <script>
 export default {
-  layout: 'dashboard'
+  layout: 'dashboard',
 }
 </script>

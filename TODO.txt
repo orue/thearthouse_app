@@ -1,0 +1,6 @@
+- rename components/Layout -> components/Navigation
+- Rename Nav Components - VUE best practice for not reusable components (TheHeader)
+- Check CSS for active link with nuxt-link (.nav-item a.nuxt-link-active {color: colorName;})
+
+
+- Add error page

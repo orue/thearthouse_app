@@ -58,6 +58,6 @@
 
 <script>
 export default {
-  name: 'CmsSidebar'
+  name: 'CmsSidebar',
 }
 </script>

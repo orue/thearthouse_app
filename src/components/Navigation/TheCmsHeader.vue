@@ -4,7 +4,9 @@
     class="default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row"
     toggleable="lg"
   >
-    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+    <div
+      class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center"
+    >
       <router-link class="navbar-brand brand-logo mr-5" to="/">
         <img src="@/static/logo.png" alt="logo" />
       </router-link>
@@ -23,7 +25,10 @@
       <div class="nav-search d-none d-lg-block">
         <form action="#">
           <div class="input-group">
-            <div id="navbar-search-icon" class="input-group-prepend hover-cursor">
+            <div
+              id="navbar-search-icon"
+              class="input-group-prepend hover-cursor"
+            >
               <span id="search" class="input-group-text">
                 <i class="ti-search"></i>
               </span>
@@ -83,7 +88,7 @@ export default {
     },
     toggleMobileSidebar: () => {
       document.querySelector('#sidebar').classList.toggle('active')
-    }
-  }
+    },
+  },
 }
 </script>

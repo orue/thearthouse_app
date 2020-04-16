@@ -43,7 +43,7 @@
 <script>
 export default {
   layout: 'dashboard',
-  data: function() {
+  data: function () {
     return {
       sortBy: 'publishedDate',
       perPage: 10,
@@ -57,34 +57,34 @@ export default {
         { key: 'publishedDate', sortable: true },
         { key: 'Author', sortable: true },
         { key: 'status', sortable: true },
-        { key: 'action', sortable: false }
+        { key: 'action', sortable: false },
       ],
       items: [
         {
           title: 'A - Lorem Ipsum is simply dummy text',
           publishedDate: '25/09/2018',
           Author: 'Carlos',
-          status: '<label class="badge badge-info">Published</label>'
+          status: '<label class="badge badge-info">Published</label>',
         },
         {
           title: 'B - Lorem Ipsum is simply dummy text',
           publishedDate: '25/09/2017',
           Author: 'Mike',
-          status: '<label class="badge badge-warning">Draft</label>'
+          status: '<label class="badge badge-warning">Draft</label>',
         },
         {
           title: 'C - Lorem Ipsum is simply dummy text',
           publishedDate: '25/09/2020',
           Author: 'Rebecca',
-          status: '<label class="badge badge-info">Published</label>'
-        }
-      ]
+          status: '<label class="badge badge-info">Published</label>',
+        },
+      ],
     }
   },
   computed: {
     rows() {
       return this.items.length
-    }
-  }
+    },
+  },
 }
 </script>

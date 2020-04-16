@@ -22,6 +22,6 @@
 
 <script>
 export default {
-  name: 'CmsFooter'
+  name: 'CmsFooter',
 }
 </script>

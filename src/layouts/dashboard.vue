@@ -1,14 +1,14 @@
 <template>
   <section class="main-view">
     <div class="container-scroller">
-      <CmsHeader />
+      <TheCmsHeader />
       <div class="container-fluid page-body-wrapper">
-        <CmsSidebar />
+        <TheCmsSidebar />
         <div class="main-panel">
           <div class="content-wrapper">
             <nuxt-child />
           </div>
-          <CmsFooter />
+          <TheCmsFooter />
         </div>
         <!-- main panel ends -->
       </div>
@@ -17,16 +17,16 @@
 </template>
 
 <script>
-import CmsHeader from '~/components/Layout/CmsHeader'
-import CmsSidebar from '~/components/Layout/CmsSidebar'
-import CmsFooter from '~/components/Layout/CmsFooter'
+import TheCmsHeader from '~/components/Navigation/TheCmsHeader'
+import TheCmsSidebar from '~/components/Navigation/TheCmsSidebar'
+import TheCmsFooter from '~/components/Navigation/TheCmsFooter'
 
 export default {
   components: {
-    CmsHeader,
-    CmsSidebar,
-    CmsFooter
-  }
+    TheCmsHeader,
+    TheCmsSidebar,
+    TheCmsFooter,
+  },
 }
 </script>
 <style lang="scss">

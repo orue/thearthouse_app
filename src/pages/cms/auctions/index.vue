@@ -33,7 +33,7 @@
 <script>
 export default {
   layout: 'dashboard',
-  data: function() {
+  data: function () {
     return {
       sortBy: 'name',
       perPage: 10,
@@ -44,15 +44,15 @@ export default {
       sortable: true,
       fields: [
         { key: 'name', label: '', sortable: true },
-        { key: 'action', lable: '', sortable: false }
+        { key: 'action', lable: '', sortable: false },
       ],
-      items: []
+      items: [],
     }
   },
   computed: {
     rows() {
       return this.items.length
-    }
-  }
+    },
+  },
 }
 </script>

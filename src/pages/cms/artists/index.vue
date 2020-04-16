@@ -71,9 +71,17 @@ export default {
         // { key: 'coverImageUrl', label: '', sortable: true },
         { key: 'name', label: 'Name', sortable: true },
         { key: 'totalArtworksCount', label: 'Works', sortable: true },
-        { key: 'publishedArtworksCount', label: 'Published', sortable: true },
-        { key: 'forSaleArtworksCount', label: 'For Sale', sortable: true },
-        { key: 'action', lable: '', sortable: false }
+        {
+          key: 'publishedArtworksCount',
+          label: 'Published',
+          sortable: true,
+        },
+        {
+          key: 'forSaleArtworksCount',
+          label: 'For Sale',
+          sortable: true,
+        },
+        { key: 'action', lable: '', sortable: false },
       ],
       items: [
         {
@@ -88,7 +96,7 @@ export default {
           totalArtworksCount: 141,
           publishedArtworksCount: 106,
           forSaleArtworksCount: 53,
-          id: '1'
+          id: '1',
         },
         {
           represented: 'Yes',
@@ -102,7 +110,7 @@ export default {
           totalArtworksCount: 69,
           publishedArtworksCount: 68,
           forSaleArtworksCount: 52,
-          id: '2'
+          id: '2',
         },
         {
           represented: 'No',
@@ -116,15 +124,15 @@ export default {
           totalArtworksCount: 20,
           publishedArtworksCount: 20,
           forSaleArtworksCount: 13,
-          id: '3'
-        }
-      ]
+          id: '3',
+        },
+      ],
     }
   },
   computed: {
     rows() {
       return this.items.length
-    }
-  }
+    },
+  },
 }
 </script>
