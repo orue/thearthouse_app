@@ -32,7 +32,7 @@
       &:nth-child(3) {
         &:after,
         &:before {
-          content: "";
+          content: '';
           position: absolute;
           background: $border-color;
         }
@@ -140,7 +140,7 @@
     background: $white;
 
     &:first-child {
-      background: url("https://via.placeholder.com/500x201") no-repeat center;
+      background: url('https://via.placeholder.com/500x201') no-repeat center;
       background-size: cover;
     }
   }
@@ -254,7 +254,7 @@
     color: $black;
     display: flex;
     flex-direction: column;
-    align-items: end;
+    align-items: flex-end;
   }
 }
 
@@ -268,7 +268,7 @@
       padding: 5px 15px;
       border-radius: 2px;
       transition-duration: 0.7s;
-      transition-property: "color";
+      transition-property: 'color';
 
       &.active {
         font-weight: 600;

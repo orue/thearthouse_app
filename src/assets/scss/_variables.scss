@@ -34,7 +34,7 @@ $colors: (
   gray-lighter: #e8eff4,
   gray-lightest: #e6e9ed,
   gray-dark: #0f1531,
-  black: #000000
+  black: #000000,
 );
 
 $theme-colors: (
@@ -45,7 +45,7 @@ $theme-colors: (
   warning: #f5a623,
   danger: #ff4747,
   light: #f8f9fa,
-  dark: #282f3a
+  dark: #282f3a,
 );
 
 $theme-gradient-colors: (
@@ -56,7 +56,7 @@ $theme-gradient-colors: (
   warning: linear-gradient(135deg, #ffc480, #ff763b),
   danger: linear-gradient(316deg, #fc5286, #fbaaa2),
   light: linear-gradient(to right, #cfd9df 0%, #e2ebf0 100%),
-  dark: linear-gradient(to right, #7d7979 0%, #000000 100%)
+  dark: linear-gradient(to right, #7d7979 0%, #000000 100%),
 );
 
 ////////// COLOR SYSTEM //////////
@@ -79,14 +79,14 @@ $social-colors: (
   github: #333333,
   behance: #1769ff,
   dribbble: #ea4c89,
-  reddit: #ff4500
+  reddit: #ff4500,
 );
 
 ////////// SOCIAL COLORS //////////
 
 ////////// FONTS//
-
-// $type1: "Roboto", sans-serif;
+$font-family: 'Archivo', sans-serif;
+$type1: 'Roboto', sans-serif;
 $type1-light: 'Roboto', sans-serif;
 $type1-regular: 'Roboto', sans-serif;
 $type1-medium: 'Roboto', sans-serif;

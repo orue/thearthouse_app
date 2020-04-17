@@ -23,6 +23,7 @@
     "deploy": "firebase deploy --only functions,hosting"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^5.13.0",
     "@johmun/vue-tags-input": "^2.1.0",
     "@mdi/font": "^5.0.45",
     "@nuxtjs/axios": "^5.3.6",
@@ -38,20 +39,22 @@
     "popper": "^1.0.1",
     "simple-line-icons": "^2.4.1",
     "ti-icons": "^0.1.2",
+    "vue-backtotop": "^1.6.1",
+    "vue-carousel": "^0.18.0",
     "vue-slick": "^1.1.15",
     "vue-snotify": "^3.2.1",
     "vue-sorted-table": "^1.2.0",
     "vue-sweetalert2": "^3.0.3",
     "vue-trix": "^1.1.9",
     "vue2-dragula": "^2.5.4",
-    "vuelidate": "^0.7.5"
+    "vuelidate": "^0.7.5",
+    "vueperslides": "^2.8.3"
   },
   "devDependencies": {
     "@nuxtjs/eslint-config": "^2.0.0",
     "@nuxtjs/eslint-module": "^1.0.0",
     "babel-eslint": "^10.0.1",
     "compass-mixins": "^0.12.10",
-    "css-loader": "^3.4.2",
     "eslint": "^6.1.0",
     "eslint-config-prettier": "^6.10.0",
     "eslint-plugin-nuxt": ">=0.4.2",

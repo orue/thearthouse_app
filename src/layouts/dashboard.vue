@@ -17,9 +17,9 @@
 </template>
 
 <script>
-import TheCmsHeader from '~/components/Navigation/TheCmsHeader'
-import TheCmsSidebar from '~/components/Navigation/TheCmsSidebar'
-import TheCmsFooter from '~/components/Navigation/TheCmsFooter'
+import TheCmsHeader from '@/components/Navigation/TheCmsHeader'
+import TheCmsSidebar from '@/components/Navigation/TheCmsSidebar'
+import TheCmsFooter from '@/components/Navigation/TheCmsFooter'
 
 export default {
   components: {
@@ -36,5 +36,5 @@ export default {
 @import '../../node_modules/ti-icons/css/themify-icons.css';
 @import '../../node_modules/sweetalert2/dist/sweetalert2.min.css';
 @import '../../node_modules/vue-snotify/styles/material.scss';
-@import '../assets/scss/style.scss';
+@import '../assets/scss/cms.scss';
 </style>
