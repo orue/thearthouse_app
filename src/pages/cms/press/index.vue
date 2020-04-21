@@ -1,32 +1,60 @@
 <template>
   <section class="tables">
     <div class="row">
+      <div class="col-md-12 grid-margin">
+        <div class="row">
+          <div class="col-12 col-xl-5 mb-4 mb-xl-0">
+            <h4 class="font-weight-bold">Press</h4>
+          </div>
+          <div class="col-12 col-xl-7">
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <div class="border-right pr-4 mb-3 mb-xl-0"></div>
+              <div class="mb-3 mb-xl-0">
+                <button class="btn btn-warning rounded-0 text-white">Add Press Item</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
       <div class="col-lg-12 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <h4 class="card-title">Press releases</h4>
             <b-table
               id="table-list"
+              responsive
+              striped
+              hover
               :fields="fields"
               :items="items"
-              responsive
               :per-page="perPage"
               :current-page="currentPage"
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
             >
-              <template v-slot:cell(status)="data">
-                <span v-html="data.value"></span>
+              <template v-slot:cell(title)="data">
+                <b-link :href="data.item.id">{{ data.item.title }}</b-link>
               </template>
-              <template v-slot:cell(action)>
-                <button class="btn btn-outline-primary px-4 py-1">
-                  <i class="ti-eye text-primary mr-2"></i>
-                  <a href="/">View</a>
+
+              <template v-slot:cell(action)="data">
+                <button class="btn btn-success btn-icon">
+                  <b-link :href="data.item.id">
+                    <i class="ti-file text-light"></i>
+                  </b-link>
                 </button>
+                <b-btn v-b-modal.modalsm class="btn btn-danger btn-icon">
+                  <i class="ti-trash text-light"></i>
+                </b-btn>
+                <!-- TODO: Fix Modal -->
+                <b-modal id="modalsm" title="Delete" size="sm">
+                  <p class="my-4">{{ data.item.title }}, will be deleted, click OK to comfirm</p>
+                </b-modal>
               </template>
             </b-table>
             <b-pagination
               v-model="currentPage"
+              class="flat pagination-warning"
               :total-rows="rows"
               :per-page="perPage"
               aria-controls="table-list"
@@ -43,10 +71,13 @@
 <script>
 export default {
   layout: 'dashboard',
-  data: function () {
+  async asyncData({ $axios }) {
+    let response = await $axios.get('/press')
+    let items = response.data
+
     return {
-      sortBy: 'publishedDate',
-      perPage: 10,
+      sortBy: 'datePublished',
+      perPage: 3,
       currentPage: 1,
       sortDesc: true,
       sortByFormatted: true,
@@ -54,31 +85,12 @@ export default {
       sortable: true,
       fields: [
         { key: 'title', sortable: false },
-        { key: 'publishedDate', sortable: true },
-        { key: 'Author', sortable: true },
-        { key: 'status', sortable: true },
+        { key: 'datePublished', sortable: true },
+        { key: 'author', sortable: true },
+        { key: 'category', sortable: true },
         { key: 'action', sortable: false },
       ],
-      items: [
-        {
-          title: 'A - Lorem Ipsum is simply dummy text',
-          publishedDate: '25/09/2018',
-          Author: 'Carlos',
-          status: '<label class="badge badge-info">Published</label>',
-        },
-        {
-          title: 'B - Lorem Ipsum is simply dummy text',
-          publishedDate: '25/09/2017',
-          Author: 'Mike',
-          status: '<label class="badge badge-warning">Draft</label>',
-        },
-        {
-          title: 'C - Lorem Ipsum is simply dummy text',
-          publishedDate: '25/09/2020',
-          Author: 'Rebecca',
-          status: '<label class="badge badge-info">Published</label>',
-        },
-      ],
+      items,
     }
   },
   computed: {

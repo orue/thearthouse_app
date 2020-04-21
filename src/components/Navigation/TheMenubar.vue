@@ -39,7 +39,7 @@
                 <div class="option-item">
                   <a href="#" @click.prevent="toggle">
                     Cart(0)
-                    <i class="fa fa-shopping-bag"></i>
+                    <i class="fa fa-shopping-cart"></i>
                   </a>
                 </div>
               </div>

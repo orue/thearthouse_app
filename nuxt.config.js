@@ -51,7 +51,7 @@ module.exports = {
    */
   buildModules: [
     // Doc: https://github.com/nuxt-community/eslint-module
-    // '@nuxtjs/eslint-module'
+    // '@nuxtjs/eslint-module',
   ],
   /*
    ** Nuxt.js modules
@@ -69,16 +69,9 @@ module.exports = {
    */
   //todo: Change Axios properties to true
   axios: {
-    // credentials: false,
-    // proxy: true
+    baseURL:
+      'https://us-central1-thearthouse-api-fb23f.cloudfunctions.net/v1_0',
   },
-  //todo: Change /API/ urls
-  // proxy: {
-  //   '/api/': {
-  //     target: 'https://thearthouse-api-fb23f.firebaseapp.com/v2/',
-  //     pathRewrite: { '^/api/': '' }
-  //   }
-  // },
   build: {
     extractCSS: true,
     /*
