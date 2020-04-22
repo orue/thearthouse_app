@@ -36,7 +36,7 @@
               <template v-slot:cell(title)="data">
                 <b-link :href="data.item.id">{{ data.item.title }}</b-link>
               </template>
-              <template v-slot:cell(datePublished)="data">{{ formatDate(data.item.datePublished) }}</template>
+              <template v-slot:cell(datePublished)="data">{{ data.item.datePublished | formatDate }}</template>
 
               <template v-slot:cell(action)="data">
                 <button class="btn btn-success">
@@ -71,7 +71,7 @@ export default {
 
     return {
       sortBy: 'datePublished',
-      perPage: 3,
+      perPage: 10,
       currentPage: 1,
       sortDesc: true,
       sortByFormatted: true,
@@ -93,9 +93,9 @@ export default {
     },
   },
   methods: {
-    formatDate(date) {
-      return moment(date).format('LL')
-    },
+    // formatDate(date) {
+    //   return moment(date).format('LL')
+    // },
   },
 }
 </script>

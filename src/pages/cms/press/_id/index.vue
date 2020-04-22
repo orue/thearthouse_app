@@ -1,5 +1,15 @@
 <template>
-  <h1>{{ item.title }}</h1>
+  <section class="forms">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">{{item.title}}</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </template>
 
 <script>
@@ -11,6 +21,10 @@ export default {
 
     return {
       item,
+      Category: [
+        { value: 'a', text: 'Press Release' },
+        { value: 'b', text: 'Review' },
+      ],
     }
   },
 }
