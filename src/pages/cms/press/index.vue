@@ -36,20 +36,12 @@
               <template v-slot:cell(title)="data">
                 <b-link :href="data.item.id">{{ data.item.title }}</b-link>
               </template>
+              <template v-slot:cell(datePublished)="data">{{ formatDate(data.item.datePublished) }}</template>
 
               <template v-slot:cell(action)="data">
-                <button class="btn btn-success btn-icon">
-                  <b-link :href="data.item.id">
-                    <i class="ti-file text-light"></i>
-                  </b-link>
+                <button class="btn btn-success">
+                  <b-link :href="data.item.id" class="text-light">Edit</b-link>
                 </button>
-                <b-btn v-b-modal.modalsm class="btn btn-danger btn-icon">
-                  <i class="ti-trash text-light"></i>
-                </b-btn>
-                <!-- TODO: Fix Modal -->
-                <b-modal id="modalsm" title="Delete" size="sm">
-                  <p class="my-4">{{ data.item.title }}, will be deleted, click OK to comfirm</p>
-                </b-modal>
               </template>
             </b-table>
             <b-pagination
@@ -69,6 +61,8 @@
 </template>
 
 <script>
+import moment from 'moment'
+
 export default {
   layout: 'dashboard',
   async asyncData({ $axios }) {
@@ -96,6 +90,11 @@ export default {
   computed: {
     rows() {
       return this.items.length
+    },
+  },
+  methods: {
+    formatDate(date) {
+      return moment(date).format('LL')
     },
   },
 }

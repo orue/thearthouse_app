@@ -25,7 +25,7 @@
                 </div>
               </div>
               <div class="blog-post-content">
-                <span class="date">{{ post.datePublished }}</span>
+                <span class="date">{{ formatDate(post.datePublished) }}</span>
                 <h3>
                   <nuxt-link :to="`/press/${post.id}`">{{ post.title }}</nuxt-link>
                 </h3>
@@ -41,6 +41,8 @@
 </template>
 
 <script>
+import moment from 'moment'
+
 export default {
   async asyncData({ $axios }) {
     let response = await $axios.get('/press')
@@ -55,6 +57,9 @@ export default {
       if (body.length > previewLength)
         return body.substring(0, previewLength) + '...'
       else return body
+    },
+    formatDate(date) {
+      return moment(date).format('LL')
     },
   },
   head: {
