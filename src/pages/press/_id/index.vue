@@ -34,18 +34,24 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
-  async asyncData({ $axios, params }) {
-    let response = await $axios.get(`/press/${params.id}`)
-    let post = response.data
-    return {
-      post,
-    }
-  },
   head() {
     return {
       title: `${this.post.title} - The Art House Gallery`,
     }
+  },
+  async fetch({ $axios, params, store }) {
+    let response = await $axios.get(`/press/${params.id}`)
+    let post = response.data
+
+    store.commit('SET_CURRENT_POST', post)
+  },
+  computed: {
+    ...mapState({
+      post: 'currentPost',
+    }),
   },
 }
 </script>

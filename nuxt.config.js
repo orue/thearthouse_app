@@ -42,7 +42,7 @@ module.exports = {
    ** Plugins to load before mounting the App
    */
   plugins: [
-    { src: '~/plugins/filters', ssr: false },
+    { src: '~/plugins/filters' },
     { src: '~/plugins/vue-carousel', ssr: false },
     { src: '~/plugins/vue-backtotop', ssr: false },
     { src: '~/plugins/vueperslides', ssr: false },

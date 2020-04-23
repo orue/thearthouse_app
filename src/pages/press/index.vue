@@ -25,7 +25,7 @@
                 </div>
               </div>
               <div class="blog-post-content">
-                <span class="date">{{ formatDate(post.datePublished) }}</span>
+                <span class="date">{{ post.datePublished | formatDate }}</span>
                 <h3>
                   <nuxt-link :to="`/press/${post.id}`">{{ post.title }}</nuxt-link>
                 </h3>
@@ -41,15 +41,19 @@
 </template>
 
 <script>
-import moment from 'moment'
+import { mapState } from 'vuex'
 
 export default {
-  async asyncData({ $axios }) {
+  async fetch({ $axios, store }) {
     let response = await $axios.get('/press')
     let posts = response.data
-    return {
-      posts,
-    }
+
+    store.commit('SET_POSTS', posts)
+  },
+  computed: {
+    ...mapState({
+      posts: 'posts',
+    }),
   },
   methods: {
     GetPrevie(body) {
@@ -57,9 +61,6 @@ export default {
       if (body.length > previewLength)
         return body.substring(0, previewLength) + '...'
       else return body
-    },
-    formatDate(date) {
-      return moment(date).format('LL')
     },
   },
   head: {
