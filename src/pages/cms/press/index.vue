@@ -10,7 +10,9 @@
             <div class="d-flex align-items-center justify-content-between flex-wrap">
               <div class="border-right pr-4 mb-3 mb-xl-0"></div>
               <div class="mb-3 mb-xl-0">
-                <button class="btn btn-warning rounded-0 text-white">Add Press Item</button>
+                <button class="btn btn-warning rounded-0 text-white">
+                  Add Press Item
+                </button>
               </div>
             </div>
           </div>
@@ -22,16 +24,16 @@
         <div class="card">
           <div class="card-body">
             <b-table
-              id="table-list"
-              responsive
-              striped
-              hover
-              :fields="fields"
-              :items="items"
-              :per-page="perPage"
-              :current-page="currentPage"
-              :sort-by.sync="sortBy"
-              :sort-desc.sync="sortDesc"
+                id="table-list"
+                responsive
+                striped
+                hover
+                :fields="fields"
+                :items="items"
+                :per-page="perPage"
+                :current-page="currentPage"
+                :sort-by.sync="sortBy"
+                :sort-desc.sync="sortDesc"
             >
               <template v-slot:cell(title)="data">
                 <b-link :href="data.item.id">{{ data.item.title }}</b-link>
@@ -40,17 +42,20 @@
 
               <template v-slot:cell(action)="data">
                 <button class="btn btn-success">
-                  <b-link :href="data.item.id" class="text-light">Edit</b-link>
+                  <b-link
+                      :href="data.item.id"
+                      class="text-light"
+                  >Edit</b-link>
                 </button>
               </template>
             </b-table>
             <b-pagination
-              v-model="currentPage"
-              class="flat pagination-warning"
-              :total-rows="rows"
-              :per-page="perPage"
-              aria-controls="table-list"
-              align="right"
+                v-model="currentPage"
+                class="flat pagination-warning"
+                :total-rows="rows"
+                :per-page="perPage"
+                aria-controls="table-list"
+                align="right"
             ></b-pagination>
           </div>
         </div>
@@ -61,13 +66,13 @@
 </template>
 
 <script>
-import moment from 'moment'
+import moment from 'moment';
 
 export default {
   layout: 'dashboard',
-  async asyncData({ $axios }) {
-    let response = await $axios.get('/press')
-    let items = response.data
+  async asyncData ({ $axios }) {
+    let response = await $axios.get('/press');
+    let items = response.data;
 
     return {
       sortBy: 'datePublished',
@@ -85,11 +90,11 @@ export default {
         { key: 'action', sortable: false },
       ],
       items,
-    }
+    };
   },
   computed: {
-    rows() {
-      return this.items.length
+    rows () {
+      return this.items.length;
     },
   },
   methods: {
@@ -97,5 +102,5 @@ export default {
     //   return moment(date).format('LL')
     // },
   },
-}
+};
 </script>
