@@ -1,79 +1,89 @@
 module.exports = {
-  mode: 'universal',
-  srcDir: 'src',
-  buildDir: 'functions/.nuxt',
-  /*
-   ** Headers of the page
-   */
-  head: {
-    title: 'The Art House Gallery',
-    meta: [
-      { charset: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      {
-        hid: 'description',
-        name: 'description',
-        content: process.env.npm_package_description || ''
-      }
-    ],
-    link: [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      {
-        rel: 'stylesheet',
-        href:
-          'https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;900&display=swap'
-      },
-      {
-        rel: 'stylesheet',
-        href:
-          'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap'
-      }
-    ]
-  },
-  /*
-   ** Customize the progress-bar color
-   */
-  loading: { color: '#DF8023', height: '5px' },
-  /*
-   ** Global CSS
-   */
-  css: ['./src/assets/scss/style.scss', './src/assets/scss/responsive.scss'],
-  /*
-   ** Plugins to load before mounting the App
-   */
-  plugins: [
-    { src: '~/plugins/filters' },
-    { src: '~/plugins/vue-carousel', ssr: false },
-    { src: '~/plugins/vue-backtotop', ssr: false },
-    { src: '~/plugins/vueperslides', ssr: false }
-  ],
-  /*
-   ** Nuxt.js dev-modules
-   */
-  buildModules: [],
-  /*
-   ** Nuxt.js modules
-   */
-  modules: [
-    // Doc: https://bootstrap-vue.js.org
-    'bootstrap-vue/nuxt',
-    // Doc: https://axios.nuxtjs.org/usage
-    '@nuxtjs/axios',
-    '@nuxtjs/proxy'
-  ],
-  /*
-   ** Axios module configuration
-   ** See https://axios.nuxtjs.org/options
-   */
-  // todo: Change Axios properties to true
-  axios: {
-    baseURL: 'https://us-central1-thearthouse-api-fb23f.cloudfunctions.net/v1_0'
-  },
-  build: {
-    extractCSS: true,
+    mode: "universal",
+    srcDir: "src",
+    buildDir: "functions/.nuxt",
+
     /*
-     ** You can extend webpack config here
+     ** Headers of the page
      */
-    extend(config, ctx) {}
-  }
-}
+    head: {
+        title: "The Art House Gallery",
+        meta: [
+            { charset: "utf-8" },
+            {
+                name: "viewport",
+                content: "width=device-width, initial-scale=1",
+            },
+            {
+                hid: "description",
+                name: "description",
+                content: process.env.npm_package_description || "",
+            },
+        ],
+        link: [
+            { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+            {
+                rel: "stylesheet",
+                href: "https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;900&display=swap",
+            },
+            {
+                rel: "stylesheet",
+                href:
+                    "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap",
+            },
+        ],
+    },
+
+    /*
+     ** Customize the progress-bar color
+     */
+    loading: { color: "#DF8023", height: "5px" },
+
+    /*
+     ** Global CSS
+     */
+    css: ["./src/assets/scss/style.scss", "./src/assets/scss/responsive.scss"],
+
+    /*
+     ** Plugins to load before mounting the App
+     */
+    plugins: [
+        { src: "~/plugins/filters" },
+        { src: "~/plugins/vue-carousel", ssr: false },
+        { src: "~/plugins/vue-backtotop", ssr: false },
+        { src: "~/plugins/vueperslides", ssr: false },
+    ],
+
+    /*
+     ** Nuxt.js dev-modules
+     */
+    buildModules: [],
+
+    /*
+     ** Nuxt.js modules
+     */
+    modules: [
+        // Doc: https://bootstrap-vue.js.org
+        "bootstrap-vue/nuxt",
+        // Doc: https://axios.nuxtjs.org/usage
+        "@nuxtjs/axios",
+        "@nuxtjs/proxy",
+    ],
+
+    /*
+     ** Axios module configuration
+     ** See https://axios.nuxtjs.org/options
+     */
+    // todo: Change Axios properties to true
+    axios: {
+        baseURL: "https://us-central1-thearthouse-webapp.cloudfunctions.net/v1_0",
+    },
+    build: {
+        extractCSS: true,
+
+        /*
+         ** You can extend webpack config here
+         */
+        extend(config, ctx) {},
+    },
+};
