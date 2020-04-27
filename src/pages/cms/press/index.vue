@@ -71,13 +71,17 @@
 </template>
 
 <script>
+import { mapState } from "vuex"
+
 export default {
   layout: "dashboard",
-  async asyncData({ $axios }) {
-    let response = await $axios.get("/press")
-    let items = response.data
 
+  async fetch({ store }) {
+    await store.dispatch("news/get")
+  },
+  data() {
     return {
+      id: 0,
       sortBy: "datePublished",
       perPage: 10,
       currentPage: 1,
@@ -92,10 +96,14 @@ export default {
         { key: "category", sortable: true },
         { key: "action", sortable: false },
       ],
-      items,
     }
   },
   computed: {
+    ...mapState({
+      news: (state) => {
+        return state.news.list
+      },
+    }),
     rows() {
       return this.items.length
     },

@@ -13,7 +13,7 @@
               Press
             </nuxt-link>
           </li>
-          <li>{{ post.title }}</li>
+          <li>{{ newsItem.title }}</li>
         </ul>
       </div>
     </div>
@@ -23,11 +23,11 @@
           <div class="col-lg-12 col-md-12">
             <div class="blog-details">
               <div class="article-img">
-                <img :src="post.imageUrl" :alt="post.title" />
+                <img :src="newsItem.imageUrl" :alt="newsItem.title" />
               </div>
               <div class="article-content">
-                <h3>{{ post.title }}</h3>
-                <p>{{ post.body }}</p>
+                <h3>{{ newsItem.title }}</h3>
+                <p>{{ newsItem.body }}</p>
               </div>
             </div>
           </div>
@@ -41,23 +41,22 @@
 import { mapState } from "vuex"
 
 export default {
-  async fetch({ $axios, params, store }) {
-    let response = await $axios.get(`/press/${params.id}`)
-    let post = response.data
-
-    store.commit("SET_CURRENT_POST", post)
+  name: "ShowNewsItem",
+  async fetch({ store, params }) {
+    await store.dispatch("news/show", { newsItem_id: params.id })
   },
   computed: {
     ...mapState({
-      post: "currentPost",
+      newsItem: (state) => {
+        return state.news.newsItem
+      },
     }),
   },
+  // TODO: Fix head title
   head() {
     return {
-      title: `${this.post.title} - The Art House Gallery`,
+      title: `${this.newsItem.title} - The Art House Gallery`,
     }
   },
 }
 </script>
-
-<style lang="scss" scoped></style>

@@ -16,25 +16,25 @@
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
-          <div v-for="post in posts" :key="post.id" class="col-lg-6 col-md-6">
+          <div v-for="item in news" :key="item.id" class="col-lg-6 col-md-6">
             <div class="single-blog-post">
               <div class="blog-image">
-                <nuxt-link :to="`/press/${post.id}`">
-                  <img :src="post.imageUrl" :alt="post.title" />
+                <nuxt-link :to="`/press/${item.id}`">
+                  <img :src="item.imageUrl" :alt="item.title" />
                 </nuxt-link>
                 <div class="post-tag">
-                  <a href="#">{{ post.category }}</a>
+                  <a href="#">{{ item.category }}</a>
                 </div>
               </div>
               <div class="blog-post-content">
-                <span class="date">{{ post.datePublished | formatDate }}</span>
+                <span class="date">{{ item.datePublished | formatDate }}</span>
                 <h3>
-                  <nuxt-link :to="`/press/${post.id}`">
-                    {{ post.title }}
+                  <nuxt-link :to="`/press/${item.id}`">
+                    {{ item.title }}
                   </nuxt-link>
                 </h3>
-                <p>{{ GetPrevie(post.body) }}</p>
-                <nuxt-link :to="`/press/${post.id}`" class="read-more-btn">
+                <p>{{ GetPrevie(item.body) }}</p>
+                <nuxt-link :to="`/press/${item.id}`" class="read-more-btn">
                   Read More
                 </nuxt-link>
               </div>
@@ -50,15 +50,14 @@
 import { mapState } from "vuex"
 
 export default {
-  async fetch({ $axios, store }) {
-    let response = await $axios.get("/press")
-    let posts = response.data
-
-    store.commit("SET_POSTS", posts)
+  async fetch({ store }) {
+    await store.dispatch("news/get")
   },
   computed: {
     ...mapState({
-      posts: "posts",
+      news: (state) => {
+        return state.news.list
+      },
     }),
   },
   methods: {

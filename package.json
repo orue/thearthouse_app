@@ -35,6 +35,8 @@
         "express": "^4.17.1",
         "font-awesome": "^4.7.0",
         "jquery": "^3.5.0",
+        "lodash.assign": "^4.2.0",
+        "lodash.merge": "^4.6.2",
         "moment": "^2.24.0",
         "nuxt": "^2.12.2",
         "popper": "^1.0.1",

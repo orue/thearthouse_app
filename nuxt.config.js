@@ -76,7 +76,7 @@ module.exports = {
    */
   // todo: Change Axios properties to true
   axios: {
-    baseURL: "https://us-central1-thearthouse-webapp.cloudfunctions.net/v1_0",
+    baseURL: "https://us-central1-thearthouse-webapp.cloudfunctions.net/api/v1_0",
   },
   build: {
     extractCSS: true,
