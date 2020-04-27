@@ -5,13 +5,11 @@
 </template>
 
 <script>
-import Banner from '../components/Landing/Banner'
-import Category from '../components/Landing/Category'
+import Banner from "../components/Landing/Banner"
 
 export default {
   components: {
     Banner,
-    Category,
   },
 }
 </script>

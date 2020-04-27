@@ -3,7 +3,7 @@
   <div class="main-banner item-bg1">
     <div class="d-table">
       <div class="d-table-cell">
-        <div class="container"></div>
+        <div class="container" />
       </div>
     </div>
   </div>
@@ -12,6 +12,6 @@
 
 <script>
 export default {
-  name: 'Banner',
+  name: "Banner",
 }
 </script>

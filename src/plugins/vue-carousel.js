@@ -1,6 +1,6 @@
-import Vue from 'vue'
-import VueCarousel from 'vue-carousel'
+import Vue from "vue"
+import VueCarousel from "vue-carousel"
 
-Vue.component('Carousel', VueCarousel)
-Vue.component('Slide', VueCarousel)
+Vue.component("Carousel", VueCarousel)
+Vue.component("Slide", VueCarousel)
 Vue.use(VueCarousel)

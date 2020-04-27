@@ -1,11 +1,11 @@
-const functions = require('firebase-functions')
-const { Nuxt } = require('nuxt')
-const express = require('express')
+const functions = require("firebase-functions")
+const { Nuxt } = require("nuxt")
+const express = require("express")
 
 const app = express()
 
 const config = {
-  dev: false
+  dev: false,
 }
 
 const nuxt = new Nuxt(config)
@@ -24,10 +24,10 @@ async function handleRequest(req, res) {
   if (!isReady) {
     await readyPromise
   }
-  res.set('Cache-Control', 'public, max-age=300, s-maxage=600')
+  res.set("Cache-Control", "public, max-age=300, s-maxage=600")
   await nuxt.render(req, res)
 }
 
-app.get('*', handleRequest)
+app.get("*", handleRequest)
 app.use(handleRequest)
 exports.nuxtssr = functions.https.onRequest(app)

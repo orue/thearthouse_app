@@ -71,8 +71,6 @@
 </template>
 
 <script>
-import moment from "moment"
-
 export default {
   layout: "dashboard",
   async asyncData({ $axios }) {
@@ -101,11 +99,6 @@ export default {
     rows() {
       return this.items.length
     },
-  },
-  methods: {
-    // formatDate(date) {
-    //   return moment(date).format('LL')
-    // },
   },
 }
 </script>

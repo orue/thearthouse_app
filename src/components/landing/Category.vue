@@ -9,7 +9,7 @@
 
             <h3>CURRENT EXHIBITIONS</h3>
 
-            <nuxt-link to="/products" class="link-btn"></nuxt-link>
+            <nuxt-link to="/products" class="link-btn" />
           </div>
         </div>
 
@@ -19,7 +19,7 @@
 
             <h3>ARTISTS</h3>
 
-            <nuxt-link to="/products" class="link-btn"></nuxt-link>
+            <nuxt-link to="/products" class="link-btn" />
           </div>
         </div>
 
@@ -29,7 +29,7 @@
 
             <h3>RECENT PRESS</h3>
 
-            <nuxt-link to="/products" class="link-btn"></nuxt-link>
+            <nuxt-link to="/products" class="link-btn" />
           </div>
         </div>
 
@@ -39,7 +39,7 @@
 
             <h3>AUCTIONS</h3>
 
-            <nuxt-link to="/products" class="link-btn"></nuxt-link>
+            <nuxt-link to="/products" class="link-btn" />
           </div>
         </div>
       </div>

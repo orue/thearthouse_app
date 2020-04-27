@@ -4,7 +4,9 @@
       <div class="container">
         <ul>
           <li>
-            <nuxt-link to="/">Home</nuxt-link>
+            <nuxt-link to="/">
+              Home
+            </nuxt-link>
           </li>
           <li>Press</li>
         </ul>
@@ -27,10 +29,14 @@
               <div class="blog-post-content">
                 <span class="date">{{ post.datePublished | formatDate }}</span>
                 <h3>
-                  <nuxt-link :to="`/press/${post.id}`">{{ post.title }}</nuxt-link>
+                  <nuxt-link :to="`/press/${post.id}`">
+                    {{ post.title }}
+                  </nuxt-link>
                 </h3>
                 <p>{{ GetPrevie(post.body) }}</p>
-                <nuxt-link :to="`/press/${post.id}`" class="read-more-btn">Read More</nuxt-link>
+                <nuxt-link :to="`/press/${post.id}`" class="read-more-btn">
+                  Read More
+                </nuxt-link>
               </div>
             </div>
           </div>
@@ -41,30 +47,29 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState } from "vuex"
 
 export default {
   async fetch({ $axios, store }) {
-    let response = await $axios.get('/press')
+    let response = await $axios.get("/press")
     let posts = response.data
 
-    store.commit('SET_POSTS', posts)
+    store.commit("SET_POSTS", posts)
   },
   computed: {
     ...mapState({
-      posts: 'posts',
+      posts: "posts",
     }),
   },
   methods: {
     GetPrevie(body) {
       let previewLength = 120
-      if (body.length > previewLength)
-        return body.substring(0, previewLength) + '...'
+      if (body.length > previewLength) return body.substring(0, previewLength) + "..."
       else return body
     },
   },
   head: {
-    title: 'Press - The Art House Gallery',
+    title: "Press - The Art House Gallery",
   },
 }
 </script>

@@ -4,9 +4,7 @@
     class="default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row"
     toggleable="lg"
   >
-    <div
-      class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center"
-    >
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
       <router-link class="navbar-brand brand-logo mr-5" to="/">
         <img src="@/static/logo.png" alt="logo" />
       </router-link>
@@ -15,22 +13,15 @@
       </router-link>
     </div>
     <div class="navbar-menu-wrapper d-flex align-items-center ml-auto ml-lg-0">
-      <button
-        class="navbar-toggler navbar-toggler align-self-center d-lg-block"
-        type="button"
-        @click="toggleSidebar()"
-      >
-        <span class="ti-layout-grid2"></span>
+      <button class="navbar-toggler navbar-toggler align-self-center d-lg-block" type="button" @click="toggleSidebar()">
+        <span class="ti-layout-grid2" />
       </button>
       <div class="nav-search d-none d-lg-block">
         <form action="#">
           <div class="input-group">
-            <div
-              id="navbar-search-icon"
-              class="input-group-prepend hover-cursor"
-            >
+            <div id="navbar-search-icon" class="input-group-prepend hover-cursor">
               <span id="search" class="input-group-text">
-                <i class="ti-search"></i>
+                <i class="ti-search" />
               </span>
             </div>
             <input
@@ -61,19 +52,17 @@
             </span>
           </template>
           <b-dropdown-item class="preview-item">
-            <i class="ti-settings text-primary"></i> Settings
+            <i class="ti-settings text-primary" />
+            Settings
           </b-dropdown-item>
           <b-dropdown-item class="preview-item">
-            <i class="ti-power-off text-primary"></i> Logout
+            <i class="ti-power-off text-primary" />
+            Logout
           </b-dropdown-item>
         </b-nav-item-dropdown>
       </b-navbar-nav>
-      <button
-        class="navbar-toggler navbar-toggler-right align-self-center"
-        type="button"
-        @click="toggleMobileSidebar()"
-      >
-        <span class="mdi mdi-menu"></span>
+      <button class="navbar-toggler navbar-toggler-right align-self-center" type="button" @click="toggleMobileSidebar()">
+        <span class="mdi mdi-menu" />
       </button>
     </div>
   </b-navbar>
@@ -81,13 +70,13 @@
 
 <script>
 export default {
-  name: 'AppHeader',
+  name: "AppHeader",
   methods: {
     toggleSidebar: () => {
-      document.querySelector('body').classList.toggle('sidebar-icon-only')
+      document.querySelector("body").classList.toggle("sidebar-icon-only")
     },
     toggleMobileSidebar: () => {
-      document.querySelector('#sidebar').classList.toggle('active')
+      document.querySelector("#sidebar").classList.toggle("active")
     },
   },
 }

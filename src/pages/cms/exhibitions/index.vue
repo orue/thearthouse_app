@@ -4,7 +4,9 @@
       <div class="col-lg-12 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
-            <h4 class="card-title">Exhibitions</h4>
+            <h4 class="card-title">
+              Exhibitions
+            </h4>
             <b-table
               id="table-list"
               :items="items"
@@ -14,28 +16,28 @@
               :fields="fields"
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
-            ></b-table>
+            />
             <b-pagination
               v-model="currentPage"
               :total-rows="rows"
               :per-page="perPage"
               aria-controls="table-list"
               align="right"
-            ></b-pagination>
+            />
           </div>
         </div>
       </div>
     </div>
-    <div></div>
+    <div />
   </section>
 </template>
 
 <script>
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   data: function () {
     return {
-      sortBy: 'name',
+      sortBy: "name",
       perPage: 10,
       currentPage: 1,
       sortDesc: true,
@@ -43,8 +45,8 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: 'name', label: '', sortable: true },
-        { key: 'action', lable: '', sortable: false },
+        { key: "name", label: "", sortable: true },
+        { key: "action", lable: "", sortable: false },
       ],
       items: [],
     }

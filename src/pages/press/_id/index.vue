@@ -4,10 +4,14 @@
       <div class="container">
         <ul>
           <li>
-            <nuxt-link to="/">Home</nuxt-link>
+            <nuxt-link to="/">
+              Home
+            </nuxt-link>
           </li>
           <li>
-            <nuxt-link to="/press">Press</nuxt-link>
+            <nuxt-link to="/press">
+              Press
+            </nuxt-link>
           </li>
           <li>{{ post.title }}</li>
         </ul>
@@ -34,24 +38,24 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState } from "vuex"
 
 export default {
-  head() {
-    return {
-      title: `${this.post.title} - The Art House Gallery`,
-    }
-  },
   async fetch({ $axios, params, store }) {
     let response = await $axios.get(`/press/${params.id}`)
     let post = response.data
 
-    store.commit('SET_CURRENT_POST', post)
+    store.commit("SET_CURRENT_POST", post)
   },
   computed: {
     ...mapState({
-      post: 'currentPost',
+      post: "currentPost",
     }),
+  },
+  head() {
+    return {
+      title: `${this.post.title} - The Art House Gallery`,
+    }
   },
 }
 </script>

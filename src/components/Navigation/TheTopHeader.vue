@@ -20,10 +20,14 @@
         <div class="col-lg-5 col-md-6">
           <ul class="top-header-right-nav">
             <li>
-              <nuxt-link to="/login">Login</nuxt-link>
+              <nuxt-link to="/login">
+                Login
+              </nuxt-link>
             </li>
             <li>
-              <nuxt-link to="/signup">Signup</nuxt-link>
+              <nuxt-link to="/signup">
+                Signup
+              </nuxt-link>
             </li>
             <li>
               <!-- <nuxt-link to="/cms">Dashboard</nuxt-link> -->
