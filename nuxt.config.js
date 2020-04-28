@@ -68,7 +68,51 @@ module.exports = {
     // Doc: https://axios.nuxtjs.org/usage
     "@nuxtjs/axios",
     "@nuxtjs/proxy",
+    "@nuxtjs/firebase",
   ],
+
+  //Nuxt-Fire Module Options
+  firebase: {
+    config: {
+      apiKey: "AIzaSyDQgoBlLgqK9HYw3YlK617DTzHg2JrGLfg",
+      authDomain: "thearthouse-webapp.firebaseapp.com",
+      databaseURL: "https://thearthouse-webapp.firebaseio.com",
+      projectId: "thearthouse-webapp",
+      storageBucket: "thearthouse-webapp.appspot.com",
+      messagingSenderId: "429054884951",
+      appId: "1:429054884951:web:062b42dd54bdd11ff1b712",
+      measurementId: "G-0TY9JDMK73",
+    },
+    onFirebaseHosting: false,
+    services: {
+      auth: {
+        initialize: {
+          onAuthStateChangedAction: "onAuthStateChanged",
+        },
+        ssr: true,
+      },
+      firestore: true,
+      functions: {
+        // emulatorPort: 12345
+      },
+      storage: true,
+      realtimeDb: true,
+      performance: true,
+      analytics: true,
+      remoteConfig: {
+        settings: {
+          fetchTimeoutMillis: 60000,
+          minimumFetchIntervalMillis: 43200000,
+        },
+        defaultConfig: {
+          welcome_message: "Welcome",
+        },
+      },
+      messaging: {
+        createServiceWorker: true,
+      },
+    },
+  },
 
   /*
    ** Axios module configuration
