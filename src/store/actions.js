@@ -31,7 +31,16 @@ export default {
       commit("RESET_STORE")
       return
     }
-    commit("SET_AUTH_USER", { authUser })
+    this.$fireAuth.currentUser
+      .getIdTokenResult(true)
+      .then((idTokenResult) => {
+        let claims = idTokenResult.claims
+        commit("SET_AUTH_USER", { authUser, claims })
+      })
+      .catch((error) => {
+        console.log(error)
+        commit("SET_AUTH_USER"), { authUser }
+      })
   },
 
   checkVuexStore(ctx) {

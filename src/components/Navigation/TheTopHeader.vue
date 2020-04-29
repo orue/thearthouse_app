@@ -5,6 +5,9 @@
       <div class="row align-items-center">
         <div class="col-lg-7 col-md-6">
           <ul class="top-header-nav">
+            <!-- <li v-show="contentModerator">
+              CMS
+            </li> -->
             <!--<li>
               <nuxt-link to="/contact">Contact</nuxt-link>
             </li>-->
