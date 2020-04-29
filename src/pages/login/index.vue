@@ -79,6 +79,7 @@ export default {
         .signInWithEmailAndPassword(this.form.email, this.form.password)
         .then((data) => {
           console.log(data)
+          window.location.replace("/")
         })
 
         .catch((err) => {
