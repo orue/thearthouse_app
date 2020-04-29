@@ -18,26 +18,24 @@
         </div>
 
         <div class="col-lg-5 col-md-6">
-          <ul v-if="!loggedIn" class="top-header-right-nav">
-            <li>
+          <ul class="top-header-right-nav">
+            <li v-show="!loggedIn">
               <nuxt-link to="/login">
                 Login
               </nuxt-link>
             </li>
-            <li>
+            <li v-show="!loggedIn">
               <nuxt-link to="/signup">
                 Signup
               </nuxt-link>
             </li>
-          </ul>
-          <ul v-else class="top-header-right-nav">
             <li>
-              <nuxt-link to="/profile">
+              <nuxt-link v-show="loggedIn" to="/profile">
                 {{ welcomeMessage }}
               </nuxt-link>
             </li>
             <li>
-              <nuxt-link to="/logout">
+              <nuxt-link v-show="loggedIn" to="/logout">
                 Logout
               </nuxt-link>
             </li>
