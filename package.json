@@ -35,6 +35,7 @@
         "dragula": "^3.7.2",
         "express": "^4.17.1",
         "firebase": "^7.14.2",
+        "firebaseui": "^4.5.0",
         "font-awesome": "^4.7.0",
         "jquery": "^3.5.0",
         "lodash.assign": "^4.2.0",

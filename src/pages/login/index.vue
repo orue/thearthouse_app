@@ -1,92 +1,39 @@
 <template>
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-md-8">
-        <div class="card">
-          <div class="card-header">
-            Login
-          </div>
-
-          <div class="card-body">
-            <div v-if="error" class="alert alert-danger">
-              {{ error }}
-            </div>
-
-            <form action="#" @submit.prevent="submit">
-              <div class="form-group row">
-                <label for="email" class="col-md-4 col-form-label text-md-right">Email</label>
-
-                <div class="col-md-6">
-                  <input
-                    id="email"
-                    v-model="form.email"
-                    type="email"
-                    class="form-control"
-                    name="email"
-                    value
-                    required
-                    autofocus
-                  />
-                </div>
-              </div>
-
-              <div class="form-group row">
-                <label for="password" class="col-md-4 col-form-label text-md-right">Password</label>
-
-                <div class="col-md-6">
-                  <input
-                    id="password"
-                    v-model="form.password"
-                    type="password"
-                    class="form-control"
-                    name="password"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div class="form-group row mb-0">
-                <div class="col-md-8 offset-md-4">
-                  <button type="submit" class="btn btn-primary">
-                    Login
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <section>
+    <section id="firebaseui-auth-container" />
+  </section>
 </template>
 
 <script>
 export default {
+  name: "Login",
   data() {
-    return {
-      form: {
-        email: "",
-        password: "",
-      },
-
-      error: null,
-    }
+    return {}
   },
+  mounted() {
+    const firebase = require("firebase")
+    const firebaseui = require("firebaseui")
+    require("firebaseui/dist/firebaseui.css")
 
-  methods: {
-    submit() {
-      this.$fireAuth
-        .signInWithEmailAndPassword(this.form.email, this.form.password)
-        .then((data) => {
-          console.log(data)
-          window.location.replace("/")
-        })
+    let ui = firebaseui.auth.AuthUI.getInstance()
 
-        .catch((err) => {
-          console.log(err)
-          this.error = err.message
-        })
-    },
+    if (!ui) {
+      ui = new firebaseui.auth.AuthUI(this.$fireAuth)
+    }
+
+    var uiConfig = {
+      signInSuccessUrl: "/", // This redirect can be achived by route using callback.
+      signInFlow: "popup",
+      signInOptions: [
+        // firebase.auth.FacebookAuthProvider.PROVIDER_ID,
+        firebase.auth.GoogleAuthProvider.PROVIDER_ID,
+        firebase.auth.EmailAuthProvider.PROVIDER_ID,
+      ],
+    }
+
+    ui.start("#firebaseui-auth-container", uiConfig)
   },
 }
 </script>
+
+<style></style>
