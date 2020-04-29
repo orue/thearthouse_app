@@ -5,13 +5,7 @@
       <div class="row align-items-center">
         <div class="col-lg-7 col-md-6">
           <ul class="top-header-nav">
-            <!-- <li>
-              <nuxt-link to="/login">Login</nuxt-link>
-            </li>
-            <li>
-              <nuxt-link to="/signup">Signup</nuxt-link>
-            </li>
-            <li>
+            <!--<li>
               <nuxt-link to="/contact">Contact</nuxt-link>
             </li>-->
           </ul>
@@ -29,15 +23,13 @@
                 Signup
               </nuxt-link>
             </li>
-            <li>
-              <nuxt-link v-show="loggedIn" to="/profile">
+            <li v-show="loggedIn">
+              <nuxt-link to="/profile">
                 {{ welcomeMessage }}
               </nuxt-link>
             </li>
-            <li>
-              <nuxt-link v-show="loggedIn" to="/logout">
-                Logout
-              </nuxt-link>
+            <li v-show="loggedIn">
+              <a @click="logout">Logout</a>
             </li>
           </ul>
         </div>
@@ -64,6 +56,7 @@ export default {
   methods: {
     logout() {
       this.$fireAuth.signOut()
+      window.location.replace("/")
     },
   },
 }
