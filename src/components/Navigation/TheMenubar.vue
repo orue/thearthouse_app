@@ -45,7 +45,7 @@
               </ul>
 
               <div class="others-option">
-                <div class="option-item">
+                <div v-show="!isLoggedIn" class="option-item">
                   <nuxt-link to="/login">
                     Login
                   </nuxt-link>
@@ -67,11 +67,18 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
+
 export default {
   data() {
     return {
       isSticky: false,
     }
+  },
+  computed: {
+    ...mapGetters({
+      isLoggedIn: "auth/isLoggedIn",
+    }),
   },
   // mounted() {
   //   const that = this

@@ -50,12 +50,12 @@ import { mapGetters } from "vuex"
 export default {
   computed: {
     ...mapGetters({
-      // isLoggedIn: "auth/isLoggedIn",
+      isLoggedIn: "auth/isLoggedIn",
       isContentModerator: "auth/isContentModerator",
     }),
-    isLoggedIn() {
-      return this.$fireAuth.currentUser ? true : false
-    },
+    // isLoggedIn() {
+    //   return this.$fireAuth.currentUser ? true : false
+    // },
     welcomeMessage() {
       if (this.$fireAuth.currentUser) {
         return "Welcome, " + this.$fireAuth.currentUser.displayName
