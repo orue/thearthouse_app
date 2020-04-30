@@ -33,7 +33,7 @@
                 {{ welcomeMessage }}
               </nuxt-link>
             </li>
-            <li v-show="isLoggedIn">
+            <li>
               <a @click="logout">Logout</a>
             </li>
           </ul>
@@ -49,14 +49,7 @@ import { mapGetters } from "vuex"
 
 export default {
   computed: {
-    ...mapGetters(["isLoggedIn", "isContentModerator"]),
-    welcomeMessage() {
-      if (this.$fireAuth.currentUser) {
-        return "Welcome, " + this.$fireAuth.currentUser.displayName
-      } else {
-        return "Login"
-      }
-    },
+    ...mapGetters(["isLoggedIn", "isContentModerator", "welcomeMessage"]),
   },
   methods: {
     logout() {
