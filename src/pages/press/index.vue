@@ -16,7 +16,7 @@
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
-          <div v-for="item in news" :key="item.id" class="col-lg-6 col-md-6">
+          <div v-for="item in press" :key="item.id" class="col-lg-6 col-md-6">
             <div class="single-blog-post">
               <div class="blog-image">
                 <nuxt-link :to="`/press/${item.id}`">
@@ -33,7 +33,7 @@
                     {{ item.title }}
                   </nuxt-link>
                 </h3>
-                <p>{{ GetPrevie(item.body) }}</p>
+                <p>{{ getPreview(item.body) }}</p>
                 <nuxt-link :to="`/press/${item.id}`" class="read-more-btn">
                   Read More
                 </nuxt-link>
@@ -51,17 +51,17 @@ import { mapState } from "vuex"
 
 export default {
   async fetch({ store }) {
-    await store.dispatch("news/get")
+    await store.dispatch("press/getAll")
   },
   computed: {
     ...mapState({
-      news: (state) => {
-        return state.news.list
+      press: (state) => {
+        return state.press.list
       },
     }),
   },
   methods: {
-    GetPrevie(body) {
+    getPreview(body) {
       let previewLength = 120
       if (body.length > previewLength) return body.substring(0, previewLength) + "..."
       else return body
