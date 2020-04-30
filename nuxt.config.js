@@ -87,7 +87,7 @@ module.exports = {
     services: {
       auth: {
         initialize: {
-          onAuthStateChangedAction: "onAuthStateChanged",
+          onAuthStateChangedAction: "auth/onAuthStateChanged",
         },
         ssr: true,
       },

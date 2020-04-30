@@ -31,7 +31,7 @@ export default {
       commit("RESET_STORE")
       return
     }
-    this.$fireAuth.currentUser
+    authUser
       .getIdTokenResult(true)
       .then((idTokenResult) => {
         let claims = idTokenResult.claims
