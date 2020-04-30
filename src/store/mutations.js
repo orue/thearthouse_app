@@ -1,14 +1,15 @@
 export default {
   RESET_STORE: (state) => {
-    Object.assign(state, { authUser: null })
+    Object.assign(state, { authUser: null, contentModerator: false, admin: false })
   },
 
   SET_AUTH_USER: (state, { authUser, claims }) => {
     state.authUser = {
       uid: authUser.uid,
+      displayName: authUser.displayName,
       email: authUser.email,
-      contentModerator: claims.contentModerator ? true : false,
-      admin: claims.admin ? true : false,
     }
+    state.contentModerator = claims.contentModerator ? true : false
+    state.admin = claims.admin ? true : false
   },
 }

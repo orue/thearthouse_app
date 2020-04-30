@@ -5,9 +5,11 @@
       <div class="row align-items-center">
         <div class="col-lg-7 col-md-6">
           <ul class="top-header-nav">
-            <!-- <li v-show="contentModerator">
-              CMS
-            </li> -->
+            <li v-show="isContentModerator">
+              <nuxt-link to="/cms">
+                CMS
+              </nuxt-link>
+            </li>
             <!--<li>
               <nuxt-link to="/contact">Contact</nuxt-link>
             </li>-->
@@ -16,22 +18,22 @@
 
         <div class="col-lg-5 col-md-6">
           <ul class="top-header-right-nav">
-            <li v-show="!loggedIn">
+            <li v-show="!isLoggedIn">
               <nuxt-link to="/login">
                 Login
               </nuxt-link>
             </li>
-            <li v-show="!loggedIn">
+            <li v-show="!isLoggedIn">
               <nuxt-link to="/signup">
                 Signup
               </nuxt-link>
             </li>
-            <li v-show="loggedIn">
+            <li v-show="isLoggedIn">
               <nuxt-link to="/profile">
                 {{ welcomeMessage }}
               </nuxt-link>
             </li>
-            <li v-show="loggedIn">
+            <li v-show="isLoggedIn">
               <a @click="logout">Logout</a>
             </li>
           </ul>
@@ -43,17 +45,17 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
+
 export default {
   computed: {
+    ...mapGetters(["isLoggedIn", "isContentModerator"]),
     welcomeMessage() {
       if (this.$fireAuth.currentUser) {
         return "Welcome, " + this.$fireAuth.currentUser.displayName
       } else {
         return "Login"
       }
-    },
-    loggedIn() {
-      return this.$fireAuth.currentUser ? true : false
     },
   },
   methods: {
