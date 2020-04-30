@@ -51,7 +51,7 @@ export const mutations = {
   remove(state, { pressItem }) {
     state.list.filter((n) => pressItem.id !== n.id)
   },
-  // TODO: getPressItem
+
   mergePressItems(state, form) {
     assign(state.pressItem, form)
   },

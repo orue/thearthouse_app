@@ -74,13 +74,12 @@ export default {
     },
     submit() {
       let action = "press/" + (this.isUpdate() ? "update" : "create")
-      console.log(action)
       this.$validator.validateAll().then((result) => {
         if (result) {
           this.$store
             .dispatch(action, this.mergepressItem)
             .then((resp) => {
-              let msg = resp.data.title + " " + "car." + this.isUpdate() ? "updated" : "created"
+              let msg = resp.data.title + " " + "pressItem." + this.isUpdate() ? "updated" : "created"
               this.$notify({ text: msg, type: "success", group: "alerts" })
               this.$router.push("/cms/press")
             })
