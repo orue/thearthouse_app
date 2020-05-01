@@ -18,7 +18,7 @@
                   data-vv-delay="500"
                   placeholder="Enter title here"
                   :value="pressItem.title"
-                  @input="mergePressItem()"
+                  @input="UpdateTitle"
                 />
               </b-form-group>
               <b-btn variant="success" class="mr-2" @click="submit">
@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import { mapMutations, mapState } from "vuex"
+import { mapState } from "vuex"
 
 export default {
   layout: "dashboard",
@@ -69,6 +69,11 @@ export default {
       //     this.$notify({ text: "forms.errors.invalid", type: "warning", group: "alerts" })
       //   }
       // })
+    },
+    UpdateTitle(title) {
+      console.log("UpdateTitle")
+      console.log(title)
+      this.$store.commit("press/mergePressItems", { title })
     },
   },
 }
