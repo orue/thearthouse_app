@@ -52,17 +52,8 @@ export default {
     ...mapGetters({
       isLoggedIn: "auth/isLoggedIn",
       isContentModerator: "auth/isContentModerator",
+      welcomeMessage: "auth/welcomeMessage",
     }),
-    // isLoggedIn() {
-    //   return this.$fireAuth.currentUser ? true : false
-    // },
-    welcomeMessage() {
-      if (this.$fireAuth.currentUser) {
-        return "Welcome, " + this.$fireAuth.currentUser.displayName
-      } else {
-        return "Login"
-      }
-    },
   },
   mounted() {},
   methods: {
