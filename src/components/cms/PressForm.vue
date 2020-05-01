@@ -7,33 +7,21 @@
             <h4 class="card-title">
               Press
             </h4>
-            <b-form class="forms-sample" @submit.prevent="false">
+            <b-form class="forms-sample" @submit.prevent="submit">
               <b-form-group label="Title" label-for="title">
                 <b-form-input
                   id="title"
                   ref="title"
-                  v-validate="{ required: true }"
                   size="sm"
                   name="pressItem[title]"
                   type="text"
                   data-vv-delay="500"
                   placeholder="Enter title here"
                   :value="pressItem.title"
-                  @input="mergepressItem({ title: $event })"
+                  @input="mergePressItem()"
                 />
-                <b-form-invalid-feedback>{{ "forms.errors.required" }}</b-form-invalid-feedback>
               </b-form-group>
-              <b-form-group horizontal label="Category">
-                <b-form-select :options="Category" placeholder="Select Gender" />
-              </b-form-group>
-
-              <b-form-group>
-                <b-form-textarea id="input10" placeholder="Message" :rows="20" :max-rows="6" />
-              </b-form-group>
-              <b-form-group label="Author" label-for="input5">
-                <b-form-input id="input5" type="text" placeholder="Name" size="sm" />
-              </b-form-group>
-              <b-btn type="submit" variant="success" class="mr-2">
+              <b-btn variant="success" class="mr-2" @click="submit">
                 {{ isUpdate() ? "update" : "save" }}
               </b-btn>
               <b-btn variant="light" :to="'/cms/press'">
@@ -54,15 +42,6 @@ export default {
   layout: "dashboard",
   name: "PressForm",
 
-  data() {
-    return {
-      Category: [
-        { value: "a", text: "Press Release" },
-        { value: "b", text: "Review" },
-      ],
-    }
-  },
-
   computed: {
     ...mapState("press", ["pressItem"]),
   },
@@ -74,6 +53,7 @@ export default {
     submit() {
       let action = "press/" + (this.isUpdate() ? "update" : "create")
       console.log(action)
+      this.$store.dispatch(action, this.pressItem)
       // this.$validator.validateAll().then((result) => {
       //   if (result) {
       //     this.$store

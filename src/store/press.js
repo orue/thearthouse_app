@@ -31,7 +31,8 @@ export const actions = {
     await commit("add", pressItem)
   },
   create({ commit }, params) {
-    return this.$axios.post(`/press`, { pressItem: params })
+    console.log(params)
+    return this.$axios.post(`/press/`, { pressItem: params })
   },
   update({ commit }, params) {
     return this.$axios.patch(`/press/${params.id}`, { pressItem: params })
