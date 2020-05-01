@@ -12,9 +12,9 @@
             <div class="d-flex align-items-center justify-content-between flex-wrap">
               <div class="border-right pr-4 mb-3 mb-xl-0" />
               <div class="mb-3 mb-xl-0">
-                <button class="btn btn-warning rounded-0 text-white">
+                <b-btn class="btn btn-warning rounded-0 text-white" :to="'/cms/press/new'">
                   Add Press Item
-                </button>
+                </b-btn>
               </div>
             </div>
           </div>
@@ -31,14 +31,14 @@
               striped
               hover
               :fields="fields"
-              :items="items"
+              :items="press"
               :per-page="perPage"
               :current-page="currentPage"
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
             >
               <template v-slot:cell(title)="data">
-                <b-link :href="data.item.id">
+                <b-link :href="`/cms/press/${data.item.id}/edit`">
                   {{ data.item.title }}
                 </b-link>
               </template>
@@ -47,11 +47,11 @@
               </template>
 
               <template v-slot:cell(action)="data">
-                <button class="btn btn-success">
-                  <b-link :href="data.item.id" class="text-light">
+                <b-button class="btn btn-success">
+                  <b-link :href="`/cms/press/${data.item.id}/edit`" class="text-light">
                     Edit
                   </b-link>
-                </button>
+                </b-button>
               </template>
             </b-table>
             <b-pagination
@@ -77,7 +77,7 @@ export default {
   layout: "dashboard",
 
   async fetch({ store }) {
-    await store.dispatch("news/get")
+    await store.dispatch("press/getAll")
   },
   data() {
     return {
@@ -100,12 +100,12 @@ export default {
   },
   computed: {
     ...mapState({
-      news: (state) => {
-        return state.news.list
+      press: (state) => {
+        return state.press.list
       },
     }),
     rows() {
-      return this.items.length
+      return this.press.length
     },
   },
 }

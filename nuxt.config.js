@@ -49,6 +49,7 @@ module.exports = {
    */
   plugins: [
     { src: "~/plugins/filters" },
+    { src: "~/plugins/vue-notifications", ssr: false },
     { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/vueperslides", ssr: false },
