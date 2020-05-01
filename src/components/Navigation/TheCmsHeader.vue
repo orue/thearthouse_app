@@ -46,7 +46,7 @@
               aria-expanded="false"
             >
               <div class="nav-profile-img">
-                Welcome UserName
+                {{ welcomeMessage }}
                 <img src="https://via.placeholder.com/36X36" alt="image" />
               </div>
             </span>
@@ -55,7 +55,7 @@
             <i class="ti-settings text-primary" />
             Settings
           </b-dropdown-item>
-          <b-dropdown-item class="preview-item">
+          <b-dropdown-item class="preview-item" @click="logout()">
             <i class="ti-power-off text-primary" />
             Logout
           </b-dropdown-item>
@@ -69,14 +69,30 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
+
 export default {
   name: "AppHeader",
+  computed: {
+    ...mapGetters({
+      isContentModerator: "auth/isContentModerator",
+      welcomeMessage: "auth/welcomeMessage",
+    }),
+  },
+  async mounted() {
+    console.log(this.isContentModerator)
+  },
+
   methods: {
     toggleSidebar: () => {
       document.querySelector("body").classList.toggle("sidebar-icon-only")
     },
     toggleMobileSidebar: () => {
       document.querySelector("#sidebar").classList.toggle("active")
+    },
+    logout() {
+      this.$fireAuth.signOut()
+      window.location.replace("/")
     },
   },
 }

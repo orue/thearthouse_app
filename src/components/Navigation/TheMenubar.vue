@@ -75,17 +75,6 @@ export default {
       isSticky: false,
     }
   },
-  mounted() {
-    const that = this
-    window.addEventListener("scroll", () => {
-      let scrollPos = window.scrollY
-      if (scrollPos >= 100) {
-        that.isSticky = true
-      } else {
-        that.isSticky = false
-      }
-    })
-  },
   computed: {
     ...mapGetters({
       isLoggedIn: "auth/isLoggedIn",
@@ -93,7 +82,7 @@ export default {
   },
   mounted() {
     const that = this
-    window.addEventListener('scroll', () => {
+    window.addEventListener("scroll", () => {
       let scrollPos = window.scrollY
       if (scrollPos >= 100) {
         that.isSticky = true
