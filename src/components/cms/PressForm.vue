@@ -46,13 +46,12 @@ export default {
     ...mapState("press", ["pressItem"]),
   },
   methods: {
-    ...mapMutations({ mergePressItem: "press/mergePressItems" }),
     isUpdate() {
       return this.pressItem && this.pressItem.id ? true : false
     },
     submit() {
       let action = "press/" + (this.isUpdate() ? "update" : "create")
-      console.log(action)
+      this.$store.commit("press/mergePressItems", this.pressItem)
       this.$store.dispatch(action, this.pressItem)
       // this.$validator.validateAll().then((result) => {
       //   if (result) {

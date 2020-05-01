@@ -47,13 +47,16 @@
 </template>
 
 <script>
-import { mapState } from "vuex"
+import { mapState, mapGetters } from "vuex"
 
 export default {
   async fetch({ store }) {
     await store.dispatch("press/getAll")
   },
   computed: {
+    // ...mapGetters({
+    //   getAll: "press/getAll",
+    // }),
     ...mapState({
       press: (state) => {
         return state.press.list
