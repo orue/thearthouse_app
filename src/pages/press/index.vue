@@ -27,7 +27,7 @@
                 </div>
               </div>
               <div class="blog-post-content">
-                <span class="date">{{ item.datePublished | formatDate }}</span>
+                <span class="date">{{ item.eventDate | formatDate }}</span>
                 <h3>
                   <nuxt-link :to="`/press/${item.id}`">
                     {{ item.title }}
@@ -63,8 +63,10 @@ export default {
   methods: {
     getPreview(body) {
       let previewLength = 120
-      if (body.length > previewLength) return body.substring(0, previewLength) + "..."
-      else return body
+      if (body) {
+        if (body.length > previewLength) return body.substring(0, previewLength) + "..."
+        else return body
+      } else return ""
     },
   },
   head: {
