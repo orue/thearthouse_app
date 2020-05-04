@@ -66,8 +66,10 @@ export default {
   methods: {
     getPreview(body) {
       let previewLength = 120
-      if (body.length > previewLength) return body.substring(0, previewLength) + "..."
-      else return body
+      if (body) {
+        if (body.length > previewLength) return body.substring(0, previewLength) + "..."
+        else return body
+      } else return ""
     },
   },
   head: {

@@ -7,7 +7,7 @@
           <nav class="navbar navbar-expand-md navbar-light">
             <b-navbar-toggle target="navbarSupportedContent" />
             <nuxt-link class="navbar-brand" to="/">
-              <img src alt="logo" />
+              <img src="@/static/logo.png" alt="logo" />
             </nuxt-link>
             <b-collapse id="navbarSupportedContent" class="collapse navbar-collapse" is-nav>
               <ul class="navbar-nav">
@@ -44,7 +44,7 @@
                 </li>
               </ul>
 
-              <div class="others-option">
+              <!-- <div class="others-option">
                 <div class="option-item">
                   <nuxt-link to="/login">
                     Login
@@ -56,7 +56,7 @@
                     <i class="fa fa-shopping-cart" />
                   </a>
                 </div>
-              </div>
+              </div> -->
             </b-collapse>
           </nav>
         </div>

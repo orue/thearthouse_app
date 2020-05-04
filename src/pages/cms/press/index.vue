@@ -47,11 +47,9 @@
               </template>
 
               <template v-slot:cell(action)="data">
-                <b-button class="btn btn-success">
-                  <b-link :href="`/cms/press/${data.item.id}/edit`" class="text-light">
-                    Edit
-                  </b-link>
-                </b-button>
+                <b-btn variant="success" class="mr-2" :to="`/cms/press/${data.item.id}/edit`">
+                  Edit
+                </b-btn>
               </template>
             </b-table>
             <b-pagination
@@ -82,7 +80,7 @@ export default {
   data() {
     return {
       id: 0,
-      sortBy: "datePublished",
+      sortBy: "dateCreated",
       perPage: 10,
       currentPage: 1,
       sortDesc: true,
@@ -91,7 +89,7 @@ export default {
       sortable: true,
       fields: [
         { key: "title", sortable: false },
-        { key: "datePublished", sortable: true },
+        { key: "dateCreated", sortable: true },
         { key: "author", sortable: true },
         { key: "category", sortable: true },
         { key: "action", sortable: false },
