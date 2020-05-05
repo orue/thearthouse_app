@@ -37,9 +37,12 @@
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
             >
-              <template v-slot:cell(title)="data">
+              <template v-slot:cell(thumbUrl)="data">
                 <b-link :href="`/cms/press/${data.item.id}/edit`">
-                  {{ data.item.title }}
+                  <b-img thumbnail fluid left rounded="0" class="press-thumbnail" :src="data.item.thumbUrl" />
+                  <span>
+                    {{ data.item.title }}
+                  </span>
                 </b-link>
               </template>
               <template v-slot:cell(datePublished)="data">
@@ -88,9 +91,8 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "title", sortable: false },
+        { key: "thumbUrl", label: " " },
         { key: "dateCreated", sortable: true },
-        { key: "author", sortable: true },
         { key: "category", sortable: true },
         { key: "action", sortable: false },
       ],
@@ -108,3 +110,10 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+.press-thumbnail {
+  height: 150px;
+  width: 150px;
+}
+</style>
