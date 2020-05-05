@@ -94,25 +94,7 @@ module.exports = {
         ssr: true,
       },
       firestore: true,
-      functions: {
-        // emulatorPort: 12345
-      },
       storage: true,
-      realtimeDb: true,
-      performance: true,
-      analytics: true,
-      remoteConfig: {
-        settings: {
-          fetchTimeoutMillis: 60000,
-          minimumFetchIntervalMillis: 43200000,
-        },
-        defaultConfig: {
-          welcome_message: "Welcome",
-        },
-      },
-      messaging: {
-        createServiceWorker: true,
-      },
     },
   },
 
