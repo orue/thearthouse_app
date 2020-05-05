@@ -18,7 +18,7 @@
                   data-vv-delay="500"
                   placeholder="Enter title here"
                   :value="pressItem.title"
-                  @input="mergePressItem()"
+                  @input="UpdateTitle"
                 />
               </b-form-group>
               <b-btn variant="success" class="mr-2" @click="submit">
@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import { mapMutations, mapState } from "vuex"
+import { mapState } from "vuex"
 
 export default {
   layout: "dashboard",
@@ -46,13 +46,12 @@ export default {
     ...mapState("press", ["pressItem"]),
   },
   methods: {
-    ...mapMutations({ mergePressItem: "press/mergePressItems" }),
     isUpdate() {
       return this.pressItem && this.pressItem.id ? true : false
     },
     submit() {
       let action = "press/" + (this.isUpdate() ? "update" : "create")
-      console.log(action)
+      this.$store.commit("press/mergePressItems", this.pressItem)
       this.$store.dispatch(action, this.pressItem)
       // this.$validator.validateAll().then((result) => {
       //   if (result) {
@@ -70,6 +69,11 @@ export default {
       //     this.$notify({ text: "forms.errors.invalid", type: "warning", group: "alerts" })
       //   }
       // })
+    },
+    UpdateTitle(title) {
+      console.log("UpdateTitle")
+      console.log(title)
+      this.$store.commit("press/mergePressItems", { title })
     },
   },
 }

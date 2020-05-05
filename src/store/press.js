@@ -6,6 +6,12 @@ export const state = () => ({
   pressItem: {},
 })
 
+export const getters = {
+  getAll() {
+    return state.list
+  },
+}
+
 export const actions = {
   async getAll({ commit }) {
     await this.$axios.get(`/press/`).then((res) => {
@@ -32,10 +38,15 @@ export const actions = {
   },
   create({ commit }, params) {
     console.log(params)
-    return this.$axios.post(`/press/`, { pressItem: params })
+    console.log(params.title)
+    let pressItem = { title: params.title, body: params.body }
+
+    return this.$axios.post(`/press/`, params)
   },
-  update({ commit }, params) {
-    return this.$axios.patch(`/press/${params.id}`, { pressItem: params })
+  update({ commit }, pressItem) {
+    console.log(pressItem)
+    console.log(pressItem.title)
+    return this.$axios.patch(`/press/${pressItem.id}`, pressItem)
   },
   delete({ commit }, params) {
     return this.$axios.delete(`/press/${params.id}`)
@@ -54,7 +65,10 @@ export const mutations = {
   },
 
   mergePressItems(state, form) {
+    console.log("mergePressItems")
+    console.log(state)
     assign(state.pressItem, form)
+    console.log(state.pressItem)
   },
   setpressItems(state, form) {
     state.pressItem = form
