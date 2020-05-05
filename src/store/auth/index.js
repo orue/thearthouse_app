@@ -2,7 +2,7 @@ import actions from "./actions"
 import getters from "./getters"
 import mutations from "./mutations"
 
-const defaultState = {
+let defaultState = {
   authUser: null,
   contentModerator: false,
   admin: false,
@@ -10,6 +10,7 @@ const defaultState = {
 
 // if in browser, use pre-fetched state injected by SSR
 const inBrowser = typeof window !== "undefined"
-const state = inBrowser && window.__INITIAL_STATE__ ? window.__INITIAL_STATE__.page : defaultState
+defaultState = inBrowser && window.__INITIAL_STATE__ ? window.__INITIAL_STATE__.page : defaultState
 
+const state = () => defaultState
 export default { namespaced: true, state, actions, getters, mutations }

@@ -1,5 +1,7 @@
 export default {
   async nuxtServerInit({ dispatch }, ctx) {
+    console.log("nuxtServerInit")
+
     if (this.$fireAuth === null) {
       throw "nuxtServerInit Example not working - this.$fireAuth cannot be accessed."
     }
@@ -17,7 +19,8 @@ export default {
 
     if (ctx.res && ctx.res.locals && ctx.res.locals.user) {
       const { allClaims: claims, ...authUser } = ctx.res.locals.user
-      console.info("Auth User verified on server-side. User: ", authUser, "Claims:", claims)
+
+      console.log("Auth User verified on server-side. User: ", authUser, "Claims:", claims)
 
       await dispatch("onAuthStateChanged", {
         authUser,

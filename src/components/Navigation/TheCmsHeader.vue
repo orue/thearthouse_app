@@ -79,8 +79,10 @@ export default {
       welcomeMessage: "auth/welcomeMessage",
     }),
   },
-  async mounted() {
-    console.log(this.isContentModerator)
+  updated() {
+    if (!this.isContentModerator) {
+      window.location.replace("/")
+    }
   },
 
   methods: {

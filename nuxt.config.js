@@ -54,11 +54,12 @@ module.exports = {
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/vueperslides", ssr: false },
   ],
-
+  router: {
+    middleware: "fire-auth",
+  },
   /*
    ** Nuxt.js dev-modules
-   */
-  buildModules: [],
+   */ buildModules: [],
 
   /*
    ** Nuxt.js modules
