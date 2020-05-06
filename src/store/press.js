@@ -6,6 +6,25 @@ export const state = () => ({
   pressItem: {},
 })
 
+export const mutations = {
+  set(state, pressItem) {
+    state.list = pressItem
+  },
+  add(state, value) {
+    merge(state.list, value)
+  },
+  remove(state, { pressItem }) {
+    state.list.filter((n) => pressItem.id !== n.id)
+  },
+
+  mergePressItems(state, form) {
+    assign(state.pressItem, form)
+  },
+  setpressItems(state, form) {
+    state.pressItem = form
+  },
+}
+
 export const getters = {
   getAll() {
     return state.list
@@ -14,7 +33,7 @@ export const getters = {
 
 export const actions = {
   async getAll({ commit }) {
-    await this.$axios.get(`/press/`).then((res) => {
+    await this.$axios.get(`/press`).then((res) => {
       if (res.status === 200) {
         commit("set", res.data)
       }
@@ -23,6 +42,7 @@ export const actions = {
   async show({ commit }, params) {
     await this.$axios.get(`/press/${params.pressItem_id}`).then((res) => {
       if (res.status === 200) {
+        let pressItem = res.data
         commit("mergePressItems", res.data)
       }
     })
@@ -37,40 +57,14 @@ export const actions = {
     await commit("add", pressItem)
   },
   create({ commit }, params) {
-    console.log(params)
-    console.log(params.title)
     let pressItem = { title: params.title, body: params.body }
 
     return this.$axios.post(`/press/`, params)
   },
   update({ commit }, pressItem) {
-    console.log(pressItem)
-    console.log(pressItem.title)
     return this.$axios.patch(`/press/${pressItem.id}`, pressItem)
   },
   delete({ commit }, params) {
     return this.$axios.delete(`/press/${params.id}`)
-  },
-}
-
-export const mutations = {
-  set(state, pressItem) {
-    state.list = pressItem
-  },
-  add(state, value) {
-    merge(state.list, value)
-  },
-  remove(state, { pressItem }) {
-    state.list.filter((n) => pressItem.id !== n.id)
-  },
-
-  mergePressItems(state, form) {
-    console.log("mergePressItems")
-    console.log(state)
-    assign(state.pressItem, form)
-    console.log(state.pressItem)
-  },
-  setpressItems(state, form) {
-    state.pressItem = form
   },
 }

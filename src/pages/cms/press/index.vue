@@ -37,21 +37,22 @@
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
             >
-              <template v-slot:cell(title)="data">
+              <template v-slot:cell(thumbUrl)="data">
                 <b-link :href="`/cms/press/${data.item.id}/edit`">
-                  {{ data.item.title }}
+                  <b-img thumbnail fluid left rounded="0" class="press-thumbnail" :src="data.item.thumbUrl" />
+                  <span>
+                    {{ data.item.title }}
+                  </span>
                 </b-link>
               </template>
-              <template v-slot:cell(eventDate)="data">
-                {{ data.item.eventDate | formatDate }}
+              <template v-slot:cell(datePublished)="data">
+                {{ data.item.datePublished | formatDate }}
               </template>
 
               <template v-slot:cell(action)="data">
-                <b-button class="btn btn-success">
-                  <b-link :href="`/cms/press/${data.item.id}/edit`" class="text-light">
-                    Edit
-                  </b-link>
-                </b-button>
+                <b-btn variant="success" class="mr-2" :to="`/cms/press/${data.item.id}/edit`">
+                  Edit
+                </b-btn>
               </template>
             </b-table>
             <b-pagination
@@ -82,7 +83,7 @@ export default {
   data() {
     return {
       id: 0,
-      sortBy: "eventDate",
+      sortBy: "dateCreated",
       perPage: 10,
       currentPage: 1,
       sortDesc: true,
@@ -90,9 +91,8 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "title", sortable: false },
-        { key: "eventDate", sortable: true },
-        { key: "author", sortable: true },
+        { key: "thumbUrl", label: " " },
+        { key: "dateCreated", sortable: true },
         { key: "category", sortable: true },
         { key: "action", sortable: false },
       ],
@@ -110,3 +110,10 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+.press-thumbnail {
+  height: 150px;
+  width: 150px;
+}
+</style>
