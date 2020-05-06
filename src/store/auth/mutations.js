@@ -1,7 +1,7 @@
 export default {
   RESET_STORE: (state) => {
     console.log("reset store")
-    Object.assign(state, { user: null, contentModerator: false, admin: false })
+    Object.assign(state, { user: null })
   },
 
   setUSER(state, user) {

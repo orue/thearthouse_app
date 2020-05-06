@@ -4,8 +4,6 @@ import mutations from "./mutations"
 
 let defaultState = {
   user: null,
-  contentModerator: false,
-  admin: false,
 }
 
 // if in browser, use pre-fetched state injected by SSR

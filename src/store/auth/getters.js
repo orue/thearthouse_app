@@ -7,16 +7,16 @@ export default {
     }
   },
   isContentModerator: (state) => {
-    return state.contentModerator
+    try {
+      return state.user.contentModerator
+    } catch {
+      return false
+    }
   },
   welcomeMessage: (state) => {
     console.log("welcomeMessage")
     console.log(state)
     try {
-      if (state.user.user) {
-        console.log(state.user.user)
-        return "Welcome, " + state.user.user.name
-      }
       return "Welcome, " + state.user.name
     } catch {
       return "Login"

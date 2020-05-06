@@ -43,14 +43,15 @@ export default {
           Cookies.set("access_token", token)
 
           let claims = idTokenResult.claims
+          const contentModerator = claims.contentModerator ? true : false
           let user = {
             uid: authUser.uid,
             name: authUser.displayName,
             email: authUser.email,
             avatar: authUser.avatar,
-            claims: claims,
+            contentModerator: contentModerator,
           }
-          commit("setUSER", { user })
+          commit("setUSER", user)
         })
         .catch((error) => {
           console.log(error)

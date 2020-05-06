@@ -39,7 +39,7 @@ export default {
             console.log(firebaseUser)
             vm.login(firebaseUser)
               .then(() => {
-                window.location.replace("/")
+                // window.location.replace("/")
                 return true
               })
               .catch((err) => {
