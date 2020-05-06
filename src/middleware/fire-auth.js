@@ -1,17 +1,28 @@
 // This is `@middleware/router-auth.js`
 
 export default function ({ store, req, redirect, route }) {
-  // console.log(store.$fireAuth)
   if (req) {
     console.log("fire-auth request")
   }
-  console.log(store.state.auth)
-  // store.state.user != null && route.name == "login" ? redirect("/admin") : ""
-  // store.state.user == null && isAdminRoute(route) ? redirect("/login") : ""
+  if (isCMSRoute(route)) {
+    console.log("cms route: " + route.path)
+    if (store.state.auth.user == null) {
+      console.log(store.state)
+      console.log("no user")
+      redirect("/login")
+    } else if (!store.state.auth.user.contentModerator) {
+      console.log("user is not contentModerator")
+      redirect("/login")
+    }
+  } else {
+    console.log("unprotected route: " + route.path)
+  }
 }
 
 function isCMSRoute(route) {
-  if (route.matched.some((record) => record.path == "/cms")) {
+  if (route.path.includes("cms")) {
     return true
+  } else {
+    return false
   }
 }
