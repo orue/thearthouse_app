@@ -2,7 +2,7 @@
   <div class="fileUpload">
     <input ref="fileInput" style="display: none;" type="file" @change="onFileSelected" />
     <button @click="$refs.fileInput.click()">
-      Pick File
+      Select File ...
     </button>
     <button v-show="selectedFile" @click="onUpload">
       Upload
@@ -43,24 +43,23 @@ export default {
       const storageRef = this.$fireStorage.ref().child(this.selectedFile.name)
       const uploadPromise = storageRef.put(this.selectedFile)
 
-      uploadPromise
+      return uploadPromise
         .then((result) => {
           if (result.state === "success") {
-            console.log(result.metadata.ref)
-            message = `successfully uploaded to ${result.metadata.ref.fullPath}`
+            // console.log(result.metadata.ref)
+            return result.metadata.ref.fullPath
           } else {
-            console.log(result)
-            message = "upload failed - see console.log for more details"
+            // console.log(result)
+            return Promise.reject(result)
           }
         })
         .catch((err) => {
-          console.log(err)
-          message = "upload failed - see console.log for more details"
+          // console.log(err)
+          return Promise.reject(err.message)
         })
         .finally(() => {
           this.uploading = false
           this.fileSelected = true
-          alert(message)
         })
     },
   },
