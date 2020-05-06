@@ -1,3 +1,5 @@
+import Cookies from "js-cookie"
+
 export default {
   async nuxtServerInit({ dispatch }, ctx) {
     console.log("nuxtServerInit")
@@ -52,5 +54,22 @@ export default {
     }
     alert("Success. Nuxt-fire Objects can be accessed in store actions via this.$fire___")
     return
+  },
+
+  async login({ dispatch, state }, user) {
+    console.log("[STORE ACTIONS] - login")
+    const token = await this.$fireAuth.currentUser.getIdToken(true)
+    console.log(`token = ${token}`)
+    const userInfo = {
+      name: user.displayName,
+      email: user.email,
+      avatar: user.photoURL,
+      uid: user.uid,
+    }
+
+    Cookies.set("access_token", token) // saving token in cookie for server rendering
+    await dispatch("SET_AUTH_USER", userInfo)
+    await dispatch("saveUID", userInfo.uid)
+    console.log("[STORE ACTIONS] - in login, response:", status)
   },
 }

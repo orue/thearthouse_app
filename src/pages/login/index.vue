@@ -5,33 +5,46 @@
 </template>
 
 <script>
+import { mapActions } from "vuex"
+
 export default {
   name: "Login",
   data() {
     return {}
   },
   mounted() {
-    const firebase = require("firebase")
-    const firebaseui = require("firebaseui")
-    require("firebaseui/dist/firebaseui.css")
+    this.loadUI(this)
+  },
+  methods: {
+    ...mapActions("auth", ["login"]),
+    loadUI() {
+      const firebase = require("firebase")
+      const firebaseui = require("firebaseui")
+      require("firebaseui/dist/firebaseui.css")
 
-    let ui = firebaseui.auth.AuthUI.getInstance()
+      let ui = firebaseui.auth.AuthUI.getInstance()
+      if (!ui) {
+        ui = new firebaseui.auth.AuthUI(this.$fireAuth)
+      }
+      let vm = this
+      const uiConfig = {
+        signInSuccessUrl: "/",
+        signInFlow: "popup",
+        signInOptions: [
+          // firebase.auth.FacebookAuthProvider.PROVIDER_ID,
+          firebase.auth.GoogleAuthProvider.PROVIDER_ID,
+          firebase.auth.EmailAuthProvider.PROVIDER_ID,
+        ],
+        callbacks: {
+          signInSuccess: function (firebaseUser, credential, redirectUrl) {
+            console.log(firebaseUser)
+            return vm.login(firebaseUser)
+          },
+        },
+      }
 
-    if (!ui) {
-      ui = new firebaseui.auth.AuthUI(this.$fireAuth)
-    }
-
-    var uiConfig = {
-      signInSuccessUrl: "/", // This redirect can be achived by route using callback.
-      signInFlow: "popup",
-      signInOptions: [
-        // firebase.auth.FacebookAuthProvider.PROVIDER_ID,
-        firebase.auth.GoogleAuthProvider.PROVIDER_ID,
-        firebase.auth.EmailAuthProvider.PROVIDER_ID,
-      ],
-    }
-
-    ui.start("#firebaseui-auth-container", uiConfig)
+      ui.start("#firebaseui-auth-container", uiConfig)
+    },
   },
 }
 </script>

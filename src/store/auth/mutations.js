@@ -12,4 +12,9 @@ export default {
     state.contentModerator = claims.contentModerator ? true : false
     state.admin = claims.admin ? true : false
   },
+
+  saveUID(state, uid) {
+    console.log("[STORE MUTATIONS] - saveUID:", uid)
+    state.uid = uid
+  },
 }
