@@ -22,11 +22,11 @@
                 <nuxt-link :to="`/press/${item.id}`">
                   <img :src="item.imageUrl" :alt="item.title" />
                 </nuxt-link>
-                <div class="post-tag">
-                  <a href="#">{{ item.category }}</a>
-                </div>
               </div>
               <div class="blog-post-content">
+                <div class="post-tag">
+                  <span>{{ item.category }}</span>
+                </div>
                 <h3>
                   <nuxt-link :to="`/press/${item.id}`">
                     {{ item.title }}
@@ -44,11 +44,22 @@
         </div>
       </div>
     </section>
+    <section>
+      <no-ssr placeholder="Loading...">
+        <paginate
+          :page-count="20"
+          :click-handler="() => {}"
+          :prev-text="'Prev'"
+          :next-text="'Next'"
+          :container-class="'paginationContainer'"
+        />
+      </no-ssr>
+    </section>
   </div>
 </template>
 
 <script>
-import { mapState, mapGetters } from "vuex"
+import { mapState } from "vuex"
 
 export default {
   async fetch({ store }) {
@@ -75,3 +86,13 @@ export default {
   },
 }
 </script>
+<style scope>
+.single-blog-post {
+  max-height: 100%;
+}
+.single-blog-post .blog-image {
+  position: relative;
+  overflow: hidden;
+  height: 280px;
+}
+</style>

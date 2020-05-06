@@ -53,6 +53,7 @@
         "vue-sweetalert2": "^3.0.3",
         "vue-trix": "^1.1.9",
         "vue2-dragula": "^2.5.4",
+        "vuejs-paginate": "^2.1.0",
         "vuelidate": "^0.7.5",
         "vueperslides": "^2.8.3"
     },
