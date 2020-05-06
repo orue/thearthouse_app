@@ -16,7 +16,7 @@ export default {
     this.loadUI(this)
   },
   methods: {
-    ...mapActions("auth", ["login"]),
+    ...mapActions("auth", ["onAuthStateChanged"]),
     loadUI() {
       const firebase = require("firebase")
       const firebaseui = require("firebaseui")
@@ -28,26 +28,13 @@ export default {
       }
       let vm = this
       const uiConfig = {
+        signInSuccessUrl: "/",
         signInFlow: "popup",
         signInOptions: [
           // firebase.auth.FacebookAuthProvider.PROVIDER_ID,
           firebase.auth.GoogleAuthProvider.PROVIDER_ID,
           firebase.auth.EmailAuthProvider.PROVIDER_ID,
         ],
-        callbacks: {
-          signInSuccess: function (firebaseUser, credential, redirectUrl) {
-            console.log(firebaseUser)
-            vm.login(firebaseUser)
-              .then(() => {
-                // window.location.replace("/")
-                return true
-              })
-              .catch((err) => {
-                console.log(err)
-                return false
-              })
-          },
-        },
       }
 
       ui.start("#firebaseui-auth-container", uiConfig)

@@ -33,6 +33,8 @@ export default {
 
   onAuthStateChanged({ commit }, { authUser }) {
     console.log("onAuthStateChanged")
+    console.log(authUser)
+
     if (!authUser) {
       commit("RESET_STORE")
     } else {
@@ -41,14 +43,13 @@ export default {
         .then((idTokenResult) => {
           const token = idTokenResult.token
           Cookies.set("access_token", token)
-
           let claims = idTokenResult.claims
           const contentModerator = claims.contentModerator ? true : false
           let user = {
             uid: authUser.uid,
             name: authUser.displayName,
             email: authUser.email,
-            avatar: authUser.avatar,
+            avatar: authUser.photoURL,
             contentModerator: contentModerator,
           }
           commit("setUSER", user)
@@ -66,27 +67,6 @@ export default {
     }
     alert("Success. Nuxt-fire Objects can be accessed in store actions via this.$fire___")
     return
-  },
-
-  async login({ dispatch }, user) {
-    console.log("[STORE ACTIONS] - login")
-    const tokenResult = await this.$fireAuth.currentUser.getIdTokenResult(true)
-    const token = tokenResult.token
-    console.log(`token = ${token}`)
-
-    const claims = tokenResult.claims
-    console.log("claims: ")
-    console.log(claims)
-    const userInfo = {
-      name: user.displayName,
-      email: user.email,
-      avatar: user.photoURL,
-      uid: user.uid,
-      claims: claims,
-    }
-    dispatch("setUSER", { userInfo })
-    Cookies.set("access_token", token)
-    console.log("[STORE ACTIONS] - in login, response:", status)
   },
 
   setUSER({ commit }, user) {
