@@ -47,7 +47,7 @@
             >
               <div class="nav-profile-img">
                 {{ welcomeMessage }}
-                <img src="https://via.placeholder.com/36X36" alt="image" />
+                <img :src="avatar" alt="image" />
               </div>
             </span>
           </template>
@@ -77,6 +77,7 @@ export default {
     ...mapGetters({
       isContentModerator: "auth/isContentModerator",
       welcomeMessage: "auth/welcomeMessage",
+      avatar: "auth/avatar",
     }),
   },
   updated() {
