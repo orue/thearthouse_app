@@ -27,12 +27,13 @@
                 </div>
               </div>
               <div class="blog-post-content">
-                <span class="date">{{ item.datePublished | formatDate }}</span>
                 <h3>
                   <nuxt-link :to="`/press/${item.id}`">
                     {{ item.title }}
                   </nuxt-link>
                 </h3>
+                <span class="date">{{ item.dateCreated | formatDate }}</span>
+                <br />
                 <p>{{ getPreview(item.body) }}</p>
                 <nuxt-link :to="`/press/${item.id}`" class="read-more-btn">
                   Read More
@@ -54,9 +55,6 @@ export default {
     await store.dispatch("press/getAll")
   },
   computed: {
-    // ...mapGetters({
-    //   getAll: "press/getAll",
-    // }),
     ...mapState({
       press: (state) => {
         return state.press.list

@@ -33,7 +33,7 @@ export const getters = {
 
 export const actions = {
   async getAll({ commit }) {
-    await this.$axios.get(`/press`).then((res) => {
+    await this.$axios.get(`/press/`).then((res) => {
       if (res.status === 200) {
         commit("set", res.data)
       }
