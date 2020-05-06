@@ -3,7 +3,7 @@ import getters from "./getters"
 import mutations from "./mutations"
 
 let defaultState = {
-  authUser: null,
+  user: null,
   contentModerator: false,
   admin: false,
 }

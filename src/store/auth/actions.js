@@ -32,20 +32,31 @@ export default {
   },
 
   onAuthStateChanged({ commit }, { authUser }) {
+    console.log("onAuthStateChanged")
     if (!authUser) {
       commit("RESET_STORE")
-      return
+    } else {
+      authUser
+        .getIdTokenResult(true)
+        .then((idTokenResult) => {
+          const token = idTokenResult.token
+          Cookies.set("access_token", token)
+
+          let claims = idTokenResult.claims
+          let user = {
+            uid: authUser.uid,
+            name: authUser.displayName,
+            email: authUser.email,
+            avatar: authUser.avatar,
+            claims: claims,
+          }
+          commit("setUSER", { user })
+        })
+        .catch((error) => {
+          console.log(error)
+          commit("setUSER"), { authUser }
+        })
     }
-    authUser
-      .getIdTokenResult(true)
-      .then((idTokenResult) => {
-        let claims = idTokenResult.claims
-        commit("SET_AUTH_USER", { authUser, claims })
-      })
-      .catch((error) => {
-        console.log(error)
-        commit("SET_AUTH_USER"), { authUser }
-      })
   },
 
   checkVuexStore(ctx) {
@@ -56,20 +67,28 @@ export default {
     return
   },
 
-  async login({ dispatch, state }, user) {
+  async login({ dispatch }, user) {
     console.log("[STORE ACTIONS] - login")
-    const token = await this.$fireAuth.currentUser.getIdToken(true)
+    const tokenResult = await this.$fireAuth.currentUser.getIdTokenResult(true)
+    const token = tokenResult.token
     console.log(`token = ${token}`)
+
+    const claims = tokenResult.claims
+    console.log("claims: ")
+    console.log(claims)
     const userInfo = {
       name: user.displayName,
       email: user.email,
       avatar: user.photoURL,
       uid: user.uid,
+      claims: claims,
     }
-
-    Cookies.set("access_token", token) // saving token in cookie for server rendering
-    await dispatch("SET_AUTH_USER", userInfo)
-    await dispatch("saveUID", userInfo.uid)
+    dispatch("setUSER", { userInfo })
+    Cookies.set("access_token", token)
     console.log("[STORE ACTIONS] - in login, response:", status)
+  },
+
+  setUSER({ commit }, user) {
+    commit("setUSER", user)
   },
 }

@@ -28,7 +28,6 @@ export default {
       }
       let vm = this
       const uiConfig = {
-        signInSuccessUrl: "/",
         signInFlow: "popup",
         signInOptions: [
           // firebase.auth.FacebookAuthProvider.PROVIDER_ID,
@@ -38,7 +37,15 @@ export default {
         callbacks: {
           signInSuccess: function (firebaseUser, credential, redirectUrl) {
             console.log(firebaseUser)
-            return vm.login(firebaseUser)
+            vm.login(firebaseUser)
+              .then(() => {
+                window.location.replace("/")
+                return true
+              })
+              .catch((err) => {
+                console.log(err)
+                return false
+              })
           },
         },
       }

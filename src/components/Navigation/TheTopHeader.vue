@@ -46,6 +46,7 @@
 
 <script>
 import { mapGetters } from "vuex"
+import Cookies from "js-cookie"
 
 export default {
   computed: {
@@ -59,6 +60,8 @@ export default {
   methods: {
     logout() {
       this.$fireAuth.signOut()
+      console.log("removing cookie")
+      Cookies.remove("access_token")
       window.location.replace("/")
     },
   },
