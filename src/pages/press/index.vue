@@ -45,7 +45,7 @@
       </div>
     </section>
     <section>
-      <no-ssr placeholder="Loading...">
+      <client-only placeholder="Loading...">
         <paginate
           :page-count="20"
           :click-handler="() => {}"
@@ -53,7 +53,7 @@
           :next-text="'Next'"
           :container-class="'paginationContainer'"
         />
-      </no-ssr>
+      </client-only>
     </section>
   </div>
 </template>

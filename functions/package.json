@@ -19,7 +19,9 @@
     "bootstrap-vue": "^2.0.0",
     "cross-env": "^7.0.2",
     "express": "^4.17.1",
-    "nuxt": "^2.0.0"
+    "nuxt": "^2.0.0",
+    "moment": "^2.24.0",
+    "vuejs-paginate": "^2.1.0"
   },
   "devDependencies": {
     "firebase-functions-test": "^0.1.6"

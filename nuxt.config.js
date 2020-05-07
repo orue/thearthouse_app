@@ -53,7 +53,7 @@ module.exports = {
     { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/vueperslides", ssr: false },
-    { src: "~/plugins/paginate", ssr: false },
+    { src: "~/plugins/paginate", mode: "client", ssr: false },
   ],
 
   /*
@@ -89,7 +89,7 @@ module.exports = {
      */
     extend(config, ctx) {
       // Run ESLint on save
-      if (ctx.isDev && ctx.isClient) {
+      if (ctx.isdev && ctx.isClient) {
         config.module.rules.push({
           enforce: "pre",
           test: /\.(js|vue)$/,
