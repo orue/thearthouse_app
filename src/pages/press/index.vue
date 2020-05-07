@@ -32,7 +32,7 @@
                     {{ item.title }}
                   </nuxt-link>
                 </h3>
-                <span class="date">{{ item.dateCreated | formatDate }}</span>
+                <span class="date">{{ formatDate(item.dateCreated) }}</span>
                 <br />
                 <p>{{ getPreview(item.body) }}</p>
                 <nuxt-link :to="`/press/${item.id}`" class="read-more-btn">
@@ -60,8 +60,13 @@
 
 <script>
 import { mapState } from "vuex"
+import moment from "moment"
+import paginate from "vuejs-paginate"
 
 export default {
+  components: {
+    paginate,
+  },
   async fetch({ store }) {
     await store.dispatch("press/getAll")
   },
@@ -79,6 +84,9 @@ export default {
         if (body.length > previewLength) return body.substring(0, previewLength) + "..."
         else return body
       } else return ""
+    },
+    formatDate(date) {
+      return moment(date).format("LL")
     },
   },
   head: {
