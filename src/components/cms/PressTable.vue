@@ -24,7 +24,7 @@
               </b-link>
             </template>
             <template v-slot:cell(dateCreated)="data">
-              {{ formatDate(data.item.dateCreated) }}
+              {{ data.item.dateCreated | formatDate }}
             </template>
 
             <template v-slot:cell(action)="data">
@@ -49,7 +49,6 @@
 
 <script>
 import { mapState } from "vuex"
-import moment from "moment"
 
 export default {
   data() {
@@ -78,11 +77,6 @@ export default {
     }),
     rows() {
       return this.press.length
-    },
-  },
-  methods: {
-    formatDate(date) {
-      return moment(date).format("LL")
     },
   },
 }
