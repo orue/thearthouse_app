@@ -53,7 +53,7 @@ module.exports = {
     { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/vueperslides", ssr: false },
-    { src: "~/plugins/paginate.js", ssr: false },
+    { src: "~/plugins/paginate.js", mode: "client", ssr: false },
   ],
 
   /*

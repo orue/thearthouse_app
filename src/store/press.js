@@ -4,6 +4,12 @@ import assign from "lodash.assign"
 export const state = () => ({
   list: [],
   pressItem: {},
+  paginations: {
+    count: 0,
+    pageCount: 0,
+    pageSize: 2,
+    pagaNum: 1,
+  },
 })
 
 export const mutations = {
