@@ -14,7 +14,6 @@ export default {
     }
   },
   welcomeMessage: (state) => {
-    console.log("welcomeMessage")
     try {
       return "Welcome, " + state.user.name
     } catch {

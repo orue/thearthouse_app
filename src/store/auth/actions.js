@@ -2,8 +2,6 @@ import Cookies from "js-cookie"
 
 export default {
   async nuxtServerInit({ dispatch }, ctx) {
-    console.log("nuxtServerInit")
-
     if (this.$fireAuth === null) {
       throw "nuxtServerInit Example not working - this.$fireAuth cannot be accessed."
     }
@@ -32,9 +30,6 @@ export default {
   },
 
   onAuthStateChanged({ commit }, { authUser }) {
-    console.log("onAuthStateChanged")
-    console.log(authUser)
-
     if (!authUser) {
       commit("RESET_STORE")
     } else {
