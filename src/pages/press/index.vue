@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div ref="top">
     <div class="page-title-area">
       <div class="container">
         <ul>
@@ -12,35 +12,31 @@
         </ul>
       </div>
     </div>
-
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
-          <div v-for="item in press" :key="item.id" class="col-lg-6 col-md-6">
-            <div class="single-blog-post">
-              <div class="blog-image">
-                <nuxt-link :to="`/press/${item.id}`">
-                  <img :src="item.imageUrl" :alt="item.title" />
-                </nuxt-link>
-                <div class="post-tag">
-                  <a href="#">{{ item.category }}</a>
-                </div>
-              </div>
-              <div class="blog-post-content">
-                <h3>
-                  <nuxt-link :to="`/press/${item.id}`">
-                    {{ item.title }}
-                  </nuxt-link>
-                </h3>
-                <span class="date">{{ item.dateCreated | formatDate }}</span>
-                <br />
-                <p>{{ getPreview(item.body) }}</p>
-                <nuxt-link :to="`/press/${item.id}`" class="read-more-btn">
-                  Read More
-                </nuxt-link>
-              </div>
-            </div>
+          <div v-for="item in publishedPress" :key="item.id" class="col-lg-6 col-md-6">
+            <PressCard :item="item" />
           </div>
+        </div>
+      </div>
+    </section>
+    <div v-if="pagination.pageCount && pagination.pageCount > 1">
+      <client-only placeholder="Loading...">
+        <paginate
+          v-model="currentPage"
+          :page-count="pagination.pageCount"
+          :click-handler="fetchPress"
+          :prev-text="'Prev'"
+          :next-text="'Next'"
+          :container-class="'paginationContainer justify-content-center'"
+        />
+      </client-only>
+    </div>
+    <section class="subscribe-area ptb-60">
+      <div class="container">
+        <div class="paginationContainer justify-content-center">
+          VIEW ARCHIVE LIST
         </div>
       </div>
     </section>
@@ -48,26 +44,55 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from "vuex"
+import PressCard from "~/components/press/PressCard"
+import { mapState } from "vuex"
 
 export default {
-  async fetch({ store }) {
-    await store.dispatch("press/getAll")
+  components: { PressCard },
+
+  async fetch({ store, query }) {
+    const filter = {}
+    const { pageNum, pageSize } = query
+
+    if (pageNum && pageSize) {
+      filter.pageNum = parseInt(pageNum, 10)
+      filter.pageSize = parseInt(pageSize, 10)
+      store.commit("press/setPage", filter.pageNum)
+    } else {
+      filter.pageNum = store.state.press.pagination.pageNum
+      filter.pageSize = store.state.press.pagination.pageSize
+    }
+    await store.dispatch("press/fetchPress", filter)
   },
+
   computed: {
     ...mapState({
-      press: (state) => {
-        return state.press.list
-      },
+      publishedPress: (state) => state.press.items,
+      pagination: (state) => state.press.pagination,
     }),
+    currentPage: {
+      get() {
+        let pageNum = this.$store.state.press.pagination.pageNum
+        return pageNum
+      },
+      set(value) {
+        this.$store.commit("press/setPage", value)
+      },
+    },
   },
   methods: {
-    getPreview(body) {
-      let previewLength = 120
-      if (body) {
-        if (body.length > previewLength) return body.substring(0, previewLength) + "..."
-        else return body
-      } else return ""
+    setPaginationParams() {
+      const { pageSize, pageNum } = this.pagination
+      this.$router.push({ query: { pageNum, pageSize } })
+    },
+    fetchPress() {
+      const filter = {}
+      filter.pageSize = this.pagination.pageSize
+      filter.pageNum = this.pagination.pageNum
+
+      this.$refs.top.scrollIntoView()
+
+      this.$store.dispatch("press/fetchPress", filter).then((_) => this.setPaginationParams())
     },
   },
   head: {

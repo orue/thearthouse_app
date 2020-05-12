@@ -23,9 +23,12 @@
           <div class="col-lg-12 col-md-12">
             <div class="blog-details">
               <div class="article-img">
-                <img :src="pressItem.imageUrl" :alt="pressItem.title" />
+                <img :src="pressItem.featureImageUrl" :alt="pressItem.title" />
               </div>
               <div class="article-content">
+                <ul class="entry-meta">
+                  <li><i class="fa fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
+                </ul>
                 <h3>{{ pressItem.title }}</h3>
                 <p>{{ pressItem.body }}</p>
               </div>
@@ -43,7 +46,7 @@ import { mapState } from "vuex"
 export default {
   name: "ShowPressItem",
   async fetch({ store, params }) {
-    await store.dispatch("press/show", { pressItem_id: params.id })
+    await store.dispatch("press/fetchPressItemById", { pressItem_id: params.id })
   },
   computed: {
     ...mapState({
@@ -59,3 +62,12 @@ export default {
   },
 }
 </script>
+<style scoped>
+img {
+  width: 100%;
+  height: 32.5em;
+}
+p {
+  font-size: 0.9rem;
+}
+</style>

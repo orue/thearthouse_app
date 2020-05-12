@@ -9,6 +9,7 @@
             <nuxt-link class="navbar-brand" to="/">
               <img src="@/static/logo.png" alt="logo" />
             </nuxt-link>
+            <b-navbar-toggle target="navbarSupportedContent" />
             <b-collapse id="navbarSupportedContent" class="collapse navbar-collapse" is-nav>
               <ul class="navbar-nav">
                 <li class="nav-item">

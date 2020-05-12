@@ -1,6 +1,6 @@
 module.exports = {
   mode: "universal",
-  srcDir: "src",
+  srcDir: "src/",
   buildDir: "functions/.nuxt",
 
   /*
@@ -53,6 +53,7 @@ module.exports = {
     { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/vueperslides", ssr: false },
+    { src: "~/plugins/paginate.js", mode: "client", ssr: false },
   ],
   router: {
     middleware: "fire-auth",
@@ -115,7 +116,7 @@ module.exports = {
      */
     extend(config, ctx) {
       // Run ESLint on save
-      if (ctx.isDev && ctx.isClient) {
+      if (ctx.isdev && ctx.isClient) {
         config.module.rules.push({
           enforce: "pre",
           test: /\.(js|vue)$/,

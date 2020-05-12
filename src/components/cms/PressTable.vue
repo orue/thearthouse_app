@@ -72,7 +72,7 @@ export default {
   computed: {
     ...mapState({
       press: (state) => {
-        return state.press.list
+        return state.press.items
       },
     }),
     rows() {

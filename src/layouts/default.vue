@@ -9,15 +9,15 @@
 </template>
 
 <script>
-import TheMenubar from "@/components/Navigation/TheMenubar"
 import TheTopHeader from "@/components/Navigation/TheTopHeader"
+import TheMenubar from "@/components/Navigation/TheMenubar"
 import TheFooter from "@/components/Navigation/TheFooter"
 import TheBackToTop from "@/components/Navigation/TheBackToTop"
 
 export default {
   components: {
-    TheMenubar,
     TheTopHeader,
+    TheMenubar,
     TheFooter,
     TheBackToTop,
   },

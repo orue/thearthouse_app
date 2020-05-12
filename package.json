@@ -60,7 +60,8 @@
         "vue-trix": "^1.1.9",
         "vue2-dragula": "^2.5.4",
         "vuelidate": "^0.7.5",
-        "vueperslides": "^2.8.3"
+        "vueperslides": "^2.8.3",
+		"vuejs-paginate": "^2.1.0"
     },
     "devDependencies": {
         "babel-eslint": "^10.1.0",
