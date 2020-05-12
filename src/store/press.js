@@ -21,6 +21,7 @@ export const actions = {
       .get(`/press`, { params: params })
       .then((res) => {
         const pressItems = res.data.pressItems
+        console.log(pressItems)
         const { count, pageCount } = res.data
         commit("setPressItems", pressItems)
         commit("setPagination", { count, pageCount })
