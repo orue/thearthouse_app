@@ -1,0 +1,8 @@
+
+- Check CSS for active link with nuxt-link (.nav-item a.nuxt-link-active {color: colorName;})
+- Register Plugins
+
+
+- Add error page
+
+- add moment as a filter for the entire site

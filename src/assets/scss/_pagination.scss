@@ -1,0 +1,43 @@
+.paginationContainer {
+  display: flex;
+  list-style: none;
+  padding-left: 0;
+  border-radius: 0.25rem;
+
+  > li {
+    display: inline;
+    font-size: 0.875rem;
+
+    > a {
+      position: relative;
+      float: left;
+      padding: 6px 12px;
+      margin-left: -1px;
+      line-height: 1.42857143;
+      color: black;
+      text-decoration: none;
+      background-color: #fff;
+      border: none;
+      border-radius: 2px;
+    }
+
+    &.active {
+      > a {
+        z-index: 2;
+        color: #fff;
+        cursor: default;
+        background: #f5a623;
+        border-color: #f5a623;
+      }
+    }
+
+    &.disabled {
+      > a {
+        color: #777;
+        cursor: not-allowed;
+        background-color: #fff;
+        border-color: #ddd;
+      }
+    }
+  }
+}

@@ -2,22 +2,27 @@ module.exports = {
   root: true,
   env: {
     browser: true,
-    node: true
+    node: true,
   },
   parserOptions: {
-    parser: 'babel-eslint'
+    parser: "babel-eslint",
   },
   extends: [
-    '@nuxtjs',
-    'prettier',
-    'prettier/vue',
-    'plugin:prettier/recommended',
-    'plugin:nuxt/recommended'
+    "eslint:recommended",
+    // https://github.com/vuejs/eslint-plugin-vue#priority-a-essential-error-prevention
+    // consider switching to `plugin:vue/strongly-recommended` or `plugin:vue/recommended` for stricter rules.
+    "plugin:vue/recommended",
+    "plugin:prettier/recommended",
   ],
-  plugins: [
-    'prettier'
-  ],
+  // required to lint *.vue files
+  plugins: ["vue"],
   // add your custom rules here
   rules: {
-  }
-}
+    semi: [2, "never"],
+    "no-console": "off",
+    "no-unused-vars": "off",
+    "vue/max-attributes-per-line": "off",
+    "vue/html-self-closing": ["error", { html: { void: "always" } }],
+    "prettier/prettier": ["error", { semi: false }],
+  },
+};

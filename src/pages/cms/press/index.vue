@@ -1,5 +1,41 @@
 <template>
-  <div>
-    <h1>CMS - News List</h1>
-  </div>
+  <section class="tables">
+    <div class="row">
+      <div class="col-md-12 grid-margin">
+        <div class="row">
+          <div class="col-12 col-xl-5 mb-4 mb-xl-0">
+            <h4 class="font-weight-bold">
+              Press
+            </h4>
+          </div>
+          <div class="col-12 col-xl-7">
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+              <div class="border-right pr-4 mb-3 mb-xl-0" />
+              <div class="mb-3 mb-xl-0">
+                <b-btn class="btn btn-warning rounded-0 text-white" :to="'/cms/press/new'">
+                  Add Press Item
+                </b-btn>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <PressTable />
+    <div />
+  </section>
 </template>
+
+<script>
+import PressTable from "@/components/cms/PressTable"
+
+export default {
+  components: {
+    PressTable,
+  },
+  async fetch({ store }) {
+    await store.dispatch("press/fetchPress")
+  },
+  layout: "dashboard",
+}
+</script>
