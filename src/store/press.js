@@ -1,76 +1,57 @@
-import merge from "lodash.merge"
-import assign from "lodash.assign"
+import Vue from "vue"
 
 export const state = () => ({
-  list: [],
   pressItem: {},
-  paginations: {
+  items: [],
+  pagination: {
     count: 0,
     pageCount: 0,
-    pageSize: 2,
-    pagaNum: 1,
+    pageSize: 6,
+    pageNum: 1,
   },
 })
 
-export const mutations = {
-  set(state, pressItem) {
-    state.list = pressItem
-  },
-  add(state, value) {
-    merge(state.list, value)
-  },
-  remove(state, { pressItem }) {
-    state.list.filter((n) => pressItem.id !== n.id)
-  },
-
-  mergePressItems(state, form) {
-    assign(state.pressItem, form)
-  },
-  setpressItems(state, form) {
-    state.pressItem = form
-  },
-}
-
-export const getters = {
-  getAll() {
-    return state.list
-  },
-}
-
 export const actions = {
-  async getAll({ commit }) {
-    await this.$axios.get(`/press/`).then((res) => {
-      if (res.status === 200) {
-        commit("set", res.data)
-      }
-    })
+  async fetchPress({ commit, state }, filter) {
+    const params = {
+      ...filter,
+      published: 1,
+    }
+    await this.$axios
+      .get(`/press`, { params: params })
+      .then((res) => {
+        const pressItems = res.data.pressItems
+        const { count, pageCount } = res.data
+        commit("setPressItems", pressItems)
+        commit("setPagination", { count, pageCount })
+        return state.items
+      })
+      .catch((error) => Promise.reject(error))
   },
-  async show({ commit }, params) {
-    await this.$axios.get(`/press/${params.pressItem_id}`).then((res) => {
-      if (res.status === 200) {
-        let pressItem = res.data
-        commit("mergePressItems", res.data)
-      }
-    })
-  },
-  async set({ commit }, pressItems) {
-    await commit("set", pressItems)
-  },
-  async form({ commit }, form) {
-    await commit("mergePressItems", form)
-  },
-  async add({ commit }, pressItem) {
-    await commit("add", pressItem)
-  },
-  create({ commit }, params) {
-    let pressItem = { title: params.title, body: params.body }
 
-    return this.$axios.post(`/press/`, params)
+  async fetchPressItemById({ commit }, params) {
+    await this.$axios.get(`/press/${params.pressItem_id}`).then((res) => {
+      let pressItem = res.data
+      commit("setPressItem", pressItem)
+    })
   },
-  update({ commit }, pressItem) {
-    return this.$axios.patch(`/press/${pressItem.id}`, pressItem)
+}
+
+export const mutations = {
+  setPressItems(state, pressItems) {
+    state.items = pressItems
   },
-  delete({ commit }, params) {
-    return this.$axios.delete(`/press/${params.id}`)
+
+  setPressItem(state, pressItem) {
+    state.pressItem = pressItem
+  },
+
+  setPage(state, currentPage) {
+    Vue.set(state.pagination, "pageNum", currentPage)
+  },
+
+  setPagination(state, { count, pageCount }) {
+    Vue.set(state.pagination, "count", count)
+    Vue.set(state.pagination, "pageCount", pageCount)
   },
 }

@@ -34,7 +34,7 @@ export default {
     PressTable,
   },
   async fetch({ store }) {
-    await store.dispatch("press/getAll")
+    await store.dispatch("press/fetchPress")
   },
   layout: "dashboard",
 }

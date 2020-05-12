@@ -20,16 +20,39 @@
     <section class="blog-details-area ptb-60">
       <div class="container">
         <div class="row">
-          <div class="col-lg-12 col-md-12">
+          <div class="col-lg-8 col-md-12">
             <div class="blog-details">
               <div class="article-img">
-                <img :src="pressItem.imageUrl" :alt="pressItem.title" />
+                <img :src="pressItem.featureImageUrl" :alt="pressItem.title" />
               </div>
               <div class="article-content">
+                <ul class="entry-meta">
+                  <li><i class="fa fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
+                </ul>
                 <h3>{{ pressItem.title }}</h3>
                 <p>{{ pressItem.body }}</p>
               </div>
             </div>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <aside id="secondary" class="widget-area">
+              <section class="widget widget_comero_posts_thumb">
+                <h3 class="widget-title">
+                  Latest News
+                </h3>
+              </section>
+              <section class="widget widget_archive">
+                <h3 class="widget-title">
+                  Archives
+                </h3>
+
+                <ul>
+                  <li><a href="#">2019</a></li>
+                  <li><a href="#">2018</a></li>
+                  <li><a href="#">2017</a></li>
+                </ul>
+              </section>
+            </aside>
           </div>
         </div>
       </div>
@@ -43,7 +66,7 @@ import { mapState } from "vuex"
 export default {
   name: "ShowPressItem",
   async fetch({ store, params }) {
-    await store.dispatch("press/show", { pressItem_id: params.id })
+    await store.dispatch("press/fetchPressItemById", { pressItem_id: params.id })
   },
   computed: {
     ...mapState({

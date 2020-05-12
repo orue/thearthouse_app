@@ -115,7 +115,7 @@ export default {
       this.$store.commit("press/mergePressItems", { title })
     },
     destroy() {
-      this.$store.dispatch("press/delete", { id: this.pressItem }).then(() => this.$store.dispatch("press/getAll"))
+      this.$store.dispatch("press/delete", { id: this.pressItem }).then(() => this.$store.dispatch("press/fetchPress"))
     },
   },
 }
