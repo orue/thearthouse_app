@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div ref="top">
     <div class="page-title-area">
       <div class="container">
         <ul>
@@ -89,6 +89,8 @@ export default {
       const filter = {}
       filter.pageSize = this.pagination.pageSize
       filter.pageNum = this.pagination.pageNum
+
+      this.$refs.top.scrollIntoView()
 
       this.$store.dispatch("press/fetchPress", filter).then((_) => this.setPaginationParams())
     },
