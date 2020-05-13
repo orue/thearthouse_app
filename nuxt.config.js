@@ -1,5 +1,8 @@
+const env = require("./env.config")
+
 module.exports = {
   mode: "universal",
+  env: env.parsed,
   srcDir: "src/",
   buildDir: "functions/.nuxt",
 
@@ -77,16 +80,7 @@ module.exports = {
 
   //Nuxt-Fire Module Options
   firebase: {
-    config: {
-      apiKey: "AIzaSyDQgoBlLgqK9HYw3YlK617DTzHg2JrGLfg",
-      authDomain: "thearthouse-webapp.firebaseapp.com",
-      databaseURL: "https://thearthouse-webapp.firebaseio.com",
-      projectId: "thearthouse-webapp",
-      storageBucket: "thearthouse-webapp.appspot.com",
-      messagingSenderId: "429054884951",
-      appId: "1:429054884951:web:062b42dd54bdd11ff1b712",
-      measurementId: "G-0TY9JDMK73",
-    },
+    config: env.firebaseConfig,
     onFirebaseHosting: false,
     services: {
       auth: {
@@ -106,7 +100,7 @@ module.exports = {
    */
   // todo: Change Axios properties to true
   axios: {
-    baseURL: "https://us-central1-thearthouse-webapp.cloudfunctions.net/api/v1_0",
+    baseURL: env.apiBaseUrl,
   },
   build: {
     extractCSS: true,
