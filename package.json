@@ -20,7 +20,8 @@
     "copy:nuxt": "mkdir public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
     "copy:static": "cp -r src/static/* public",
     "start:firebase": "firebase serve --only functions,hosting",
-    "deploy": "firebase deploy --only functions:nuxtssr"
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:nuxt": "firebase deploy --only functions:nuxtssr"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^5.13.0",
