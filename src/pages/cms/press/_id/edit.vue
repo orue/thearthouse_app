@@ -1,16 +1,24 @@
 <template>
-  <PressForm />
+  <PressForm :press="pressItem" />
 </template>
 
 <script>
-import PressForm from "@/components/cms/PressForm"
+import { mapGetters } from "vuex"
+import PressForm from "@/components/cms/press/PressForm"
 
 export default {
   layout: "dashboard",
 
   components: { PressForm },
+
   async fetch({ store, params }) {
-    await store.dispatch("cms/press/show", { pressItem_id: params.id })
+    await store.dispatch("cms/press/fetchPressItemById", { pressItem_id: params.id })
+  },
+
+  computed: {
+    ...mapGetters({
+      pressItem: "cms/press/getPressItemById",
+    }),
   },
 }
 </script>

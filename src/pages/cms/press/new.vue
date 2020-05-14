@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import PressForm from "@/components/cms/PressForm"
+import PressForm from "@/components/cms/press/PressForm"
 
 export default {
   layout: "dashboard",
