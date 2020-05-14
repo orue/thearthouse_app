@@ -1,0 +1,68 @@
+export default {
+  async nuxtServerInit({ dispatch }, ctx) {
+    if (this.$fireAuth === null) {
+      throw "nuxtServerInit Example not working - this.$fireAuth cannot be accessed."
+    }
+
+    if (ctx.$fireAuth === null) {
+      throw "nuxtServerInit Example not working - ctx.$fireAuth cannot be accessed."
+    }
+
+    if (ctx.app.$fireAuth === null) {
+      throw "nuxtServerInit Example not working - ctx.$fireAuth cannot be accessed."
+    }
+
+    // INFO -> Nuxt-fire Objects can be accessed in nuxtServerInit action via this.$fire___, ctx.$fire___ and ctx.app.$fire___'
+    /** Get the VERIFIED authUser from the server */
+
+    if (ctx.res && ctx.res.locals && ctx.res.locals.user) {
+      const { allClaims: claims, ...authUser } = ctx.res.locals.user
+
+      console.log("Auth User verified on server-side. User: ", authUser, "Claims:", claims)
+
+      await dispatch("onAuthStateChanged", {
+        authUser,
+        claims,
+      })
+    }
+  },
+
+  onAuthStateChanged({ commit }, { authUser }) {
+    if (!authUser) {
+      commit("RESET_STORE")
+    } else {
+      authUser
+        .getIdTokenResult(true)
+        .then((idTokenResult) => {
+          const token = idTokenResult.token
+          document.cookie = "access_token=${token};max-age=86400"
+          let claims = idTokenResult.claims
+          const contentModerator = claims.contentModerator ? true : false
+          let user = {
+            uid: authUser.uid,
+            name: authUser.displayName,
+            email: authUser.email,
+            avatar: authUser.photoURL,
+            contentModerator: contentModerator,
+          }
+          commit("setUSER", user)
+        })
+        .catch((error) => {
+          console.log(error)
+          commit("setUSER"), { authUser }
+        })
+    }
+  },
+
+  checkVuexStore(ctx) {
+    if (this.$fireAuth === null) {
+      throw "this.$fireAuth cannot be accessed."
+    }
+    alert("Success. Nuxt-fire Objects can be accessed in store actions via this.$fire___")
+    return
+  },
+
+  setUSER({ commit }, user) {
+    commit("setUSER", user)
+  },
+}

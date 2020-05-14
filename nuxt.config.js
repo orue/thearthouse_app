@@ -55,11 +55,12 @@ module.exports = {
     { src: "~/plugins/vueperslides", ssr: false },
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
   ],
-
+  router: {
+    middleware: "fire-auth",
+  },
   /*
    ** Nuxt.js dev-modules
-   */
-  buildModules: [],
+   */ buildModules: [],
 
   /*
    ** Nuxt.js modules
@@ -71,7 +72,33 @@ module.exports = {
     // TODO: remove proxy
     "@nuxtjs/axios",
     "@nuxtjs/proxy",
+    "@nuxtjs/firebase",
   ],
+
+  //Nuxt-Fire Module Options
+  firebase: {
+    config: {
+      apiKey: "AIzaSyDQgoBlLgqK9HYw3YlK617DTzHg2JrGLfg",
+      authDomain: "thearthouse-webapp.firebaseapp.com",
+      databaseURL: "https://thearthouse-webapp.firebaseio.com",
+      projectId: "thearthouse-webapp",
+      storageBucket: "thearthouse-webapp.appspot.com",
+      messagingSenderId: "429054884951",
+      appId: "1:429054884951:web:062b42dd54bdd11ff1b712",
+      measurementId: "G-0TY9JDMK73",
+    },
+    onFirebaseHosting: false,
+    services: {
+      auth: {
+        initialize: {
+          onAuthStateChangedAction: "auth/onAuthStateChanged",
+        },
+        ssr: true,
+      },
+      firestore: true,
+      storage: true,
+    },
+  },
 
   /*
    ** Axios module configuration
