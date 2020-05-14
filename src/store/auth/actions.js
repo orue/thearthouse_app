@@ -1,5 +1,3 @@
-import Cookies from "js-cookie"
-
 export default {
   async nuxtServerInit({ dispatch }, ctx) {
     if (this.$fireAuth === null) {
@@ -37,7 +35,7 @@ export default {
         .getIdTokenResult(true)
         .then((idTokenResult) => {
           const token = idTokenResult.token
-          Cookies.set("access_token", token)
+          document.cookie = "access_token=${token};max-age=86400"
           let claims = idTokenResult.claims
           const contentModerator = claims.contentModerator ? true : false
           let user = {

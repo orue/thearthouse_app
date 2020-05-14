@@ -19,8 +19,17 @@
         "copy": "yarn copy:nuxt && yarn copy:static",
         "copy:nuxt": "mkdir public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
         "copy:static": "cp -r src/static/* public",
+        "winbuild": "yarn clean && yarn build && yarn wincopy && cd functions && npm install",
+        "wincopy": "yarn wincopy:nuxt && yarn wincopy:static",
+        "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
+        "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
         "start:firebase": "firebase serve --only functions,hosting",
-        "deploy": "firebase deploy --only functions,hosting"
+        "winbuild": "yarn clean && yarn build && yarn wincopy && cd functions && npm install",
+        "wincopy": "yarn wincopy:nuxt && yarn wincopy:static",
+        "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
+        "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
+
+        "deploy": "firebase deploy --only hosting && firebase deploy --only functions:nuxtssr"
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "^5.13.0",
@@ -40,7 +49,6 @@
         "firebaseui": "^4.5.0",
         "font-awesome": "^4.7.0",
         "jquery": "^3.5.0",
-        "js-cookie": "^2.2.1",
         "jwt-decode": "^2.2.0",
         "lodash.assign": "^4.2.0",
         "lodash.merge": "^4.6.2",
