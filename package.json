@@ -24,7 +24,7 @@
         "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
         "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
         "start:firebase": "firebase serve --only functions,hosting",
-        "deploy": "firebase deploy --only hosting && firebase deploy --only functions:nuxtssr"
+        "deploy": "firebase deploy -P dev --only hosting && firebase deploy -P dev --only functions:nuxtssr"
     },
     "dependencies": {
         "@fortawesome/fontawesome-free": "^5.13.0",
