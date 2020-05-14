@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-12 grid-margi">
         <div class="row flex-grow">
-          <div class="col-md-6 grid-margin stretch-card">
+          <div class="col-md-8 grid-margin stretch-card">
             <div class="card">
               <div class="card-body">
                 <h4 class="card-title">
@@ -27,18 +27,20 @@
                     <b-form-file id="featured_image" v-model="file" :state="Boolean(file)" placeholder="Choose a file..." />
                   </b-form-group>
                   <b-form-group>
-                    <b-form-textarea
-                      id="body"
-                      ref="body"
-                      :rows="10"
-                      :max-rows="20"
-                      name="pressItem[body]"
-                      type="text"
-                      data-vv-delay="500"
-                      placeholder="Enter content here"
-                      :value="pressItem.body"
-                      @input="UpdateBody"
-                    />
+                    <client-only placeholder="Loading Your Editor...">
+                      <vue-editor
+                        id="body"
+                        ref="body"
+                        :rows="10"
+                        :max-rows="20"
+                        name="pressItem[body]"
+                        type="text"
+                        data-vv-delay="500"
+                        placeholder="Enter content here"
+                        :value="pressItem.body"
+                        @input="UpdateBody"
+                      />
+                    </client-only>
                   </b-form-group>
                   <b-btn variant="success" class="mr-2" @click="submit">
                     {{ isUpdate() ? "update" : "save" }}
@@ -82,7 +84,11 @@ export default {
   },
 
   computed: {
-    ...mapState("press", ["pressItem"]),
+    ...mapState({
+      pressItem: (state) => {
+        return state.cms.press.pressItem
+      },
+    }),
   },
   methods: {
     isUpdate() {
