@@ -1,4 +1,3 @@
-import firebase from "firebase"
 import jwtDecode from "jwt-decode"
 var cookieparser = require("cookieparser")
 
