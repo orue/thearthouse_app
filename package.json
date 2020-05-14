@@ -24,6 +24,11 @@
         "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
         "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
         "start:firebase": "firebase serve --only functions,hosting",
+        "winbuild": "yarn clean && yarn build && yarn wincopy && cd functions && npm install",
+        "wincopy": "yarn wincopy:nuxt && yarn wincopy:static",
+        "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
+        "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
+
         "deploy": "firebase deploy --only hosting && firebase deploy --only functions:nuxtssr"
     },
     "dependencies": {
