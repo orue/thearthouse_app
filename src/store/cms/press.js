@@ -24,10 +24,24 @@ export const actions = {
     })
   },
 
-  async editPressItem({ commit, state }, { params, data }) {
-    await this.$axios.put(`/press/${params.pressItem_id}`, data).then((res) => {
+  addPressItem({ commit }, pressItem) {
+    const createdPressItem = {
+      ...pressItem,
+      dateCreated: new Date(),
+    }
+    return this.$axios
+      .post(`/press`, createdPressItem)
+      .then((res) => {
+        commit("addPressItem", { ...createdPressItem, id: res.data.id })
+      })
+      .catch((e) => console.log(e))
+  },
+
+  editPressItem({ commit, state }, editedPressItem) {
+    return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
       let editedPressItem = res.data
       commit("setPressItem", editedPressItem)
+      return state.pressItem
     })
   },
 }
@@ -39,6 +53,10 @@ export const mutations = {
 
   setPressItem(state, pressItem) {
     state.pressItem = pressItem
+  },
+
+  addPressItemt(state, pressItem) {
+    state.items.push(pressItem)
   },
 }
 

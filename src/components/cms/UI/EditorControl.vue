@@ -8,7 +8,7 @@
         data-vv-delay="500"
         placeholder="Enter content here"
         :value="value"
-        @input="$emit('input', $event.target.value)"
+        @input="$emit('input', $event)"
       />
     </client-only>
   </div>

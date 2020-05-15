@@ -13,10 +13,10 @@
                   <InputControl v-model="editedPress.title">
                     Title
                   </InputControl>
-                  <b-btn variant="success" class="mr-2">
+                  <b-btn variant="success" class="mr-2" type="submit">
                     Save
                   </b-btn>
-                  <b-btn variant="light" :to="'/cms/press'">
+                  <b-btn variant="light" @click="onCancel">
                     Cancel
                   </b-btn>
                 </b-form>
@@ -53,20 +53,19 @@ export default {
   data() {
     return {
       editedPress: this.press
-        ? this.press
+        ? { ...this.press }
         : {
             title: "",
-            file: null,
           },
     }
   },
 
   methods: {
     onSave() {
-      this.$emit("submit", this.editedPost)
+      this.$emit("submit", this.editedPress)
     },
     onCancel() {
-      this.$router.push("/admin")
+      this.$router.push("/cms/press")
     },
   },
 }
