@@ -30,7 +30,7 @@
 </template>
 
 <script>
-import InputControl from "@/components/cms/UI/InputControl"
+import InputControl from "@/components/UI/InputControl"
 
 export default {
   layout: "dashboard",
