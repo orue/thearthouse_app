@@ -27,7 +27,7 @@ export const actions = {
   addPressItem({ commit }, pressItem) {
     const createdPressItem = {
       ...pressItem,
-      dateCreated: new Date(),
+      eventDate: new Date(),
     }
     return this.$axios
       .post(`/press`, createdPressItem)

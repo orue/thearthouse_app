@@ -46,7 +46,7 @@ import { mapState } from "vuex"
 export default {
   name: "ShowPressItem",
   async fetch({ store, params }) {
-    await store.dispatch("press/fetchPressItemById", { pressItem_id: params.id })
+    await store.dispatch("press/fetchPressItemBySlug", params.slug)
   },
   computed: {
     ...mapState({
