@@ -23,6 +23,13 @@ export const actions = {
       commit("setPressItem", pressItem)
     })
   },
+
+  async editPressItem({ commit, state }, { params, data }) {
+    await this.$axios.put(`/press/${params.pressItem_id}`, data).then((res) => {
+      let editedPressItem = res.data
+      commit("setPressItem", editedPressItem)
+    })
+  },
 }
 
 export const mutations = {
