@@ -33,9 +33,9 @@ export const actions = {
     console.log(slug)
     await this.$axios
       .get(`/press/${slug}`)
-      .then((pressItem) => {
+      .then((res) => {
+        const pressItem = res.data
         commit("setPressItem", pressItem)
-        console.log(pressItem)
         return state.pressItem
       })
       .catch((error) => Promise.reject(error))
