@@ -1,16 +1,31 @@
 <template>
-  <PressForm />
+  <PressForm :press="pressItem" @submit="onSubmitted" />
 </template>
 
 <script>
-import PressForm from "@/components/cms/PressForm"
+import { mapGetters } from "vuex"
+import PressForm from "@/components/cms/press/PressForm"
 
 export default {
   layout: "dashboard",
-  name: "EditPress",
+
   components: { PressForm },
+
   async fetch({ store, params }) {
-    await store.dispatch("press/show", { pressItem_id: params.id })
+    await store.dispatch("cms/press/fetchPressItemById", { pressItem_id: params.id })
+  },
+
+  computed: {
+    ...mapGetters({
+      pressItem: "cms/press/getPressItemById",
+    }),
+  },
+  methods: {
+    onSubmitted(editedPressItem) {
+      this.$store.dispatch("cms/press/editPressItem", editedPressItem).then(() => {
+        this.$router.push("/cms/press")
+      })
+    },
   },
 }
 </script>

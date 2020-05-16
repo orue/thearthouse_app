@@ -27,15 +27,17 @@
 </template>
 
 <script>
-import PressTable from "@/components/cms/PressTable"
+import PressTable from "@/components/cms/press/PressTable"
 
 export default {
+  layout: "dashboard",
+
   components: {
     PressTable,
   },
+
   async fetch({ store }) {
-    await store.dispatch("press/fetchPress")
+    await store.dispatch("cms/press/fetchPress")
   },
-  layout: "dashboard",
 }
 </script>
