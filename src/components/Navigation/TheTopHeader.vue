@@ -60,7 +60,7 @@ export default {
     logout() {
       this.$fireAuth.signOut()
       console.log("removing cookie")
-      document.cookie = "access_token=;max-age=86400"
+      document.cookie = "access_token"
       window.location.replace("/")
     },
   },
