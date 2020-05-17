@@ -19,12 +19,15 @@
     "copy": "yarn copy:nuxt && yarn copy:static",
     "copy:nuxt": "mkdir public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
     "copy:static": "cp -r src/static/* public",
+    "deploy": "cp dev.env .env /Y && firebase deploy -P dev --only hosting && firebase deploy -P dev --only functions:nuxtssr",
+    "deploy:prod": "cp prod.env .env /Y && firebase deploy -P prod --only hosting && firebase deploy -P prod --only functions:nuxtssr",
     "winbuild": "yarn clean && yarn build && yarn wincopy && cd functions && npm install",
     "wincopy": "yarn wincopy:nuxt && yarn wincopy:static",
     "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
     "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
-    "start:firebase": "firebase serve --only functions,hosting",
-    "deploy": "firebase deploy --only hosting && firebase deploy --only functions:nuxtssr"
+    "windeploy": "xcopy dev.env .env /Y && firebase deploy -P dev --only hosting && firebase deploy -P dev --only functions:nuxtssr",
+    "windeploy:prod": "xcopy prod.env .env /Y && firebase deploy -P prod --only hosting && firebase deploy -P prod --only functions:nuxtssr",
+    "start:firebase": "firebase serve --only functions,hosting"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^5.13.0",
