@@ -29,11 +29,16 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchPressItemById({ commit }, params) {
-    await this.$axios.get(`/press/${params.pressItem_id}`).then((res) => {
-      let pressItem = res.data
-      commit("setPressItem", pressItem)
-    })
+  async fetchPressItemBySlug({ commit }, slug) {
+    console.log(slug)
+    await this.$axios
+      .get(`/press/${slug}`)
+      .then((res) => {
+        const pressItem = res.data
+        commit("setPressItem", pressItem)
+        return state.pressItem
+      })
+      .catch((error) => Promise.reject(error))
   },
 }
 
