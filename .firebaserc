@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "thearthouse-webapp"
+    "default": "thearthouse-webapp",
+    "dev": "thearthouse-webapp",
+    "prod": "thearthouse-us"
   }
 }

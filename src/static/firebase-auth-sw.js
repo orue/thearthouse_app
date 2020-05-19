@@ -6,7 +6,7 @@ importScripts(
 importScripts(
   'https://www.gstatic.com/firebasejs/7.14.3/firebase-auth.js'
 )
-firebase.initializeApp({"apiKey":"AIzaSyDQgoBlLgqK9HYw3YlK617DTzHg2JrGLfg","authDomain":"thearthouse-webapp.firebaseapp.com","databaseURL":"https:\u002F\u002Fthearthouse-webapp.firebaseio.com","projectId":"thearthouse-webapp","storageBucket":"thearthouse-webapp.appspot.com","messagingSenderId":"429054884951","appId":"1:429054884951:web:062b42dd54bdd11ff1b712","measurementId":"G-0TY9JDMK73"})
+firebase.initializeApp({"apiKey":"AIzaSyDQgoBlLgqK9HYw3YlK617DTzHg2JrGLfg","authDomain":"thearthouse-webapp.firebaseapp.com","databaseURL":"https:\u002F\u002Fthearthouse-webapp.firebaseio.com","projectId":"thearthouse-webapp","storageBucket":"thearthouse-webapp.appspot.com","messagingSenderId":"429054884951","appId":"1:429054884951:web:062b42dd54bdd11ff1b712","measurementId":"G-0TY9JMK73"})
 
 /**
  * Returns a promise that resolves with an ID token if available.
