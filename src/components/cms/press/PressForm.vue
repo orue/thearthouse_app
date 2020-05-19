@@ -13,7 +13,7 @@
                   <InputControl v-model="editedPress.title">
                     Title
                   </InputControl>
-                  <EditorControl v-model="editedPress.body">
+                  <EditorControl :id="editedPress.slug" v-model="editedPress.body">
                     Content
                   </EditorControl>
                   <b-btn variant="success" class="mr-2" type="submit">
