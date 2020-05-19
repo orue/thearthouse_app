@@ -15,7 +15,7 @@ export const actions = {
   async fetchPress({ commit, state }, filter) {
     const params = {
       ...filter,
-      published: 1,
+      // published: 1,
     }
     await this.$axios
       .get(`/press`, { params: params })

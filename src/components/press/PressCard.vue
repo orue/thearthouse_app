@@ -16,7 +16,7 @@
       </h3>
       <span class="date"><i class="fa fa-calendar" /> {{ item.eventDate | formatDate }}</span>
       <br />
-      <p>{{ item.preview }}</p>
+      <span>{{ item.preview }}</span>
       <nuxt-link :to="`/press/${item.slug}`" class="read-more-btn">
         Read More
       </nuxt-link>

@@ -1,5 +1,6 @@
 <template>
-  <div>
+  <div class="input-control">
+    <label><slot /></label>
     <client-only placeholder="Loading Your Editor...">
       <vue-editor
         :rows="10"

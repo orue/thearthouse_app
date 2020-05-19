@@ -30,7 +30,7 @@
                   <li><i class="fa fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
                 </ul>
                 <h3>{{ pressItem.title }}</h3>
-                <p>{{ pressItem.body }}</p>
+                <span v-html="pressItem.body" />
               </div>
             </div>
           </div>
