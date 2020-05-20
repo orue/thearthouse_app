@@ -3,6 +3,7 @@
     <label><slot /></label>
     <client-only placeholder="Loading Your Editor...">
       <vue-editor
+        :editor-options="editorSettings"
         :rows="10"
         :max-rows="20"
         type="text"
@@ -34,6 +35,14 @@ export default {
       default: "",
     },
   },
+  data() {
+    return {
+      editorSettings: {
+        modules: { imageDrop: true },
+      },
+    }
+  },
+
   methods: {
     handleImageAdded: function (file, Editor, cursorLocation, resetUploader) {
       const rootUrl = "https://storage.googleapis.com"
