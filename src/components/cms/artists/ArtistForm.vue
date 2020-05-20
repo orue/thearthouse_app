@@ -13,13 +13,13 @@
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
-                  <SwitchButton v-model="editedArtist.represented" :title="'Represented'" />
+                  <SwitchButton v-model="editedArtist.represented" title="Represented" />
                   <DropDown
                     id="artist-gender-dropdown"
                     v-model="editedArtist.gender"
                     :initial-value="editedArtist.gender"
                     :options="gender"
-                    :title="'Gender'"
+                    title="Gender"
                   />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
