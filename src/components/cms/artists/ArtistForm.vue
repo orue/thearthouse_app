@@ -13,8 +13,9 @@
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.body">
-                    Content
+                  <DropDown :options="gender" :value="editedArtist.gender" />
+                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.bio">
+                    Bio
                   </EditorControl>
                   <b-btn variant="success" class="mr-2" type="submit">
                     Save
@@ -35,6 +36,8 @@
 <script>
 import InputControl from "@/components/UI/InputControl"
 import EditorControl from "@/components/UI/EditorControl"
+import DropDown from "@/components/UI/DropDown"
+import { mapGetters } from "vuex"
 
 export default {
   layout: "dashboard",
@@ -43,6 +46,7 @@ export default {
   components: {
     InputControl,
     EditorControl,
+    DropDown,
   },
 
   props: {
@@ -64,7 +68,9 @@ export default {
           },
     }
   },
-
+  computed() {
+    mapGetters("resources", ["gender"])
+  },
   methods: {
     onSave() {
       this.$emit("submit", this.editedArtist)
