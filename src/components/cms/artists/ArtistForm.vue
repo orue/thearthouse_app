@@ -13,6 +13,11 @@
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
+                  <ImageUploader
+                    title="Cover Image"
+                    :original-server-image-url="editedArtist.coverImageUrl"
+                    @localFileChosen="updateSelectedFileUrl"
+                  />
                   <SwitchButton v-model="editedArtist.represented" title="Represented" />
                   <DropDown
                     id="artist-gender-dropdown"
@@ -57,6 +62,7 @@ import InputControl from "@/components/UI/InputControl"
 import EditorControl from "@/components/UI/EditorControl"
 import DropDown from "@/components/UI/DropDown"
 import SwitchButton from "@/components/UI/SwitchButton"
+import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 
 export default {
@@ -68,6 +74,7 @@ export default {
     EditorControl,
     DropDown,
     SwitchButton,
+    ImageUploader,
   },
 
   props: {
