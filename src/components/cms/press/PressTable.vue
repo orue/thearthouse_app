@@ -28,8 +28,13 @@
             </template>
 
             <template v-slot:cell(action)="data">
-              <b-btn variant="light" class="mr-2" :to="`/cms/press/${data.item.id}/edit`">
+              <b-btn class="btn btn-success btn-icon-text" :to="`/cms/press/${data.item.id}/edit`">
+                <i class="ti-file btn-icon-append" />
                 Edit
+              </b-btn>
+              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy">
+                <i class="ti-trash btn-icon-delete" />
+                Delete
               </b-btn>
             </template>
           </b-table>
@@ -79,16 +84,15 @@ export default {
       return this.press.length
     },
   },
+  methods: {
+    destroy() {
+      this.$store.dispatch("cms/press/deletePressItem", { id: this.id }).then(() => this.$store.dispatch("cms/press/get"))
+    },
+  },
 }
 </script>
 
 <style scoped>
-a:link,
-a:hover,
-a:visited {
-  text-decoration: none;
-  color: #df8024;
-}
 .table td img {
   width: 80px;
   height: 80px;

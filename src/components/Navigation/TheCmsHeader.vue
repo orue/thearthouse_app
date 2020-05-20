@@ -95,6 +95,7 @@ export default {
     },
     logout() {
       this.$fireAuth.signOut()
+      document.cookie = "access_token=;path=/"
       window.location.replace("/")
     },
   },
