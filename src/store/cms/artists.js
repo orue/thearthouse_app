@@ -17,7 +17,7 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchArtistId({ commit }, params) {
+  async fetchArtistById({ commit }, params) {
     await this.$axios.get(`/artists/${params.artist_id}`).then((res) => {
       let artist = res.data
       commit("setArtist", artist)

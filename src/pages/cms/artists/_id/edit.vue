@@ -8,7 +8,6 @@ import ArtistForm from "@/components/cms/artists/ArtistForm"
 
 export default {
   layout: "dashboard",
-
   components: { ArtistForm },
 
   async fetch({ store, params }) {

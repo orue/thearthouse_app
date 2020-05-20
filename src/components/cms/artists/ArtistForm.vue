@@ -13,7 +13,16 @@
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
-                  <DropDown :options="gender" :value="editedArtist.gender" />
+                  Gender
+                  <DropDown
+                    id="artist-gender-dropdown"
+                    v-model="editedArtist.gender"
+                    :initial-value="editedArtist.gender"
+                    :options="gender"
+                  />
+                  <InputControl v-model="editedArtist.nationality">
+                    Nationality
+                  </InputControl>
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.bio">
                     Bio
                   </EditorControl>
@@ -64,12 +73,12 @@ export default {
       editedArtist: this.artist
         ? { ...this.artist }
         : {
-            title: "",
+            name: "",
           },
     }
   },
-  computed() {
-    mapGetters("resources", ["gender"])
+  computed: {
+    ...mapGetters("resources", ["gender"]),
   },
   methods: {
     onSave() {

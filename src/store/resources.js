@@ -1,6 +1,6 @@
 export const state = () => ({
   artists: {
-    gender: ["", "Female", "Male", "Non-binary"],
+    gender: ["", "female", "male", "non-binary"],
   },
   artworks: {
     medium: [
