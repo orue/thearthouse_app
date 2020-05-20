@@ -13,12 +13,13 @@
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
-                  Gender
+                  <SwitchButton v-model="editedArtist.represented" :title="'Represented'" />
                   <DropDown
                     id="artist-gender-dropdown"
                     v-model="editedArtist.gender"
                     :initial-value="editedArtist.gender"
                     :options="gender"
+                    :title="'Gender'"
                   />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
@@ -26,6 +27,15 @@
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.bio">
                     Bio
                   </EditorControl>
+                  <!-- <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
+                    Overview
+                  </EditorControl>
+                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.artistStatement">
+                    Artist Statement
+                  </EditorControl>
+                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.cv">
+                    CV
+                  </EditorControl> -->
                   <b-btn variant="success" class="mr-2" type="submit">
                     Save
                   </b-btn>
@@ -46,6 +56,7 @@
 import InputControl from "@/components/UI/InputControl"
 import EditorControl from "@/components/UI/EditorControl"
 import DropDown from "@/components/UI/DropDown"
+import SwitchButton from "@/components/UI/SwitchButton"
 import { mapGetters } from "vuex"
 
 export default {
@@ -56,6 +67,7 @@ export default {
     InputControl,
     EditorControl,
     DropDown,
+    SwitchButton,
   },
 
   props: {

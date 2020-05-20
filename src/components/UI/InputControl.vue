@@ -2,6 +2,7 @@
   <div class="input-control">
     <label><slot /></label>
     <b-form-input v-if="controlType === 'input'" size="sm" v-bind="$attrs" :value="value" @input="$emit('input', $event)" />
+    <br />
   </div>
 </template>
 
