@@ -10,7 +10,7 @@
                   artwork
                 </h4>
                 <b-form class="forms-sample" @submit.prevent="onSave">
-                  <InputControl v-model="editedArtwork.name">
+                  <InputControl v-model="editedArtwork.title">
                     Title
                   </InputControl>
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
@@ -24,6 +24,25 @@
                   <InputControl v-model="editedArtwork.publishDate" type="date">
                     Publish Date
                   </InputControl>
+                  <DropDown
+                    v-model="editedArtwork.classification"
+                    :options="classification"
+                    title="Classification"
+                    :initial-value="editedArtwork.classification"
+                  />
+                  <DropDown
+                    v-model="editedArtwork.medium"
+                    :options="medium"
+                    title="Medium"
+                    :initial-value="editedArtwork.medium"
+                  />
+                  <CheckBoxList
+                    v-model="editedArtwork.categories"
+                    :options="artworkCategories"
+                    title="Categories"
+                    :initial-values="editedArtwork.categories"
+                  />
+
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
                     Save
                   </b-btn>
@@ -44,6 +63,7 @@
 import InputControl from "@/components/UI/InputControl"
 import EditorControl from "@/components/UI/EditorControl"
 import DropDown from "@/components/UI/DropDown"
+import CheckBoxList from "@/components/UI/CheckBoxList"
 import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
@@ -56,6 +76,8 @@ export default {
     InputControl,
     EditorControl,
     ImageUploader,
+    DropDown,
+    CheckBoxList,
   },
 
   props: {
@@ -78,7 +100,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters("resources", ["medium", "classification"]),
+    ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
   },
   methods: {
     onSave() {
@@ -89,6 +111,9 @@ export default {
     },
     updateSelectedFileUrl: function (url) {
       this.editedArtwork.coverImageUrl = url
+    },
+    updateSelection: function (selectedOptions) {
+      this.editedArtwork.categories = selectedOptions
     },
   },
 }
