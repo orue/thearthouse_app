@@ -3,6 +3,7 @@ import Vue from "vue"
 export const state = () => ({
   artists: [],
   artist: {},
+  emails: [],
 })
 
 export const actions = {
@@ -24,7 +25,14 @@ export const actions = {
     })
   },
 
+  async fetchEmails({ commit, state }) {
+    await this.$axios.get("/artists/emails").then((res) => {
+      commit("setEmails", res.data)
+    })
+  },
+
   addArtist({ commit }, artist) {
+    console.log(artist)
     return this.$axios
       .post(`/artists`, artist)
       .then((res) => {
@@ -48,6 +56,10 @@ export const mutations = {
 
   setArtist(state, artist) {
     state.artist = artist
+  },
+
+  setEmails(state, emails) {
+    state.emails = emails
   },
 
   addArtist(state, artist) {

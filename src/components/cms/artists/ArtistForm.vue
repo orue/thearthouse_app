@@ -13,6 +13,9 @@
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
+                  <InputControl v-model="editedArtist.email">
+                    Email
+                  </InputControl>
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtist.coverImageUrl"
