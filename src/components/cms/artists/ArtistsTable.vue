@@ -87,9 +87,7 @@ export default {
   },
   methods: {
     destroy() {
-      this.$store
-        .dispatch("cms/artists/deletePressItem", { id: this.id })
-        .then(() => this.$store.dispatch("cms/artists/get"))
+      this.$store.dispatch("cms/artists/deleteArtist", { id: this.id }).then(() => this.$store.dispatch("cms/artists/get"))
     },
   },
 }

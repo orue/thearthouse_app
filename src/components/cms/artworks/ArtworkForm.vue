@@ -1,0 +1,95 @@
+<template>
+  <section class="form">
+    <div class="row">
+      <div class="col-12 grid-margi">
+        <div class="row flex-grow">
+          <div class="col-md-8 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">
+                  artwork
+                </h4>
+                <b-form class="forms-sample" @submit.prevent="onSave">
+                  <InputControl v-model="editedArtwork.name">
+                    Title
+                  </InputControl>
+                  <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
+                    Description
+                  </EditorControl>
+                  <ImageUploader
+                    title="Cover Image"
+                    :original-server-image-url="editedArtwork.coverImageUrl"
+                    @localFileChosen="updateSelectedFileUrl"
+                  />
+                  <InputControl v-model="editedArtwork.publishDate" type="date">
+                    Publish Date
+                  </InputControl>
+                  <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
+                    Save
+                  </b-btn>
+                  <b-btn variant="light" @click="onCancel">
+                    Cancel
+                  </b-btn>
+                </b-form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+import InputControl from "@/components/UI/InputControl"
+import EditorControl from "@/components/UI/EditorControl"
+import DropDown from "@/components/UI/DropDown"
+import SwitchButton from "@/components/UI/SwitchButton"
+import ImageUploader from "@/components/UI/ImageUploader"
+import { mapGetters } from "vuex"
+
+export default {
+  layout: "dashboard",
+  name: "ArtworkForm",
+
+  components: {
+    InputControl,
+    EditorControl,
+    ImageUploader,
+  },
+
+  props: {
+    artwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
+  },
+
+  data() {
+    return {
+      editedArtwork: this.artwork
+        ? { ...this.artwork }
+        : {
+            title: "",
+          },
+    }
+  },
+  computed: {
+    ...mapGetters("resources", ["medium", "classification"]),
+  },
+  methods: {
+    onSave() {
+      this.$emit("submit", this.editedArtwork)
+    },
+    onCancel() {
+      this.$router.push("/cms/artworks")
+    },
+    updateSelectedFileUrl: function (url) {
+      this.editedArtwork.coverImageUrl = url
+    },
+  },
+}
+</script>
