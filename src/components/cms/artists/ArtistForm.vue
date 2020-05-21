@@ -32,7 +32,7 @@
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.bio">
                     Bio
                   </EditorControl>
-                  <!-- <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
+                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
                     Overview
                   </EditorControl>
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.artistStatement">
@@ -40,8 +40,8 @@
                   </EditorControl>
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.cv">
                     CV
-                  </EditorControl> -->
-                  <b-btn variant="success" class="mr-2" type="submit">
+                  </EditorControl>
+                  <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>
                   <b-btn variant="light" @click="onCancel">
@@ -105,6 +105,9 @@ export default {
     },
     onCancel() {
       this.$router.push("/cms/artists")
+    },
+    updateSelectedFileUrl: function (url) {
+      this.editedArtist.coverImageUrl = url
     },
   },
 }

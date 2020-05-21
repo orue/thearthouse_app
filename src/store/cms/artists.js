@@ -34,8 +34,7 @@ export const actions = {
   },
 
   editArtist({ commit, state }, editedArtist) {
-    return this.$axios.patch(`/artist/${editedArtist.id}`, editedArtist).then((res) => {
-      let editedArtist = res.data
+    return this.$axios.patch(`/artists/${editedArtist.id}`, editedArtist).then((res) => {
       commit("setArtist", editedArtist)
       return state.artist
     })
