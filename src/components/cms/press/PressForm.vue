@@ -13,9 +13,11 @@
                   <InputControl v-model="editedPress.title">
                     Title
                   </InputControl>
-                  <EditorControl :id="editedPress.slug" v-model="editedPress.body">
-                    Content
-                  </EditorControl>
+                  <hr />
+                  <div class="container">
+                    <Editor v-model="editedPress.body" />
+                  </div>
+                  <hr />
                   <b-btn variant="success" class="mr-2" type="submit">
                     Save
                   </b-btn>
@@ -34,7 +36,8 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import EditorControl from "@/components/UI/EditorControl"
+
+import Editor from "@/components/UI/Editor"
 
 export default {
   layout: "dashboard",
@@ -42,7 +45,7 @@ export default {
 
   components: {
     InputControl,
-    EditorControl,
+    Editor,
   },
 
   props: {

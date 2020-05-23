@@ -11,7 +11,10 @@ $green: #46c35f;
 $teal: #58d8a3;
 $cyan: #57c7d4;
 $black: #000;
+$color-black: #000;
 $white: #ffffff;
+$color-white: #ffffff;
+$color-grey: #f2f7f8;
 $white-smoke: #f2f7f8;
 $violet: #41478a;
 $darkslategray: #2e383e;
@@ -85,12 +88,12 @@ $social-colors: (
 ////////// SOCIAL COLORS //////////
 
 ////////// FONTS//
-$font-family: 'Archivo', sans-serif;
-$type1: 'Roboto', sans-serif;
-$type1-light: 'Roboto', sans-serif;
-$type1-regular: 'Roboto', sans-serif;
-$type1-medium: 'Roboto', sans-serif;
-$type1-bold: 'Roboto', sans-serif;
+$font-family: "Archivo", sans-serif;
+$type1: "Roboto", sans-serif;
+$type1-light: "Roboto", sans-serif;
+$type1-regular: "Roboto", sans-serif;
+$type1-medium: "Roboto", sans-serif;
+$type1-bold: "Roboto", sans-serif;
 
 $default-font-size: 0.875rem; // 14px as base font size
 
@@ -304,7 +307,7 @@ $breadcrumb-bg: transparent;
 $breadcrumb-border-color: $border-color;
 $breadcrumb-divider-color: $gray-600;
 $breadcrumb-active-color: $gray-700;
-$breadcrumb-divider: '/';
+$breadcrumb-divider: "/";
 
 // custom styles
 $breadcrumb-custom-padding-y: 0;
@@ -357,12 +360,10 @@ $modal-transition: transform 0.4s ease;
 $nav-tabs-border-color: #ebedf2;
 $nav-tabs-link-bg: #f6f8fa;
 $nav-tabs-link-color: #000000;
-$nav-tabs-link-hover-border-color: $nav-tabs-border-color $nav-tabs-border-color
-  $nav-tabs-border-color;
+$nav-tabs-link-hover-border-color: $nav-tabs-border-color $nav-tabs-border-color $nav-tabs-border-color;
 $nav-tabs-link-active-color: $body-color;
 $nav-tabs-link-active-bg: $white;
-$nav-tabs-link-active-border-color: $nav-tabs-border-color
-  $nav-tabs-border-color $nav-tabs-link-active-bg;
+$nav-tabs-link-active-border-color: $nav-tabs-border-color $nav-tabs-border-color $nav-tabs-link-active-bg;
 $nav-pills-custom-bg: #fcfcfd;
 ////////   TABS VARIABLES /////////
 
