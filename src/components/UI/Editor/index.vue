@@ -1,8 +1,10 @@
 <template>
-  <div class="editor editor-squished">
-    <bubble-menu :editor="editor" />
-    <editor-content class="editor__content" :editor="editor" />
-  </div>
+  <client-only placeholder="Loading...">
+    <div class="editor editor-squished">
+      <bubble-menu :editor="editor" />
+      <editor-content class="editor__content" :editor="editor" />
+    </div>
+  </client-only>
 </template>
 
 <script>
@@ -23,7 +25,7 @@ export default {
   },
   data() {
     return {
-      editor: null,
+      editor: {},
     }
   },
   watch: {

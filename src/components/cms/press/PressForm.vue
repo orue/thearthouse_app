@@ -15,7 +15,7 @@
                   </InputControl>
                   <hr />
                   <div class="container">
-                    <Editor v-model="editedPress.body" />
+                    <Editor v-model="editedPress.body" :value="editedPress.body" />
                   </div>
                   <hr />
                   <b-btn variant="success" class="mr-2" type="submit">
