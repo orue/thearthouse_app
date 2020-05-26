@@ -112,6 +112,9 @@ export default {
   computed: {
     ...mapGetters("cms/artists", ["artistNames"]),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
+    artistUrl() {
+      return `artists/${this.editedArtwork.artist}`
+    },
   },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")

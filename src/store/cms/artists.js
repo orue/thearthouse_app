@@ -39,11 +39,23 @@ export const actions = {
       .catch((e) => console.log(e))
   },
 
-  editArtist({ commit, state }, editedArtist) {
-    return this.$axios.patch(`/artists/${editedArtist.id}`, editedArtist).then((res) => {
-      commit("setArtist", editedArtist)
+  editArtist({ commit, state }, artist) {
+    return this.$axios.patch(`/artists/${artist.id}`, artist).then((res) => {
+      commit("setArtist", artist)
       return state.artist
     })
+  },
+
+  deleteArtist({ commit }, artist) {
+    console.log("deleteArtist")
+    return this.$axios
+      .delete(`/artists/${artist.id}`)
+      .then((res) => {
+        console.log(res.status)
+      })
+      .catch((err) => {
+        console.log(err)
+      })
   },
 }
 
