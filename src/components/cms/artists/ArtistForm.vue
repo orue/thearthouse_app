@@ -7,7 +7,7 @@
             <div class="card">
               <div class="card-body">
                 <h4 class="card-title">
-                  artist
+                  {{ title }}
                 </h4>
                 <b-form class="forms-sample" @submit.prevent="onSave">
                   <InputControl v-model="editedArtist.name">
@@ -87,6 +87,10 @@ export default {
       default() {
         return {}
       },
+    },
+    title: {
+      type: String,
+      required: true,
     },
   },
 
