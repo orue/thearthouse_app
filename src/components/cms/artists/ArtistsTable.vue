@@ -63,7 +63,7 @@ export default {
       sortBy: "name",
       perPage: 10,
       currentPage: 1,
-      sortDesc: true,
+      sortDesc: false,
       sortByFormatted: true,
       filterByFormatted: true,
       sortable: true,
@@ -72,6 +72,7 @@ export default {
         { key: "name", sortable: true },
         { key: "nationality", sortable: false },
         { key: "represented", sortable: true },
+        { key: "action", sortable: false },
       ],
     }
   },

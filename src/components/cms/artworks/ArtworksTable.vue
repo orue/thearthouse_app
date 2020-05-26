@@ -16,13 +16,14 @@
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link :href="`/cms/artworks/${data.item.id}/edit`">
+              <b-link :href="`/cms/press/${data.item.id}/edit`">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
                 </span>
               </b-link>
             </template>
+
             <template v-slot:cell(artist)="data">
               <span class="title">
                 {{ data.item.artist }}
@@ -30,12 +31,13 @@
             </template>
             <template v-slot:cell(publishDate)="data">
               <span class="title">
-                {{ data.item.publishDate }}
+                {{ data.item.publishDate | formatDate }}
               </span>
             </template>
 
             <template v-slot:cell(action)="data">
-              <b-btn variant="light" class="mr-2" :to="`/cms/artworks/${data.item.id}/edit`">
+              <b-btn class="btn btn-success btn-icon-text" :to="`/cms/artworks/${data.item.id}/edit`">
+                <i class="ti-file btn-icon-append" />
                 Edit
               </b-btn>
               <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy">
@@ -44,6 +46,7 @@
               </b-btn>
             </template>
           </b-table>
+
           <b-pagination
             v-model="currentPage"
             class="flat pagination-warning"
@@ -65,18 +68,18 @@ export default {
   data() {
     return {
       id: 0,
-      sortBy: "name",
+      sortBy: "title",
       perPage: 10,
       currentPage: 1,
-      sortDesc: true,
+      sortDesc: false,
       sortByFormatted: true,
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Cover Image" },
-        { key: "title", sortable: true },
+        { key: "coverImageUrl", label: "Title" },
         { key: "artist", sortable: true },
         { key: "publishDate", sortable: true },
+        { key: "action", sortable: false },
       ],
     }
   },
@@ -107,6 +110,12 @@ a:visited {
   text-decoration: none;
   color: #df8024;
 }
+.table td img {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+}
+
 .table td img {
   width: 80px;
   height: 80px;
