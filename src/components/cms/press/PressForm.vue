@@ -1,7 +1,7 @@
 <template>
   <b-form class="form" @submit.prevent="onSave">
     <div class="row">
-      <div class="col-md-7 grid-margin stretch-card">
+      <div class="col-md-10 grid-margin stretch-card">
         <div class="card">
           <div class="card-body">
             <h4 class="card-title">
@@ -10,9 +10,13 @@
             <InputControl v-model="editedPress.title">
               Title
             </InputControl>
-
-            <Editor v-model="editedPress.body" :value="editedPress.body" />
-
+          </div>
+          <div class="card-body">
+            <b-form-group label="Content">
+              <Editor v-model="editedPress.body" :value="editedPress.body" />
+            </b-form-group>
+          </div>
+          <div class="card-body">
             <b-btn variant="success" class="mr-2" type="submit">
               Save
             </b-btn>
