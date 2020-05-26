@@ -1,37 +1,30 @@
 <template>
-  <section class="form">
+  <b-form class="form" @submit.prevent="onSave">
     <div class="row">
-      <div class="col-12 grid-margi">
-        <div class="row flex-grow">
-          <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <h4 class="card-title">
-                  Press
-                </h4>
-                <b-form class="forms-sample" @submit.prevent="onSave">
-                  <InputControl v-model="editedPress.title">
-                    Title
-                  </InputControl>
-                  <hr />
-                  <div class="container">
-                    <Editor v-model="editedPress.body" :value="editedPress.body" />
-                  </div>
-                  <hr />
-                  <b-btn variant="success" class="mr-2" type="submit">
-                    Save
-                  </b-btn>
-                  <b-btn variant="light" @click="onCancel">
-                    Cancel
-                  </b-btn>
-                </b-form>
-              </div>
-            </div>
+      <div class="col-md-7 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">
+              Press Release
+            </h4>
+            <InputControl v-model="editedPress.title">
+              Title
+            </InputControl>
+
+            <Editor v-model="editedPress.body" :value="editedPress.body" />
+
+            <b-btn variant="success" class="mr-2" type="submit">
+              Save
+            </b-btn>
+            <b-btn variant="light" @click="onCancel">
+              Cancel
+            </b-btn>
           </div>
         </div>
       </div>
     </div>
-  </section>
+    </div>
+  </b-form>
 </template>
 
 <script>

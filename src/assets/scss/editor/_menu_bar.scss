@@ -1,10 +1,5 @@
-
 .menubar {
-
-  border-radius: 5px;
   margin-bottom: 1rem;
-  background-color: $color-black;
-  padding: 10px;
   transition: visibility 0.2s 0.4s, opacity 0.2s 0.4s;
 
   &.is-hidden {
@@ -23,7 +18,7 @@
     display: inline-flex;
     background: transparent;
     border: 0;
-    color: $color-white;
+    color: $color-black;
     padding: 0.2rem 0.5rem;
     margin-right: 0.2rem;
     border-radius: 3px;
