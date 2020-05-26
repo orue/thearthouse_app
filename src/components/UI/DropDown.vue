@@ -2,8 +2,8 @@
   <section class="DropDown">
     {{ formattedTitle }}
     <select v-model="selectedOption" @change="updateSelection">
-      <option v-for="option in options" :key="option" :value="option">
-        {{ option }}
+      <option v-for="option in OptionObjects" :key="option.value" :value="option.value">
+        {{ option.name }}
       </option>
     </select>
     <br />
@@ -42,6 +42,18 @@ export default {
       } else {
         return ""
       }
+    },
+    OptionObjects() {
+      // convert a string array into an object array (allow a string array to be passed in for flexibility)
+      let options = []
+      this.options.forEach((option) => {
+        if (typeof option === "object") {
+          options.push({ name: option.name, value: option.value })
+        } else {
+          options.push({ name: option, value: option })
+        }
+      })
+      return options
     },
   },
   created() {

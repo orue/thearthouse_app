@@ -75,8 +75,10 @@ export const getters = {
     return state.artist
   },
   artistNames(state) {
+    if (!state.artists) {
+    }
     return state.artists.map((artist) => {
-      return artist.name
+      return { name: artist.name, value: artist.id }
     })
   },
 }

@@ -10,15 +10,15 @@
                   artwork
                 </h4>
                 <b-form class="forms-sample" @submit.prevent="onSave">
+                  <InputControl v-model="editedArtwork.title">
+                    Title
+                  </InputControl>
                   <DropDown
                     v-model="editedArtwork.artist"
                     :options="artistNames"
                     title="Artist"
                     :initial-value="editedArtwork.artist"
                   />
-                  <InputControl v-model="editedArtwork.title">
-                    Title
-                  </InputControl>
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
                   </EditorControl>
@@ -109,6 +109,9 @@ export default {
     ...mapGetters("cms/artists", ["artistNames"]),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
   },
+  created() {
+    this.fetchArtistNames()
+  },
   methods: {
     onSave() {
       this.$emit("submit", this.editedArtwork)
@@ -121,6 +124,9 @@ export default {
     },
     updateSelection: function (selectedOptions) {
       this.editedArtwork.categories = selectedOptions
+    },
+    fetchArtistNames() {
+      this.$store.dispatch("cms/artists/fetchArtists")
     },
   },
 }
