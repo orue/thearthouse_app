@@ -2,7 +2,7 @@
   <div class="fileUpload">
     {{ title }}<br />
     <input ref="fileInput" style="display: none;" type="file" @change="onFileSelected" />
-    <div class="imageDiv" style="height: 200px; width: 200px;">
+    <div ref="imageDiv" class="imageDiv">
       <img v-show="fileSelected" :src="imageUrl" />
       <div v-show="uploading" class="loader" />
     </div>
@@ -31,6 +31,20 @@ export default {
       required: false,
       default() {
         return ""
+      },
+    },
+    viewBoxHeight: {
+      type: String,
+      required: false,
+      default() {
+        return "120px"
+      },
+    },
+    viewBoxWidth: {
+      type: String,
+      required: false,
+      default() {
+        return "120px"
       },
     },
   },
@@ -70,6 +84,11 @@ export default {
     if (this.originalServerImageUrl) {
       this.serverImageUrl = this.originalServerImageUrl
     }
+  },
+  mounted() {
+    let test = this.$refs.imageDiv
+    test.style.height = this.viewBoxHeight
+    test.style.width = this.viewBoxWidth
   },
   methods: {
     onFileSelected(event) {

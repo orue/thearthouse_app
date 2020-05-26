@@ -18,7 +18,6 @@ export const actions = {
   },
 
   async fetchArtworkById({ commit }, params) {
-    debugger
     await this.$axios.get(`/artworks/${params.artwork_id}`).then((res) => {
       let artwork = res.data
       commit("setArtwork", artwork)
@@ -66,7 +65,6 @@ export const getters = {
     return state.artworks
   },
   getArtworkById(state) {
-    console.log("getArtworkById")
     return state.artwork
   },
 }
