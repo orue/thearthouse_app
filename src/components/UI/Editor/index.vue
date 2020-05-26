@@ -1,7 +1,7 @@
 <template>
   <client-only placeholder="Loading...">
     <div class="editor">
-      <hiding-menu-bar :editor="editor" />
+      <custom-menu-bar :editor="editor" />
 
       <editor-content class="editor__content" :editor="editor" />
     </div>
@@ -10,7 +10,7 @@
 
 <script>
 import { Editor, EditorContent } from "tiptap"
-import HidingMenuBar from "@/components/UI/Editor/HidingMenuBar"
+import CustomMenuBar from "@/components/UI/Editor/CustomMenuBar"
 
 import {
   Blockquote,
@@ -33,7 +33,7 @@ import {
 export default {
   components: {
     EditorContent,
-    HidingMenuBar,
+    CustomMenuBar,
   },
   props: {
     value: {
@@ -60,7 +60,7 @@ export default {
         new BulletList(),
         new CodeBlock(),
         new HardBreak(),
-        new Heading({ levels: [1, 2, 3] }),
+        new Heading({ levels: [1, 2, 3, 4, 5, 6] }),
         new HorizontalRule(),
         new ListItem(),
         new OrderedList(),

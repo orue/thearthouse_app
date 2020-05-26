@@ -6,10 +6,15 @@
 export default {
   props: {
     name: {
-      default: "",
+      type: String,
+      required: true,
     },
     size: {
-      size: "normal",
+      type: String,
+      required: false,
+      default() {
+        return "normal"
+      },
     },
   },
 }
