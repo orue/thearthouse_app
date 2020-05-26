@@ -38,6 +38,7 @@ export default {
 
   async fetch({ store }) {
     await store.dispatch("cms/artworks/fetchArtworks")
+    await store.dispatch("cms/artists/fetchArtists")
   },
 }
 </script>

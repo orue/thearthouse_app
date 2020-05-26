@@ -10,6 +10,12 @@
                   artwork
                 </h4>
                 <b-form class="forms-sample" @submit.prevent="onSave">
+                  <DropDown
+                    v-model="editedArtwork.artist"
+                    :options="artistNames"
+                    title="Artist"
+                    :initial-value="editedArtwork.artist"
+                  />
                   <InputControl v-model="editedArtwork.title">
                     Title
                   </InputControl>
@@ -100,6 +106,7 @@ export default {
     }
   },
   computed: {
+    ...mapGetters("cms/artists", ["artistNames"]),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
   },
   methods: {

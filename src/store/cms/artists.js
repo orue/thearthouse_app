@@ -34,7 +34,7 @@ export const actions = {
   addArtist({ commit }, artist) {
     console.log(artist)
     return this.$axios
-      .post(`/artists`, artist)
+      .post("/artists", artist)
       .then((res) => {
         commit("addArtist", { ...artist, id: res.data.id })
       })
@@ -73,5 +73,10 @@ export const getters = {
   },
   getArtistById(state) {
     return state.artist
+  },
+  artistNames(state) {
+    return state.artists.map((artist) => {
+      return artist.name
+    })
   },
 }
