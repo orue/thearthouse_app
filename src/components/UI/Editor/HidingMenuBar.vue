@@ -3,15 +3,15 @@
     <!-- <div class="menubar is-hidden" :class="{ 'is-focused': focused }"> -->
     <div class="menubar">
       <button type="button" class="menubar__button" :class="{ 'is-active': isActive.bold() }" @click="commands.bold">
-        <icon name="bold" size="small" />
+        <icon name="bold" />
       </button>
 
       <button type="button" class="menubar__button" :class="{ 'is-active': isActive.italic() }" @click="commands.italic">
-        <icon name="italic" size="small" />
+        <icon name="italic" />
       </button>
 
       <button type="button" class="menubar__button" :class="{ 'is-active': isActive.strike() }" @click="commands.strike">
-        <icon name="strikethrough" size="small" />
+        <icon name="strikethrough" />
       </button>
 
       <button
@@ -20,7 +20,7 @@
         :class="{ 'is-active': isActive.underline() }"
         @click="commands.underline"
       >
-        <icon name="underline" size="small" />
+        <icon name="underline" />
       </button>
 
       <button
@@ -65,7 +65,7 @@
         :class="{ 'is-active': isActive.bullet_list() }"
         @click="commands.bullet_list"
       >
-        <icon name="list-ul" size="large" />
+        <icon name="list-ul" />
       </button>
 
       <button
@@ -74,7 +74,7 @@
         :class="{ 'is-active': isActive.ordered_list() }"
         @click="commands.ordered_list"
       >
-        <icon name="list-ol" size="large" />
+        <icon name="list-ol" />
       </button>
 
       <button
@@ -83,23 +83,23 @@
         :class="{ 'is-active': isActive.blockquote() }"
         @click="commands.blockquote"
       >
-        <icon name="quote-right" size="large" />
+        <icon name="quote-right" />
       </button>
 
       <button type="button" class="menubar__button" @click="commands.horizontal_rule">
-        <icon name="ruler-horizontal" size="large" />
-      </button>
-
-      <button type="button" class="menubar__button" @click="commands.redo">
-        <icon name="redo" size="large" />
+        <icon name="ruler-horizontal" size="small" />
       </button>
 
       <button type="button" class="menubar__button" @click="commands.undo">
-        <icon name="undo-alt" size="large" />
+        <icon name="undo" size="small" />
+      </button>
+
+      <button type="button" class="menubar__button" @click="commands.redo">
+        <icon name="repeat" size="small" />
       </button>
 
       <button type="button" class="menubar__button" @click="showImagePrompt(commands.image)">
-        image
+        <icon name="image" size="small" />
       </button>
     </div>
   </editor-menu-bar>

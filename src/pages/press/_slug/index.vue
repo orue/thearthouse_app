@@ -27,7 +27,7 @@
               </div>
               <div class="article-content">
                 <ul class="entry-meta">
-                  <li><i class="fa fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
+                  <li><i class="fas fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
                 </ul>
                 <h3>{{ pressItem.title }}</h3>
                 <span v-html="pressItem.body" />

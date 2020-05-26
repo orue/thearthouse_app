@@ -1,5 +1,5 @@
 <template>
-  <i class="icon fa" :class="[`fa-${name}`, `icon-size-${size}`]" />
+  <i class="icon fas" :class="[`fa-${name}`, `icon-size-${size}`]" />
 </template>
 
 <script>
