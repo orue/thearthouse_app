@@ -1,5 +1,5 @@
 <template>
-  <ArtworkForm :artwork="artwork" @submitted="onArtworkSubmitted" />
+  <ArtworkForm :title="'Edit Artwork'" :artwork="artwork" @submitted="onArtworkSubmitted" />
 </template>
 
 <script>

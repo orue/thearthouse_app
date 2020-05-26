@@ -1,5 +1,3 @@
-import Vue from "vue"
-
 export const state = () => ({
   artists: [],
   artist: {},
@@ -75,8 +73,6 @@ export const getters = {
     return state.artist
   },
   artistNames(state) {
-    if (!state.artists) {
-    }
     return state.artists.map((artist) => {
       return { name: artist.name, value: artist.id }
     })

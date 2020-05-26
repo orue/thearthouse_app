@@ -7,7 +7,7 @@
             <div class="card">
               <div class="card-body">
                 <h4 class="card-title">
-                  artwork
+                  {{ title }}
                 </h4>
                 <b-form class="forms-sample" @submit.prevent="onSave">
                   <InputControl v-model="editedArtwork.title">
@@ -94,6 +94,10 @@ export default {
         return {}
       },
     },
+    title: {
+      type: String,
+      required: true,
+    },
   },
 
   data() {
@@ -110,7 +114,7 @@ export default {
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
   },
   created() {
-    this.fetchArtistNames()
+    this.$store.dispatch("cms/artists/fetchArtists")
   },
   methods: {
     onSave() {
@@ -124,9 +128,6 @@ export default {
     },
     updateSelection: function (selectedOptions) {
       this.editedArtwork.categories = selectedOptions
-    },
-    fetchArtistNames() {
-      this.$store.dispatch("cms/artists/fetchArtists")
     },
   },
 }
