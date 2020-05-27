@@ -22,7 +22,7 @@ export default {
   },
   methods: {
     onArtistSubmitted(editedArtist) {
-      console.log(editedArtist)
+      debugger
       this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
         this.$router.push("/cms/artists")
       })

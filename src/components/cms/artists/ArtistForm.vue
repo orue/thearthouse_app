@@ -23,7 +23,7 @@
                     @fileUploaded="updateSelectedFileUrl"
                   />
                   <SwitchButton v-model="editedArtist.represented" title="Represented" />
-                  <DropDown id="artist-gender-dropdown" v-model="selectedGender" title="Gender" :options="gender" />
+                  <DropDown id="artist-gender-dropdown" v-model="editedArtist.gender" title="Gender" :options="gender" />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
@@ -91,7 +91,6 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      selectedGender: "",
     }
   },
   computed: {
@@ -100,9 +99,8 @@ export default {
       return `artists/${this.editedArtist.id}`
     },
   },
-  mounted() {
-    this.editedArtist = this.artist
-    if (this.artist.gender !== undefined) this.selectedGender = this.artist.gender
+  created() {
+    this.editedArtist = { ...this.artist }
   },
   methods: {
     onSave() {
