@@ -107,7 +107,7 @@ export default {
   computed: {
     ...mapGetters("resources", ["gender"]),
     targetFolder() {
-      return process.env.fileBaseUrl
+      return `artists/${this.editedArtist.id}`
     },
   },
   methods: {

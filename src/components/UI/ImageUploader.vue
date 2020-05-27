@@ -106,7 +106,7 @@ export default {
       this.uploading = true
 
       let message
-      const targetPath = this.targetFolder + this.selectedFile.name
+      const targetPath = `${this.targetFolder}/${this.selectedFile.name}`
       const storageRef = this.$fireStorage.ref().child(targetPath)
       const uploadPromise = storageRef.put(this.selectedFile)
 
@@ -114,7 +114,8 @@ export default {
         .then((result) => {
           if (result.state === "success") {
             this.serverImageUrl = result.metadata.ref.fullPath
-            this.$emit("fileUploaded", this.serverImageUrl)
+            const absoluteUrl = `${process.env.fileBaseUrl}/${this.serverImageUrl}`
+            this.$emit("fileUploaded", absoluteUrl)
             return result.metadata.ref.fullPath
           } else {
             return Promise.reject(result)
