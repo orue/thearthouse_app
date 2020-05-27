@@ -19,7 +19,8 @@
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtist.coverImageUrl"
-                    @localFileChosen="updateSelectedFileUrl"
+                    :target-folder="targetFolder"
+                    @fileUploaded="updateSelectedFileUrl"
                   />
                   <SwitchButton v-model="editedArtist.represented" title="Represented" />
                   <DropDown
@@ -105,6 +106,9 @@ export default {
   },
   computed: {
     ...mapGetters("resources", ["gender"]),
+    targetFolder() {
+      return process.env.fileBaseUrl
+    },
   },
   methods: {
     onSave() {

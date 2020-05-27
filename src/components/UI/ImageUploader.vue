@@ -26,6 +26,10 @@ export default {
       type: String,
       required: true,
     },
+    targetFolder: {
+      type: String,
+      required: true,
+    },
     originalServerImageUrl: {
       type: String,
       required: false,
@@ -86,9 +90,8 @@ export default {
     }
   },
   mounted() {
-    let test = this.$refs.imageDiv
-    test.style.height = this.viewBoxHeight
-    test.style.width = this.viewBoxWidth
+    this.$refs.imageDiv.style.height = this.viewBoxHeight
+    this.$refs.imageDiv.style.width = this.viewBoxWidth
   },
   methods: {
     onFileSelected(event) {
@@ -103,7 +106,8 @@ export default {
       this.uploading = true
 
       let message
-      const storageRef = this.$fireStorage.ref().child(this.selectedFile.name)
+      const targetPath = this.targetFolder + this.selectedFile.name
+      const storageRef = this.$fireStorage.ref().child(targetPath)
       const uploadPromise = storageRef.put(this.selectedFile)
 
       return uploadPromise
