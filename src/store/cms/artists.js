@@ -30,7 +30,6 @@ export const actions = {
   },
 
   addArtist({ commit }, artist) {
-    console.log(artist)
     return this.$axios
       .post("/artists", artist)
       .then((res) => {
@@ -47,15 +46,9 @@ export const actions = {
   },
 
   deleteArtist({ commit }, artist) {
-    console.log("deleteArtist")
-    return this.$axios
-      .delete(`/artists/${artist.id}`)
-      .then((res) => {
-        console.log(res.status)
-      })
-      .catch((err) => {
-        console.log(err)
-      })
+    return this.$axios.delete(`/artists/${artist.id}`).catch((err) => {
+      console.log(err)
+    })
   },
 }
 
