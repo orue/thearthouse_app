@@ -1,40 +1,39 @@
 <template>
-  <section class="form">
+  <b-form class="form" @submit.prevent="onSave">
     <div class="row">
-      <div class="col-12 grid-margi">
-        <div class="row flex-grow">
-          <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <h4 class="card-title">
-                  Press
-                </h4>
-                <b-form class="forms-sample" @submit.prevent="onSave">
-                  <InputControl v-model="editedPress.title">
-                    Title
-                  </InputControl>
-                  <EditorControl :id="editedPress.slug" v-model="editedPress.body">
-                    Content
-                  </EditorControl>
-                  <b-btn variant="success" class="mr-2" type="submit">
-                    Save
-                  </b-btn>
-                  <b-btn variant="light" @click="onCancel">
-                    Cancel
-                  </b-btn>
-                </b-form>
-              </div>
-            </div>
+      <div class="col-md-10 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">
+              Press Release
+            </h4>
+            <InputControl v-model="editedPress.title">
+              Title
+            </InputControl>
+          </div>
+          <div class="card-body">
+            <b-form-group label="Content">
+              <Editor v-model="editedPress.body" :value="editedPress.body" />
+            </b-form-group>
+          </div>
+          <div class="card-body">
+            <b-btn variant="success" class="mr-2" type="submit">
+              Save
+            </b-btn>
+            <b-btn variant="light" @click="onCancel">
+              Cancel
+            </b-btn>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </b-form>
 </template>
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import EditorControl from "@/components/UI/EditorControl"
+
+import Editor from "@/components/UI/Editor"
 
 export default {
   layout: "dashboard",
@@ -42,7 +41,7 @@ export default {
 
   components: {
     InputControl,
-    EditorControl,
+    Editor,
   },
 
   props: {

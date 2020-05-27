@@ -1,0 +1,75 @@
+.editor {
+  position: relative;
+  max-width: 100%;
+  margin: 0 0 1rem;
+
+  p.is-empty:first-child::before {
+    content: attr(data-empty-text);
+    float: left;
+    color: #aaa;
+    pointer-events: none;
+    height: 0;
+    font-style: italic;
+  }
+
+  &__content {
+    div.ProseMirror {
+      background: #fff;
+      color: #495057;
+      min-height: 10rem;
+      border: 1px solid #c9ccd7;
+      padding: 1.32rem 0.75rem;
+      box-shadow: none;
+    }
+
+    word-wrap: break-word;
+
+    h1 {
+      font-size: 2em;
+    }
+
+    h2 {
+      font-size: 1.5em;
+    }
+
+    h3 {
+      font-size: 1.25em;
+    }
+
+    * {
+      caret-color: currentColor;
+    }
+
+    ul,
+    ol {
+      padding-left: 1rem;
+      list-style-type: disc;
+    }
+
+    li > p,
+    li > ol,
+    li > ul {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    blockquote {
+      border-left: 3px solid rgba($color-black, 0.1);
+      color: rgba($color-black, 0.8);
+      padding-left: 0.8rem;
+      font-style: italic;
+
+      p {
+        margin: 0;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 3px;
+    }
+  }
+}
