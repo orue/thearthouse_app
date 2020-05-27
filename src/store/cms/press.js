@@ -43,7 +43,6 @@ export const actions = {
       return state.pressItem
     })
   },
-  // TODO: delete press item
   deletePressItem({ commit }, deletePressItem) {
     return this.$axios.$delete(`/press/${deletePressItem.id}`)
   },
