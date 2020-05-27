@@ -14,4 +14,5 @@ module.exports = {
     measurementId: env.parsed.measurementId,
   },
   apiBaseUrl: env.parsed.apiBaseUrl,
+  fileBaseUrl: env.parsed.cloudStorageBaseUrl + env.parsed.storageBucket,
 }

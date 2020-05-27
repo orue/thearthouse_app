@@ -2,7 +2,9 @@ const env = require("./env.config")
 
 module.exports = {
   mode: "universal",
-  env: env.parsed,
+  env: {
+    fileBaseUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/",
+  },
   srcDir: "src/",
   buildDir: "functions/.nuxt",
 
