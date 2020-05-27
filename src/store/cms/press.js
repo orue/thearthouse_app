@@ -39,7 +39,6 @@ export const actions = {
 
   editPressItem({ commit, state }, editedPressItem) {
     return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
-      let editedPressItem = res.data
       commit("setPressItem", editedPressItem)
       return state.pressItem
     })

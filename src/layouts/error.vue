@@ -16,13 +16,15 @@
     <section class="error-area ptb-60">
       <div class="container">
         <div class="error-content">
-          <h1>Oops!</h1>
-          <h3 v-if="statusCode === 404">{{ statusCode }} - Page Not Found</h3>
+          <h1>Ooops...{{ statusCode }}</h1>
+          <h3 v-if="statusCode === 404">
+            We are sorry, but the page you are looking for does not exist
+          </h3>
           <h3 v-else>{{ statusCode }} - {{ message }}</h3>
-          <p>The page you are looking for might have been removed had its name changed or is temporarily unavailable.</p>
+          <p>Please check entered address and try again or</p>
 
           <nuxt-link to="/" class="btn btn btn-warning rounded-0 text-white btn-secondary">
-            Go to Home
+            Go to Homepage
           </nuxt-link>
         </div>
       </div>
