@@ -58,7 +58,6 @@ export const mutations = {
   },
 
   setArtist(state, artist) {
-    debugger
     state.artist = artist
   },
 

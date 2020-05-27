@@ -31,10 +31,10 @@
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.bio">
+                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio">
                     Bio
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
+                  </Editor>
+                  <!-- <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
                     Overview
                   </EditorControl>
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.artistStatement">
@@ -42,7 +42,7 @@
                   </EditorControl>
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.cv">
                     CV
-                  </EditorControl>
+                  </EditorControl> -->
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>
@@ -61,7 +61,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import EditorControl from "@/components/UI/EditorControl"
+import Editor from "@/components/UI/Editor"
 import DropDown from "@/components/UI/DropDown"
 import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
@@ -73,7 +73,7 @@ export default {
 
   components: {
     InputControl,
-    EditorControl,
+    Editor,
     DropDown,
     SwitchButton,
     ImageUploader,

@@ -1,7 +1,7 @@
 <template>
   <section class="DropDown">
     {{ formattedTitle }}
-    <select @input="onInput">
+    <select v-model="selectedOption" @input="onInput">
       <option v-for="option in OptionObjects" :key="option.value" :value="option.value">
         {{ option.name }}
       </option>
@@ -15,13 +15,16 @@
 export default {
   name: "DropDown",
   props: {
+    value: {
+      type: String,
+      required: false,
+      default() {
+        return null
+      },
+    },
     options: {
       type: Array,
       required: true,
-    },
-    initialValue: {
-      type: String,
-      default: null,
     },
     title: {
       type: String,
@@ -62,8 +65,7 @@ export default {
     },
   },
   mounted() {
-    // set initial value from parent
-    this.selectedOption = this.initialValue
+    this.selectedOption = this.value
   },
   methods: {
     onInput(event) {

@@ -68,8 +68,7 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Title" },
-        { key: "name", sortable: true },
+        { key: "coverImageUrl", label: "Name", sortable: true },
         { key: "nationality", sortable: false },
         { key: "represented", sortable: true },
         { key: "action", sortable: false },
