@@ -79,7 +79,6 @@ module.exports = {
     "@nuxtjs/axios",
     "@nuxtjs/proxy",
     "@nuxtjs/firebase",
-    "@nuxtjs/dotenv",
   ],
 
   //Nuxt-Fire Module Options
