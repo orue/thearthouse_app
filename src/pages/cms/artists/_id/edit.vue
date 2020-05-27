@@ -1,0 +1,32 @@
+<template>
+  <ArtistForm :artist="artist" @submitted="onArtistSubmitted" />
+</template>
+
+<script>
+import { mapGetters } from "vuex"
+import ArtistForm from "@/components/cms/artists/ArtistForm"
+
+export default {
+  layout: "dashboard",
+  components: { ArtistForm },
+
+  async fetch({ store, params }) {
+    await store.dispatch("cms/artists/fetchArtistById", { artist_id: params.id })
+    await store.dispatch("cms/artists/fetchEmails")
+  },
+
+  computed: {
+    ...mapGetters({
+      artist: "cms/artists/getArtistById",
+    }),
+  },
+  methods: {
+    onArtistSubmitted(editedArtist) {
+      console.log(editedArtist)
+      this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
+        this.$router.push("/cms/artists")
+      })
+    },
+  },
+}
+</script>
