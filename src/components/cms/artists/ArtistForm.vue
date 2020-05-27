@@ -22,8 +22,12 @@
                     :target-folder="targetFolder"
                     @fileUploaded="updateSelectedFileUrl"
                   />
-                  <SwitchButton v-model="editedArtist.represented" title="Represented" />
-                  <DropDown id="artist-gender-dropdown" v-model="editedArtist.gender" title="Gender" :options="gender" />
+                  <SwitchButton
+                    v-model="editedArtist.represented"
+                    title="Represented"
+                    :initial-value="editedArtist.represented"
+                  />
+                  <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
