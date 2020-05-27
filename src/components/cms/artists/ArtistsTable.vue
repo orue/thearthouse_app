@@ -70,7 +70,7 @@ export default {
       fields: [
         { key: "coverImageUrl", label: "Name", sortable: true },
         { key: "nationality", sortable: false },
-        { key: "represented", sortable: true },
+        { key: "yesNoRep", label: "Represented", sortable: true },
         { key: "action", sortable: false },
       ],
     }
@@ -78,6 +78,9 @@ export default {
   computed: {
     ...mapState({
       artists: (state) => {
+        state.cms.artists.artists.forEach((artist) => {
+          artist.yesNoRep = artist.represented ? "Yes" : "No"
+        })
         return state.cms.artists.artists
       },
     }),
