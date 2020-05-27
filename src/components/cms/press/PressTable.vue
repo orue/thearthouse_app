@@ -32,7 +32,7 @@
                 <i class="ti-file btn-icon-append" />
                 Edit
               </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy">
+              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy(data.item.id)">
                 <i class="ti-trash btn-icon-delete" />
                 Delete
               </b-btn>
@@ -85,8 +85,15 @@ export default {
     },
   },
   methods: {
-    destroy() {
-      this.$store.dispatch("cms/press/deletePressItem", { id: this.id }).then(() => this.$store.dispatch("cms/press/get"))
+    destroy(pressItemId) {
+      this.$store
+        .dispatch("cms/press/deletePressItem", { id: pressItemId })
+        .then(() => {
+          this.$store.dispatch("cms/press/fetchPress")
+        })
+        .catch((err) => {
+          console.log(err)
+        })
     },
   },
 }
