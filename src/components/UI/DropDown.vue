@@ -1,7 +1,7 @@
 <template>
   <section class="DropDown">
     {{ formattedTitle }}
-    <select v-model="selectedOption" @change="updateSelection">
+    <select @input="onInput">
       <option v-for="option in OptionObjects" :key="option.value" :value="option.value">
         {{ option.name }}
       </option>
@@ -56,14 +56,18 @@ export default {
       return options
     },
   },
-  created() {
+  watch: {
+    value: function (newValue) {
+      this.selectedOption = newValue
+    },
+  },
+  mounted() {
     // set initial value from parent
     this.selectedOption = this.initialValue
   },
   methods: {
-    updateSelection: function () {
-      // send an event back to the parent
-      this.$emit("updateSelection", this.selectedOption)
+    onInput(event) {
+      this.$emit("input", event.target.value)
     },
   },
 }
