@@ -24,11 +24,16 @@
               </b-link>
             </template>
 
-            <template v-slot:cell(artist)="data">
+            <template v-slot:cell(artist.name)="data">
               <span class="title">
-                {{ data.item.artist }}
+                <b-link :href="`/cms/artists/${data.item.artist.id}/edit`">
+                  <span class="title">
+                    {{ data.item.artist.name }}
+                  </span>
+                </b-link>
               </span>
             </template>
+
             <template v-slot:cell(publishDate)="data">
               <span class="title">
                 {{ data.item.publishDate | formatDate }}
@@ -77,7 +82,7 @@ export default {
       sortable: true,
       fields: [
         { key: "coverImageUrl", label: "Title" },
-        { key: "artist", sortable: true },
+        { key: "artist.name", label: "Artist", sortable: true },
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
