@@ -12,9 +12,12 @@ import { nodeInputRule } from "tiptap-commands"
 const IMAGE_INPUT_REGEX = /!\[(.+|:?)\]\((\S+)(?:(?:\s+)["'](\S+)["'])?\)/
 
 export default class Image extends Node {
-  constructor(name, parent, uploadFunc = null) {
+  constructor(name, parent, uploadFunc, rootStorageUrl, imageFolder, storageRef) {
     super(name, parent)
     this.uploadFunc = uploadFunc
+    this.rootStorageUrl = rootStorageUrl
+    this.imageFolder = imageFolder
+    this.storageRef = storageRef
   }
 
   get name() {
@@ -74,6 +77,10 @@ export default class Image extends Node {
 
   get plugins() {
     const upload = this.uploadFunc
+    const rootStorageUrl = this.rootStorageUrl
+    const imageFolder = this.imageFolder
+    const storageRef = this.storageRef
+
     return [
       new Plugin({
         props: {
@@ -100,9 +107,16 @@ export default class Image extends Node {
                 const reader = new FileReader()
 
                 if (upload) {
+                  const serverImageUrl = await upload(image, imageFolder, storageRef)
+                  console.log(serverImageUrl)
+
+                  const absoluteUrl = `${rootStorageUrl}/${serverImageUrl}`
+                  console.log(absoluteUrl)
+
                   const node = schema.nodes.image.create({
-                    src: await upload(image, coordinates),
+                    src: absoluteUrl,
                   })
+
                   const transaction = view.state.tr.insert(coordinates.pos, node)
                   view.dispatch(transaction)
                 } else {

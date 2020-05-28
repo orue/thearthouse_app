@@ -13,32 +13,27 @@ import { Editor, EditorContent } from "tiptap"
 import CustomMenuBar from "@/components/UI/Editor/CustomMenuBar"
 import Image from "./Image"
 
-async function upload(file, coordinates) {
+async function upload(file, targetFolder, storageRef) {
   let uploading = true
-
-  const targetFolder = "press/{this.id}"
   const targetPath = `${targetFolder}/${file.name}`
-  console.log(targetPath)
-  // const storageRef = this.$fireStorage.ref().child(targetPath)
-  // const uploadPromise = storageRef.put(file)
-  // return uploadPromise
-  //   .then((result) => {
-  //     if (result.state === "success") {
-  //       const serverImageUrl = result.metadata.ref.fullPath
-  //       const absoluteUrl = `${process.env.fileBaseUrl}/${serverImageUrl}`
-  //       Editor.insertEmbed(coordinates.pos, "image", absoluteUrl)
-  //       this.$emit("fileUploaded", absoluteUrl)
-  //       return result.metadata.ref.fullPath
-  //     } else {
-  //       return Promise.reject(result)
-  //     }
-  //   })
-  //   .catch((err) => {
-  //     return Promise.reject(err.message)
-  //   })
-  //   .finally(() => {
-  //     uploading = false
-  //   })
+  const storageFileRef = storageRef.child(targetPath)
+  const uploadPromise = storageFileRef.put(file)
+  return uploadPromise
+    .then((result) => {
+      if (result.state === "success") {
+        const serverImageUrl = result.metadata.ref.fullPath
+        console.log(serverImageUrl)
+        return serverImageUrl
+      } else {
+        return Promise.reject(result)
+      }
+    })
+    .catch((err) => {
+      return Promise.reject(err.message)
+    })
+    .finally(() => {
+      uploading = false
+    })
 }
 
 import {
@@ -79,6 +74,14 @@ export default {
       uploading: false,
     }
   },
+  computed: {
+    storageRef() {
+      return this.$fireStorage.ref()
+    },
+    rootStorageUrl() {
+      return process.env.fileBaseUrl
+    },
+  },
   watch: {
     value(val) {
       if (this.editor && val !== this.value) {
@@ -103,7 +106,7 @@ export default {
         new Strike(),
         new Underline(),
         new History(),
-        new Image(null, null, upload),
+        new Image(null, null, upload, this.rootStorageUrl, this.imageFolder, this.storageRef),
       ],
       content: this.value,
       onUpdate: ({ getHTML }) => {

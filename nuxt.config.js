@@ -2,13 +2,15 @@ const env = require("./env.config")
 
 module.exports = {
   mode: "universal",
-  env: env.parsed,
   srcDir: "src/",
   buildDir: "functions/.nuxt",
 
   /*
    ** Headers of the page
    */
+  env: {
+    fileBaseUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com",
+  },
   head: {
     title: "The Art House Gallery",
     meta: [
