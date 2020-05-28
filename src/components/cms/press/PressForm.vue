@@ -17,6 +17,9 @@
             </b-form-group>
           </div>
           <DropDown v-model="editedPress.category" title="Category" :options="categories" />
+          <VueDatePicker v-model="editedPress.eventDate" />
+
+          <SwitchButton v-model="editedPress.published" title="Published" :initial-value="editedPress.published" />
           <div class="card-body">
             <b-btn variant="success" class="mr-2" type="submit">
               Save
@@ -35,6 +38,7 @@
 import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
 import Editor from "@/components/UI/Editor"
+import SwitchButton from "@/components/UI/SwitchButton"
 import { mapGetters } from "vuex"
 
 export default {
@@ -45,6 +49,7 @@ export default {
     InputControl,
     Editor,
     DropDown,
+    SwitchButton,
   },
 
   props: {
@@ -64,10 +69,15 @@ export default {
         : {
             title: "",
           },
+      eventDate: new Date(),
     }
   },
   computed: {
     ...mapGetters("resources", ["categories"]),
+  },
+  created() {
+    const moment = require("moment")
+    this.eventDate = moment(this.editedPress.eventDate).toDate()
   },
   methods: {
     onSave() {
