@@ -16,6 +16,7 @@
               <Editor v-model="editedPress.body" :value="editedPress.body" />
             </b-form-group>
           </div>
+          <DropDown v-model="editedPress.category" title="Category" :options="categories" />
           <div class="card-body">
             <b-btn variant="success" class="mr-2" type="submit">
               Save
@@ -32,8 +33,9 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-
+import DropDown from "@/components/UI/DropDown"
 import Editor from "@/components/UI/Editor"
+import { mapGetters } from "vuex"
 
 export default {
   layout: "dashboard",
@@ -42,6 +44,7 @@ export default {
   components: {
     InputControl,
     Editor,
+    DropDown,
   },
 
   props: {
@@ -63,7 +66,9 @@ export default {
           },
     }
   },
-
+  computed: {
+    ...mapGetters("resources", ["categories"]),
+  },
   methods: {
     onSave() {
       this.$emit("submit", this.editedPress)

@@ -1,9 +1,9 @@
 <template>
   <section class="DropDown">
     {{ formattedTitle }}
-    <select v-model="selectedOption" @change="updateSelection">
-      <option v-for="option in options" :key="option" :value="option">
-        {{ option }}
+    <select v-model="selectedOption" @input="onInput">
+      <option v-for="option in OptionObjects" :key="option.value" :value="option.value">
+        {{ option.name }}
       </option>
     </select>
     <br />
@@ -15,13 +15,16 @@
 export default {
   name: "DropDown",
   props: {
+    value: {
+      type: String,
+      required: false,
+      default() {
+        return null
+      },
+    },
     options: {
       type: Array,
       required: true,
-    },
-    initialValue: {
-      type: String,
-      default: null,
     },
     title: {
       type: String,
@@ -43,15 +46,30 @@ export default {
         return ""
       }
     },
+    OptionObjects() {
+      // convert a string array into an object array (allow a string array to be passed in for flexibility)
+      let options = []
+      this.options.forEach((option) => {
+        if (typeof option === "object") {
+          options.push({ name: option.name, value: option.value })
+        } else {
+          options.push({ name: option, value: option })
+        }
+      })
+      return options
+    },
   },
-  created() {
-    // set initial value from parent
-    this.selectedOption = this.initialValue
+  watch: {
+    value: function (newValue) {
+      this.selectedOption = newValue
+    },
+  },
+  mounted() {
+    this.selectedOption = this.value
   },
   methods: {
-    updateSelection: function () {
-      // send an event back to the parent
-      this.$emit("updateSelection", this.selectedOption)
+    onInput(event) {
+      this.$emit("input", event.target.value)
     },
   },
 }
