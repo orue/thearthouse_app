@@ -69,18 +69,15 @@ export default {
         : {
             title: "",
           },
-      eventDate: new Date(),
     }
   },
   computed: {
     ...mapGetters("resources", ["categories"]),
   },
-  created() {
-    const moment = require("moment")
-    this.eventDate = moment(this.editedPress.eventDate).toDate()
-  },
   methods: {
     onSave() {
+      const moment = require("moment")
+      this.editedPress.eventDate = moment(this.editedPress.eventDate)
       this.$emit("submit", this.editedPress)
     },
     onCancel() {
