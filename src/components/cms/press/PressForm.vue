@@ -13,7 +13,7 @@
           </div>
           <div class="card-body">
             <b-form-group label="Content">
-              <Editor v-model="editedPress.body" :value="editedPress.body" />
+              <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" />
             </b-form-group>
           </div>
           <div class="card-body">
@@ -63,7 +63,11 @@ export default {
           },
     }
   },
-
+  computed: {
+    imageFolder() {
+      return `press/${this.editedPress.slug}`
+    },
+  },
   methods: {
     onSave() {
       this.$emit("submit", this.editedPress)
