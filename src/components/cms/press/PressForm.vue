@@ -13,7 +13,7 @@
           </div>
           <div class="card-body">
             <b-form-group label="Content">
-              <Editor v-model="editedPress.body" :value="editedPress.body" />
+              <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" />
             </b-form-group>
           </div>
           <DropDown v-model="editedPress.category" title="Category" :options="categories" />
@@ -72,6 +72,9 @@ export default {
     }
   },
   computed: {
+    imageFolder() {
+      return `press/${this.editedPress.slug}`
+    },
     ...mapGetters("resources", ["categories"]),
   },
   methods: {
