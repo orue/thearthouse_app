@@ -33,7 +33,7 @@
               <b-btn variant="light" class="mr-2" :to="`/cms/artists/${data.item.id}/edit`">
                 Edit
               </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy">
+              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy(data.item.id)">
                 <i class="ti-trash btn-icon-delete" />
                 Delete
               </b-btn>
@@ -63,21 +63,24 @@ export default {
       sortBy: "name",
       perPage: 10,
       currentPage: 1,
-      sortDesc: true,
+      sortDesc: false,
       sortByFormatted: true,
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Title" },
-        { key: "name", sortable: true },
+        { key: "coverImageUrl", label: "Name", sortable: true },
         { key: "nationality", sortable: false },
-        { key: "represented", sortable: true },
+        { key: "yesNoRep", label: "Represented", sortable: true },
+        { key: "action", sortable: false },
       ],
     }
   },
   computed: {
     ...mapState({
       artists: (state) => {
+        state.cms.artists.artists.forEach((artist) => {
+          artist.yesNoRep = artist.represented ? "Yes" : "No"
+        })
         return state.cms.artists.artists
       },
     }),
@@ -86,10 +89,15 @@ export default {
     },
   },
   methods: {
-    destroy() {
+    destroy(artistId) {
       this.$store
-        .dispatch("cms/artists/deletePressItem", { id: this.id })
-        .then(() => this.$store.dispatch("cms/artists/get"))
+        .dispatch("cms/artists/deleteArtist", { id: artistId })
+        .then(() => {
+          this.$store.dispatch("cms/artists/fetchArtists")
+        })
+        .catch((err) => {
+          console.log(err)
+        })
     },
   },
 }

@@ -1,5 +1,5 @@
 <template>
-  <ArtistForm :artist="artist" @submitted="onArtistSubmitted" />
+  <ArtistForm :title="'Edit Artist'" :artist="artist" @submitted="onArtistSubmitted" />
 </template>
 
 <script>
@@ -22,7 +22,6 @@ export default {
   },
   methods: {
     onArtistSubmitted(editedArtist) {
-      console.log(editedArtist)
       this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
         this.$router.push("/cms/artists")
       })

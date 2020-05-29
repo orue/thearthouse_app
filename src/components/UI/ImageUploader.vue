@@ -2,7 +2,7 @@
   <div class="fileUpload">
     {{ title }}<br />
     <input ref="fileInput" style="display: none;" type="file" @change="onFileSelected" />
-    <div class="imageDiv" style="height: 200px; width: 200px;">
+    <div ref="imageDiv" class="imageDiv">
       <img v-show="fileSelected" :src="imageUrl" />
       <div v-show="uploading" class="loader" />
     </div>
@@ -26,11 +26,29 @@ export default {
       type: String,
       required: true,
     },
+    targetFolder: {
+      type: String,
+      required: true,
+    },
     originalServerImageUrl: {
       type: String,
       required: false,
       default() {
         return ""
+      },
+    },
+    viewBoxHeight: {
+      type: String,
+      required: false,
+      default() {
+        return "120px"
+      },
+    },
+    viewBoxWidth: {
+      type: String,
+      required: false,
+      default() {
+        return "120px"
       },
     },
   },
@@ -71,6 +89,10 @@ export default {
       this.serverImageUrl = this.originalServerImageUrl
     }
   },
+  mounted() {
+    this.$refs.imageDiv.style.height = this.viewBoxHeight
+    this.$refs.imageDiv.style.width = this.viewBoxWidth
+  },
   methods: {
     onFileSelected(event) {
       const selectedFile = event.target.files[0]
@@ -84,14 +106,16 @@ export default {
       this.uploading = true
 
       let message
-      const storageRef = this.$fireStorage.ref().child(this.selectedFile.name)
+      const targetPath = `${this.targetFolder}/${this.selectedFile.name}`
+      const storageRef = this.$fireStorage.ref().child(targetPath)
       const uploadPromise = storageRef.put(this.selectedFile)
 
       return uploadPromise
         .then((result) => {
           if (result.state === "success") {
             this.serverImageUrl = result.metadata.ref.fullPath
-            this.$emit("fileUploaded", this.serverImageUrl)
+            const absoluteUrl = `${process.env.fileBaseUrl}/${this.serverImageUrl}`
+            this.$emit("fileUploaded", absoluteUrl)
             return result.metadata.ref.fullPath
           } else {
             return Promise.reject(result)

@@ -38,7 +38,6 @@
     "@mathieustan/vue-datepicker": "^0.2.3",
     "@mdi/font": "^5.1.45",
     "@nuxtjs/axios": "^5.9.7",
-    "@nuxtjs/dotenv": "^1.4.1",
     "@nuxtjs/firebase": "^5.0.7",
     "bootstrap": "^4.4.1",
     "bootstrap-vue": "^2.12.0",

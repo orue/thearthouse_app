@@ -7,7 +7,7 @@
             <div class="card">
               <div class="card-body">
                 <h4 class="card-title">
-                  artist
+                  {{ title }}
                 </h4>
                 <b-form class="forms-sample" @submit.prevent="onSave">
                   <InputControl v-model="editedArtist.name">
@@ -19,23 +19,22 @@
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtist.coverImageUrl"
-                    @localFileChosen="updateSelectedFileUrl"
+                    :target-folder="targetFolder"
+                    @fileUploaded="updateSelectedFileUrl"
                   />
-                  <SwitchButton v-model="editedArtist.represented" title="Represented" />
-                  <DropDown
-                    id="artist-gender-dropdown"
-                    v-model="editedArtist.gender"
-                    :initial-value="editedArtist.gender"
-                    :options="gender"
-                    title="Gender"
+                  <SwitchButton
+                    v-model="editedArtist.represented"
+                    title="Represented"
+                    :initial-value="editedArtist.represented"
                   />
+                  <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.bio">
+                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio">
                     Bio
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
+                  </Editor>
+                  <!-- <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
                     Overview
                   </EditorControl>
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.artistStatement">
@@ -43,7 +42,7 @@
                   </EditorControl>
                   <EditorControl :id="editedArtist.slug" v-model="editedArtist.cv">
                     CV
-                  </EditorControl>
+                  </EditorControl> -->
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>
@@ -62,7 +61,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import EditorControl from "@/components/UI/EditorControl"
+import Editor from "@/components/UI/Editor"
 import DropDown from "@/components/UI/DropDown"
 import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
@@ -74,7 +73,7 @@ export default {
 
   components: {
     InputControl,
-    EditorControl,
+    Editor,
     DropDown,
     SwitchButton,
     ImageUploader,
@@ -88,19 +87,24 @@ export default {
         return {}
       },
     },
+    title: {
+      type: String,
+      required: true,
+    },
   },
-
-  data() {
+  data: function () {
     return {
-      editedArtist: this.artist
-        ? { ...this.artist }
-        : {
-            name: "",
-          },
+      editedArtist: {},
     }
   },
   computed: {
     ...mapGetters("resources", ["gender"]),
+    targetFolder() {
+      return `artists/${this.editedArtist.id}`
+    },
+  },
+  created() {
+    this.editedArtist = { ...this.artist }
   },
   methods: {
     onSave() {
