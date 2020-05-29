@@ -9,7 +9,7 @@
             striped
             hover
             :fields="fields"
-            :items="artworks"
+            :items="filteredArtworks"
             :per-page="perPage"
             :current-page="currentPage"
             :sort-by.sync="sortBy"
@@ -86,17 +86,33 @@ export default {
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
+      artistId: "",
     }
   },
   computed: {
     ...mapState({
       artworks: (state) => {
-        return state.cms.artworks.artworks
+        let artworks = state.cms.artworks.artworks
+        return artworks
+      },
+      filteredArtworks() {
+        if (this.artistId !== undefined) {
+          return this.artworks.filter((a) => {
+            return a.artist.id == this.artistId
+          })
+        } else {
+          return this.artworks
+        }
       },
     }),
     rows() {
       return 3
     },
+  },
+  created() {
+    if (this.$route.query) {
+      this.artistId = this.$route.query.artistId
+    }
   },
   methods: {
     destroy() {
