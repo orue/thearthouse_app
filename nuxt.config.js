@@ -60,6 +60,7 @@ module.exports = {
   plugins: [
     { src: "~/plugins/filters" },
     { src: "~/plugins/vue2-editor", ssr: false },
+    { src: "~/plugins/vue-datepicker", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
   ],

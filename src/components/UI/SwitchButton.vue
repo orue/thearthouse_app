@@ -1,7 +1,7 @@
 <template>
   <div class="SwitchButtonDiv">
     {{ title }}:&nbsp;&nbsp;
-    <input v-model="value" type="checkbox" />
+    <input v-model="selectedValue" type="checkbox" @change="onInput" />
     <label> &nbsp;&nbsp;{{ yesno }} </label>
     <br />
     <br />
@@ -24,22 +24,29 @@ export default {
 
   data() {
     return {
-      value: null,
+      selectedValue: false,
     }
   },
   computed: {
     yesno() {
-      return this.value === true ? "yes" : "no"
+      return this.selectedValue === true ? "yes" : "no"
+    },
+  },
+  watch: {
+    value: function (newValue) {
+      console.log("watch")
+      this.selectedValue = newValue
     },
   },
   created() {
     // set initial value from parent
-    this.value = this.initialValue
+    this.selectedValue = this.initialValue
   },
   methods: {
-    updateSelection: function () {
+    onInput: function (event) {
       // send an event back to the parent
-      this.$emit("toggleSwitch", this.value)
+      console.log("onInput")
+      this.$emit("input", event.target.checked)
     },
   },
 }
