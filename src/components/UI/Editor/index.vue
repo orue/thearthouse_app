@@ -11,6 +11,30 @@
 <script>
 import { Editor, EditorContent } from "tiptap"
 import CustomMenuBar from "@/components/UI/Editor/CustomMenuBar"
+import Image from "./Image"
+
+async function upload(file, targetFolder, storageRef) {
+  let uploading = true
+  const targetPath = `${targetFolder}/${file.name}`
+  const storageFileRef = storageRef.child(targetPath)
+  const uploadPromise = storageFileRef.put(file)
+  return uploadPromise
+    .then((result) => {
+      if (result.state === "success") {
+        const serverImageUrl = result.metadata.ref.fullPath
+        console.log(serverImageUrl)
+        return serverImageUrl
+      } else {
+        return Promise.reject(result)
+      }
+    })
+    .catch((err) => {
+      return Promise.reject(err.message)
+    })
+    .finally(() => {
+      uploading = false
+    })
+}
 
 import {
   Blockquote,
@@ -22,7 +46,6 @@ import {
   ListItem,
   OrderedList,
   Bold,
-  Image,
   Italic,
   Link,
   Strike,
@@ -40,11 +63,24 @@ export default {
       type: String,
       default: "",
     },
+    imageFolder: {
+      type: String,
+      required: true,
+    },
   },
   data() {
     return {
       editor: {},
+      uploading: false,
     }
+  },
+  computed: {
+    storageRef() {
+      return this.$fireStorage.ref()
+    },
+    rootStorageUrl() {
+      return process.env.fileBaseUrl
+    },
   },
   watch: {
     value(val) {
@@ -66,11 +102,11 @@ export default {
         new OrderedList(),
         new Link(),
         new Bold(),
-        new Image(),
         new Italic(),
         new Strike(),
         new Underline(),
         new History(),
+        new Image(null, null, upload, this.rootStorageUrl, this.imageFolder, this.storageRef),
       ],
       content: this.value,
       onUpdate: ({ getHTML }) => {
@@ -80,7 +116,13 @@ export default {
     this.editor.setContent(this.value)
   },
   beforeDestroy() {
+    //todo: might want to move upload functionality here.
     this.editor && this.editor.destroy()
+  },
+  methods: {
+    async uploadImage(selectedFile) {
+      console.log("uploadImage")
+    },
   },
 }
 </script>

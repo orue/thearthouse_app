@@ -35,6 +35,7 @@
   },
   "dependencies": {
     "@johmun/vue-tags-input": "^2.1.0",
+    "@mathieustan/vue-datepicker": "^0.2.3",
     "@mdi/font": "^5.1.45",
     "@nuxtjs/axios": "^5.9.7",
     "@nuxtjs/firebase": "^5.0.7",

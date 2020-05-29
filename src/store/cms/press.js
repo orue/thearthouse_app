@@ -57,7 +57,7 @@ export const mutations = {
     state.pressItem = pressItem
   },
 
-  addPressItemt(state, pressItem) {
+  addPressItem(state, pressItem) {
     state.items.push(pressItem)
   },
 }

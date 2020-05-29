@@ -102,7 +102,7 @@ export default {
         this.$emit("localFileChosen", this.localFileUrl)
       }
     },
-    async onUpload() {
+    async onUpload(image) {
       this.uploading = true
 
       let message

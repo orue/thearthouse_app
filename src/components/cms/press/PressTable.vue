@@ -23,8 +23,8 @@
                 </span>
               </b-link>
             </template>
-            <template v-slot:cell(dateCreated)="data">
-              {{ data.item.dateCreated | formatDate }}
+            <template v-slot:cell(eventDate)="data">
+              {{ data.item.eventDate | formatDate }}
             </template>
 
             <template v-slot:cell(action)="data">
@@ -59,7 +59,7 @@ export default {
   data() {
     return {
       id: 0,
-      sortBy: "dateCreated",
+      sortBy: "eventDate",
       perPage: 10,
       currentPage: 1,
       sortDesc: true,
@@ -68,7 +68,7 @@ export default {
       sortable: true,
       fields: [
         { key: "thumbUrl", label: "Title" },
-        { key: "dateCreated", sortable: true },
+        { key: "eventDate", sortable: true },
         { key: "category", sortable: true },
         { key: "action", sortable: false },
       ],

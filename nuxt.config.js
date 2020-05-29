@@ -2,15 +2,15 @@ const env = require("./env.config")
 
 module.exports = {
   mode: "universal",
-  env: {
-    fileBaseUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com",
-  },
   srcDir: "src/",
   buildDir: "functions/.nuxt",
 
   /*
    ** Headers of the page
    */
+  env: {
+    fileBaseUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com",
+  },
   head: {
     title: "The Art House Gallery",
     meta: [
@@ -60,6 +60,7 @@ module.exports = {
   plugins: [
     { src: "~/plugins/filters" },
     { src: "~/plugins/vue2-editor", ssr: false },
+    { src: "~/plugins/vue-datepicker", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
   ],
@@ -81,6 +82,7 @@ module.exports = {
     "@nuxtjs/axios",
     "@nuxtjs/proxy",
     "@nuxtjs/firebase",
+    "@nuxtjs/dotenv",
   ],
 
   //Nuxt-Fire Module Options
