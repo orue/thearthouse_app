@@ -25,6 +25,7 @@
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
+                    :target-folder="imageFolder"
                     @localFileChosen="updateSelectedFileUrl"
                   />
                   <InputControl v-model="editedArtwork.publishDate" type="date">
@@ -114,6 +115,9 @@ export default {
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
     artistUrl() {
       return `artists/${this.editedArtwork.artist}`
+    },
+    imageFolder() {
+      return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
     },
   },
   created() {
