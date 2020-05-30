@@ -1,20 +1,20 @@
 <template>
   <section class="tables">
-    <ArtistsHeader />
+    <CMSTableHeader :title="'Artists'" :button-text="'Add Artist'" :button-to="'new'" />
     <ArtistsTable />
     <div />
   </section>
 </template>
 
 <script>
-import ArtistsHeader from "@/components/cms/artists/ArtistsHeader"
+import CMSTableHeader from "@/components/cms/CMSTableHeader"
 import ArtistsTable from "@/components/cms/artists/ArtistsTable"
 
 export default {
   layout: "dashboard",
 
   components: {
-    ArtistsHeader,
+    CMSTableHeader,
     ArtistsTable,
   },
 

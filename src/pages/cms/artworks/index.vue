@@ -1,13 +1,13 @@
 <template>
   <section class="tables">
-    <ArtworksHeader />
+    <CMSTableHeader :title="'Artworks'" :button-text="'Add Artwork'" :button-to="'new'" />
     <ArtworksTable />
     <div />
   </section>
 </template>
 
 <script>
-import ArtworksHeader from "@/components/cms/artworks/ArtworksHeader"
+import CMSTableHeader from "@/components/cms/CMSTableHeader"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 
 export default {
@@ -15,7 +15,7 @@ export default {
 
   components: {
     ArtworksTable,
-    ArtworksHeader,
+    CMSTableHeader,
   },
   async fetch({ store }) {
     await store.dispatch("cms/artworks/fetchArtworks")
