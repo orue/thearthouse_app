@@ -56,6 +56,7 @@
         </div>
       </div>
     </div>
+    <ArtworksTable />
   </section>
 </template>
 
@@ -65,6 +66,7 @@ import Editor from "@/components/UI/Editor"
 import DropDown from "@/components/UI/DropDown"
 import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
+import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import { mapGetters } from "vuex"
 
 export default {
@@ -77,6 +79,7 @@ export default {
     DropDown,
     SwitchButton,
     ImageUploader,
+    ArtworksTable,
   },
 
   props: {

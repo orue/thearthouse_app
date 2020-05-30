@@ -1,32 +1,13 @@
 <template>
   <section class="tables">
-    <div class="row">
-      <div class="col-md-12 grid-margin">
-        <div class="row">
-          <div class="col-12 col-xl-5 mb-4 mb-xl-0">
-            <h4 class="font-weight-bold">
-              Artworks
-            </h4>
-          </div>
-          <div class="col-12 col-xl-7">
-            <div class="d-flex align-items-center justify-content-between flex-wrap">
-              <div class="border-right pr-4 mb-3 mb-xl-0" />
-              <div class="mb-3 mb-xl-0">
-                <b-btn class="btn btn-warning rounded-0 text-white" :to="'/cms/artworks/new'">
-                  Add Artwork
-                </b-btn>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ArtworksHeader />
     <ArtworksTable />
     <div />
   </section>
 </template>
 
 <script>
+import ArtworksHeader from "@/components/cms/artworks/ArtworksHeader"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 
 export default {
@@ -34,11 +15,32 @@ export default {
 
   components: {
     ArtworksTable,
+    ArtworksHeader,
   },
-
   async fetch({ store }) {
     await store.dispatch("cms/artworks/fetchArtworks")
     await store.dispatch("cms/artists/fetchArtists")
+  },
+  data: function () {
+    return {
+      artistId: {
+        type: String,
+        required: false,
+        default() {
+          return ""
+        },
+      },
+    }
+  },
+  computed: {
+    title() {
+      return this.artistId ? `Artworks: ${this.artistId} <show all>` : "Artworks"
+    },
+  },
+  created() {
+    if (this.$route.query) {
+      this.artistId = this.$route.query.artistId
+    }
   },
 }
 </script>
