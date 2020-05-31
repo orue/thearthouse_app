@@ -40,15 +40,19 @@
               </span>
             </template>
 
-            <template v-slot:cell(action)="data">
-              <b-btn class="btn btn-success btn-icon-text" :to="`/cms/artworks/${data.item.id}/edit`">
-                <i class="ti-file btn-icon-append" />
-                Edit
-              </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy">
-                <i class="ti-trash btn-icon-delete" />
-                Delete
-              </b-btn>
+            <template v-slot:cell(action)="data" class="col-sm-3">
+              <button
+                class="btn btn btn-success btn-icon btn-secondary"
+                @click="$router.push(`/cms/artworks/${data.item.id}/edit`)"
+              >
+                <i class="fas fa-edit" />
+              </button>
+              <button class="btn btn btn-danger btn-icon btn-secondary" @click="destroy(data.item.id)">
+                <i class="fas fa-trash-alt" />
+              </button>
+              <client-only>
+                <vue-snotify />
+              </client-only>
             </template>
           </b-table>
 
@@ -115,10 +119,36 @@ export default {
     }
   },
   methods: {
-    destroy() {
-      this.$store
-        .dispatch("cms/artworks/deleteArtwork", { id: this.id })
-        .then(() => this.$store.dispatch("cms/artworks/get"))
+    destroy(artworkId) {
+      this.$bvModal
+        .msgBoxConfirm("Are you sure you want to remove this artwork?", {
+          title: "Delete Confirmation",
+          size: "md",
+          okVariant: "danger",
+          okTitle: "YES",
+          cancelTitle: "NO",
+          noCloseOnBackdrop: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$store
+              .dispatch("cms/artworks/deleteArtwork", { id: artworkId })
+              .then((_) =>
+                this.$snotify.success("Succesfuly deleted!", {
+                  timeout: 2000,
+                  showProgressBar: false,
+                  closeOnClick: false,
+                  pauseOnHover: true,
+                })
+              )
+              .then(() => {
+                this.$store.dispatch("cms/artworks/fetchArtworks")
+              })
+          }
+        })
+        .catch((err) => {
+          console.log(err)
+        })
     },
   },
 }
