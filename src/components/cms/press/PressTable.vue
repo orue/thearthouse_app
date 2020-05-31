@@ -91,7 +91,7 @@ export default {
   methods: {
     destroy(pressItemId) {
       this.$bvModal
-        .msgBoxConfirm("Are you sure want to remove this press item.", {
+        .msgBoxConfirm("Are you sure you want to remove this press item?", {
           title: "Delete Confirmation",
           size: "md",
           okVariant: "danger",
@@ -104,7 +104,7 @@ export default {
             this.$store
               .dispatch("cms/press/deletePressItem", { id: pressItemId })
               .then((_) =>
-                this.$snotify.success("Succesfuly deleted!", {
+                this.$snotify.success("Succesfully deleted!", {
                   timeout: 2000,
                   showProgressBar: false,
                   closeOnClick: false,

@@ -134,7 +134,7 @@ export default {
             this.$store
               .dispatch("cms/artworks/deleteArtwork", { id: artworkId })
               .then((_) =>
-                this.$snotify.success("Succesfuly deleted!", {
+                this.$snotify.success("Succesfully deleted!", {
                   timeout: 2000,
                   showProgressBar: false,
                   closeOnClick: false,

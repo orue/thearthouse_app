@@ -96,7 +96,7 @@ export default {
   methods: {
     destroy(artistId) {
       this.$bvModal
-        .msgBoxConfirm("Are you sure want to remove this artist?", {
+        .msgBoxConfirm("Are you sure you want to remove this artist?", {
           title: "Delete Confirmation",
           size: "md",
           okVariant: "danger",
@@ -109,7 +109,7 @@ export default {
             this.$store
               .dispatch("cms/artists/deleteArtist", { id: artistId })
               .then((_) =>
-                this.$snotify.success("Succesfuly deleted!", {
+                this.$snotify.success("Succesfully deleted!", {
                   timeout: 2000,
                   showProgressBar: false,
                   closeOnClick: false,
