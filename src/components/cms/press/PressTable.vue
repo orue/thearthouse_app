@@ -27,15 +27,19 @@
               {{ data.item.eventDate | formatDate }}
             </template>
 
-            <template v-slot:cell(action)="data">
-              <b-btn class="btn btn-success btn-icon-text" :to="`/cms/press/${data.item.id}/edit`">
-                <i class="ti-file btn-icon-append" />
-                Edit
-              </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy(data.item.id)">
-                <i class="ti-trash btn-icon-delete" />
-                Delete
-              </b-btn>
+            <template v-slot:cell(action)="data" class="col-sm-3">
+              <button
+                class="btn btn btn-success btn-icon btn-secondary"
+                @click="$router.push(`/cms/press/${data.item.id}/edit`)"
+              >
+                <i class="fas fa-edit" />
+              </button>
+              <button class="btn btn btn-danger btn-icon btn-secondary" @click="destroy(data.item.id)">
+                <i class="fas fa-trash-alt" />
+              </button>
+              <client-only>
+                <vue-snotify />
+              </client-only>
             </template>
           </b-table>
           <b-pagination
@@ -86,10 +90,31 @@ export default {
   },
   methods: {
     destroy(pressItemId) {
-      this.$store
-        .dispatch("cms/press/deletePressItem", { id: pressItemId })
-        .then(() => {
-          this.$store.dispatch("cms/press/fetchPress")
+      this.$bvModal
+        .msgBoxConfirm("Are you sure want to remove this press item.", {
+          title: "Delete Confirmation",
+          size: "md",
+          okVariant: "danger",
+          okTitle: "YES",
+          cancelTitle: "NO",
+          noCloseOnBackdrop: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.$store
+              .dispatch("cms/press/deletePressItem", { id: pressItemId })
+              .then((_) =>
+                this.$snotify.success("Succesfuly deleted!", {
+                  timeout: 2000,
+                  showProgressBar: false,
+                  closeOnClick: false,
+                  pauseOnHover: true,
+                })
+              )
+              .then(() => {
+                this.$store.dispatch("cms/press/fetchPress")
+              })
+          }
         })
         .catch((err) => {
           console.log(err)
@@ -100,6 +125,12 @@ export default {
 </script>
 
 <style scoped>
+a:link,
+a:hover,
+a:visited {
+  text-decoration: none;
+  color: #df8024;
+}
 .table td img {
   width: 80px;
   height: 80px;
