@@ -13,7 +13,10 @@
               <div class="border-right pr-4 mb-3 mb-xl-0" />
               <div class="mb-3 mb-xl-0">
                 <b-btn class="btn btn-warning rounded-0 text-white" :to="'/cms/press/new'">
-                  Add Press Item
+                  <span>
+                    Add Press Item
+                  </span>
+                  <i class="far fa-plus-square" />
                 </b-btn>
               </div>
             </div>
@@ -41,3 +44,9 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+span {
+  padding-right: 5px;
+}
+</style>
