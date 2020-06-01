@@ -26,20 +26,14 @@
             <template v-slot:cell(eventDate)="data">
               {{ data.item.eventDate | formatDate }}
             </template>
-
             <template v-slot:cell(action)="data" class="col-sm-3">
-              <button
-                class="btn btn btn-success btn-icon btn-secondary"
-                @click="$router.push(`/cms/press/${data.item.id}/edit`)"
-              >
-                <i class="fas fa-edit" />
-              </button>
-              <button class="btn btn btn-danger btn-icon btn-secondary" @click="destroy(data.item.id)">
-                <i class="fas fa-trash-alt" />
-              </button>
-              <client-only>
-                <vue-snotify />
-              </client-only>
+              <CMSRowButtons
+                :record="data.item"
+                :record-type="'press item'"
+                :edit-method="`/cms/press/${data.item.id}/edit`"
+                :delete-method="`cms/press/deletePressItem`"
+                :fetch-method="'cms/press/fetchPress'"
+              />
             </template>
           </b-table>
           <b-pagination
@@ -57,9 +51,11 @@
 </template>
 
 <script>
+import CMSRowButtons from "@/components/cms/CMSRowButtons"
 import { mapState } from "vuex"
 
 export default {
+  components: { CMSRowButtons },
   data() {
     return {
       id: 0,
@@ -86,39 +82,6 @@ export default {
     }),
     rows() {
       return this.press.length
-    },
-  },
-  methods: {
-    destroy(pressItemId) {
-      this.$bvModal
-        .msgBoxConfirm("Are you sure you want to remove this press item?", {
-          title: "Delete Confirmation",
-          size: "md",
-          okVariant: "danger",
-          okTitle: "YES",
-          cancelTitle: "NO",
-          noCloseOnBackdrop: true,
-        })
-        .then((value) => {
-          if (value) {
-            this.$store
-              .dispatch("cms/press/deletePressItem", { id: pressItemId })
-              .then((_) =>
-                this.$snotify.success("Succesfully deleted!", {
-                  timeout: 2000,
-                  showProgressBar: false,
-                  closeOnClick: false,
-                  pauseOnHover: true,
-                })
-              )
-              .then(() => {
-                this.$store.dispatch("cms/press/fetchPress")
-              })
-          }
-        })
-        .catch((err) => {
-          console.log(err)
-        })
     },
   },
 }
