@@ -1,8 +1,8 @@
 <template>
   <client-only placeholder="Loading...">
     <div class="editor">
+      <h6>{{ title }}</h6>
       <custom-menu-bar :editor="editor" />
-
       <editor-content class="editor__content" :editor="editor" />
     </div>
   </client-only>
@@ -66,6 +66,13 @@ export default {
     imageFolder: {
       type: String,
       required: true,
+    },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
     },
   },
   data() {

@@ -31,18 +31,20 @@
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio">
-                    Bio
-                  </Editor>
-                  <!-- <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
-                    Overview
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.artistStatement">
-                    Artist Statement
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.cv">
-                    CV
-                  </EditorControl> -->
+                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio" :image-folder="targetFolder" :title="'Bio'" />
+                  <Editor
+                    :id="editedArtist.overview"
+                    v-model="editedArtist.overview"
+                    :image-folder="targetFolder"
+                    :title="'Overview'"
+                  />
+                  <Editor
+                    :id="editedArtist.slug"
+                    v-model="editedArtist.artistStatement"
+                    :image-folder="targetFolder"
+                    :title="'Artist Statement'"
+                  />
+                  <Editor :id="editedArtist.slug" v-model="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>

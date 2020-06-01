@@ -12,7 +12,10 @@
             <div class="border-right pr-4 mb-3 mb-xl-0" />
             <div class="mb-3 mb-xl-0">
               <b-btn class="btn btn-warning rounded-0 text-white" :to="buttonTo">
-                {{ buttonText }}
+                <span>
+                  {{ buttonText }}
+                </span>
+                <i class="far fa-plus-square" />
               </b-btn>
             </div>
           </div>
