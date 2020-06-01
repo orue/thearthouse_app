@@ -115,39 +115,6 @@ export default {
       this.artistId = this.$route.query.artistId
     }
   },
-  methods: {
-    destroy(artworkId) {
-      this.$bvModal
-        .msgBoxConfirm("Are you sure you want to remove this artwork?", {
-          title: "Delete Confirmation",
-          size: "md",
-          okVariant: "danger",
-          okTitle: "YES",
-          cancelTitle: "NO",
-          noCloseOnBackdrop: true,
-        })
-        .then((value) => {
-          if (value) {
-            this.$store
-              .dispatch("cms/artworks/deleteArtwork", { id: artworkId })
-              .then((_) =>
-                this.$snotify.success("Succesfully deleted!", {
-                  timeout: 2000,
-                  showProgressBar: false,
-                  closeOnClick: false,
-                  pauseOnHover: true,
-                })
-              )
-              .then(() => {
-                this.$store.dispatch("cms/artworks/fetchArtworks")
-              })
-          }
-        })
-        .catch((err) => {
-          console.log(err)
-        })
-    },
-  },
 }
 </script>
 
