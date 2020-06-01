@@ -30,18 +30,13 @@
             </template>
 
             <template v-slot:cell(action)="data" class="col-sm-3">
-              <button
-                class="btn btn btn-success btn-icon btn-secondary"
-                @click="$router.push(`/cms/artists/${data.item.id}/edit`)"
-              >
-                <i class="fas fa-edit" />
-              </button>
-              <button class="btn btn btn-danger btn-icon btn-secondary" @click="destroy(data.item.id)">
-                <i class="fas fa-trash-alt" />
-              </button>
-              <client-only>
-                <vue-snotify />
-              </client-only>
+              <CMSRowButtons
+                :record="data.item"
+                :record-type="'artist'"
+                :edit-method="`/cms/artists/${data.item.id}/edit`"
+                :delete-method="'cms/artists/deleteArtist'"
+                :fetch-method="'cms/artists/fetchArtists'"
+              />
             </template>
           </b-table>
           <b-pagination
@@ -60,8 +55,10 @@
 
 <script>
 import { mapState } from "vuex"
+import CMSRowButtons from "@/components/cms/CMSRowButtons"
 
 export default {
+  components: { CMSRowButtons },
   data() {
     return {
       id: 0,
@@ -91,39 +88,6 @@ export default {
     }),
     rows() {
       return 3
-    },
-  },
-  methods: {
-    destroy(artistId) {
-      this.$bvModal
-        .msgBoxConfirm("Are you sure you want to remove this artist?", {
-          title: "Delete Confirmation",
-          size: "md",
-          okVariant: "danger",
-          okTitle: "YES",
-          cancelTitle: "NO",
-          noCloseOnBackdrop: true,
-        })
-        .then((value) => {
-          if (value) {
-            this.$store
-              .dispatch("cms/artists/deleteArtist", { id: artistId })
-              .then((_) =>
-                this.$snotify.success("Succesfully deleted!", {
-                  timeout: 2000,
-                  showProgressBar: false,
-                  closeOnClick: false,
-                  pauseOnHover: true,
-                })
-              )
-              .then(() => {
-                this.$store.dispatch("cms/artists/fetchArtists")
-              })
-          }
-        })
-        .catch((err) => {
-          console.log(err)
-        })
     },
   },
 }
