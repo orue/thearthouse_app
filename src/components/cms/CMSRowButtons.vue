@@ -37,7 +37,7 @@ export default {
         .then((value) => {
           if (value) {
             this.$store
-              .dispatch(this.deleteMethod, { id: this.recordId })
+              .dispatch(this.deleteMethod, this.record)
               .then((_) =>
                 this.$snotify.success("Succesfully deleted!", {
                   timeout: 2000,

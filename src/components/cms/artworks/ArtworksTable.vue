@@ -41,18 +41,13 @@
             </template>
 
             <template v-slot:cell(action)="data" class="col-sm-3">
-              <button
-                class="btn btn btn-success btn-icon btn-secondary"
-                @click="$router.push(`/cms/artworks/${data.item.id}/edit`)"
-              >
-                <i class="fas fa-edit" />
-              </button>
-              <button class="btn btn btn-danger btn-icon btn-secondary" @click="destroy(data.item.id)">
-                <i class="fas fa-trash-alt" />
-              </button>
-              <client-only>
-                <vue-snotify />
-              </client-only>
+              <CMSRowButtons
+                :record="data.item"
+                :record-type="'artwork'"
+                :edit-method="`/cms/artworks/${data.item.id}/edit`"
+                :delete-method="`cms/artworks/deleteArtwork`"
+                :fetch-method="'cms/artworks/fetchArtworks'"
+              />
             </template>
           </b-table>
 
@@ -71,9 +66,11 @@
 </template>
 
 <script>
+import CMSRowButtons from "@/components/cms/CMSRowButtons"
 import { mapState } from "vuex"
 
 export default {
+  components: { CMSRowButtons },
   data() {
     return {
       id: 0,

@@ -40,6 +40,13 @@ export const actions = {
       return state.artwork
     })
   },
+
+  deleteArtwork({ commit }, artwork) {
+    const artistId = artwork.artist.id
+    return this.$axios.delete(`/artists/${artistId}/artworks/${artwork.id}`).catch((err) => {
+      console.log(err)
+    })
+  },
 }
 
 export const mutations = {
