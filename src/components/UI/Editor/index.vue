@@ -22,7 +22,6 @@ async function upload(file, targetFolder, storageRef) {
     .then((result) => {
       if (result.state === "success") {
         const serverImageUrl = result.metadata.ref.fullPath
-        console.log(serverImageUrl)
         return serverImageUrl
       } else {
         return Promise.reject(result)

@@ -24,7 +24,6 @@ export default {
   },
   methods: {
     destroy() {
-      console.log(this.record)
       this.$bvModal
         .msgBoxConfirm(`Are you sure you want to remove ${this.recordType} ${this.record.id}?`, {
           title: "Delete Confirmation",

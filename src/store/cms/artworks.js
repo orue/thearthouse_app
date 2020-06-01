@@ -25,7 +25,6 @@ export const actions = {
   },
 
   addArtwork({ commit }, artwork) {
-    console.log(artwork)
     return this.$axios
       .post("/artworks", artwork)
       .then((res) => {

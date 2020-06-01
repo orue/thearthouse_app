@@ -32,7 +32,6 @@ export default {
         this.fileSelected = true
         this.selectedFile = selectedFile
         this.selectedFileUrl = window.URL.createObjectURL(this.selectedFile)
-        console.log(this.selectedFile)
       }
     },
     async onUpload() {
@@ -46,15 +45,12 @@ export default {
       return uploadPromise
         .then((result) => {
           if (result.state === "success") {
-            // console.log(result.metadata.ref)
             return result.metadata.ref.fullPath
           } else {
-            // console.log(result)
             return Promise.reject(result)
           }
         })
         .catch((err) => {
-          // console.log(err)
           return Promise.reject(err.message)
         })
         .finally(() => {
