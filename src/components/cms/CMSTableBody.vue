@@ -9,14 +9,14 @@
             striped
             hover
             :fields="fields"
-            :items="artists"
+            :items="records"
             :per-page="perPage"
             :current-page="currentPage"
             :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link :href="`/cms/artists/${data.item.id}/edit`">
+              <b-link :href="`/cms/${recordType}s/${data.item.id}/edit`">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.name }}
@@ -32,7 +32,7 @@
             <template v-slot:cell(action)="data" class="col-sm-3">
               <button
                 class="btn btn btn-success btn-icon btn-secondary"
-                @click="$router.push(`/cms/artists/${data.item.id}/edit`)"
+                @click="$router.push(`/cms/${recordType}s/${data.item.id}/edit`)"
               >
                 <i class="fas fa-edit" />
               </button>
@@ -59,9 +59,14 @@
 </template>
 
 <script>
-import { mapState } from "vuex"
-
 export default {
+  props: {
+    recordType: { type: String, required: true },
+    fields: { type: Object, required: true },
+    records: { type: Object, required: true },
+    deleteMethod: { type: String, required: true },
+    fetchMethod: { type: String, required: true },
+  },
   data() {
     return {
       id: 0,
@@ -72,31 +77,12 @@ export default {
       sortByFormatted: true,
       filterByFormatted: true,
       sortable: true,
-      fields: [
-        { key: "coverImageUrl", label: "Name", sortable: true },
-        { key: "nationality", sortable: false },
-        { key: "yesNoRep", label: "Represented", sortable: true },
-        { key: "action", sortable: false },
-      ],
     }
   },
-  computed: {
-    ...mapState({
-      artists: (state) => {
-        state.cms.artists.artists.forEach((artist) => {
-          artist.yesNoRep = artist.represented ? "Yes" : "No"
-        })
-        return state.cms.artists.artists
-      },
-    }),
-    rows() {
-      return 3
-    },
-  },
   methods: {
-    destroy(artistId) {
+    destroy(recordId) {
       this.$bvModal
-        .msgBoxConfirm("Are you sure you want to remove this artist?", {
+        .msgBoxConfirm(`Are you sure you want to remove this ${this.recordType}?`, {
           title: "Delete Confirmation",
           size: "md",
           okVariant: "danger",
@@ -107,7 +93,7 @@ export default {
         .then((value) => {
           if (value) {
             this.$store
-              .dispatch("cms/artists/deleteArtist", { id: artistId })
+              .dispatch(this.deleteMethod, { id: recordId })
               .then((_) =>
                 this.$snotify.success("Succesfully deleted!", {
                   timeout: 2000,
@@ -117,7 +103,7 @@ export default {
                 })
               )
               .then(() => {
-                this.$store.dispatch("cms/artists/fetchArtists")
+                this.$store.dispatch(this.fetchMethod)
               })
           }
         })
