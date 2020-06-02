@@ -3,7 +3,7 @@
     {{ title }}<br />
     <input ref="fileInput" style="display: none;" type="file" @change="onFileSelected" />
     <div ref="imageDiv" class="imageDiv">
-      <img v-show="fileSelected" :src="imageUrl" />
+      <b-img v-show="fileSelected" :src="imageUrl" />
       <div v-show="uploading" class="loader" />
     </div>
     <br />
