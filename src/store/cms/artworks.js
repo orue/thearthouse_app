@@ -34,10 +34,12 @@ export const actions = {
   },
 
   editArtwork({ commit, state }, editedArtwork) {
-    return this.$axios.patch(`/artworks/${editedArtwork.id}`, editedArtwork).then((res) => {
-      commit("setArtwork", editedArtwork)
-      return state.artwork
-    })
+    return this.$axios
+      .patch(`/artists/${editedArtwork.artist.id}/artworks/${editedArtwork.id}`, editedArtwork)
+      .then((res) => {
+        commit("setArtwork", editedArtwork)
+        return state.artwork
+      })
   },
 
   deleteArtwork({ commit }, artwork) {

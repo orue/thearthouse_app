@@ -65,7 +65,11 @@ export default {
     },
   },
   mounted() {
-    this.selectedOption = this.value
+    if (this.value && this.value.name) {
+      this.selectedOption = this.OptionObjects.find((option) => {
+        return option.name === this.value.name
+      })
+    }
   },
   methods: {
     onInput(newValue) {

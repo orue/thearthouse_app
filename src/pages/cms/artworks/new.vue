@@ -8,6 +8,9 @@ import ArtworkForm from "@/components/cms/artworks/ArtworkForm"
 export default {
   layout: "dashboard",
   components: { ArtworkForm },
+  async fetch({ store }) {
+    await store.dispatch("cms/artists/fetchArtists")
+  },
   methods: {
     onSubmitted(artworkData) {
       this.$store.dispatch("cms/artworks/addArtwork", artworkData).then((res) => {

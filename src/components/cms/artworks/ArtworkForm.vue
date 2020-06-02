@@ -13,12 +13,10 @@
                   <InputControl v-model="editedArtwork.title">
                     Title
                   </InputControl>
-                  <DropDown
-                    v-model="editedArtwork.artist.name"
-                    :options="artistNames"
-                    title="Artist"
-                    :initial-value="editedArtwork.artist.name"
-                  />
+                  <!-- <br />
+                  <h4>Artist: {{ artistName }}</h4>
+                  <br /> -->
+                  <!-- <DropDown v-model="editedArtwork.artist" title="Artist" :options="artistNames" /> -->
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
                   </EditorControl>
@@ -110,13 +108,20 @@ export default {
     }
   },
   computed: {
-    ...mapGetters("cms/artists", ["artistNames"]),
+    ...mapGetters({ artistNames: "cms/artists/artistNames" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
     artistUrl() {
       return `artists/${this.editedArtwork.artist}`
     },
     imageFolder() {
       return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
+    },
+    artistName() {
+      if (this.editedArtwork.artist) {
+        return this.editedArtwork.artist.name
+      } else {
+        return ""
+      }
     },
   },
   created() {
