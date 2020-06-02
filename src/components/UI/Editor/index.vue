@@ -1,6 +1,7 @@
 <template>
   <client-only>
     <div class="editor">
+      <h6>{{ title }}</h6>
       <custom-menu-bar :editor="editor" />
       <editor-content class="editor__content" :editor="editor" />
     </div>
@@ -21,7 +22,6 @@ async function upload(file, targetFolder, storageRef) {
     .then((result) => {
       if (result.state === "success") {
         const serverImageUrl = result.metadata.ref.fullPath
-        console.log(serverImageUrl)
         return serverImageUrl
       } else {
         return Promise.reject(result)
@@ -65,6 +65,13 @@ export default {
     imageFolder: {
       type: String,
       required: true,
+    },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
     },
   },
   data() {

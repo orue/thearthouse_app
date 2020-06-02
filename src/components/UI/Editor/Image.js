@@ -108,10 +108,7 @@ export default class Image extends Node {
 
                 if (upload) {
                   const serverImageUrl = await upload(image, imageFolder, storageRef)
-                  console.log(serverImageUrl)
-
                   const absoluteUrl = `${rootStorageUrl}/${serverImageUrl}`
-                  console.log(absoluteUrl)
 
                   const node = schema.nodes.image.create({
                     src: absoluteUrl,

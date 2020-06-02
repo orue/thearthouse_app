@@ -11,9 +11,9 @@ export default {
   components: { ArtworkForm },
 
   async fetch({ store, params }) {
+    await store.dispatch("cms/artists/fetchArtists")
     await store.dispatch("cms/artworks/fetchArtworkById", { artwork_id: params.id })
   },
-
   computed: {
     ...mapGetters({
       artwork: "cms/artworks/getArtworkById",

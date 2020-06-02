@@ -29,14 +29,14 @@
               </span>
             </template>
 
-            <template v-slot:cell(action)="data">
-              <b-btn variant="light" class="mr-2" :to="`/cms/artists/${data.item.id}/edit`">
-                Edit
-              </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy(data.item.id)">
-                <i class="ti-trash btn-icon-delete" />
-                Delete
-              </b-btn>
+            <template v-slot:cell(action)="data" class="col-sm-3">
+              <CMSRowButtons
+                :record="data.item"
+                :record-type="'artist'"
+                :edit-method="`/cms/artists/${data.item.id}/edit`"
+                :delete-method="'cms/artists/deleteArtist'"
+                :fetch-method="'cms/artists/fetchArtists'"
+              />
             </template>
           </b-table>
           <b-pagination
@@ -55,8 +55,10 @@
 
 <script>
 import { mapState } from "vuex"
+import CMSRowButtons from "@/components/cms/CMSRowButtons"
 
 export default {
+  components: { CMSRowButtons },
   data() {
     return {
       id: 0,
@@ -86,18 +88,6 @@ export default {
     }),
     rows() {
       return 3
-    },
-  },
-  methods: {
-    destroy(artistId) {
-      this.$store
-        .dispatch("cms/artists/deleteArtist", { id: artistId })
-        .then(() => {
-          this.$store.dispatch("cms/artists/fetchArtists")
-        })
-        .catch((err) => {
-          console.log(err)
-        })
     },
   },
 }

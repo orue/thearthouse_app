@@ -9,14 +9,14 @@
             striped
             hover
             :fields="fields"
-            :items="artworks"
+            :items="filteredArtworks"
             :per-page="perPage"
             :current-page="currentPage"
             :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link :href="`/cms/press/${data.item.id}/edit`">
+              <b-link :href="`/cms/artworks/${data.item.id}/edit`">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -40,15 +40,14 @@
               </span>
             </template>
 
-            <template v-slot:cell(action)="data">
-              <b-btn class="btn btn-success btn-icon-text" :to="`/cms/artworks/${data.item.id}/edit`">
-                <i class="ti-file btn-icon-append" />
-                Edit
-              </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy">
-                <i class="ti-trash btn-icon-delete" />
-                Delete
-              </b-btn>
+            <template v-slot:cell(action)="data" class="col-sm-3">
+              <CMSRowButtons
+                :record="data.item"
+                :record-type="'artwork'"
+                :edit-method="`/cms/artworks/${data.item.id}/edit`"
+                :delete-method="`cms/artworks/deleteArtwork`"
+                :fetch-method="'cms/artworks/fetchArtworks'"
+              />
             </template>
           </b-table>
 
@@ -67,9 +66,11 @@
 </template>
 
 <script>
+import CMSRowButtons from "@/components/cms/CMSRowButtons"
 import { mapState } from "vuex"
 
 export default {
+  components: { CMSRowButtons },
   data() {
     return {
       id: 0,
@@ -86,24 +87,33 @@ export default {
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
+      artistId: "",
     }
   },
   computed: {
     ...mapState({
       artworks: (state) => {
-        return state.cms.artworks.artworks
+        let artworks = state.cms.artworks.artworks
+        return artworks
+      },
+      filteredArtworks() {
+        if (this.artistId !== undefined) {
+          return this.artworks.filter((a) => {
+            return a.artist.id == this.artistId
+          })
+        } else {
+          return this.artworks
+        }
       },
     }),
     rows() {
       return 3
     },
   },
-  methods: {
-    destroy() {
-      this.$store
-        .dispatch("cms/artworks/deleteArtwork", { id: this.id })
-        .then(() => this.$store.dispatch("cms/artworks/get"))
-    },
+  created() {
+    if (this.$route.query) {
+      this.artistId = this.$route.query.artistId
+    }
   },
 }
 </script>

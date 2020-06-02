@@ -117,7 +117,7 @@ export default {
         .then((result) => {
           if (result.state === "success") {
             this.serverImageUrl = result.metadata.ref.fullPath
-            const absoluteUrl = `${process.env.fileBaseUrl}/${this.serverImageUrl}`
+            const absoluteUrl = `${this.rootStorageUrl}/${this.serverImageUrl}`
             this.$emit("fileUploaded", absoluteUrl)
             return result.metadata.ref.fullPath
           } else {

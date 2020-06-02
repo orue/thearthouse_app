@@ -13,29 +13,25 @@
                   <InputControl v-model="editedArtwork.title">
                     Title
                   </InputControl>
-                  <DropDown
-                    v-model="editedArtwork.artist"
-                    :options="artistNames"
-                    title="Artist"
-                    :initial-value="editedArtwork.artist"
-                  />
+                  <!-- <br />
+                  <h4>Artist: {{ artistName }}</h4>
+                  <br /> -->
+                  <!-- <DropDown v-model="editedArtwork.artist" title="Artist" :options="artistNames" /> -->
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
                   </EditorControl>
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
-                    @localFileChosen="updateSelectedFileUrl"
+                    :target-folder="imageFolder"
+                    @fileUploaded="updateCoverImageUrl"
                   />
                   <InputControl v-model="editedArtwork.publishDate" type="date">
                     Publish Date
                   </InputControl>
-                  <DropDown
-                    v-model="editedArtwork.classification"
-                    :options="classification"
-                    title="Classification"
-                    :initial-value="editedArtwork.classification"
-                  />
+                  <b-form-group horizontal label="Classification">
+                    <DropDown v-model="editedArtwork.classification" :options="classification" />
+                  </b-form-group>
                   <DropDown
                     v-model="editedArtwork.medium"
                     :options="medium"
@@ -70,7 +66,6 @@ import InputControl from "@/components/UI/InputControl"
 import EditorControl from "@/components/UI/EditorControl"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
-import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 
@@ -110,10 +105,20 @@ export default {
     }
   },
   computed: {
-    ...mapGetters("cms/artists", ["artistNames"]),
+    ...mapGetters({ artistNames: "cms/artists/artistNames" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
     artistUrl() {
-      return `artists/${this.editedArtwork.artist}`
+      return `artists/${this.editedArtwork.artist.id}`
+    },
+    imageFolder() {
+      return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
+    },
+    artistName() {
+      if (this.editedArtwork.artist) {
+        return this.editedArtwork.artist.name
+      } else {
+        return ""
+      }
     },
   },
   created() {
@@ -126,11 +131,8 @@ export default {
     onCancel() {
       this.$router.push("/cms/artworks")
     },
-    updateSelectedFileUrl: function (url) {
+    updateCoverImageUrl: function (url) {
       this.editedArtwork.coverImageUrl = url
-    },
-    updateSelection: function (selectedOptions) {
-      this.editedArtwork.categories = selectedOptions
     },
   },
 }

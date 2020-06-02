@@ -22,27 +22,27 @@
                     :target-folder="targetFolder"
                     @fileUploaded="updateSelectedFileUrl"
                   />
-                  <SwitchButton
-                    v-model="editedArtist.represented"
-                    title="Represented"
-                    :initial-value="editedArtist.represented"
-                  />
+                  <b-form-checkbox v-model="editedArtist.represented" switch>
+                    Represented
+                  </b-form-checkbox>
                   <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio">
-                    Bio
-                  </Editor>
-                  <!-- <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
-                    Overview
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.artistStatement">
-                    Artist Statement
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.cv">
-                    CV
-                  </EditorControl> -->
+                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio" :image-folder="targetFolder" :title="'Bio'" />
+                  <Editor
+                    :id="editedArtist.overview"
+                    v-model="editedArtist.overview"
+                    :image-folder="targetFolder"
+                    :title="'Overview'"
+                  />
+                  <Editor
+                    :id="editedArtist.slug"
+                    v-model="editedArtist.artistStatement"
+                    :image-folder="targetFolder"
+                    :title="'Artist Statement'"
+                  />
+                  <Editor :id="editedArtist.slug" v-model="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>
@@ -56,6 +56,7 @@
         </div>
       </div>
     </div>
+    <ArtworksTable />
   </section>
 </template>
 
@@ -63,8 +64,8 @@
 import InputControl from "@/components/UI/InputControl"
 import Editor from "@/components/UI/Editor"
 import DropDown from "@/components/UI/DropDown"
-import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
+import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import { mapGetters } from "vuex"
 
 export default {
@@ -75,8 +76,8 @@ export default {
     InputControl,
     Editor,
     DropDown,
-    SwitchButton,
     ImageUploader,
+    ArtworksTable,
   },
 
   props: {

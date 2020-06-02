@@ -30,7 +30,6 @@ export const actions = {
   },
 
   async fetchPressItemBySlug({ commit }, slug) {
-    console.log(slug)
     await this.$axios
       .get(`/press/${slug}`)
       .then((res) => {
