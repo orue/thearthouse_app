@@ -1,8 +1,7 @@
 <template>
   <div class="input-control">
     <b-form-group><slot /></b-form-group>
-    <b-form-input v-if="controlType === 'input'" size="sm" v-bind="$attrs" :value="value" @input="$emit('input', $event)" />
-    <br />
+    <b-form-input v-if="controlType === 'input'" v-bind="$attrs" :value="value" @input="$emit('input', $event)" />
   </div>
 </template>
 

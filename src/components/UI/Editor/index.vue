@@ -1,5 +1,5 @@
 <template>
-  <client-only placeholder="Loading...">
+  <client-only>
     <div class="editor">
       <h6>{{ title }}</h6>
       <custom-menu-bar :editor="editor" />

@@ -141,17 +141,17 @@
           @click="showLinkMenu(getMarkAttrs('link'))"
         >
           <span>{{ isActive.link() ? " Update Link " : " Add Link " }}</span>
-          <icon name="link" />
+          <!-- <icon name="link" /> -->
         </button>
       </template>
 
-      <button type="button" class="menubar__button" @click="commands.undo">
+      <!-- <button type="button" class="menubar__button" @click="commands.undo">
         <icon name="undo" size="small" />
       </button>
 
       <button type="button" class="menubar__button" @click="commands.redo">
         <icon name="repeat" size="small" />
-      </button>
+      </button> -->
     </div>
   </editor-menu-bar>
 </template>
