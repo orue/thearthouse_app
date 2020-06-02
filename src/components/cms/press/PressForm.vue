@@ -123,7 +123,8 @@ export default {
       this.$router.push("/cms/press")
     },
     updateSelectedFileUrl: function (url) {
-      this.editedArtist.coverImageUrl = url
+      this.editedPress.imageUrl = url
+      // todo: if a new imageUrl gets loaded, need to also create a new thumbUrl
     },
   },
 }
