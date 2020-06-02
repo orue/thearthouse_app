@@ -65,10 +65,16 @@ export default {
     },
   },
   mounted() {
-    if (this.value && this.value.name) {
-      this.selectedOption = this.OptionObjects.find((option) => {
-        return option.name === this.value.name
-      })
+    if (this.value) {
+      if (this.value.name) {
+        this.selectedOption = this.OptionObjects.find((option) => {
+          return option.name === this.value.name
+        })
+      } else {
+        this.selectedOption = this.OptionObjects.find((option) => {
+          return option.name === this.value
+        })
+      }
     }
   },
   methods: {

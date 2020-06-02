@@ -24,17 +24,14 @@
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
                     :target-folder="imageFolder"
-                    @localFileChosen="updateSelectedFileUrl"
+                    @fileUploaded="updateCoverImageUrl"
                   />
                   <InputControl v-model="editedArtwork.publishDate" type="date">
                     Publish Date
                   </InputControl>
-                  <DropDown
-                    v-model="editedArtwork.classification"
-                    :options="classification"
-                    title="Classification"
-                    :initial-value="editedArtwork.classification"
-                  />
+                  <b-form-group horizontal label="Classification">
+                    <DropDown v-model="editedArtwork.classification" :options="classification" />
+                  </b-form-group>
                   <DropDown
                     v-model="editedArtwork.medium"
                     :options="medium"
@@ -111,7 +108,7 @@ export default {
     ...mapGetters({ artistNames: "cms/artists/artistNames" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
     artistUrl() {
-      return `artists/${this.editedArtwork.artist}`
+      return `artists/${this.editedArtwork.artist.id}`
     },
     imageFolder() {
       return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
@@ -134,11 +131,8 @@ export default {
     onCancel() {
       this.$router.push("/cms/artworks")
     },
-    updateSelectedFileUrl: function (url) {
+    updateCoverImageUrl: function (url) {
       this.editedArtwork.coverImageUrl = url
-    },
-    updateSelection: function (selectedOptions) {
-      this.editedArtwork.categories = selectedOptions
     },
   },
 }

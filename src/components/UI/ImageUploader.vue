@@ -7,10 +7,10 @@
       <div v-show="uploading" class="loader" />
     </div>
     <br />
-    <button @click="$refs.fileInput.click()">
+    <button type="button" @click="$refs.fileInput.click()">
       Select an Image ...
     </button>
-    <button v-show="selectedFile" @click="onUpload">
+    <button v-show="selectedFile" type="button" @click="onUpload">
       Upload
     </button>
     <br />
@@ -83,6 +83,9 @@ export default {
         return ""
       }
     },
+    rootStorageUrl() {
+      return process.env.fileBaseUrl
+    },
   },
   created() {
     if (this.originalServerImageUrl) {
@@ -114,7 +117,7 @@ export default {
         .then((result) => {
           if (result.state === "success") {
             this.serverImageUrl = result.metadata.ref.fullPath
-            const absoluteUrl = `${process.env.fileBaseUrl}/${this.serverImageUrl}`
+            const absoluteUrl = `${this.rootStorageUrl}/${this.serverImageUrl}`
             this.$emit("fileUploaded", absoluteUrl)
             return result.metadata.ref.fullPath
           } else {
