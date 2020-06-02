@@ -13,6 +13,16 @@
                 Title
               </InputControl>
             </div>
+            <div class="col-md-8">
+              <InputControl v-model="editedPress.subtitle">
+                Subtitle
+              </InputControl>
+            </div>
+            <div class="col-md-8">
+              <InputControl v-model="editedPress.author">
+                Author
+              </InputControl>
+            </div>
             <div class="col-md-4">
               <b-form-group horizontal label="Event Date">
                 <client-only>
