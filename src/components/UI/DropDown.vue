@@ -1,11 +1,11 @@
 <template>
   <section class="DropDown">
     {{ formattedTitle }}
-    <select v-model="selectedOption" @input="onInput">
+    <b-form-select v-model="selectedOption" @input="onInput">
       <option v-for="option in OptionObjects" :key="option.value" :value="option.value">
         {{ option.name }}
       </option>
-    </select>
+    </b-form-select>
     <br />
     <br />
   </section>
@@ -68,8 +68,8 @@ export default {
     this.selectedOption = this.value
   },
   methods: {
-    onInput(event) {
-      this.$emit("input", event.target.value)
+    onInput(newValue) {
+      this.$emit("input", newValue)
     },
   },
 }

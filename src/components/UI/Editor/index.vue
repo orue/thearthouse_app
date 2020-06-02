@@ -1,8 +1,7 @@
 <template>
-  <client-only placeholder="Loading...">
+  <client-only>
     <div class="editor">
       <custom-menu-bar :editor="editor" />
-
       <editor-content class="editor__content" :editor="editor" />
     </div>
   </client-only>

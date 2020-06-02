@@ -7,8 +7,6 @@
 </template>
 
 <script>
-import VueDatePicker from "@mathieustan/vue-datepicker"
-
 export default {
   name: "DateControl",
   props: {
