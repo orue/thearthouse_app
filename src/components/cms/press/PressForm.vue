@@ -6,7 +6,7 @@
           Press Release
         </h3>
         <hr />
-        <form class="form">
+        <form class="form" @submit.prevent="onSave">
           <div class="row">
             <div class="col-md-8">
               <InputControl v-model="editedPress.title">
@@ -41,10 +41,9 @@
           <div class="row">
             <div class="col-md-8">
               <div class="col-md-4">
-                <SwitchButton v-model="editedPress.published" title="Published" :initial-value="editedPress.published" />
-                <!-- <b-form-checkbox v-model="editedPress.published" switch>
+                <b-form-checkbox v-model="editedPress.published" switch>
                   Published
-                </b-form-checkbox> -->
+                </b-form-checkbox>
               </div>
             </div>
           </div>
@@ -77,7 +76,6 @@ export default {
     InputControl,
     Editor,
     DropDown,
-    SwitchButton,
   },
 
   props: {

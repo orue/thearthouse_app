@@ -68,8 +68,8 @@ export default {
     this.selectedOption = this.value
   },
   methods: {
-    onInput(event) {
-      this.$emit("input", event.target.value)
+    onInput(newValue) {
+      this.$emit("input", newValue)
     },
   },
 }
