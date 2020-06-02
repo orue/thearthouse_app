@@ -120,7 +120,7 @@ export default {
       this.$router.push("/cms/press")
     },
     updateSelectedFileUrl: function (url) {
-      this.editedPress.imageUrl = url
+      this.editedPress.featureImageUrl = url
       this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
         this.editedPress.thumbUrl = thumbUrl
       })
