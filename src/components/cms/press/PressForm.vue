@@ -65,7 +65,6 @@ import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
 import Editor from "@/components/UI/Editor"
 
-import SwitchButton from "@/components/UI/SwitchButton"
 import { mapGetters } from "vuex"
 
 export default {

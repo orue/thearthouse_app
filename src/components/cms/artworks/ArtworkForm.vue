@@ -14,10 +14,10 @@
                     Title
                   </InputControl>
                   <DropDown
-                    v-model="editedArtwork.artist"
+                    v-model="editedArtwork.artist.name"
                     :options="artistNames"
                     title="Artist"
-                    :initial-value="editedArtwork.artist"
+                    :initial-value="editedArtwork.artist.name"
                   />
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
@@ -71,7 +71,6 @@ import InputControl from "@/components/UI/InputControl"
 import EditorControl from "@/components/UI/EditorControl"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
-import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 

@@ -22,11 +22,9 @@
                     :target-folder="targetFolder"
                     @fileUploaded="updateSelectedFileUrl"
                   />
-                  <SwitchButton
-                    v-model="editedArtist.represented"
-                    title="Represented"
-                    :initial-value="editedArtist.represented"
-                  />
+                  <b-form-checkbox v-model="editedArtist.represented" switch>
+                    Represented
+                  </b-form-checkbox>
                   <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
@@ -66,7 +64,6 @@
 import InputControl from "@/components/UI/InputControl"
 import Editor from "@/components/UI/Editor"
 import DropDown from "@/components/UI/DropDown"
-import SwitchButton from "@/components/UI/SwitchButton"
 import ImageUploader from "@/components/UI/ImageUploader"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import { mapGetters } from "vuex"
@@ -79,7 +76,6 @@ export default {
     InputControl,
     Editor,
     DropDown,
-    SwitchButton,
     ImageUploader,
     ArtworksTable,
   },
