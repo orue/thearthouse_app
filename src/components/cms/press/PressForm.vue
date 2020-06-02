@@ -48,7 +48,7 @@
               <ImageUploader
                 title="Cover Image"
                 :original-server-image-url="editedPress.featureImageUrl"
-                :target-folder="targetFolder"
+                :target-folder="imageFolder"
                 @fileUploaded="updateSelectedFileUrl"
               />
             </div>
@@ -105,9 +105,6 @@ export default {
     }
   },
   computed: {
-    targetFolder() {
-      return `artists/${this.editedPress.slug}`
-    },
     imageFolder() {
       return `press/${this.editedPress.slug}`
     },
@@ -124,7 +121,9 @@ export default {
     },
     updateSelectedFileUrl: function (url) {
       this.editedPress.imageUrl = url
-      // todo: if a new imageUrl gets loaded, need to also create a new thumbUrl
+      this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
+        this.editedPress.thumbUrl = thumbUrl
+      })
     },
   },
 }
