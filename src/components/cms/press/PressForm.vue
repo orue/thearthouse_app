@@ -40,11 +40,17 @@
           </div>
           <div class="row">
             <div class="col-md-8">
-              <div class="col-md-4">
-                <b-form-checkbox v-model="editedPress.published" switch>
-                  Published
-                </b-form-checkbox>
-              </div>
+              <b-form-checkbox v-model="editedPress.published" switch>
+                Published
+              </b-form-checkbox>
+            </div>
+            <div class="col-md-4">
+              <ImageUploader
+                title="Cover Image"
+                :original-server-image-url="editedPress.featureImageUrl"
+                :target-folder="targetFolder"
+                @fileUploaded="updateSelectedFileUrl"
+              />
             </div>
           </div>
           <hr />
@@ -64,8 +70,7 @@
 import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
 import Editor from "@/components/UI/Editor"
-
-import SwitchButton from "@/components/UI/SwitchButton"
+import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 
 export default {
@@ -76,6 +81,7 @@ export default {
     InputControl,
     Editor,
     DropDown,
+    ImageUploader,
   },
 
   props: {
@@ -99,6 +105,9 @@ export default {
     }
   },
   computed: {
+    targetFolder() {
+      return `artists/${this.editedPress.slug}`
+    },
     imageFolder() {
       return `press/${this.editedPress.slug}`
     },
@@ -112,6 +121,9 @@ export default {
     },
     onCancel() {
       this.$router.push("/cms/press")
+    },
+    updateSelectedFileUrl: function (url) {
+      this.editedArtist.coverImageUrl = url
     },
   },
 }
