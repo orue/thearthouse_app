@@ -3,14 +3,14 @@
     {{ title }}<br />
     <input ref="fileInput" style="display: none;" type="file" @change="onFileSelected" />
     <div ref="imageDiv" class="imageDiv">
-      <img v-show="fileSelected" :src="imageUrl" />
+      <b-img v-show="fileSelected" :src="imageUrl" />
       <div v-show="uploading" class="loader" />
     </div>
     <br />
-    <button @click="$refs.fileInput.click()">
+    <button type="button" @click="$refs.fileInput.click()">
       Select an Image ...
     </button>
-    <button v-show="selectedFile" @click="onUpload">
+    <button v-show="selectedFile" type="button" @click="onUpload">
       Upload
     </button>
     <br />
@@ -82,6 +82,9 @@ export default {
       } else {
         return ""
       }
+    },
+    rootStorageUrl() {
+      return process.env.fileBaseUrl
     },
   },
   created() {
