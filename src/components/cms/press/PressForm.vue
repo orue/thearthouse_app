@@ -1,43 +1,71 @@
 <template>
-  <b-form class="form" @submit.prevent="onSave">
-    <div class="row">
-      <div class="col-md-10 grid-margin stretch-card">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">
-              Press Release
-            </h4>
-            <InputControl v-model="editedPress.title">
-              Title
-            </InputControl>
+  <div class="col-12 grid-margin">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">
+          Press Release
+        </h3>
+        <hr />
+        <form class="form">
+          <div class="row">
+            <div class="col-md-8">
+              <InputControl v-model="editedPress.title">
+                Title
+              </InputControl>
+            </div>
+            <div class="col-md-4">
+              <b-form-group horizontal label="Event Date">
+                <client-only>
+                  <date-picker
+                    v-model="editedPress.eventDate"
+                    value-type="format"
+                    placeholder="Select Date"
+                    class="from-control"
+                  />
+                </client-only>
+              </b-form-group>
+            </div>
           </div>
-          <div class="card-body">
-            <b-form-group label="Content">
-              <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" />
-            </b-form-group>
+          <div class="row">
+            <div class="col-md-8">
+              <b-form-group horizontal label="Content">
+                <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" />
+              </b-form-group>
+            </div>
+            <div class="col-md-4">
+              <b-form-group horizontal label="Category">
+                <DropDown v-model="editedPress.category" :options="categories" />
+              </b-form-group>
+            </div>
           </div>
-          <DropDown v-model="editedPress.category" title="Category" :options="categories" />
-          <VueDatePicker v-model="editedPress.eventDate" />
-
-          <SwitchButton v-model="editedPress.published" title="Published" :initial-value="editedPress.published" />
-          <div class="card-body">
-            <b-btn variant="success" class="mr-2" type="submit">
-              Save
-            </b-btn>
-            <b-btn variant="light" @click="onCancel">
-              Cancel
-            </b-btn>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="col-md-4">
+                <SwitchButton v-model="editedPress.published" title="Published" :initial-value="editedPress.published" />
+                <!-- <b-form-checkbox v-model="editedPress.published" switch>
+                  Published
+                </b-form-checkbox> -->
+              </div>
+            </div>
           </div>
-        </div>
+          <hr />
+          <b-btn variant="success" class="mr-2" type="submit">
+            Save
+          </b-btn>
+          <b-btn variant="light" @click="onCancel">
+            Cancel
+          </b-btn>
+        </form>
       </div>
     </div>
-  </b-form>
+  </div>
 </template>
 
 <script>
 import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
 import Editor from "@/components/UI/Editor"
+
 import SwitchButton from "@/components/UI/SwitchButton"
 import { mapGetters } from "vuex"
 
@@ -68,6 +96,7 @@ export default {
         ? { ...this.press }
         : {
             title: "",
+            published: false,
           },
     }
   },
@@ -89,3 +118,4 @@ export default {
   },
 }
 </script>
+<style lang="scss" scoped></style>
