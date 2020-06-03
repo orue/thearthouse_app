@@ -46,18 +46,18 @@
             <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">
               {{ metrics.pressCount }}
             </h3>
-            <i class="ti-shopping-cart icon-md text-muted mb-0 mb-md-3 mb-xl-0" />
+            <!-- <i class="ti-shopping-cart icon-md text-muted mb-0 mb-md-3 mb-xl-0" /> -->
           </div>
-          <p class="mb-0 mt-2 text-success">
+          <!-- <p class="mb-0 mt-2 text-success">
             10.00%
             <span class="text-black ml-1">
               <small>(30 days)</small>
             </span>
-          </p>
+          </p> -->
         </div>
       </div>
     </div>
-    <div class="col-md-3 grid-margin stretch-card">
+    <!-- <div class="col-md-3 grid-margin stretch-card">
       <div class="card">
         <div class="card-body">
           <p class="card-title text-md-center text-xl-left">
@@ -73,7 +73,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 
