@@ -13,10 +13,7 @@
                   <InputControl v-model="editedArtwork.title">
                     Title
                   </InputControl>
-                  <!-- <br />
-                  <h4>Artist: {{ artistName }}</h4>
-                  <br /> -->
-                  <!-- <DropDown v-model="editedArtwork.artist" title="Artist" :options="artistNames" /> -->
+                  <DropDown v-model="artistName" title="Artist" :options="artistNames" />
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
                   </EditorControl>
@@ -102,10 +99,11 @@ export default {
         : {
             title: "",
           },
+      artistName: "",
     }
   },
   computed: {
-    ...mapGetters({ artistNames: "cms/artists/artistNames" }),
+    ...mapGetters({ artists: "cms/artists/getAllArtists" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
     artistUrl() {
       return `artists/${this.editedArtwork.artist.id}`
@@ -113,19 +111,31 @@ export default {
     imageFolder() {
       return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
     },
-    artistName() {
-      if (this.editedArtwork.artist) {
-        return this.editedArtwork.artist.name
-      } else {
-        return ""
-      }
+    artistNames() {
+      return this.artists.map((artist) => {
+        return artist.name
+      })
     },
   },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")
+    if (this.editedArtwork.artist) {
+      this.artistName = this.editedArtwork.artist.name
+    } else {
+      this.artistName = ""
+    }
   },
   methods: {
     onSave() {
+      if (this.artistName) {
+        // sync up the artist id with the name
+        const artist = this.artists.find((artist) => {
+          return artist.name === this.artistName
+        })
+        if (artist) {
+          this.editedArtwork.artist = { id: artist.id, name: artist.name }
+        }
+      }
       this.$emit("submit", this.editedArtwork)
     },
     onCancel() {
