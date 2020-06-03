@@ -13,6 +13,16 @@
                 Title
               </InputControl>
             </div>
+            <div class="col-md-8">
+              <InputControl v-model="editedPress.subtitle">
+                Subtitle
+              </InputControl>
+            </div>
+            <div class="col-md-8">
+              <InputControl v-model="editedPress.author">
+                Author
+              </InputControl>
+            </div>
             <div class="col-md-4">
               <b-form-group horizontal label="Event Date">
                 <client-only>
@@ -48,7 +58,7 @@
               <ImageUploader
                 title="Cover Image"
                 :original-server-image-url="editedPress.featureImageUrl"
-                :target-folder="targetFolder"
+                :target-folder="imageFolder"
                 @fileUploaded="updateSelectedFileUrl"
               />
             </div>
@@ -105,9 +115,6 @@ export default {
     }
   },
   computed: {
-    targetFolder() {
-      return `artists/${this.editedPress.slug}`
-    },
     imageFolder() {
       return `press/${this.editedPress.slug}`
     },
@@ -123,8 +130,10 @@ export default {
       this.$router.push("/cms/press")
     },
     updateSelectedFileUrl: function (url) {
-      this.editedPress.imageUrl = url
-      // todo: if a new imageUrl gets loaded, need to also create a new thumbUrl
+      this.editedPress.featureImageUrl = url
+      this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
+        this.editedPress.thumbUrl = thumbUrl
+      })
     },
   },
 }
