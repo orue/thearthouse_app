@@ -1,7 +1,13 @@
 <template>
   <div class="input-control">
     <b-form-group><slot /></b-form-group>
-    <b-form-input v-if="controlType === 'input'" v-bind="$attrs" :value="value" @input="$emit('input', $event)" />
+    <b-form-input
+      v-if="controlType === 'input'"
+      v-bind="$attrs"
+      :value="value"
+      :formatter="formatter"
+      @input="$emit('input', $event)"
+    />
   </div>
 </template>
 
@@ -16,6 +22,15 @@ export default {
     value: {
       type: String,
       default: "",
+    },
+  },
+  methods: {
+    formatter(value) {
+      if (this.controlType.toLowerCase() == "date") {
+        return value.format("MM-DD-YYYY")
+      } else {
+        return value
+      }
     },
   },
 }
