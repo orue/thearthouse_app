@@ -43,12 +43,13 @@
                     title="Medium"
                     :initial-value="editedArtwork.medium"
                   />
-                  <CheckBoxList
-                    v-model="editedArtwork.categories"
-                    :options="artworkCategories"
-                    title="Categories"
-                    :initial-values="editedArtwork.categories"
-                  />
+                  <b-form-group horizontal label="Categories">
+                    <CheckBoxList
+                      v-model="editedArtwork.categories"
+                      :options="artworkCategories"
+                      :initial-values="editedArtwork.categories"
+                    />
+                  </b-form-group>
 
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
                     Save
@@ -107,6 +108,7 @@ export default {
         ? { ...this.artwork }
         : {
             title: "",
+            artist: { id: "", name: "" },
           },
       artistName: "",
     }
@@ -115,7 +117,7 @@ export default {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
     artistUrl() {
-      return `artists/${this.editedArtwork.artist.id}`
+      return `artists/${this.artistId}`
     },
     imageFolder() {
       return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
@@ -133,7 +135,7 @@ export default {
     } else {
       this.artistName = ""
     }
-    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-yyyy")
+    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
   },
   methods: {
     onSave() {

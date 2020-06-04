@@ -31,7 +31,7 @@
                     value-type="format"
                     placeholder="Select Date"
                     class="from-control"
-                    format="MM-DD-YYYY"
+                    :format="dateFormat"
                   />
                 </client-only>
               </b-form-group>
@@ -124,13 +124,16 @@ export default {
       return `press/${this.editedPress.slug}`
     },
     ...mapGetters("resources", ["categories"]),
+    dateFormat() {
+      return "MM-DD-YYYY"
+    },
   },
   mounted() {
-    this.editedPress.eventDate = moment(this.editedPress.eventDate).format("MM-DD-yyyy")
+    this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
   },
   methods: {
     onSave() {
-      this.editedPress.eventDate = moment(this.editedPress.eventDate)
+      this.editedPress.eventDate = moment(this.editedPress.eventDate, this.dateFormat)
       this.$emit("submit", this.editedPress)
     },
     onCancel() {
