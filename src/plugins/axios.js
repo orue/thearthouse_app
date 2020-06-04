@@ -1,6 +1,6 @@
 export default ({ $axios, store }) => {
   if (process.server) {
-    console.log("interceptor - server side")
+    // console.log("interceptor - server side")
     return
   }
 

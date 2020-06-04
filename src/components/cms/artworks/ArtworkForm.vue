@@ -108,6 +108,7 @@ export default {
         ? { ...this.artwork }
         : {
             title: "",
+            artist: { id: "", name: "" },
           },
       artistName: "",
     }
@@ -116,7 +117,7 @@ export default {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
     artistUrl() {
-      return `artists/${this.editedArtwork.artist.id}`
+      return `artists/${this.artistId}`
     },
     imageFolder() {
       return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
@@ -134,10 +135,7 @@ export default {
     } else {
       this.artistName = ""
     }
-    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-yyyy")
-    if (!this.editedArtwork.categories) {
-      this.editedArtwork.categories = []
-    }
+    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
   },
   methods: {
     onSave() {
