@@ -1,4 +1,15 @@
-export default ({ store, app: { $axios } }) => {
-  console.log("axios plugin")
-  $axios.setToken(store.auth.token)
+export default ({ $axios, store }) => {
+  if (process.server) {
+    console.log("interceptor - server side")
+    return
+  }
+
+  $axios.interceptors.request.use((request) => {
+    const token = store.state.auth.user.token
+    if (token) {
+      console.log("setting auth token")
+      request.headers.common["Authorization"] = token
+    }
+    return request
+  })
 }

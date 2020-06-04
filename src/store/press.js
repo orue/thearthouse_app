@@ -18,14 +18,8 @@ export const actions = {
       published: 1,
     }
 
-    const auth = rootState.auth
-    const user = auth.user
-    const authToken = user.token
-    const authHeader = authToken ? { Authorization: authToken } : {}
-    console.log(authHeader)
-
     await this.$axios
-      .get(`/press`, { params: params, headers: authHeader })
+      .get(`/press`, { params: params })
       .then((res) => {
         const pressItems = res.data.pressItems
         const { count, pageCount } = res.data
