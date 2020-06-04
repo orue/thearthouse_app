@@ -23,9 +23,17 @@
                     :target-folder="imageFolder"
                     @fileUploaded="updateCoverImageUrl"
                   />
-                  <InputControl v-model="editedArtwork.publishDate" type="date">
-                    Publish Date
-                  </InputControl>
+                  <b-form-group horizontal label="Event Date">
+                    <client-only>
+                      <date-picker
+                        v-model="editedArtwork.publishDate"
+                        value-type="format"
+                        placeholder="Select Date"
+                        class="from-control"
+                        format="MM-DD-YYYY"
+                      />
+                    </client-only>
+                  </b-form-group>
                   <b-form-group horizontal label="Classification">
                     <DropDown v-model="editedArtwork.classification" :options="classification" />
                   </b-form-group>
@@ -65,6 +73,7 @@ import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
 import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
+const moment = require("moment")
 
 export default {
   layout: "dashboard",
@@ -124,6 +133,7 @@ export default {
     } else {
       this.artistName = ""
     }
+    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-yyyy")
   },
   methods: {
     onSave() {
@@ -136,6 +146,7 @@ export default {
           this.editedArtwork.artist = { id: artist.id, name: artist.name }
         }
       }
+      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)
       this.$emit("submit", this.editedArtwork)
     },
     onCancel() {
