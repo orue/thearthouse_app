@@ -43,12 +43,13 @@
                     title="Medium"
                     :initial-value="editedArtwork.medium"
                   />
-                  <CheckBoxList
-                    v-model="editedArtwork.categories"
-                    :options="artworkCategories"
-                    title="Categories"
-                    :initial-values="editedArtwork.categories"
-                  />
+                  <b-form-group horizontal label="Categories">
+                    <CheckBoxList
+                      v-model="editedArtwork.categories"
+                      :options="artworkCategories"
+                      :initial-values="editedArtwork.categories"
+                    />
+                  </b-form-group>
 
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
                     Save
@@ -134,6 +135,9 @@ export default {
       this.artistName = ""
     }
     this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-yyyy")
+    if (!this.editedArtwork.categories) {
+      this.editedArtwork.categories = []
+    }
   },
   methods: {
     onSave() {

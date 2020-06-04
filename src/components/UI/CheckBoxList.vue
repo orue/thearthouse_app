@@ -1,12 +1,15 @@
 <template>
   <section class="CheckBoxList">
     {{ title }}
-    <ul>
-      <li v-for="option in options" :key="option">
-        <input v-model="selectedOptions" :value="option" type="checkbox" @change="updateSelection" />
-        <label>{{ option }}</label>
-      </li>
-    </ul>
+    <b-form-checkbox
+      v-for="(option, index) in options"
+      :key="index"
+      v-model="selectedOptions"
+      :value="option"
+      @input="onInput"
+    >
+      {{ option }}
+    </b-form-checkbox>
   </section>
 </template>
 
@@ -35,14 +38,20 @@ export default {
       selectedOptions: [],
     }
   },
+  watch: {
+    value: function (newValue) {
+      this.selectedOptions = newValue
+    },
+  },
   created() {
     // set initial values from props passed in from the parent
+    console.log(this.initialValues)
     this.selectedOptions = this.initialValues
   },
   methods: {
-    updateSelection: function () {
+    onInput: function (newValue) {
       // send an event back to the parent
-      this.$emit("updateSelection", this.selectedOptions)
+      this.$emit("input", newValue)
     },
   },
 }
