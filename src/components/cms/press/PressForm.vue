@@ -31,6 +31,7 @@
                     value-type="format"
                     placeholder="Select Date"
                     class="from-control"
+                    format="MM-DD-YYYY"
                   />
                 </client-only>
               </b-form-group>
@@ -85,6 +86,7 @@ import DropDown from "@/components/UI/DropDown"
 // import Editor from "@/components/UI/Editor"
 import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
+const moment = require("moment")
 
 export default {
   layout: "dashboard",
@@ -123,9 +125,11 @@ export default {
     },
     ...mapGetters("resources", ["categories"]),
   },
+  mounted() {
+    this.editedPress.eventDate = moment(this.editedPress.eventDate).format("MM-DD-yyyy")
+  },
   methods: {
     onSave() {
-      const moment = require("moment")
       this.editedPress.eventDate = moment(this.editedPress.eventDate)
       this.$emit("submit", this.editedPress)
     },
