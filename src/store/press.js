@@ -12,16 +12,20 @@ export const state = () => ({
 })
 
 export const actions = {
-  async fetchPress({ commit, state }, filter) {
+  async fetchPress({ commit, state, rootState }, filter) {
     const params = {
       ...filter,
       published: 1,
     }
 
-    const authToken = state["auth/token"]
-    const authHeader = { Authorization: authToken }
+    const auth = rootState.auth
+    const user = auth.user
+    const authToken = user.token
+    const authHeader = authToken ? { Authorization: authToken } : {}
+    console.log(authHeader)
+
     await this.$axios
-      .get(`/press`, { params: params, header: authHeader })
+      .get(`/press`, { params: params, headers: authHeader })
       .then((res) => {
         const pressItems = res.data.pressItems
         const { count, pageCount } = res.data
