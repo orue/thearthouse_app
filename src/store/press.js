@@ -17,8 +17,11 @@ export const actions = {
       ...filter,
       published: 1,
     }
+
+    const authToken = state["auth/token"]
+    const authHeader = { Authorization: authToken }
     await this.$axios
-      .get(`/press`, { params: params })
+      .get(`/press`, { params: params, header: authHeader })
       .then((res) => {
         const pressItems = res.data.pressItems
         const { count, pageCount } = res.data
