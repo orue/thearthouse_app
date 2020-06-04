@@ -1,6 +1,6 @@
 <template>
   <section class="tables">
-    <CMSTableHeader :title="'Artworks'" :button-text="'Add Artwork'" :button-to="'new'" />
+    <CMSTableHeader :title="'Artworks'" :button-text="'Add Artwork'" :button-to="'/cms/artworks/new'" />
     <ArtworksTable />
     <div />
   </section>

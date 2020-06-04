@@ -1,6 +1,6 @@
 <template>
   <section class="tables">
-    <CMSTableHeader :title="'Press'" :button-text="'Add Press Item'" :button-to="'new'" />
+    <CMSTableHeader :title="'Press'" :button-text="'Add Press Item'" :button-to="'/cms/press/new'" />
     <PressTable />
     <div />
   </section>
