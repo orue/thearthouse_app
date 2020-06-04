@@ -40,6 +40,7 @@ export default {
           const contentModerator = claims.contentModerator ? true : false
           let user = {
             uid: authUser.uid,
+            token: token,
             name: authUser.displayName,
             email: authUser.email,
             avatar: authUser.photoURL,
