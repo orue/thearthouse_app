@@ -34,6 +34,7 @@
     "use:dev": "xcopy dev.env .env /Y && firebase use dev"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-build-classic": "^19.0.2",
     "@johmun/vue-tags-input": "^2.1.0",
     "@mdi/font": "^5.1.45",
     "@nuxtjs/axios": "^5.9.7",
@@ -61,6 +62,7 @@
     "vee-validate": "^3.3.0",
     "velocity-animate": "^1.5.2",
     "vue-backtotop": "^1.6.1",
+    "vue-ckeditor5": "^0.5.0",
     "vue-fontawesome": "^0.0.2",
     "vue-slick": "^1.1.15",
     "vue-snotify": "^3.2.1",

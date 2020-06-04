@@ -39,7 +39,10 @@
           <div class="row">
             <div class="col-md-8">
               <b-form-group horizontal label="Content">
-                <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" />
+                <!-- <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" /> -->
+                <client-only>
+                  <ckeditor v-model="editedPress.body" type="classic" />
+                </client-only>
               </b-form-group>
             </div>
             <div class="col-md-4">
@@ -79,7 +82,7 @@
 <script>
 import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
-import Editor from "@/components/UI/Editor"
+// import Editor from "@/components/UI/Editor"
 import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 
@@ -89,7 +92,7 @@ export default {
 
   components: {
     InputControl,
-    Editor,
+    // Editor,
     DropDown,
     ImageUploader,
   },
