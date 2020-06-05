@@ -96,7 +96,7 @@ export default {
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
-      artistId: "",
+      artistId: null,
     }
   },
   computed: {
@@ -106,7 +106,7 @@ export default {
         return artworks
       },
       filteredArtworks() {
-        if (this.artistId !== undefined) {
+        if (this.artistId !== null) {
           return this.artworks.filter((a) => {
             return a.artist.id == this.artistId
           })
