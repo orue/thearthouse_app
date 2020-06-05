@@ -99,6 +99,7 @@ export default {
   data: function () {
     return {
       editedArtist: {},
+      returnTo: "cms/artworks",
     }
   },
   computed: {

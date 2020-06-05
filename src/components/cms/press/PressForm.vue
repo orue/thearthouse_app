@@ -44,9 +44,7 @@
               </b-form-group>
             </div>
             <div class="col-md-4">
-              <b-form-group horizontal label="Category">
-                <DropDown v-model="editedPress.category" :options="categories" />
-              </b-form-group>
+              <DropDown v-model="editedPress.category" title="Category" :options="categories" />
             </div>
           </div>
           <div class="row">

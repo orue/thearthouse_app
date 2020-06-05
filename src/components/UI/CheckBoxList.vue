@@ -37,7 +37,6 @@ export default {
   },
   created() {
     // set initial values from props passed in from the parent
-    console.log(this.initialValues)
     this.selectedOptions = this.initialValues
   },
   methods: {

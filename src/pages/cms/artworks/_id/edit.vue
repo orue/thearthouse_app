@@ -22,6 +22,7 @@ export default {
   methods: {
     onArtworkSubmitted(editedArtwork) {
       this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
+        // todo: if the edit comes from ArtworkForm, send them back there.
         this.$router.push("/cms/artworks")
       })
     },

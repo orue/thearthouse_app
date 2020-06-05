@@ -17,12 +17,7 @@
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
                   </EditorControl>
-                  <DropDown
-                    v-model="editedArtwork.salesFlag"
-                    :options="salesFlagOptions"
-                    title="Sales Status"
-                    :initial-value="editedArtwork.salesFlag"
-                  />
+                  <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
@@ -40,15 +35,8 @@
                       />
                     </client-only>
                   </b-form-group>
-                  <b-form-group horizontal label="Classification">
-                    <DropDown v-model="editedArtwork.classification" :options="classification" />
-                  </b-form-group>
-                  <DropDown
-                    v-model="editedArtwork.medium"
-                    :options="medium"
-                    title="Medium"
-                    :initial-value="editedArtwork.medium"
-                  />
+                  <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
+                  <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
                   <b-form-group horizontal label="Categories">
                     <CheckBoxList
                       v-model="editedArtwork.categories"
