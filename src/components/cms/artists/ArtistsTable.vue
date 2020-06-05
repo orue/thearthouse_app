@@ -71,8 +71,9 @@ export default {
       sortable: true,
       fields: [
         { key: "coverImageUrl", label: "Name", sortable: true },
-        { key: "nationality", sortable: false },
-        { key: "yesNoRep", label: "Represented", sortable: true },
+        { key: "totalArtworksCount", label: "Total Artworks", sortable: true },
+        { key: "soldArtworksCount", label: "Sold", sortable: true },
+        { key: "forSaleArtworksCount", label: "For Sale", sortable: true },
         { key: "action", sortable: false },
       ],
     }
@@ -80,9 +81,6 @@ export default {
   computed: {
     ...mapState({
       artists: (state) => {
-        state.cms.artists.artists.forEach((artist) => {
-          artist.yesNoRep = artist.represented ? "Yes" : "No"
-        })
         return state.cms.artists.artists
       },
     }),

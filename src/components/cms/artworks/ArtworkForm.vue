@@ -17,6 +17,12 @@
                   <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
                   </EditorControl>
+                  <DropDown
+                    v-model="editedArtwork.salesFlag"
+                    :options="salesFlagOptions"
+                    title="Sales Status"
+                    :initial-value="editedArtwork.salesFlag"
+                  />
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
@@ -115,7 +121,7 @@ export default {
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
-    ...mapGetters("resources", ["classification", "medium", "artworkCategories"]),
+    ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
       return `artists/${this.artistId}`
     },
