@@ -1,16 +1,7 @@
 <template>
   <section class="CheckBoxList">
     {{ title }}
-    <b-form-checkbox
-      v-for="(option, index) in options"
-      :key="index"
-      v-model="selectedOptions"
-      :value="option"
-      inline
-      @input="onInput"
-    >
-      {{ option }}
-    </b-form-checkbox>
+    <b-form-checkbox-group v-model="selectedOptions" :options="options" style="column-count: 3;" stacked @input="onInput" />
   </section>
 </template>
 

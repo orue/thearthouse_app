@@ -56,7 +56,7 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
-
+                  <hr />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
                     Save
                   </b-btn>
