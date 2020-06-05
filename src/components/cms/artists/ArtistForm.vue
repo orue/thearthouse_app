@@ -56,7 +56,7 @@
         </div>
       </div>
     </div>
-    <ArtworksTable :filter-by-artist-id="editedArtist.id" />
+    <ArtworksTable :filter-by-artist-id="editedArtist.id" :referrer="referrer" />
   </section>
 </template>
 
@@ -99,7 +99,7 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      returnTo: "cms/artworks",
+      referrer: `/cms/artists/${this.artist.id}/edit`,
     }
   },
   computed: {

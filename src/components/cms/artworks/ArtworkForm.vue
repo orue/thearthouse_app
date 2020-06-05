@@ -93,6 +93,13 @@ export default {
       type: String,
       required: true,
     },
+    referrer: {
+      type: String,
+      required: false,
+      default() {
+        return "/cms/artworks"
+      },
+    },
   },
   data() {
     return {
@@ -141,10 +148,10 @@ export default {
         }
       }
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)
-      this.$emit("submit", this.editedArtwork)
+      this.$emit("submit", this.editedArtwork, this.referrer)
     },
     onCancel() {
-      this.$router.push("/cms/artworks")
+      this.$router.push(this.referrer)
     },
     updateCoverImageUrl: function (url) {
       this.editedArtwork.coverImageUrl = url

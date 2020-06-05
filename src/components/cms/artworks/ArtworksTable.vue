@@ -47,6 +47,7 @@
                 :edit-method="`/cms/artworks/${data.item.id}/edit`"
                 :delete-method="`cms/artworks/deleteArtwork`"
                 :fetch-method="'cms/artworks/fetchArtworks'"
+                :referrer="referrer"
               />
             </template>
           </b-table>
@@ -77,6 +78,13 @@ export default {
       required: false,
       default() {
         return ""
+      },
+    },
+    referrer: {
+      type: String,
+      required: false,
+      default() {
+        return "/cms/artworks"
       },
     },
   },
