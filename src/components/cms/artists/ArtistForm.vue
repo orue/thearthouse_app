@@ -56,7 +56,7 @@
         </div>
       </div>
     </div>
-    <ArtworksTable />
+    <ArtworksTable :filter-by-artist-id="editedArtist.id" />
   </section>
 </template>
 
@@ -92,6 +92,9 @@ export default {
       type: String,
       required: true,
     },
+  },
+  async fetch({ store }) {
+    await store.dispatch("cms/artworks/fetchArtworks")
   },
   data: function () {
     return {

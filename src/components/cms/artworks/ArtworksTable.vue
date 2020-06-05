@@ -71,6 +71,15 @@ import { mapState } from "vuex"
 
 export default {
   components: { CMSRowButtons },
+  props: {
+    filterByArtistId: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
+  },
   data() {
     return {
       id: 0,
@@ -111,8 +120,10 @@ export default {
     },
   },
   created() {
-    if (this.$route.query) {
+    if (this.$route.query && this.$route.query.artistId) {
       this.artistId = this.$route.query.artistId
+    } else if (this.filterByArtistId) {
+      this.artistId = this.filterByArtistId
     }
   },
 }

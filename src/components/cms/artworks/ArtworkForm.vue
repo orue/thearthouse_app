@@ -85,7 +85,6 @@ const moment = require("moment")
 export default {
   layout: "dashboard",
   name: "ArtworkForm",
-
   components: {
     InputControl,
     EditorControl,
@@ -107,7 +106,6 @@ export default {
       required: true,
     },
   },
-
   data() {
     return {
       editedArtwork: this.artwork
