@@ -6,6 +6,7 @@
       :key="index"
       v-model="selectedOptions"
       :value="option"
+      inline
       @input="onInput"
     >
       {{ option }}
