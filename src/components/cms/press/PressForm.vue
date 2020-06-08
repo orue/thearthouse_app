@@ -47,8 +47,7 @@
                   :editor="editor"
                   :config="editorConfig"
                   @focus="onFocus($event)"
-                  @fileUploadRequest="onFileUploadRequest($event)"
-                  @fileUploadResponse="onFileUploadResponse($event)"
+                  @input="onEditorInput"
                 />
               </b-form-group>
             </div>
@@ -88,12 +87,7 @@
 
 <script>
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic"
-// import ClassicEditor from "@ckeditor/ckeditor5-editor-classic/src/classiceditor"
-// import EssentialsPlugin from "@ckeditor/ckeditor5-essentials/src/essentials"
-// import Image from "@ckeditor/ckeditor5-image/src/image"
-// import BoldPlugin from "@ckeditor/ckeditor5-basic-styles/src/bold"
-// import ItalicPlugin from "@ckeditor/ckeditor5-basic-styles/src/italic"
-// import ParagraphPlugin from "@ckeditor/ckeditor5-paragraph/src/paragraph"
+// import Base64UploadAdapter from "@ckeditor/ckeditor5-upload/src/adapters/base64uploadadapter"
 
 import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
@@ -172,17 +166,8 @@ export default {
     onFocus(evt) {
       console.log(evt)
     },
-    onContentDom(evt) {
-      console.log(evt)
-    },
-    onDialogDefinition(evt) {
-      console.log(evt)
-    },
-    onFileUploadRequest(evt) {
-      console.log(evt)
-    },
-    onFileUploadResponse(evt) {
-      console.log(evt)
+    onEditorInput(newText) {
+      console.log("onEditorInput")
     },
   },
 }
