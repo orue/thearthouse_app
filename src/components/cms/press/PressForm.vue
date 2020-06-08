@@ -41,9 +41,15 @@
             <div class="col-md-8">
               <b-form-group horizontal label="Content">
                 <!-- <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" /> -->
-                <client-only>
-                  <ckeditor v-model="editedPress.body" type="classic" />
-                </client-only>
+
+                <ckeditor
+                  v-model="editedPress.body"
+                  :editor="editor"
+                  :config="editorConfig"
+                  @focus="onFocus($event)"
+                  @fileUploadRequest="onFileUploadRequest($event)"
+                  @fileUploadResponse="onFileUploadResponse($event)"
+                />
               </b-form-group>
             </div>
             <div class="col-md-4">
@@ -81,6 +87,14 @@
 </template>
 
 <script>
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic"
+// import ClassicEditor from "@ckeditor/ckeditor5-editor-classic/src/classiceditor"
+// import EssentialsPlugin from "@ckeditor/ckeditor5-essentials/src/essentials"
+// import Image from "@ckeditor/ckeditor5-image/src/image"
+// import BoldPlugin from "@ckeditor/ckeditor5-basic-styles/src/bold"
+// import ItalicPlugin from "@ckeditor/ckeditor5-basic-styles/src/italic"
+// import ParagraphPlugin from "@ckeditor/ckeditor5-paragraph/src/paragraph"
+
 import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
 // import Editor from "@/components/UI/Editor"
@@ -111,11 +125,21 @@ export default {
 
   data() {
     return {
+      // editor: ClassicEditor,
+      editor: ClassicEditor,
+      editorConfig: {
+        // The configuration of the editor.
+        // plugins: [EssentialsPlugin, BoldPlugin, ItalicPlugin, Image, ParagraphPlugin],
+        // toolbar: {
+        //   items: ["bold", "italic", "undo", "redo"],
+        // },
+      },
       editedPress: this.press
         ? { ...this.press }
         : {
             title: "",
             published: false,
+            body: "",
           },
     }
   },
@@ -144,6 +168,21 @@ export default {
       this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
         this.editedPress.thumbUrl = thumbUrl
       })
+    },
+    onFocus(evt) {
+      console.log(evt)
+    },
+    onContentDom(evt) {
+      console.log(evt)
+    },
+    onDialogDefinition(evt) {
+      console.log(evt)
+    },
+    onFileUploadRequest(evt) {
+      console.log(evt)
+    },
+    onFileUploadResponse(evt) {
+      console.log(evt)
     },
   },
 }
