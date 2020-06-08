@@ -43,6 +43,7 @@
                 <!-- <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" /> -->
 
                 <ckeditor
+                  ref="ckeditor"
                   v-model="editedPress.body"
                   :editor="editor"
                   :config="editorConfig"
@@ -143,6 +144,7 @@ export default {
             body: "",
           },
       availablePlugins: [],
+      toolbarItems: [],
     }
   },
   computed: {
@@ -156,6 +158,9 @@ export default {
   },
   mounted() {
     this.availablePlugins = ClassicEditor.builtinPlugins.map((plugin) => plugin.pluginName)
+    const ckeditor = this.$refs.ckeditor.editor
+    const defaultConfig = ckeditor.defaultConfig
+    this.toolbarItems = Array.from(defaultConfig.toolbar.items)
     this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
   },
   methods: {
