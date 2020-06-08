@@ -135,6 +135,7 @@ export default {
             published: false,
             body: "",
           },
+      availablePlugins: [],
     }
   },
   computed: {
@@ -147,6 +148,7 @@ export default {
     },
   },
   mounted() {
+    this.availablePlugins = ClassicEditor.builtinPlugins.map((plugin) => plugin.pluginName)
     this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
   },
   methods: {
