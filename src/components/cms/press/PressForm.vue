@@ -96,6 +96,12 @@ import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
+function CustomUploadAdapter(editor) {
+  editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
+    console.log("custom uploader plugin")
+  }
+}
+
 export default {
   layout: "dashboard",
   name: "PressForm",
@@ -122,6 +128,7 @@ export default {
       // editor: ClassicEditor,
       editor: ClassicEditor,
       editorConfig: {
+        extraPlugins: [CustomUploadAdapter],
         // The configuration of the editor.
         // plugins: [EssentialsPlugin, BoldPlugin, ItalicPlugin, Image, ParagraphPlugin],
         // toolbar: {
