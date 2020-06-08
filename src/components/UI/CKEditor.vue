@@ -12,10 +12,11 @@
 
 <script>
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic"
+import UploadAdapter from "./UploadAdapter"
 
 function CustomUploadAdapter(editor) {
   editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
-    console.log("custom uploader plugin")
+    return new UploadAdapter(loader)
   }
 }
 
