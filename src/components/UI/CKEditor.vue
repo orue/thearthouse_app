@@ -14,12 +14,6 @@
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic"
 import UploadAdapter from "./UploadAdapter"
 
-function CustomUploadAdapter(editor) {
-  editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
-    return new UploadAdapter(loader)
-  }
-}
-
 export default {
   name: "CKEditor",
 
@@ -31,19 +25,24 @@ export default {
         return ""
       },
     },
+    imageFolder: {
+      type: String,
+      required: true,
+    },
   },
 
   data() {
     return {
       editor: ClassicEditor,
       editorConfig: {
-        extraPlugins: [CustomUploadAdapter],
+        extraPlugins: [this.CustomUploadAdapter],
         // The configuration of the editor.
         // plugins: [EssentialsPlugin, BoldPlugin, ItalicPlugin, Image, ParagraphPlugin],
         // toolbar: {
         //   items: ["bold", "italic", "undo", "redo"],
         // },
       },
+      fireStore: null,
       editedBody: this.body ? this.body : "",
       availablePlugins: [],
       toolbarItems: [],
@@ -54,6 +53,7 @@ export default {
     const ckeditor = this.$refs.ckeditor.editor
     const defaultConfig = ckeditor.defaultConfig
     this.toolbarItems = Array.from(defaultConfig.toolbar.items)
+    this.fireStore = this.$fireStorage
   },
   methods: {
     onFocus(evt) {
@@ -64,6 +64,13 @@ export default {
     },
     onInit(test) {
       console.log("onInit")
+    },
+    CustomUploadAdapter(editor, otherStuff) {
+      debugger
+      editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
+        debugger
+        return new UploadAdapter(loader)
+      }
     },
   },
 }
