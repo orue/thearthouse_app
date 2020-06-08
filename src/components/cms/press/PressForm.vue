@@ -40,7 +40,16 @@
           <div class="row">
             <div class="col-md-8">
               <b-form-group horizontal label="Content">
-                <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" />
+                <!-- <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" /> -->
+
+                <ckeditor
+                  ref="ckeditor"
+                  v-model="editedPress.body"
+                  :editor="editor"
+                  :config="editorConfig"
+                  @focus="onFocus($event)"
+                  @input="onEditorInput"
+                />
               </b-form-group>
             </div>
             <div class="col-md-4">
@@ -78,12 +87,21 @@
 </template>
 
 <script>
+import ClassicEditor from "@ckeditor/ckeditor5-build-classic"
+// import Base64UploadAdapter from "@ckeditor/ckeditor5-upload/src/adapters/base64uploadadapter"
+
 import InputControl from "@/components/UI/InputControl"
 import DropDown from "@/components/UI/DropDown"
-import Editor from "@/components/UI/Editor"
+// import Editor from "@/components/UI/Editor"
 import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 const moment = require("moment")
+
+function CustomUploadAdapter(editor) {
+  editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
+    console.log("custom uploader plugin")
+  }
+}
 
 export default {
   layout: "dashboard",
@@ -91,7 +109,7 @@ export default {
 
   components: {
     InputControl,
-    Editor,
+    // Editor,
     DropDown,
     ImageUploader,
   },
@@ -108,12 +126,25 @@ export default {
 
   data() {
     return {
+      // editor: ClassicEditor,
+      editor: ClassicEditor,
+      editorConfig: {
+        extraPlugins: [CustomUploadAdapter],
+        // The configuration of the editor.
+        // plugins: [EssentialsPlugin, BoldPlugin, ItalicPlugin, Image, ParagraphPlugin],
+        // toolbar: {
+        //   items: ["bold", "italic", "undo", "redo"],
+        // },
+      },
       editedPress: this.press
         ? { ...this.press }
         : {
             title: "",
             published: false,
+            body: "",
           },
+      availablePlugins: [],
+      toolbarItems: [],
     }
   },
   computed: {
@@ -126,6 +157,10 @@ export default {
     },
   },
   mounted() {
+    this.availablePlugins = ClassicEditor.builtinPlugins.map((plugin) => plugin.pluginName)
+    const ckeditor = this.$refs.ckeditor.editor
+    const defaultConfig = ckeditor.defaultConfig
+    this.toolbarItems = Array.from(defaultConfig.toolbar.items)
     this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
   },
   methods: {
@@ -141,6 +176,12 @@ export default {
       this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
         this.editedPress.thumbUrl = thumbUrl
       })
+    },
+    onFocus(evt) {
+      console.log(evt)
+    },
+    onEditorInput(newText) {
+      console.log("onEditorInput")
     },
   },
 }
