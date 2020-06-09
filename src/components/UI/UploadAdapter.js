@@ -6,38 +6,46 @@ export default class MyUploadAdapter {
 
     this.rootUrl = "https://storage.googleapis.com"
     const firebaseConfig = process.env.firebaseConfig
-    const firebase = require("firebase")
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig)
-    }
-    this.fireStorage = firebase.storage()
+    this.fireStorage = require("firebase").storage()
+
+    this.bucketName = this.fireStorage.ref().bucket
+    this.storageRef = this.fireStorage.ref().child(`${this.imageFolder}/testing123.jpg`)
   }
 
   // Starts the upload process.
   upload() {
     const test = "hello"
-    debugger
-    return new Promise((resolve, reject) => {
-      const bucketName = this.fireStorage.ref().bucket
-      const storageRef = this.fireStorage.ref().child(`${this.imageFolder}/testing123.jpg`)
-      debugger
-      storageRef
-        .put(this.loader.file)
-        .then((result) => {
-          if (result.state === "success") {
-            const relativeImageUrl = result.metadata.ref.fullPath
-            const fullImageUrl = `${this.rootUrl}/${this.bucketName}/${relativeImageUrl}`
-            return fullImageUrl
-          } else {
-            console.log(result)
-            return Promise.reject(result)
-          }
-        })
-        .catch((err) => {
-          console.log(err)
-          return Promise.reject(err.message)
-        })
-    })
+    return this.loader.file
+      .then((file) => {
+        debugger
+        return this.storageRef
+          .put(file)
+          .then((result) => {
+            if (result.state === "success") {
+              const relativeImageUrl = result.metadata.ref.fullPath
+              const fullImageUrl = `${this.rootUrl}/${this.bucketName}/${relativeImageUrl}`
+              return fullImageUrl
+            } else {
+              console.log("not success")
+              console.log(result)
+              return Promise.reject(result)
+            }
+          })
+          .catch((err) => {
+            console.log("storageRef.put catch")
+            console.log(err)
+            return Promise.reject(err.message)
+          })
+      })
+      .catch((err) => {
+        console.log("loader.file catch")
+        console.log(err)
+        return Promise.reject(err.message)
+      })
+  }
+
+  _sendRequest() {
+    this.storageRef.put(this.loader.file)
   }
 
   // Aborts the upload process.
