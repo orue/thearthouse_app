@@ -37,6 +37,10 @@ export default {
       editorConfig: {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
+        image: {
+          toolbar: ["imageTextAlternative", "|", "imageStyle:alignLeft", "imageStyle:full", "imageStyle:alignRight"],
+          styles: ["full", "alignLeft", "alignRight"],
+        },
       },
       fireStore: null,
       editedBody: this.body ? this.body : "",
