@@ -9,7 +9,6 @@ export default class MyUploadAdapter {
     this.fireStorage = require("firebase").storage()
 
     this.bucketName = this.fireStorage.ref().bucket
-    this.storageRef = this.fireStorage.ref().child(`${this.imageFolder}/testing123.jpg`)
   }
 
   // Starts the upload process.
@@ -17,7 +16,8 @@ export default class MyUploadAdapter {
     const test = "hello"
     return this.loader.file
       .then((file) => {
-        return this.storageRef
+        const storageRef = this.fireStorage.ref().child(`${this.imageFolder}/${file.name}`)
+        return storageRef
           .put(file)
           .then((result) => {
             if (result.state === "success") {
