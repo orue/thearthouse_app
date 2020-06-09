@@ -16,7 +16,7 @@
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link :href="`/cms/artists/${data.item.id}/edit`">
+              <b-link @click="$router.push(`/cms/artists/${data.item.id}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.name }}

@@ -34,6 +34,8 @@
     "use:dev": "xcopy dev.env .env /Y && firebase use dev"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-build-classic": "^19.0.2",
+    "@ckeditor/ckeditor5-vue": "^1.0.1",
     "@johmun/vue-tags-input": "^2.1.0",
     "@mdi/font": "^5.1.45",
     "@nuxtjs/axios": "^5.9.7",
