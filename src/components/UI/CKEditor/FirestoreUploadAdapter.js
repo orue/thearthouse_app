@@ -1,4 +1,4 @@
-export default class MyUploadAdapter {
+export default class FirestoreUploadAdapter {
   constructor(loader) {
     // CKEditor 5's FileLoader instance.
     this.loader = loader

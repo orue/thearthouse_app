@@ -1,18 +1,10 @@
 <template>
-  <ckeditor
-    ref="ckeditor"
-    v-model="editedBody"
-    :editor="editor"
-    :config="editorConfig"
-    @onInit="onInit"
-    @focus="onFocus($event)"
-    @input="onEditorInput"
-  />
+  <ckeditor ref="ckeditor" v-model="editedBody" :editor="editor" :config="editorConfig" @input="onEditorInput" />
 </template>
 
 <script>
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic"
-import UploadAdapter from "./UploadAdapter"
+import FirestoreUploadAdapter from "./FirestoreUploadAdapter"
 
 export default {
   name: "CKEditor",
@@ -65,20 +57,14 @@ export default {
     localStorage.imageFolder = JSON.stringify(this.imageFolder)
   },
   methods: {
-    onFocus(evt) {
-      console.log(evt)
-    },
     onEditorInput(newValue) {
       this.$emit("input", newValue)
-    },
-    onInit(test) {
-      console.log("onInit")
     },
     CustomUploadAdapter(editor) {
       const extraValues = editor.config._config.extraValues
       editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
         const imageFolder = JSON.parse(localStorage.imageFolder)
-        return new UploadAdapter(loader)
+        return new FirestoreUploadAdapter(loader)
       }
     },
   },
