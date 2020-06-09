@@ -49,6 +49,11 @@ export default {
       toolbarItems: [],
     }
   },
+  created() {
+    this.toolbarItems = ["jk"]
+    this.editorConfig.extraValues.testing = "123"
+    this.editorConfig.extraValues.imageFolder = this.imageFolder
+  },
   mounted() {
     this.availablePlugins = ClassicEditor.builtinPlugins.map((plugin) => plugin.pluginName)
     const ckeditor = this.$refs.ckeditor
@@ -56,6 +61,7 @@ export default {
     const defaultConfig = editor.defaultConfig
     this.toolbarItems = Array.from(defaultConfig.toolbar.items)
     this.fireStore = this.$fireStorage
+    this.editorConfig.extraValues.imageFolder = this.imageFolder
     localStorage.imageFolder = JSON.stringify(this.imageFolder)
   },
   methods: {
@@ -69,6 +75,7 @@ export default {
       console.log("onInit")
     },
     CustomUploadAdapter(editor) {
+      const extraValues = editor.config._config.extraValues
       editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
         const imageFolder = JSON.parse(localStorage.imageFolder)
         const ua = new UploadAdapter({ ...loader, imageFolder: imageFolder })

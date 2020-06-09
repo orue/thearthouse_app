@@ -1,13 +1,16 @@
-console.log("hello")
-
 export default class MyUploadAdapter {
   constructor(loader) {
     // CKEditor 5's FileLoader instance.
     this.loader = loader
     this.imageFolder = loader.imageFolder
+    this.rootUrl = "https://storage.googleapis.com"
+
+    const firebaseConfig = process.env.firebaseConfig
+    const firebase = require("firebase")
+    // firebase.initializeApp(firebaseConfig)
+
     debugger
 
-    // this.rootUrl = "https://storage.googleapis.com"
     // this.bucketName = this.$fireStorage.ref().bucket
     // this.storageRef = this.$fireStorage.ref().child(`${imageFolder}/${loader.file.name}`)
   }
