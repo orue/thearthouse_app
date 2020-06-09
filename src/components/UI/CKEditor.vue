@@ -66,10 +66,9 @@ export default {
       console.log("onInit")
     },
     CustomUploadAdapter(editor, otherStuff) {
-      debugger
       editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
-        debugger
-        return new UploadAdapter(loader)
+        const test = "press/images/static"
+        return new UploadAdapter(loader, test)
       }
     },
   },
