@@ -42,15 +42,16 @@ export default {
     this.editorConfig.extraValues.imageFolder = this.imageFolder
   },
   mounted() {
-    this.availablePlugins = Editor.builtinPlugins.map((plugin) => plugin.pluginName)
-    const ckeditor = this.$refs.ckeditor
-    const editor = ckeditor.editor
-    const defaultConfig = editor.defaultConfig
+    localStorage.imageFolder = JSON.stringify(this.imageFolder)
 
+    //// for CKEditor debuging purposes:
+    // this.availablePlugins = Editor.builtinPlugins.map((plugin) => plugin.pluginName)
+    // const ckeditor = this.$refs.ckeditor
+    // const editor = ckeditor.editor
+    // const defaultConfig = editor.defaultConfig
     // this.toolbarItems = Array.from(defaultConfig.toolbar.items)
     // this.fireStore = this.$fireStorage
     // this.editorConfig.extraValues.imageFolder = this.imageFolder
-    // localStorage.imageFolder = JSON.stringify(this.imageFolder)
   },
   methods: {
     onEditorInput(newValue) {
