@@ -1,8 +1,10 @@
+console.log("hello")
+
 export default class MyUploadAdapter {
-  constructor(loader, imageFolder) {
+  constructor(loader) {
     // CKEditor 5's FileLoader instance.
     this.loader = loader
-    this.imageFolder = imageFolder
+    this.imageFolder = loader.imageFolder
     debugger
 
     // this.rootUrl = "https://storage.googleapis.com"

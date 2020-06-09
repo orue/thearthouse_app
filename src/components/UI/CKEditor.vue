@@ -36,6 +36,7 @@ export default {
       editor: ClassicEditor,
       editorConfig: {
         extraPlugins: [this.CustomUploadAdapter],
+        extraValues: { imageFolder: this.ImageFolder },
         // The configuration of the editor.
         // plugins: [EssentialsPlugin, BoldPlugin, ItalicPlugin, Image, ParagraphPlugin],
         // toolbar: {
@@ -50,10 +51,12 @@ export default {
   },
   mounted() {
     this.availablePlugins = ClassicEditor.builtinPlugins.map((plugin) => plugin.pluginName)
-    const ckeditor = this.$refs.ckeditor.editor
-    const defaultConfig = ckeditor.defaultConfig
+    const ckeditor = this.$refs.ckeditor
+    const editor = ckeditor.editor
+    const defaultConfig = editor.defaultConfig
     this.toolbarItems = Array.from(defaultConfig.toolbar.items)
     this.fireStore = this.$fireStorage
+    localStorage.imageFolder = JSON.stringify(this.imageFolder)
   },
   methods: {
     onFocus(evt) {
@@ -65,10 +68,11 @@ export default {
     onInit(test) {
       console.log("onInit")
     },
-    CustomUploadAdapter(editor, otherStuff) {
+    CustomUploadAdapter(editor) {
       editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
-        const test = "press/images/static"
-        return new UploadAdapter(loader, test)
+        const imageFolder = JSON.parse(localStorage.imageFolder)
+        const ua = new UploadAdapter({ ...loader, imageFolder: imageFolder })
+        return ua
       }
     },
   },
