@@ -78,8 +78,7 @@ export default {
       const extraValues = editor.config._config.extraValues
       editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
         const imageFolder = JSON.parse(localStorage.imageFolder)
-        const ua = new UploadAdapter({ ...loader, imageFolder: imageFolder })
-        return ua
+        return new UploadAdapter(loader)
       }
     },
   },
