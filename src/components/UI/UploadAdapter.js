@@ -17,14 +17,15 @@ export default class MyUploadAdapter {
     const test = "hello"
     return this.loader.file
       .then((file) => {
-        debugger
         return this.storageRef
           .put(file)
           .then((result) => {
             if (result.state === "success") {
               const relativeImageUrl = result.metadata.ref.fullPath
               const fullImageUrl = `${this.rootUrl}/${this.bucketName}/${relativeImageUrl}`
-              return fullImageUrl
+              return {
+                default: fullImageUrl,
+              }
             } else {
               console.log("not success")
               console.log(result)

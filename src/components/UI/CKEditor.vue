@@ -37,11 +37,6 @@ export default {
       editorConfig: {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
-        // The configuration of the editor.
-        // plugins: [EssentialsPlugin, BoldPlugin, ItalicPlugin, Image, ParagraphPlugin],
-        // toolbar: {
-        //   items: ["bold", "italic", "undo", "redo"],
-        // },
       },
       fireStore: null,
       editedBody: this.body ? this.body : "",
@@ -59,6 +54,7 @@ export default {
     const ckeditor = this.$refs.ckeditor
     const editor = ckeditor.editor
     const defaultConfig = editor.defaultConfig
+
     this.toolbarItems = Array.from(defaultConfig.toolbar.items)
     this.fireStore = this.$fireStorage
     this.editorConfig.extraValues.imageFolder = this.imageFolder
