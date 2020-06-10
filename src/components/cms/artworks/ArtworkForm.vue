@@ -14,9 +14,12 @@
                     Title
                   </InputControl>
                   <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-                  <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
-                    Description
-                  </EditorControl>
+                  <CKEditor
+                    v-model="editedArtwork.description"
+                    :body="editedArtwork.description"
+                    :image-folder="imageFolder"
+                    :title="'Description'"
+                  />
                   <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
                   <ImageUploader
                     title="Cover Image"
@@ -63,7 +66,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import EditorControl from "@/components/UI/EditorControl"
+import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
 import ImageUploader from "@/components/UI/ImageUploader"
@@ -75,8 +78,8 @@ export default {
   name: "ArtworkForm",
   components: {
     InputControl,
-    EditorControl,
     ImageUploader,
+    CKEditor,
     DropDown,
     CheckBoxList,
   },

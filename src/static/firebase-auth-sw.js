@@ -1,10 +1,10 @@
 const ignorePaths = ["\u002F__webpack_hmr","\u002F_loading","\u002F_nuxt\u002F"]
 
 importScripts(
-  'https://www.gstatic.com/firebasejs/7.14.5/firebase-app.js'
+  'https://www.gstatic.com/firebasejs/7.15.0/firebase-app.js'
 )
 importScripts(
-  'https://www.gstatic.com/firebasejs/7.14.5/firebase-auth.js'
+  'https://www.gstatic.com/firebasejs/7.15.0/firebase-auth.js'
 )
 firebase.initializeApp({"apiKey":"AIzaSyDQgoBlLgqK9HYw3YlK617DTzHg2JrGLfg","authDomain":"thearthouse-webapp.firebaseapp.com","databaseURL":"https:\u002F\u002Fthearthouse-webapp.firebaseio.com","projectId":"thearthouse-webapp","storageBucket":"thearthouse-webapp.appspot.com","messagingSenderId":"429054884951","appId":"1:429054884951:web:062b42dd54bdd11ff1b712","measurementId":"G-0TY9JMK73"})
 

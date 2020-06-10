@@ -39,9 +39,7 @@
           </div>
           <div class="row">
             <div class="col-md-8">
-              <b-form-group horizontal label="Content">
-                <CKEditor v-model="editedPress.body" :body="editedPress.body" :image-folder="imageFolder" />
-              </b-form-group>
+              <CKEditor v-model="editedPress.body" :body="editedPress.body" :image-folder="imageFolder" :title="'Content'" />
             </div>
             <div class="col-md-4">
               <DropDown v-model="editedPress.category" title="Category" :options="categories" />
@@ -139,9 +137,15 @@ export default {
     },
     updateSelectedFileUrl: function (url) {
       this.editedPress.featureImageUrl = url
-      this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
-        this.editedPress.thumbUrl = thumbUrl
-      })
+      this.$store
+        .dispatch("cms/press/createThumbnail", url)
+        .then((thumbUrl) => {
+          this.editedPress.thumbUrl = thumbUrl
+        })
+        .catch((err) => {
+          console.log("error creating thumbnail: ")
+          console.log(err)
+        })
     },
   },
 }
