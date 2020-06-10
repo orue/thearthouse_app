@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import ClassicEditor from "@ckeditor/ckeditor5-build-classic"
+import Editor from "ckeditor5-custom-build/build/ckeditor"
 import FirestoreUploadAdapter from "./FirestoreUploadAdapter"
 
 export default {
@@ -25,14 +25,10 @@ export default {
 
   data() {
     return {
-      editor: ClassicEditor,
+      editor: Editor,
       editorConfig: {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
-        image: {
-          toolbar: ["imageTextAlternative", "|", "imageStyle:alignLeft", "imageStyle:full", "imageStyle:alignRight"],
-          styles: ["full", "alignLeft", "alignRight"],
-        },
       },
       fireStore: null,
       editedBody: this.body ? this.body : "",
@@ -46,15 +42,16 @@ export default {
     this.editorConfig.extraValues.imageFolder = this.imageFolder
   },
   mounted() {
-    this.availablePlugins = ClassicEditor.builtinPlugins.map((plugin) => plugin.pluginName)
-    const ckeditor = this.$refs.ckeditor
-    const editor = ckeditor.editor
-    const defaultConfig = editor.defaultConfig
-
-    this.toolbarItems = Array.from(defaultConfig.toolbar.items)
-    this.fireStore = this.$fireStorage
-    this.editorConfig.extraValues.imageFolder = this.imageFolder
     localStorage.imageFolder = JSON.stringify(this.imageFolder)
+
+    //// for CKEditor debuging purposes:
+    // this.availablePlugins = Editor.builtinPlugins.map((plugin) => plugin.pluginName)
+    // const ckeditor = this.$refs.ckeditor
+    // const editor = ckeditor.editor
+    // const defaultConfig = editor.defaultConfig
+    // this.toolbarItems = Array.from(defaultConfig.toolbar.items)
+    // this.fireStore = this.$fireStorage
+    // this.editorConfig.extraValues.imageFolder = this.imageFolder
   },
   methods: {
     onEditorInput(newValue) {
