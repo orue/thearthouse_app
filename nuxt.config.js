@@ -61,6 +61,7 @@ module.exports = {
   plugins: [
     { src: "~/plugins/filters" },
     { src: "~/plugins/axios" },
+    { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-snotify", ssr: false },
     { src: "~/plugins/ckeditor", ssr: false },
     { src: "~/plugins/vue2-editor", ssr: false },
