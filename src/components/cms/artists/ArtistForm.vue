@@ -29,8 +29,8 @@
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio" :image-folder="targetFolder" :title="'Bio'" />
-                  <Editor
+                  <!-- <Editor :id="editedArtist.slug" v-model="editedArtist.bio" :image-folder="targetFolder" :title="'Bio'" />
+                  <CKEditor
                     :id="editedArtist.overview"
                     v-model="editedArtist.overview"
                     :image-folder="targetFolder"
@@ -42,7 +42,7 @@
                     :image-folder="targetFolder"
                     :title="'Artist Statement'"
                   />
-                  <Editor :id="editedArtist.slug" v-model="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
+                  <Editor :id="editedArtist.slug" v-model="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" /> -->
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>
@@ -62,7 +62,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import Editor from "@/components/UI/Editor"
+// import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import ImageUploader from "@/components/UI/ImageUploader"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
@@ -74,7 +74,6 @@ export default {
 
   components: {
     InputControl,
-    Editor,
     DropDown,
     ImageUploader,
     ArtworksTable,
