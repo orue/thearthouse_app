@@ -1,10 +1,7 @@
 <template>
-  <div>
-    <h4 v-show="title">
-      {{ title }}
-    </h4>
+  <b-form-group horizontal :label="title">
     <ckeditor ref="ckeditor" v-model="editedBody" :editor="editor" :config="editorConfig" @input="onEditorInput" />
-  </div>
+  </b-form-group>
 </template>
 
 <script>
@@ -77,3 +74,9 @@ export default {
   },
 }
 </script>
+
+<style>
+.ck-editor__editable {
+  min-height: 225px;
+}
+</style>
