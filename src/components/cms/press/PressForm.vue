@@ -39,9 +39,7 @@
           </div>
           <div class="row">
             <div class="col-md-8">
-              <b-form-group horizontal label="Content">
-                <CKEditor v-model="editedPress.body" :body="editedPress.body" :image-folder="imageFolder" />
-              </b-form-group>
+              <CKEditor v-model="editedPress.body" :body="editedPress.body" :image-folder="imageFolder" :title="'Content'" />
             </div>
             <div class="col-md-4">
               <b-form-group horizontal label="Category">

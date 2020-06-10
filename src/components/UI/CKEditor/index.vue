@@ -1,5 +1,10 @@
 <template>
-  <ckeditor ref="ckeditor" v-model="editedBody" :editor="editor" :config="editorConfig" @input="onEditorInput" />
+  <div>
+    <h4 v-show="title">
+      {{ title }}
+    </h4>
+    <ckeditor ref="ckeditor" v-model="editedBody" :editor="editor" :config="editorConfig" @input="onEditorInput" />
+  </div>
 </template>
 
 <script>
@@ -44,8 +49,6 @@ export default {
     }
   },
   created() {
-    this.toolbarItems = ["jk"]
-    this.editorConfig.extraValues.testing = "123"
     this.editorConfig.extraValues.imageFolder = this.imageFolder
   },
   mounted() {

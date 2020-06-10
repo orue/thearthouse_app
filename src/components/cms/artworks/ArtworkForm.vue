@@ -18,9 +18,8 @@
                     v-model="editedArtwork.description"
                     :body="editedArtwork.description"
                     :image-folder="imageFolder"
-                  >
-                    Description
-                  </CKEditor>
+                    :title="'Description'"
+                  />
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
