@@ -4,10 +4,10 @@
     <div :class="['navbar-area', { 'is-sticky': isSticky }]">
       <div class="comero-nav">
         <div class="container">
-          <b-navbar variant="faded" type="light" toggleable="md">
-            <nuxt-link class="navbar-brand" to="/">
+          <b-navbar class="shadow-none" variant="faded" type="light" toggleable="md">
+            <!-- <nuxt-link class="navbar-brand" to="/">
               <img class="navbar-logo" src="@/static/logo.png" alt="logo" />
-            </nuxt-link>
+            </nuxt-link> -->
 
             <b-navbar-toggle target="navbarSupportedContent" />
 
@@ -28,6 +28,10 @@
                     Auctions
                   </nuxt-link>
                 </li>
+
+                <nuxt-link class="navbar-brand" to="/">
+                  <img class="navbar-logo" src="@/static/logo.png" alt="logo" />
+                </nuxt-link>
 
                 <li class="nav-item">
                   <nuxt-link to="/press" class="nav-link">
