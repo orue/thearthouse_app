@@ -54,12 +54,6 @@
               </b-form-checkbox>
             </div>
             <div class="col-md-4">
-              <ImageUploader
-                title="Cover Image"
-                :original-server-image-url="editedPress.featureImageUrl"
-                :target-folder="imageFolder"
-                @fileUploaded="updateSelectedFileUrl"
-              />
               <ImageCropper
                 :original-server-image-url="editedPress.featureImageUrl"
                 :target-folder="imageFolder"
@@ -85,7 +79,6 @@ import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
-import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
@@ -97,7 +90,6 @@ export default {
     InputControl,
     CKEditor,
     DropDown,
-    ImageUploader,
     ImageCropper,
   },
 

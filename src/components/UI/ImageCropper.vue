@@ -6,7 +6,7 @@
         Choose Image
       </span>
     </div>
-    <Cropper classname="upload-example-cropper" :src="imageUrl" />
+    <Cropper classname="upload-example-cropper" :src="imageUrl" @change="onChange" />
     <div class="button-wrapper">
       <span class="button" @click="uploadImage">
         Upload Image
@@ -40,6 +40,8 @@ export default {
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
+      coordinates: {},
+      imageData: null,
     }
   },
   computed: {
@@ -85,10 +87,18 @@ export default {
         this.fileName = input.files[0].name
       }
     },
+    onChange({ coordinates, canvas }) {
+      this.coordinates = coordinates
+      this.imageData = canvas.toDataURL()
+    },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
       const targetPath = `${this.targetFolder}/${this.fileName}`
 
+      // todo: write imageData to a temp file
+      this.imageData = this.imageData.split("base64,")[1]
+
+      // then upload to firestore (change the put param from this.selectedFile to the temp file path)
       const fireStorage = require("firebase").storage()
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
