@@ -113,8 +113,6 @@ export default {
             published: false,
             body: "",
           },
-      availablePlugins: [],
-      toolbarItems: [],
     }
   },
   computed: {
