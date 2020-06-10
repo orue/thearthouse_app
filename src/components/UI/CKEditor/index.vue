@@ -21,6 +21,13 @@ export default {
       type: String,
       required: true,
     },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
   },
 
   data() {
