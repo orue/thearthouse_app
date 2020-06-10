@@ -6,6 +6,7 @@
       v-bind="$attrs"
       :value="value"
       :formatter="formatter"
+      @keydown.enter.prevent="() => {}"
       @input="$emit('input', $event)"
     />
   </div>

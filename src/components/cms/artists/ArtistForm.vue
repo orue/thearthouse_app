@@ -29,20 +29,25 @@
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                  <Editor :id="editedArtist.slug" v-model="editedArtist.bio" :image-folder="targetFolder" :title="'Bio'" />
-                  <Editor
-                    :id="editedArtist.overview"
+                  <CKEditor
+                    v-model="editedArtist.bio"
+                    :body="editedArtist.bio"
+                    :image-folder="targetFolder"
+                    :title="'Bio'"
+                  />
+                  <CKEditor
                     v-model="editedArtist.overview"
+                    :body="editedArtist.overview"
                     :image-folder="targetFolder"
                     :title="'Overview'"
                   />
-                  <Editor
-                    :id="editedArtist.slug"
+                  <CKEditor
                     v-model="editedArtist.artistStatement"
+                    :body="editedArtist.artistStatement"
                     :image-folder="targetFolder"
                     :title="'Artist Statement'"
                   />
-                  <Editor :id="editedArtist.slug" v-model="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
+                  <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>
@@ -62,7 +67,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import Editor from "@/components/UI/Editor"
+import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import ImageUploader from "@/components/UI/ImageUploader"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
@@ -74,7 +79,7 @@ export default {
 
   components: {
     InputControl,
-    Editor,
+    CKEditor,
     DropDown,
     ImageUploader,
     ArtworksTable,
