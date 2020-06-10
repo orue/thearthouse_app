@@ -10,6 +10,7 @@ module.exports = {
    */
   env: {
     fileBaseUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com",
+    firebaseConfig: env.firebaseConfig,
   },
   head: {
     title: "The Art House Gallery",
