@@ -14,9 +14,9 @@
                     Title
                   </InputControl>
                   <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-                  <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
+                  <!-- <EditorControl :id="editedArtwork.slug" v-model="editedArtwork.description">
                     Description
-                  </EditorControl>
+                  </EditorControl> -->
                   <ImageUploader
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
@@ -69,7 +69,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import EditorControl from "@/components/UI/EditorControl"
+// import EditorControl from "@/components/UI/EditorControl"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
 import ImageUploader from "@/components/UI/ImageUploader"
@@ -82,7 +82,6 @@ export default {
 
   components: {
     InputControl,
-    EditorControl,
     ImageUploader,
     DropDown,
     CheckBoxList,
