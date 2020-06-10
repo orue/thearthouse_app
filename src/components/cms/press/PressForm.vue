@@ -60,6 +60,11 @@
                 :target-folder="imageFolder"
                 @fileUploaded="updateSelectedFileUrl"
               />
+              <ImageCropper
+                :original-server-image-url="editedPress.featureImageUrl"
+                :target-folder="imageFolder"
+                @fileUploaded="updateSelectedFileUrl"
+              />
             </div>
           </div>
           <hr />
@@ -77,6 +82,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
+import ImageCropper from "@/components/UI/ImageCropper"
 import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
 import ImageUploader from "@/components/UI/ImageUploader"
@@ -92,6 +98,7 @@ export default {
     CKEditor,
     DropDown,
     ImageUploader,
+    ImageCropper,
   },
 
   props: {
@@ -140,6 +147,9 @@ export default {
       this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
         this.editedPress.thumbUrl = thumbUrl
       })
+    },
+    OnCropperChange({ coordinates, canvas }) {
+      console.log(coordinates, canvas)
     },
   },
 }
