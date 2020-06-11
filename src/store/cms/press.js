@@ -38,6 +38,10 @@ export const actions = {
   },
 
   editPressItem({ commit, state }, editedPressItem) {
+    // thumbUrl gets updated as soon as it gets created, via createThumbnail action
+    if (editedPressItem.thumbUrl) {
+      delete editedPressItem.thumbUrl
+    }
     return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
       commit("setPressItem", editedPressItem)
       return state.pressItem
@@ -54,6 +58,16 @@ export const actions = {
     }
     return this.$axios.post("/images/resize", requestData).then((res) => {
       const thumbUrl = res.data.imageUrl
+      this.$axios
+        .$patch(`/press/${state.pressItem.id}`, { thumbUrl })
+        .then((res) => {
+          console.log("editedPressItem.thumbUrl patched")
+        })
+        .catch((err) => {
+          console.log("editedPressItem.thumbUrl failed")
+          console.log(err)
+        })
+
       commit("setThumbUrl", thumbUrl)
       return thumbUrl
     })
