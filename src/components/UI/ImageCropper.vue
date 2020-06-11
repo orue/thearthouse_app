@@ -6,7 +6,6 @@
         Choose Image
       </span>
     </div>
-    <!-- <img v-show="fileSelected" :src="imageUrl" alt="CORS error" /> -->
     <Cropper classname="upload-example-cropper" :src="imageUrl" @change="onChange" />
     <div v-show="selectedFile" class="button-wrapper">
       <b-form-input v-model="fileName" @keydown.enter.prevent="() => {}" />
