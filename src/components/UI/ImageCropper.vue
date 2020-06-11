@@ -88,7 +88,7 @@ export default {
     if (this.originalServerImageUrl) {
       this.serverImageUrl = this.originalServerImageUrl
       this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".")[0]
+      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
     }
   },
   methods: {
@@ -99,7 +99,7 @@ export default {
         const selectedFile = input.files[0]
         this.localFileUrl = window.URL.createObjectURL(selectedFile)
         this.fileName = selectedFile.name
-        this.baseFileName = this.fileName.split(".")[0]
+        this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
         this.mimeType = selectedFile.type
       }
     },
