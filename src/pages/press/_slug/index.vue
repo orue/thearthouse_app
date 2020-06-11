@@ -27,10 +27,18 @@
               </div>
               <div class="article-content">
                 <ul class="entry-meta">
+                  <li>
+                    <i class="far fa-user" /> <a href="#">{{ pressItem.author }}</a>
+                  </li>
                   <li><i class="fas fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
                 </ul>
-                <h3>{{ pressItem.title }}</h3>
-                <span v-html="pressItem.body" />
+                <h2 class="card-title">
+                  {{ pressItem.title }}
+                </h2>
+                <h3 class="text-muted">
+                  {{ pressItem.subtitle }}
+                </h3>
+                <p v-html="pressItem.body" />
               </div>
             </div>
           </div>
@@ -62,12 +70,17 @@ export default {
   },
 }
 </script>
-<style scoped>
+<style lang="scss" scoped>
 img {
   width: 100%;
   height: 32.5em;
 }
-p {
-  font-size: 0.9rem;
+::v-deep p {
+  font-size: 1rem;
+}
+::v-deep figcaption {
+  padding-top: 5px;
+  text-align: center;
+  font-size: 0.85rem;
 }
 </style>
