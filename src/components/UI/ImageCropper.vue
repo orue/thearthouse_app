@@ -91,7 +91,7 @@ export default {
   },
   methods: {
     chooseImage(event) {
-      var input = event.target
+      const input = event.target
       // Ensure that you have a file before attempting to read it
       if (input.files && input.files[0]) {
         this.selectedFile = input.files[0]
@@ -112,10 +112,10 @@ export default {
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
       console.log(`uploading image to ${targetPath}`)
-      const self = this
 
+      const self = this
       this.canvas.toBlob(function (blob) {
-        const localFileUrl = URL.createObjectURL(blob)
+        self.localFileUrl = URL.createObjectURL(blob)
         const uploadPromise = storageRef.put(blob)
         return uploadPromise
           .then((result) => {
@@ -124,8 +124,11 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
               self.$emit("fileUploaded", fullImageUrl)
-              self.localFileUrl = ""
-              self.serverImageUrl = fullImageUrl
+
+              if (self.serverImageUrl !== fullImageUrl) {
+                self.localFileUrl = ""
+                self.serverImageUrl = fullImageUrl
+              }
             } else {
               console.log("not success")
               console.log(result)
