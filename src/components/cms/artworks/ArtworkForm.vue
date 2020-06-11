@@ -74,8 +74,8 @@
 import InputControl from "@/components/UI/InputControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import CheckBoxList from "@/components/UI/CheckBoxList"
 import ImageCropper from "@/components/UI/ImageCropper"
+import CheckBoxList from "@/components/UI/CheckBoxList"
 import { mapGetters } from "vuex"
 const moment = require("moment")
 

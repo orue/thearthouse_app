@@ -114,7 +114,7 @@ module.exports = {
     baseURL: env.apiBaseUrl,
   },
   build: {
-    extractCSS: true,
+    extractCSS: { ignoreOrder: true },
 
     /*
      ** You can extend webpack config here
