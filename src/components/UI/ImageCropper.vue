@@ -40,8 +40,9 @@ export default {
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
+      mimeType: "",
       coordinates: {},
-      imageData: null,
+      canvas: null,
     }
   },
   computed: {
@@ -84,46 +85,71 @@ export default {
       if (input.files && input.files[0]) {
         this.selectedFile = input.files[0]
         this.localFileUrl = window.URL.createObjectURL(this.selectedFile)
+        const file = input.files[0]
         this.fileName = input.files[0].name
+        this.mimeType = input.files[0].type
       }
     },
     onChange({ coordinates, canvas }) {
       this.coordinates = coordinates
-      this.imageData = canvas.toDataURL()
+      this.canvas = canvas
     },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
       const targetPath = `${this.targetFolder}/${this.fileName}`
 
-      // todo: write imageData to a temp file
-      this.imageData = this.imageData.split("base64,")[1]
-
-      // then upload to firestore (change the put param from this.selectedFile to the temp file path)
       const fireStorage = require("firebase").storage()
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
       console.log(`uploading image to ${targetPath}`)
+      const self = this
 
-      const uploadPromise = storageRef.put(this.selectedFile)
-      return uploadPromise
-        .then((result) => {
-          if (result.state === "success") {
-            const relativeImageUrl = result.metadata.ref.fullPath
-            const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
-            this.$emit("fileUploaded", fullImageUrl)
-            this.serverImageUrl = fullImageUrl
-          } else {
-            console.log("not success")
-            console.log(result)
-            return Promise.reject(result)
-          }
-        })
-        .catch((err) => {
-          console.log("storageRef.put catch")
-          console.log(err)
-          return Promise.reject(err.message)
-        })
+      this.canvas.toBlob(function (blob) {
+        const localFileUrl = URL.createObjectURL(blob)
+        const uploadPromise = storageRef.put(blob)
+        return uploadPromise
+          .then((result) => {
+            if (result.state === "success") {
+              const relativeImageUrl = result.metadata.ref.fullPath
+              const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
+              self.$emit("fileUploaded", fullImageUrl)
+              self.serverImageUrl = fullImageUrl
+            } else {
+              console.log("not success")
+              console.log(result)
+              return Promise.reject(result)
+            }
+          })
+          .catch((err) => {
+            console.log("storageRef.put catch")
+            console.log(err)
+            return Promise.reject(err.message)
+          })
+      }, this.mimeType)
     },
+    // async UploadFile(fileData, fileName) {
+    //   const storageRef = this.fireStorage.ref().child(`${this.imageFolder}/${file.name}`)
+    //   return storageRef
+    //     .put(file)
+    //     .then((result) => {
+    //       if (result.state === "success") {
+    //         const relativeImageUrl = result.metadata.ref.fullPath
+    //         const fullImageUrl = `${this.rootUrl}/${this.bucketName}/${relativeImageUrl}`
+    //         return {
+    //           default: fullImageUrl,
+    //         }
+    //       } else {
+    //         console.log("not success")
+    //         console.log(result)
+    //         return Promise.reject(result)
+    //       }
+    //     })
+    //     .catch((err) => {
+    //       console.log("storageRef.put catch")
+    //       console.log(err)
+    //       return Promise.reject(err.message)
+    //     })
+    // },
   },
 }
 </script>

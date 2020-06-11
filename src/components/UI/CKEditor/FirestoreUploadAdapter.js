@@ -11,11 +11,11 @@ export default class FirestoreUploadAdapter {
   }
 
   // Starts the upload process.
-  upload() {
-    const test = "hello"
+  async upload() {
     return this.loader.file
       .then((file) => {
         const storageRef = this.fireStorage.ref().child(`${this.imageFolder}/${file.name}`)
+        debugger
         return storageRef
           .put(file)
           .then((result) => {
