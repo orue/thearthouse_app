@@ -1,16 +1,16 @@
 <template>
   <b-form-group horizontal :label="title">
     <div class="button-wrapper">
-      <span class="button btn-success" @click="$refs.file.click()">
+      <span class="button" @click="$refs.file.click()">
         <input ref="file" type="file" accept="image/*" @change="chooseImage($event)" />
         Choose Image
       </span>
     </div>
     <Cropper classname="upload-example-cropper" :src="imageUrl" @change="onChange" />
-    <div v-show="selectedFile" class="button-wrapper">
-      <b-form-input v-model="fileName" @keydown.enter.prevent="() => {}" />
-      <span class="button btn-success" @click="uploadImage">
-        Upload Image
+    <div v-show="fileSelected" class="button-wrapper">
+      <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
+      <span class="button" @click="uploadImage">
+        Save
       </span>
     </div>
   </b-form-group>
@@ -47,8 +47,8 @@ export default {
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
+      baseFileName: "",
       mimeType: "",
-      coordinates: {},
       canvas: null,
     }
   },
@@ -78,31 +78,35 @@ export default {
     rootStorageUrl() {
       return process.env.fileBaseUrl
     },
+    fileExtension() {
+      return this.fileName.split(".").pop()
+    },
   },
   mounted() {
     if (this.originalServerImageUrl) {
       this.serverImageUrl = this.originalServerImageUrl
+      this.fileName = this.serverImageUrl.split("/").pop()
+      this.baseFileName = this.fileName.split(".")[0]
     }
   },
   methods: {
     chooseImage(event) {
-      // Reference to the DOM input element
       var input = event.target
       // Ensure that you have a file before attempting to read it
       if (input.files && input.files[0]) {
         this.selectedFile = input.files[0]
         this.localFileUrl = window.URL.createObjectURL(this.selectedFile)
         this.fileName = this.selectedFile.name
+        this.baseFileName = this.fileName.split(".")[0]
         this.mimeType = this.selectedFile.type
       }
     },
     onChange({ coordinates, canvas }) {
-      this.coordinates = coordinates
       this.canvas = canvas
     },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
-      const targetPath = `${this.targetFolder}/${this.fileName}`
+      const targetPath = `${this.targetFolder}/${this.baseFileName}.${this.fileExtension}`
 
       const fireStorage = require("firebase").storage()
       const bucketName = fireStorage.ref().bucket
@@ -118,9 +122,10 @@ export default {
             if (result.state === "success") {
               const relativeImageUrl = result.metadata.ref.fullPath
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
+
               self.$emit("fileUploaded", fullImageUrl)
-              self.serverImageUrl = fullImageUrl
               self.localFileUrl = ""
+              self.serverImageUrl = fullImageUrl
             } else {
               console.log("not success")
               console.log(result)
