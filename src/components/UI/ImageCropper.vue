@@ -23,6 +23,13 @@ import { Cropper } from "vue-advanced-cropper"
 export default {
   components: { Cropper },
   props: {
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
     targetFolder: {
       type: String,
       required: true,
