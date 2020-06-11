@@ -59,6 +59,7 @@
     "ti-icons": "^0.1.2",
     "vee-validate": "^3.3.0",
     "velocity-animate": "^1.5.2",
+    "vue-advanced-cropper": "^0.16.5",
     "vue-backtotop": "^1.6.1",
     "vue-carousel": "^0.18.0",
     "vue-fontawesome": "^0.0.2",

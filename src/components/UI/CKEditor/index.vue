@@ -73,7 +73,7 @@ export default {
 </script>
 
 <style>
-.ck-editor__editable {
+/* .ck-editor__editable {
   min-height: 225px;
-}
+} */
 </style>
