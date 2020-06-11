@@ -13,6 +13,9 @@
         Save
       </span>
     </div>
+    <client-only>
+      <vue-snotify />
+    </client-only>
   </b-form-group>
 </template>
 
@@ -43,7 +46,6 @@ export default {
   },
   data() {
     return {
-      selectedFile: null,
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
@@ -94,11 +96,11 @@ export default {
       const input = event.target
       // Ensure that you have a file before attempting to read it
       if (input.files && input.files[0]) {
-        this.selectedFile = input.files[0]
-        this.localFileUrl = window.URL.createObjectURL(this.selectedFile)
-        this.fileName = this.selectedFile.name
+        const selectedFile = input.files[0]
+        this.localFileUrl = window.URL.createObjectURL(selectedFile)
+        this.fileName = selectedFile.name
         this.baseFileName = this.fileName.split(".")[0]
-        this.mimeType = this.selectedFile.type
+        this.mimeType = selectedFile.type
       }
     },
     onChange({ coordinates, canvas }) {
@@ -126,9 +128,15 @@ export default {
               self.$emit("fileUploaded", fullImageUrl)
 
               if (self.serverImageUrl !== fullImageUrl) {
-                self.localFileUrl = ""
                 self.serverImageUrl = fullImageUrl
+                self.localFileUrl = ""
               }
+              self.$snotify.success("Image saved!", {
+                timeout: 2000,
+                showProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+              })
             } else {
               console.log("not success")
               console.log(result)
