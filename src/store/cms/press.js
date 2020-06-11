@@ -38,10 +38,6 @@ export const actions = {
   },
 
   editPressItem({ commit, state }, editedPressItem) {
-    // thumbUrl gets updated as soon as it gets created, via createThumbnail action
-    if (editedPressItem.thumbUrl) {
-      delete editedPressItem.thumbUrl
-    }
     return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
       commit("setPressItem", editedPressItem)
       return state.pressItem

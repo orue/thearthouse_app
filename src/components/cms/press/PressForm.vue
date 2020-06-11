@@ -134,14 +134,12 @@ export default {
     onCancel() {
       this.$router.push("/cms/press")
     },
-    updateSelectedFileUrl: function (url) {
-      this.editedPress.featureImageUrl = url
-      this.$store.dispatch("cms/press/createThumbnail", url).then((thumbUrl) => {
+    updateSelectedFileUrl: function (featureImageUrl) {
+      this.editedPress.featureImageUrl = featureImageUrl
+      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, featureImageUrl })
+      this.$store.dispatch("cms/press/createThumbnail", featureImageUrl).then((thumbUrl) => {
         this.editedPress.thumbUrl = thumbUrl
       })
-    },
-    OnCropperChange({ coordinates, canvas }) {
-      console.log(coordinates, canvas)
     },
   },
 }
