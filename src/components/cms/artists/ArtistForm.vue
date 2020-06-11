@@ -61,7 +61,7 @@
         </div>
       </div>
     </div>
-    <ArtworksTable />
+    <ArtworksTable :filter-by-artist-id="editedArtist.id" />
   </section>
 </template>
 

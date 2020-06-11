@@ -1,5 +1,5 @@
 <template>
-  <div class="upload-example">
+  <b-form-group horizontal :label="title">
     <div class="button-wrapper">
       <span class="button btn-success" @click="$refs.file.click()">
         <input ref="file" type="file" accept="image/*" @change="chooseImage($event)" />
@@ -14,7 +14,7 @@
         Upload Image
       </span>
     </div>
-  </div>
+  </b-form-group>
 </template>
 
 <script>
