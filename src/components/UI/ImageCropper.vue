@@ -1,14 +1,16 @@
 <template>
   <div class="upload-example">
     <div class="button-wrapper">
-      <span class="button" @click="$refs.file.click()">
+      <span class="button btn-success" @click="$refs.file.click()">
         <input ref="file" type="file" accept="image/*" @change="chooseImage($event)" />
         Choose Image
       </span>
     </div>
+    <!-- <img v-show="fileSelected" :src="imageUrl" alt="CORS error" /> -->
     <Cropper classname="upload-example-cropper" :src="imageUrl" @change="onChange" />
-    <div class="button-wrapper">
-      <span class="button" @click="uploadImage">
+    <div v-show="selectedFile" class="button-wrapper">
+      <b-form-input v-model="fileName" @keydown.enter.prevent="() => {}" />
+      <span class="button btn-success" @click="uploadImage">
         Upload Image
       </span>
     </div>
@@ -35,7 +37,6 @@ export default {
   },
   data() {
     return {
-      uploading: false,
       selectedFile: null,
       localFileUrl: "",
       serverImageUrl: "",
@@ -72,7 +73,7 @@ export default {
       return process.env.fileBaseUrl
     },
   },
-  created() {
+  mounted() {
     if (this.originalServerImageUrl) {
       this.serverImageUrl = this.originalServerImageUrl
     }
@@ -85,9 +86,8 @@ export default {
       if (input.files && input.files[0]) {
         this.selectedFile = input.files[0]
         this.localFileUrl = window.URL.createObjectURL(this.selectedFile)
-        const file = input.files[0]
-        this.fileName = input.files[0].name
-        this.mimeType = input.files[0].type
+        this.fileName = this.selectedFile.name
+        this.mimeType = this.selectedFile.type
       }
     },
     onChange({ coordinates, canvas }) {
@@ -114,6 +114,7 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
               self.$emit("fileUploaded", fullImageUrl)
               self.serverImageUrl = fullImageUrl
+              self.localFileUrl = ""
             } else {
               console.log("not success")
               console.log(result)
@@ -127,29 +128,6 @@ export default {
           })
       }, this.mimeType)
     },
-    // async UploadFile(fileData, fileName) {
-    //   const storageRef = this.fireStorage.ref().child(`${this.imageFolder}/${file.name}`)
-    //   return storageRef
-    //     .put(file)
-    //     .then((result) => {
-    //       if (result.state === "success") {
-    //         const relativeImageUrl = result.metadata.ref.fullPath
-    //         const fullImageUrl = `${this.rootUrl}/${this.bucketName}/${relativeImageUrl}`
-    //         return {
-    //           default: fullImageUrl,
-    //         }
-    //       } else {
-    //         console.log("not success")
-    //         console.log(result)
-    //         return Promise.reject(result)
-    //       }
-    //     })
-    //     .catch((err) => {
-    //       console.log("storageRef.put catch")
-    //       console.log(err)
-    //       return Promise.reject(err.message)
-    //     })
-    // },
   },
 }
 </script>
