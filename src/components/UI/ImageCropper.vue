@@ -6,7 +6,7 @@
         Choose Image
       </span>
     </div>
-    <Cropper classname="upload-example-cropper" :src="imageUrl" @change="onChange" />
+    <Cropper classname="upload-example-cropper" :src="imageUrl" :stencil-props="stencilProps" @change="onChange" />
     <div v-show="fileSelected" class="button-wrapper">
       <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
       <span class="button" @click="uploadImage">
@@ -41,6 +41,13 @@ export default {
       required: false,
       default() {
         return ""
+      },
+    },
+    aspectRatio: {
+      type: Number,
+      required: false,
+      default() {
+        return null
       },
     },
   },
@@ -82,6 +89,9 @@ export default {
     },
     fileExtension() {
       return this.fileName.split(".").pop()
+    },
+    stencilProps() {
+      return { aspectRatio: this.aspectRatio }
     },
   },
   mounted() {
