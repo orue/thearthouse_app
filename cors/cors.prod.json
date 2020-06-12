@@ -1,0 +1,8 @@
+[
+    {
+      "origin": ["thearthouse-us.web.app", "thearthouse-us.firebaseapp.com"],
+      "responseHeader": ["Content-Type"],
+      "method": ["GET"],
+      "maxAgeSeconds": 0
+    }
+]
