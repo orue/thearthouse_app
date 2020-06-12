@@ -1,5 +1,5 @@
 <template>
-  <i class="icon fas" :class="[`fa-${name}`, `icon-size-${size}`]" />
+  <i class="fas" :class="[`fa-${name} fa-fw`, `icon-size-${size}`]" aria-hidden="true" />
 </template>
 
 <script>
@@ -13,7 +13,7 @@ export default {
       type: String,
       required: false,
       default() {
-        return "normal"
+        return "small"
       },
     },
   },
@@ -24,7 +24,9 @@ export default {
 .icon {
   &-size {
     &-small {
+      display: inline-block;
       font-size: 15px;
+      text-align: left;
     }
     &-normal {
       font-size: 18px;

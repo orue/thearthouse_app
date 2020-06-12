@@ -1,5 +1,7 @@
 import Vue from "vue"
-import VueDatePicker from "@mathieustan/vue-datepicker"
-import "./vue-datepicker.min.css"
+import DatePicker from "vue2-datepicker"
+import "vue2-datepicker/index.css"
 
-Vue.use(VueDatePicker)
+DatePicker.props.format.default = "MM-DD-YYYY"
+
+Vue.component("date-picker", DatePicker)

@@ -7,7 +7,7 @@
             <div class="card">
               <div class="card-body">
                 <h4 class="card-title">
-                  artist
+                  {{ title }}
                 </h4>
                 <b-form class="forms-sample" @submit.prevent="onSave">
                   <InputControl v-model="editedArtist.name">
@@ -16,34 +16,38 @@
                   <InputControl v-model="editedArtist.email">
                     Email
                   </InputControl>
-                  <ImageUploader
+                  <ImageCropper
                     title="Cover Image"
                     :original-server-image-url="editedArtist.coverImageUrl"
-                    @localFileChosen="updateSelectedFileUrl"
+                    :target-folder="targetFolder"
+                    @fileUploaded="updateSelectedFileUrl"
                   />
-                  <SwitchButton v-model="editedArtist.represented" title="Represented" />
-                  <DropDown
-                    id="artist-gender-dropdown"
-                    v-model="editedArtist.gender"
-                    :initial-value="editedArtist.gender"
-                    :options="gender"
-                    title="Gender"
-                  />
+                  <b-form-checkbox v-model="editedArtist.represented" switch>
+                    Represented
+                  </b-form-checkbox>
+                  <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.bio">
-                    Bio
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.overview">
-                    Overview
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.artistStatement">
-                    Artist Statement
-                  </EditorControl>
-                  <EditorControl :id="editedArtist.slug" v-model="editedArtist.cv">
-                    CV
-                  </EditorControl>
+                  <CKEditor
+                    v-model="editedArtist.bio"
+                    :body="editedArtist.bio"
+                    :image-folder="targetFolder"
+                    :title="'Bio'"
+                  />
+                  <CKEditor
+                    v-model="editedArtist.overview"
+                    :body="editedArtist.overview"
+                    :image-folder="targetFolder"
+                    :title="'Overview'"
+                  />
+                  <CKEditor
+                    v-model="editedArtist.artistStatement"
+                    :body="editedArtist.artistStatement"
+                    :image-folder="targetFolder"
+                    :title="'Artist Statement'"
+                  />
+                  <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                     Save
                   </b-btn>
@@ -57,15 +61,16 @@
         </div>
       </div>
     </div>
+    <ArtworksTable :filter-by-artist-id="editedArtist.id" />
   </section>
 </template>
 
 <script>
 import InputControl from "@/components/UI/InputControl"
-import EditorControl from "@/components/UI/EditorControl"
+import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import SwitchButton from "@/components/UI/SwitchButton"
-import ImageUploader from "@/components/UI/ImageUploader"
+import ImageCropper from "@/components/UI/ImageCropper"
+import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import { mapGetters } from "vuex"
 
 export default {
@@ -74,10 +79,10 @@ export default {
 
   components: {
     InputControl,
-    EditorControl,
+    CKEditor,
     DropDown,
-    SwitchButton,
-    ImageUploader,
+    ImageCropper,
+    ArtworksTable,
   },
 
   props: {
@@ -88,19 +93,24 @@ export default {
         return {}
       },
     },
+    title: {
+      type: String,
+      required: true,
+    },
   },
-
-  data() {
+  data: function () {
     return {
-      editedArtist: this.artist
-        ? { ...this.artist }
-        : {
-            name: "",
-          },
+      editedArtist: {},
     }
   },
   computed: {
     ...mapGetters("resources", ["gender"]),
+    targetFolder() {
+      return `artists/${this.editedArtist.id}`
+    },
+  },
+  created() {
+    this.editedArtist = { ...this.artist }
   },
   methods: {
     onSave() {

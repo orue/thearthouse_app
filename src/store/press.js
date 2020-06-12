@@ -12,11 +12,12 @@ export const state = () => ({
 })
 
 export const actions = {
-  async fetchPress({ commit, state }, filter) {
+  async fetchPress({ commit, state, rootState }, filter) {
     const params = {
       ...filter,
-      // published: 1,
+      published: 1,
     }
+
     await this.$axios
       .get(`/press`, { params: params })
       .then((res) => {
@@ -30,7 +31,6 @@ export const actions = {
   },
 
   async fetchPressItemBySlug({ commit }, slug) {
-    console.log(slug)
     await this.$axios
       .get(`/press/${slug}`)
       .then((res) => {

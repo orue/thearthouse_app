@@ -1,13 +1,11 @@
 <template>
-  <section class="DropDown">
+  <section>
     {{ formattedTitle }}
-    <select v-model="selectedOption" @input="onInput">
-      <option v-for="option in OptionObjects" :key="option.value" :value="option.value">
-        {{ option.name }}
+    <b-form-select v-model="selectedOption" @input="onInput">
+      <option v-for="option in options" :key="option" :value="option">
+        {{ option }}
       </option>
-    </select>
-    <br />
-    <br />
+    </b-form-select>
   </section>
 </template>
 
@@ -46,30 +44,18 @@ export default {
         return ""
       }
     },
-    OptionObjects() {
-      // convert a string array into an object array (allow a string array to be passed in for flexibility)
-      let options = []
-      this.options.forEach((option) => {
-        if (typeof option === "object") {
-          options.push({ name: option.name, value: option.value })
-        } else {
-          options.push({ name: option, value: option })
-        }
-      })
-      return options
-    },
   },
   watch: {
     value: function (newValue) {
       this.selectedOption = newValue
     },
   },
-  mounted() {
+  created() {
     this.selectedOption = this.value
   },
   methods: {
-    onInput(event) {
-      this.$emit("input", event.target.value)
+    onInput(newValue) {
+      this.$emit("input", newValue)
     },
   },
 }

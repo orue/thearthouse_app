@@ -46,6 +46,28 @@ export const actions = {
   deletePressItem({ commit }, deletePressItem) {
     return this.$axios.$delete(`/press/${deletePressItem.id}`)
   },
+  async createThumbnail({ commit, state }, imageUrl) {
+    const requestData = {
+      imageUrl,
+      height: 120,
+      width: 120,
+    }
+    return this.$axios.post("/images/resize", requestData).then((res) => {
+      const thumbUrl = res.data.imageUrl
+      this.$axios
+        .$patch(`/press/${state.pressItem.id}`, { thumbUrl })
+        .then((res) => {
+          console.log("editedPressItem.thumbUrl patched")
+        })
+        .catch((err) => {
+          console.log("editedPressItem.thumbUrl failed")
+          console.log(err)
+        })
+
+      commit("setThumbUrl", thumbUrl)
+      return thumbUrl
+    })
+  },
 }
 
 export const mutations = {
@@ -59,6 +81,10 @@ export const mutations = {
 
   addPressItem(state, pressItem) {
     state.items.push(pressItem)
+  },
+
+  setThumbUrl(state, thumbUrl) {
+    state.pressItem.thumbUrl = thumbUrl
   },
 }
 

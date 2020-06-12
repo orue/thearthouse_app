@@ -16,7 +16,7 @@
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link :href="`/cms/artists/${data.item.id}/edit`">
+              <b-link @click="$router.push(`/cms/artists/${data.item.id}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.name }}
@@ -29,14 +29,14 @@
               </span>
             </template>
 
-            <template v-slot:cell(action)="data">
-              <b-btn variant="light" class="mr-2" :to="`/cms/artists/${data.item.id}/edit`">
-                Edit
-              </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy">
-                <i class="ti-trash btn-icon-delete" />
-                Delete
-              </b-btn>
+            <template v-slot:cell(action)="data" class="col-sm-3">
+              <CMSRowButtons
+                :record="data.item"
+                :record-type="'artist'"
+                :edit-method="`/cms/artists/${data.item.id}/edit`"
+                :delete-method="'cms/artists/deleteArtist'"
+                :fetch-method="'cms/artists/fetchArtists'"
+              />
             </template>
           </b-table>
           <b-pagination
@@ -55,41 +55,39 @@
 
 <script>
 import { mapState } from "vuex"
+import CMSRowButtons from "@/components/cms/CMSRowButtons"
 
 export default {
+  components: { CMSRowButtons },
   data() {
     return {
       id: 0,
       sortBy: "name",
       perPage: 10,
       currentPage: 1,
-      sortDesc: true,
+      sortDesc: false,
       sortByFormatted: true,
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Title" },
-        { key: "name", sortable: true },
+        { key: "coverImageUrl", label: "Name", sortable: true },
         { key: "nationality", sortable: false },
-        { key: "represented", sortable: true },
+        { key: "yesNoRep", label: "Represented", sortable: true },
+        { key: "action", sortable: false },
       ],
     }
   },
   computed: {
     ...mapState({
       artists: (state) => {
+        state.cms.artists.artists.forEach((artist) => {
+          artist.yesNoRep = artist.represented ? "Yes" : "No"
+        })
         return state.cms.artists.artists
       },
     }),
     rows() {
       return 3
-    },
-  },
-  methods: {
-    destroy() {
-      this.$store
-        .dispatch("cms/artists/deletePressItem", { id: this.id })
-        .then(() => this.$store.dispatch("cms/artists/get"))
     },
   },
 }

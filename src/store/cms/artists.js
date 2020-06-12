@@ -1,5 +1,3 @@
-import Vue from "vue"
-
 export const state = () => ({
   artists: [],
   artist: {},
@@ -32,19 +30,24 @@ export const actions = {
   },
 
   addArtist({ commit }, artist) {
-    console.log(artist)
     return this.$axios
-      .post(`/artists`, artist)
+      .post("/artists", artist)
       .then((res) => {
         commit("addArtist", { ...artist, id: res.data.id })
       })
       .catch((e) => console.log(e))
   },
 
-  editArtist({ commit, state }, editedArtist) {
-    return this.$axios.patch(`/artists/${editedArtist.id}`, editedArtist).then((res) => {
-      commit("setArtist", editedArtist)
+  editArtist({ commit, state }, artist) {
+    return this.$axios.patch(`/artists/${artist.id}`, artist).then((res) => {
+      commit("setArtist", artist)
       return state.artist
+    })
+  },
+
+  deleteArtist({ commit }, artist) {
+    return this.$axios.delete(`/artists/${artist.id}`).catch((err) => {
+      console.log(err)
     })
   },
 }
@@ -73,5 +76,10 @@ export const getters = {
   },
   getArtistById(state) {
     return state.artist
+  },
+  artistNames(state) {
+    return state.artists.map((artist) => {
+      return { name: artist.name, value: artist.id }
+    })
   },
 }

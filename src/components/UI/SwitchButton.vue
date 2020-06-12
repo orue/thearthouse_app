@@ -34,7 +34,6 @@ export default {
   },
   watch: {
     value: function (newValue) {
-      console.log("watch")
       this.selectedValue = newValue
     },
   },
@@ -45,7 +44,6 @@ export default {
   methods: {
     onInput: function (event) {
       // send an event back to the parent
-      console.log("onInput")
       this.$emit("input", event.target.checked)
     },
   },

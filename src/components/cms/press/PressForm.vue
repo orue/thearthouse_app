@@ -1,45 +1,99 @@
 <template>
-  <b-form class="form" @submit.prevent="onSave">
+  <section class="forms">
     <div class="row">
-      <div class="col-md-10 grid-margin stretch-card">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">
-              Press Release
-            </h4>
-            <InputControl v-model="editedPress.title">
-              Title
-            </InputControl>
+      <div class="col-7 grid-margin stretch-card">
+        <div class="col-12 grid-margin">
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title">
+                Press Release
+              </h3>
+              <form class="forms-sample" @submit.prevent="onSave">
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Title">
+                    <InputControl v-model="editedPress.title" />
+                  </b-form-group>
+                </div>
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Subtitle">
+                    <InputControl v-model="editedPress.subtitle" />
+                  </b-form-group>
+                </div>
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Content">
+                    <CKEditor v-model="editedPress.body" :body="editedPress.body" :image-folder="imageFolder" />
+                  </b-form-group>
+                </div>
+                <b-btn variant="success" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
+              </form>
+            </div>
           </div>
-          <div class="card-body">
-            <b-form-group label="Content">
-              <Editor v-model="editedPress.body" :value="editedPress.body" :image-folder="imageFolder" />
-            </b-form-group>
-          </div>
-          <DropDown v-model="editedPress.category" title="Category" :options="categories" />
-          <VueDatePicker v-model="editedPress.eventDate" />
+        </div>
 
-          <SwitchButton v-model="editedPress.published" title="Published" :initial-value="editedPress.published" />
-          <div class="card-body">
-            <b-btn variant="success" class="mr-2" type="submit">
-              Save
-            </b-btn>
-            <b-btn variant="light" @click="onCancel">
-              Cancel
-            </b-btn>
+        <div class="col-md-5 d-flex align-items-stretch">
+          <div class="row flex-grow">
+            <div class="card">
+              <div class="card-body">
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Publish">
+                    <b-form-checkbox id="switch" v-model="editedPress.published" variant="success" switch />
+                  </b-form-group>
+                </div>
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Event Date">
+                    <client-only>
+                      <date-picker
+                        v-model="editedPress.eventDate"
+                        value-type="format"
+                        placeholder="Select Date"
+                        class="from-control"
+                        :format="dateFormat"
+                      />
+                    </client-only>
+                  </b-form-group>
+                </div>
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Category">
+                    <DropDown v-model="editedPress.category" :options="categories" />
+                  </b-form-group>
+                </div>
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Author">
+                    <InputControl v-model="editedPress.author" />
+                  </b-form-group>
+                </div>
+                <hr />
+                <div class="col-md-12">
+                  <b-form-group horizontal label="Set featured image">
+                    <ImageCropper
+                      :original-server-image-url="editedPress.featureImageUrl"
+                      :target-folder="imageFolder"
+                      @fileUploaded="updateSelectedFileUrl"
+                    />
+                  </b-form-group>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </b-form>
+    </div>
+  </section>
 </template>
 
 <script>
 import InputControl from "@/components/UI/InputControl"
+import ImageCropper from "@/components/UI/ImageCropper"
 import DropDown from "@/components/UI/DropDown"
-import Editor from "@/components/UI/Editor"
-import SwitchButton from "@/components/UI/SwitchButton"
+import CKEditor from "@/components/UI/CKEditor"
 import { mapGetters } from "vuex"
+const moment = require("moment")
 
 export default {
   layout: "dashboard",
@@ -47,9 +101,9 @@ export default {
 
   components: {
     InputControl,
-    Editor,
+    CKEditor,
     DropDown,
-    SwitchButton,
+    ImageCropper,
   },
 
   props: {
@@ -68,6 +122,8 @@ export default {
         ? { ...this.press }
         : {
             title: "",
+            published: false,
+            body: "",
           },
     }
   },
@@ -76,16 +132,31 @@ export default {
       return `press/${this.editedPress.slug}`
     },
     ...mapGetters("resources", ["categories"]),
+    dateFormat() {
+      return "MM-DD-YYYY"
+    },
+  },
+  mounted() {
+    this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
   },
   methods: {
     onSave() {
-      const moment = require("moment")
-      this.editedPress.eventDate = moment(this.editedPress.eventDate)
+      this.editedPress.eventDate = moment(this.editedPress.eventDate, this.dateFormat)
       this.$emit("submit", this.editedPress)
     },
     onCancel() {
       this.$router.push("/cms/press")
     },
+    updateSelectedFileUrl: function (featureImageUrl) {
+      this.editedPress.featureImageUrl = featureImageUrl
+      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, featureImageUrl })
+      this.$store.dispatch("cms/press/createThumbnail", featureImageUrl).then((thumbUrl) => {
+        this.editedPress.thumbUrl = thumbUrl
+      })
+    },
   },
 }
 </script>
+<style lang="scss" scoped>
+
+</style>

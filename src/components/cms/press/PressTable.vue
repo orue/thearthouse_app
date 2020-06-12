@@ -16,7 +16,7 @@
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(thumbUrl)="data">
-              <b-link :href="`/cms/press/${data.item.id}/edit`">
+              <b-link @click="$router.push(`/cms/press/${data.item.id}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.thumbUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -26,16 +26,14 @@
             <template v-slot:cell(eventDate)="data">
               {{ data.item.eventDate | formatDate }}
             </template>
-
-            <template v-slot:cell(action)="data">
-              <b-btn class="btn btn-success btn-icon-text" :to="`/cms/press/${data.item.id}/edit`">
-                <i class="ti-file btn-icon-append" />
-                Edit
-              </b-btn>
-              <b-btn class="btn btn btn-danger btn-fw btn-secondary" @click="destroy(data.item.id)">
-                <i class="ti-trash btn-icon-delete" />
-                Delete
-              </b-btn>
+            <template v-slot:cell(action)="data" class="col-sm-3">
+              <CMSRowButtons
+                :record="data.item"
+                :record-type="'press item'"
+                :edit-method="`/cms/press/${data.item.id}/edit`"
+                :delete-method="`cms/press/deletePressItem`"
+                :fetch-method="'cms/press/fetchPress'"
+              />
             </template>
           </b-table>
           <b-pagination
@@ -53,9 +51,11 @@
 </template>
 
 <script>
+import CMSRowButtons from "@/components/cms/CMSRowButtons"
 import { mapState } from "vuex"
 
 export default {
+  components: { CMSRowButtons },
   data() {
     return {
       id: 0,
@@ -84,22 +84,16 @@ export default {
       return this.press.length
     },
   },
-  methods: {
-    destroy(pressItemId) {
-      this.$store
-        .dispatch("cms/press/deletePressItem", { id: pressItemId })
-        .then(() => {
-          this.$store.dispatch("cms/press/fetchPress")
-        })
-        .catch((err) => {
-          console.log(err)
-        })
-    },
-  },
 }
 </script>
 
 <style scoped>
+a:link,
+a:hover,
+a:visited {
+  text-decoration: none;
+  color: #df8024;
+}
 .table td img {
   width: 80px;
   height: 80px;

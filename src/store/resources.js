@@ -1,9 +1,12 @@
+const _ = require("Lodash")
+
 export const state = () => ({
   artists: {
     gender: ["", "female", "male", "non-binary"],
   },
   artworks: {
     medium: [
+      "",
       "Painting",
       "Sculpture",
       "Photography",
@@ -32,6 +35,69 @@ export const state = () => ({
       "Non Editioned, Multiple",
       "Ephemera",
     ],
+    categories: {
+      "Medium and Techniques (9)": [
+        "Collage",
+        "Illustration",
+        "East Asian Ink-and-Wash Painting",
+        "Drawing",
+        "Printed Matter",
+        "Watercolor",
+        "Pastel",
+        "Study",
+        "Digital Painting and Drawing",
+      ],
+      "Styles and Movements (15)": [
+        "Outsider Art",
+        "Contemporary Academic Realism",
+        "Abstract Art",
+        "Abstract versus Figurative Art",
+        "Graffiti and Street Art",
+        "Figurative Art",
+        "Pop and Contemporary Pop",
+        "Minimalism and Contemporary Minimalist",
+        "Feminist Art and Contemporary Feminist",
+        "Hyperrealism and Photorealism",
+        "Geometric Abstraction",
+        "Faux Naïf",
+        "Gestural Abstraction",
+        "Surrealistic",
+        "Impressionism and Contemporary Impressionist",
+      ],
+      "Subject Matter (22)": [
+        "Human Figure",
+        "Portrait",
+        "Still Life",
+        "Nude",
+        "Representations of Architecture",
+        "Flora",
+        "Interiors",
+        "Animals",
+        "Food",
+        "Sports/Athletics",
+        "Representations of Everyday Objects",
+        "Mythology and Religion",
+        "Text",
+        "Cultural Commentary",
+        "Outer Space",
+        "Modes of Transportation",
+        "Machines",
+        "Science",
+        "Technology",
+        "Skyscapes",
+        "Landscapes and Waterscapes",
+        "Cityscapes and City Scenes",
+        "Visual Qualities (8)",
+        "Bright and Vivid Colors",
+        "Patterns",
+        "Striped",
+        "Grid",
+        "Pastel Colors",
+        "Black and White",
+        "Dark Colors",
+        "Earth Tones",
+      ],
+    },
   },
   press: {
     categories: ["", "Review", "Press Release", "Exhibition", "Interview", "Studio Visit", "Featured Article"],
@@ -50,5 +116,9 @@ export const getters = {
   },
   medium(state) {
     return state.artworks.medium
+  },
+  artworkCategories(state) {
+    const lists = _.values(state.artworks.categories)
+    return [].concat.apply([], lists)
   },
 }
