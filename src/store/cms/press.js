@@ -54,6 +54,16 @@ export const actions = {
     }
     return this.$axios.post("/images/resize", requestData).then((res) => {
       const thumbUrl = res.data.imageUrl
+      this.$axios
+        .$patch(`/press/${state.pressItem.id}`, { thumbUrl })
+        .then((res) => {
+          console.log("editedPressItem.thumbUrl patched")
+        })
+        .catch((err) => {
+          console.log("editedPressItem.thumbUrl failed")
+          console.log(err)
+        })
+
       commit("setThumbUrl", thumbUrl)
       return thumbUrl
     })

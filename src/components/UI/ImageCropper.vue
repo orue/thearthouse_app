@@ -6,13 +6,16 @@
         Choose Image
       </span>
     </div>
-    <Cropper classname="upload-example-cropper" :src="imageUrl" @change="onChange" />
+    <Cropper classname="upload-example-cropper" :src="imageUrl" :stencil-props="stencilProps" @change="onChange" />
     <div v-show="fileSelected" class="button-wrapper">
       <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
       <span class="button" @click="uploadImage">
         Save
       </span>
     </div>
+    <client-only>
+      <vue-snotify />
+    </client-only>
   </b-form-group>
 </template>
 
@@ -40,10 +43,16 @@ export default {
         return ""
       },
     },
+    aspectRatio: {
+      type: Number,
+      required: false,
+      default() {
+        return null
+      },
+    },
   },
   data() {
     return {
-      selectedFile: null,
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
@@ -81,24 +90,27 @@ export default {
     fileExtension() {
       return this.fileName.split(".").pop()
     },
+    stencilProps() {
+      return { aspectRatio: this.aspectRatio }
+    },
   },
   mounted() {
     if (this.originalServerImageUrl) {
       this.serverImageUrl = this.originalServerImageUrl
       this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".")[0]
+      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
     }
   },
   methods: {
     chooseImage(event) {
-      var input = event.target
+      const input = event.target
       // Ensure that you have a file before attempting to read it
       if (input.files && input.files[0]) {
-        this.selectedFile = input.files[0]
-        this.localFileUrl = window.URL.createObjectURL(this.selectedFile)
-        this.fileName = this.selectedFile.name
-        this.baseFileName = this.fileName.split(".")[0]
-        this.mimeType = this.selectedFile.type
+        const selectedFile = input.files[0]
+        this.localFileUrl = window.URL.createObjectURL(selectedFile)
+        this.fileName = selectedFile.name
+        this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
+        this.mimeType = selectedFile.type
       }
     },
     onChange({ coordinates, canvas }) {
@@ -112,10 +124,10 @@ export default {
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
       console.log(`uploading image to ${targetPath}`)
-      const self = this
 
+      const self = this
       this.canvas.toBlob(function (blob) {
-        const localFileUrl = URL.createObjectURL(blob)
+        self.localFileUrl = URL.createObjectURL(blob)
         const uploadPromise = storageRef.put(blob)
         return uploadPromise
           .then((result) => {
@@ -124,8 +136,17 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
               self.$emit("fileUploaded", fullImageUrl)
-              self.localFileUrl = ""
-              self.serverImageUrl = fullImageUrl
+
+              if (self.serverImageUrl !== fullImageUrl) {
+                self.serverImageUrl = fullImageUrl
+                self.localFileUrl = ""
+              }
+              self.$snotify.success("Image saved!", {
+                timeout: 2000,
+                showProgressBar: false,
+                closeOnClick: false,
+                pauseOnHover: true,
+              })
             } else {
               console.log("not success")
               console.log(result)
