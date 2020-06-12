@@ -1,12 +1,11 @@
 <template>
-  <section class="DropDown">
-    <b-form-group horizontal :label="title">
-      <b-form-select v-model="selectedOption" @input="onInput">
-        <option v-for="option in options" :key="option" :value="option">
-          {{ option }}
-        </option>
-      </b-form-select>
-    </b-form-group>
+  <section>
+    {{ formattedTitle }}
+    <b-form-select v-model="selectedOption" @input="onInput">
+      <option v-for="option in options" :key="option" :value="option">
+        {{ option }}
+      </option>
+    </b-form-select>
   </section>
 </template>
 

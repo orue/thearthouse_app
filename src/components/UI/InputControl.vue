@@ -1,6 +1,5 @@
 <template>
-  <div class="input-control">
-    <b-form-group><slot /></b-form-group>
+  <div>
     <b-form-input
       v-if="controlType === 'input'"
       v-bind="$attrs"

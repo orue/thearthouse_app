@@ -6,7 +6,9 @@
         Choose Image
       </span>
     </div>
-    <Cropper classname="upload-example-cropper" :src="imageUrl" :stencil-props="stencilProps" @change="onChange" />
+    <client-only>
+      <Cropper classname="upload-example-cropper" :src="imageUrl" :stencil-props="stencilProps" @change="onChange" />
+    </client-only>
     <div v-show="fileSelected" class="button-wrapper">
       <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
       <span class="button" @click="uploadImage">
