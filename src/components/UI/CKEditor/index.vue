@@ -1,10 +1,7 @@
 <template>
-  <div>
-    <h4 v-show="title">
-      {{ title }}
-    </h4>
+  <b-form-group horizontal :label="title">
     <ckeditor ref="ckeditor" v-model="editedBody" :editor="editor" :config="editorConfig" @input="onEditorInput" />
-  </div>
+  </b-form-group>
 </template>
 
 <script>
@@ -42,10 +39,7 @@ export default {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
       },
-      fireStore: null,
       editedBody: this.body ? this.body : "",
-      availablePlugins: [],
-      toolbarItems: [],
     }
   },
   created() {
@@ -71,9 +65,15 @@ export default {
       const extraValues = editor.config._config.extraValues
       editor.plugins.get("FileRepository").createUploadAdapter = function (loader) {
         const imageFolder = JSON.parse(localStorage.imageFolder)
-        return new FirestoreUploadAdapter(loader)
+        return new FirestoreUploadAdapter(loader, imageFolder)
       }
     },
   },
 }
 </script>
+
+<style>
+/* .ck-editor__editable {
+  min-height: 225px;
+} */
+</style>

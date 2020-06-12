@@ -114,7 +114,7 @@ export default {
         return artworks
       },
       filteredArtworks() {
-        if (this.artistId !== null) {
+        if (this.artistId) {
           return this.artworks.filter((a) => {
             return a.artist.id == this.artistId
           })
@@ -128,7 +128,9 @@ export default {
     },
   },
   created() {
-    if (this.$route.query && this.$route.query.artistId) {
+    if (this.filterByArtistId) {
+      this.artistId = this.filterByArtistId
+    } else if (this.$route.query && this.$route.query.artistId) {
       this.artistId = this.$route.query.artistId
     } else if (this.filterByArtistId) {
       this.artistId = this.filterByArtistId

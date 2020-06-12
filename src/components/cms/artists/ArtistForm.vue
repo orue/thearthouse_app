@@ -16,7 +16,7 @@
                   <InputControl v-model="editedArtist.email">
                     Email
                   </InputControl>
-                  <ImageUploader
+                  <ImageCropper
                     title="Cover Image"
                     :original-server-image-url="editedArtist.coverImageUrl"
                     :target-folder="targetFolder"
@@ -69,7 +69,7 @@
 import InputControl from "@/components/UI/InputControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageUploader from "@/components/UI/ImageUploader"
+import ImageCropper from "@/components/UI/ImageCropper"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import { mapGetters } from "vuex"
 
@@ -81,7 +81,7 @@ export default {
     InputControl,
     CKEditor,
     DropDown,
-    ImageUploader,
+    ImageCropper,
     ArtworksTable,
   },
 

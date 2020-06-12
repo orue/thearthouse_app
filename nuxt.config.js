@@ -61,8 +61,10 @@ module.exports = {
   plugins: [
     { src: "~/plugins/filters" },
     { src: "~/plugins/axios" },
+    { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-snotify", ssr: false },
     { src: "~/plugins/ckeditor", ssr: false },
+    { src: "~/plugins/vue-advanced-cropper", ssr: false },
     { src: "~/plugins/vue-datepicker", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
@@ -112,7 +114,7 @@ module.exports = {
     baseURL: env.apiBaseUrl,
   },
   build: {
-    extractCSS: true,
+    extractCSS: { ignoreOrder: true },
 
     /*
      ** You can extend webpack config here

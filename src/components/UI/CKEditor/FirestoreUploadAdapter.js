@@ -1,22 +1,21 @@
 export default class FirestoreUploadAdapter {
-  constructor(loader) {
+  constructor(loader, imageFolder) {
     // CKEditor 5's FileLoader instance.
     this.loader = loader
-    this.imageFolder = JSON.parse(localStorage.imageFolder)
+    this.imageFolder = imageFolder
 
     this.rootUrl = "https://storage.googleapis.com"
-    const firebaseConfig = process.env.firebaseConfig
     this.fireStorage = require("firebase").storage()
 
     this.bucketName = this.fireStorage.ref().bucket
   }
 
   // Starts the upload process.
-  upload() {
-    const test = "hello"
+  async upload() {
     return this.loader.file
       .then((file) => {
         const storageRef = this.fireStorage.ref().child(`${this.imageFolder}/${file.name}`)
+        debugger
         return storageRef
           .put(file)
           .then((result) => {

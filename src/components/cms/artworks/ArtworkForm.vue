@@ -68,8 +68,8 @@
 import InputControl from "@/components/UI/InputControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
+import ImageCropper from "@/components/UI/ImageCropper"
 import CheckBoxList from "@/components/UI/CheckBoxList"
-import ImageUploader from "@/components/UI/ImageUploader"
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
@@ -78,7 +78,7 @@ export default {
   name: "ArtworkForm",
   components: {
     InputControl,
-    ImageUploader,
+    ImageCropper,
     CKEditor,
     DropDown,
     CheckBoxList,
