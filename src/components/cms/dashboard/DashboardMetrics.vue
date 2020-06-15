@@ -5,7 +5,7 @@
         <nuxt-link to="/cms/artists">
           <div class="card-body">
             <p class="card-title text-md-center text-xl-left">
-              Number of Artists
+              Artists
             </p>
             <div
               class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
@@ -24,7 +24,7 @@
         <nuxt-link to="/cms/artworks">
           <div class="card-body">
             <p class="card-title text-md-center text-xl-left">
-              Number of Artworks
+              Artworks
             </p>
             <div
               class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
@@ -43,7 +43,7 @@
         <nuxt-link to="/cms/press">
           <div class="card-body">
             <p class="card-title text-md-center text-xl-left">
-              Press Item Count
+              Press Items
             </p>
             <div
               class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
@@ -51,7 +51,7 @@
               <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">
                 {{ metrics.pressCount }}
               </h3>
-              <!-- <i class="ti-shopping-cart icon-md text-muted mb-0 mb-md-3 mb-xl-0" /> -->
+              <i class="ti-announcement icon-md text-muted mb-0 mb-md-3 mb-xl-0" />
             </div>
           </div>
         </nuxt-link>
@@ -62,11 +62,11 @@
             <span class="text-black ml-1">
               <small>(30 days)</small>
             </span>
-          </p> -->
-  </div>
-  </div>
-  </div>
-    <!-- <div class="col-md-3 grid-margin stretch-card">
+          </p>
+    </div>
+    </div>
+    </div>
+    <div class="col-md-3 grid-margin stretch-card">
       <div class="card">
         <div class="card-body">
           <p class="card-title text-md-center text-xl-left">

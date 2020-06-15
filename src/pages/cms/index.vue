@@ -7,9 +7,6 @@
             <h4 class="font-weight-bold">
               Dashboard
             </h4>
-            <h4 class="font-weight-normal mb-0">
-              The Art House Gallery,
-            </h4>
           </div>
           <div class="col-12 col-xl-7" />
         </div>
