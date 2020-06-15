@@ -1,6 +1,6 @@
 <template v-slot:cell(action)="data" class="col-sm-3">
   <div>
-    <button class="btn btn btn-success btn-icon btn-secondary" @click="$router.push(`${editMethod}`)">
+    <button class="btn btn btn-success btn-icon btn-secondary" @click="edit">
       <i class="fas fa-edit" />
     </button>
     <button class="btn btn btn-danger btn-icon btn-secondary" @click="destroy()">
@@ -21,6 +21,13 @@ export default {
     editMethod: { type: String, required: true },
     deleteMethod: { type: String, required: true },
     fetchMethod: { type: String, required: true },
+    referrer: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
   },
   methods: {
     destroy() {
@@ -53,6 +60,9 @@ export default {
         .catch((err) => {
           console.log(err)
         })
+    },
+    edit() {
+      this.$router.push(`${this.editMethod}?referrer=${this.referrer}`)
     },
   },
 }

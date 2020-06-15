@@ -1,15 +1,7 @@
 <template>
   <section class="CheckBoxList">
     {{ title }}
-    <b-form-checkbox
-      v-for="(option, index) in options"
-      :key="index"
-      v-model="selectedOptions"
-      :value="option"
-      @input="onInput"
-    >
-      {{ option }}
-    </b-form-checkbox>
+    <b-form-checkbox-group v-model="selectedOptions" :options="options" style="column-count: 3;" stacked @input="onInput" />
   </section>
 </template>
 
@@ -45,7 +37,6 @@ export default {
   },
   created() {
     // set initial values from props passed in from the parent
-    console.log(this.initialValues)
     this.selectedOptions = this.initialValues
   },
   methods: {

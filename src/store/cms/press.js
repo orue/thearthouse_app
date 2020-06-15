@@ -46,27 +46,25 @@ export const actions = {
   deletePressItem({ commit }, deletePressItem) {
     return this.$axios.$delete(`/press/${deletePressItem.id}`)
   },
-  async createThumbnail({ commit, state }, imageUrl) {
-    const requestData = {
-      imageUrl,
-      height: 120,
-      width: 120,
-    }
-    return this.$axios.post("/images/resize", requestData).then((res) => {
-      const thumbUrl = res.data.imageUrl
-      this.$axios
-        .$patch(`/press/${state.pressItem.id}`, { thumbUrl })
-        .then((res) => {
-          console.log("editedPressItem.thumbUrl patched")
-        })
-        .catch((err) => {
-          console.log("editedPressItem.thumbUrl failed")
-          console.log(err)
-        })
+  async createThumbnail({ commit, dispatch, state }, imageUrl) {
+    try {
+      const cmsThumbDimensions = { height: 120, width: 120 }
+      const cmsResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...cmsThumbDimensions })
+      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
 
-      commit("setThumbUrl", thumbUrl)
-      return thumbUrl
-    })
+      const featureImageDimensions = { height: 600, width: 800 }
+      const featureResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...featureImageDimensions })
+      const featureImageUrl = featureResizeResponse.data.imageUrl
+
+      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl }
+      await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
+
+      dispatch("editPressItem", { id: state.pressItem.Id, ...editPayload })
+      return editPayload
+    } catch (err) {
+      console.log("editedPressItem.createThumbnail failed")
+      console.log(err)
+    }
   },
 }
 

@@ -98,6 +98,7 @@ export const state = () => ({
         "Earth Tones",
       ],
     },
+    salesFlagOptions: ["", "For Sale", "Auction", "Sold"],
   },
   press: {
     categories: ["", "Review", "Press Release", "Exhibition", "Interview", "Studio Visit", "Featured Article"],
@@ -116,6 +117,9 @@ export const getters = {
   },
   medium(state) {
     return state.artworks.medium
+  },
+  salesFlagOptions(state) {
+    return state.artworks.salesFlagOptions
   },
   artworkCategories(state) {
     const lists = _.values(state.artworks.categories)
