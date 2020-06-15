@@ -148,11 +148,12 @@ export default {
     onCancel() {
       this.$router.push("/cms/press")
     },
-    updateSelectedFileUrl: function (featureImageUrl) {
-      this.editedPress.featureImageUrl = featureImageUrl
-      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, featureImageUrl })
-      this.$store.dispatch("cms/press/createThumbnail", featureImageUrl).then((thumbUrl) => {
-        this.editedPress.thumbUrl = thumbUrl
+    updateSelectedFileUrl: function (imageUrl) {
+      this.editedPress.imageUrl = imageUrl
+      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, imageUrl })
+      this.$store.dispatch("cms/press/createThumbnail", imageUrl).then((thumbnails) => {
+        this.editedPress.thumbUrl = thumbnails.thumbUrl
+        this.editedPress.featureImageUrl = thumbnails.featureImageUrl
       })
     },
   },
