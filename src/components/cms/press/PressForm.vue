@@ -72,6 +72,7 @@
                   <b-form-group horizontal label="Set featured image">
                     <ImageCropper
                       :original-server-image-url="editedPress.featureImageUrl"
+                      :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
                       @fileUploaded="updateSelectedFileUrl"
                     />
@@ -82,7 +83,6 @@
           </div>
         </div>
       </div>
-    </div>
     </div>
   </section>
 </template>
@@ -125,6 +125,7 @@ export default {
             published: false,
             body: "",
           },
+      aspectRatio: 8 / 6,
     }
   },
   computed: {
@@ -157,6 +158,4 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>
