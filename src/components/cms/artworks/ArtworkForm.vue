@@ -21,7 +21,7 @@
                     :title="'Description'"
                   />
                   <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-                  <ImageUploader
+                  <ImageCropper
                     title="Cover Image"
                     :original-server-image-url="editedArtwork.coverImageUrl"
                     :target-folder="imageFolder"
