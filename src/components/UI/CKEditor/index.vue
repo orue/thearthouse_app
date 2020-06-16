@@ -3,7 +3,10 @@
 </template>
 
 <script>
-import Editor from "ckeditor5-custom-build/build/ckeditor"
+let Editor
+if (process.browser) {
+  Editor = require("ckeditor5-custom-build/build/ckeditor")
+}
 import FirestoreUploadAdapter from "./FirestoreUploadAdapter"
 
 export default {
