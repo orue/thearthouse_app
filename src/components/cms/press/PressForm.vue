@@ -25,7 +25,7 @@
                   </b-form-group>
                 </div>
                 <b-btn variant="success" class="mr-2" type="submit">
-                  Save
+                  <span>Save</span>
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
                   Cancel
@@ -71,6 +71,7 @@
                 <div class="col-md-12">
                   <b-form-group horizontal label="Set featured image">
                     <ImageCropper
+                      class="cropper"
                       :original-server-image-url="editedPress.featureImageUrl"
                       :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
@@ -159,6 +160,7 @@ export default {
   },
 }
 </script>
+
 <style lang="scss">
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 400px;
