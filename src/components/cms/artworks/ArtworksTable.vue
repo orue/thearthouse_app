@@ -47,6 +47,7 @@
                 :edit-method="`/cms/artworks/${data.item.id}/edit`"
                 :delete-method="`cms/artworks/deleteArtwork`"
                 :fetch-method="'cms/artworks/fetchArtworks'"
+                :referrer="referrer"
               />
             </template>
           </b-table>
@@ -79,6 +80,13 @@ export default {
         return ""
       },
     },
+    referrer: {
+      type: String,
+      required: false,
+      default() {
+        return "/cms/artworks"
+      },
+    },
   },
   data() {
     return {
@@ -96,7 +104,7 @@ export default {
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
-      artistId: "",
+      artistId: null,
     }
   },
   computed: {
@@ -124,6 +132,8 @@ export default {
       this.artistId = this.filterByArtistId
     } else if (this.$route.query && this.$route.query.artistId) {
       this.artistId = this.$route.query.artistId
+    } else if (this.filterByArtistId) {
+      this.artistId = this.filterByArtistId
     }
   },
 }

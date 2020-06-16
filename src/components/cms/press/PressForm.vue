@@ -25,7 +25,7 @@
                   </b-form-group>
                 </div>
                 <b-btn variant="success" class="mr-2" type="submit">
-                  Save
+                  <span>Save</span>
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
                   Cancel
@@ -71,7 +71,9 @@
                 <div class="col-md-12">
                   <b-form-group horizontal label="Set featured image">
                     <ImageCropper
+                      class="cropper"
                       :original-server-image-url="editedPress.featureImageUrl"
+                      :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
                       @fileUploaded="updateSelectedFileUrl"
                     />
@@ -82,7 +84,6 @@
           </div>
         </div>
       </div>
-    </div>
     </div>
   </section>
 </template>
@@ -125,6 +126,7 @@ export default {
             published: false,
             body: "",
           },
+      aspectRatio: 8 / 6,
     }
   },
   computed: {
@@ -147,16 +149,20 @@ export default {
     onCancel() {
       this.$router.push("/cms/press")
     },
-    updateSelectedFileUrl: function (featureImageUrl) {
-      this.editedPress.featureImageUrl = featureImageUrl
-      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, featureImageUrl })
-      this.$store.dispatch("cms/press/createThumbnail", featureImageUrl).then((thumbUrl) => {
-        this.editedPress.thumbUrl = thumbUrl
+    updateSelectedFileUrl: function (imageUrl) {
+      this.editedPress.imageUrl = imageUrl
+      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, imageUrl })
+      this.$store.dispatch("cms/press/createThumbnail", imageUrl).then((thumbnails) => {
+        this.editedPress.thumbUrl = thumbnails.thumbUrl
+        this.editedPress.featureImageUrl = thumbnails.featureImageUrl
       })
     },
   },
 }
 </script>
-<style lang="scss" scoped>
 
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 400px;
+}
 </style>

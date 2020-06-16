@@ -23,7 +23,7 @@
           <div class="col-lg-12 col-md-12">
             <div class="blog-details">
               <div class="article-img">
-                <img :src="pressItem.featureImageUrl" :alt="pressItem.title" />
+                <img :src="pressItem.imageUrl" :alt="pressItem.title" />
               </div>
               <div class="article-content">
                 <ul class="entry-meta">

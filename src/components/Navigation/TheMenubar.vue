@@ -5,9 +5,9 @@
       <div class="comero-nav">
         <div class="container">
           <b-navbar class="shadow-none" variant="faded" type="light" toggleable="md">
-            <!-- <nuxt-link class="navbar-brand" to="/">
-              <img class="navbar-logo" src="@/static/logo.png" alt="logo" />
-            </nuxt-link> -->
+            <nuxt-link class="navbar-brand" to="/">
+              <img class="navbar-logo" src="@/static/weblogo.jpg" alt="logo" />
+            </nuxt-link>
 
             <b-navbar-toggle target="navbarSupportedContent" />
 
@@ -29,9 +29,9 @@
                   </nuxt-link>
                 </li>
 
-                <nuxt-link class="navbar-brand" to="/">
+                <!-- <nuxt-link class="navbar-brand" to="/">
                   <img class="navbar-logo" src="@/static/logo.png" alt="logo" />
-                </nuxt-link>
+                </nuxt-link> -->
 
                 <li class="nav-item">
                   <nuxt-link to="/press" class="nav-link">
@@ -50,19 +50,14 @@
                 </li>
               </ul>
 
-              <!-- <div class="others-option">
-                <div class="option-item">
-                  <nuxt-link to="/login">
-                    Login
-                  </nuxt-link>
-                </div>
+              <div class="others-option">
                 <div class="option-item">
                   <a href="#" @click.prevent="toggle">
                     Cart(0)
                     <i class="fa fa-shopping-cart" />
                   </a>
                 </div>
-              </div> -->
+              </div>
             </b-collapse>
           </b-navbar>
         </div>
@@ -92,3 +87,16 @@ export default {
   },
 }
 </script>
+<style lang="scss" scoped>
+.comero-nav .navbar .navbar-nav {
+  margin-left: 5px;
+}
+img {
+  vertical-align: middle;
+  border-style: none;
+  height: 90px;
+}
+.navbar-expand-md .navbar-collapse {
+  padding-right: 10px;
+}
+</style>

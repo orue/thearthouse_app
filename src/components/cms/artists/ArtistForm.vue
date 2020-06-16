@@ -61,7 +61,7 @@
         </div>
       </div>
     </div>
-    <ArtworksTable :filter-by-artist-id="editedArtist.id" />
+    <ArtworksTable :filter-by-artist-id="editedArtist.id" :referrer="referrer" />
   </section>
 </template>
 
@@ -98,9 +98,13 @@ export default {
       required: true,
     },
   },
+  async fetch({ store }) {
+    await store.dispatch("cms/artworks/fetchArtworks")
+  },
   data: function () {
     return {
       editedArtist: {},
+      referrer: `/cms/artists/${this.artist.id}/edit`,
     }
   },
   computed: {

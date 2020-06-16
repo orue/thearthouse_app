@@ -1,22 +1,30 @@
 <template>
-  <b-form-group horizontal :label="title">
-    <div class="button-wrapper">
-      <span class="button" @click="$refs.file.click()">
-        <input ref="file" type="file" accept="image/*" @change="chooseImage($event)" />
-        Choose Image
-      </span>
+  <div>
+    <client-only>
+      <Cropper class="upload-cropper" :src="imageUrl" :stencil-props="stencilProps" @change="onChange" />
+    </client-only>
+    <div class="d-flex justify-content-center">
+      <div class="btn-primary float-center btn-sm" @click="$refs.file.click()">
+        <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
+        <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
+        <span>Choose Image</span>
+      </div>
     </div>
-    <Cropper classname="upload-example-cropper" :src="imageUrl" :stencil-props="stencilProps" @change="onChange" />
-    <div v-show="fileSelected" class="button-wrapper">
-      <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
-      <span class="button" @click="uploadImage">
-        Save
-      </span>
+    <div v-show="fileSelected">
+      <b-input-group class="mt-3">
+        <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
+        <b-input-group-append>
+          <b-button class="btn-danger btn-sm btn-icon-text" @click="uploadImage">
+            <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
+            <span>Upload</span>
+          </b-button>
+        </b-input-group-append>
+      </b-input-group>
     </div>
     <client-only>
       <vue-snotify />
     </client-only>
-  </b-form-group>
+  </div>
 </template>
 
 <script>
@@ -25,13 +33,6 @@ import { Cropper } from "vue-advanced-cropper"
 export default {
   components: { Cropper },
   props: {
-    title: {
-      type: String,
-      required: false,
-      default() {
-        return ""
-      },
-    },
     targetFolder: {
       type: String,
       required: true,
@@ -165,32 +166,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.upload-example-cropper {
+.upload-cropper {
   border: solid 1px #eee;
-  height: 300px;
+  padding: 5px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  min-width: 300px;
   width: 100%;
-}
-
-.button-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 17px;
-}
-
-.button {
-  color: white;
-  font-size: 16px;
-  padding: 10px 20px;
-  background: #3fb37f;
-  cursor: pointer;
-  transition: background 0.5s;
-}
-
-.button:hover {
-  background: #38d890;
-}
-
-.button input {
-  display: none;
+  height: 300px;
 }
 </style>
