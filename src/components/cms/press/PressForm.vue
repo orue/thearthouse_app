@@ -160,8 +160,9 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped>
-.cropper {
-  max-width: 360px;
+
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 400px;
 }
 </style>
