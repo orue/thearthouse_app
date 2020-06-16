@@ -36,6 +36,7 @@ export default {
       editorConfig: {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
+        placeholder: "Type the content here!",
       },
       editedBody: this.body ? this.body : "",
     }
