@@ -159,4 +159,8 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 400px;
+}
+</style>
