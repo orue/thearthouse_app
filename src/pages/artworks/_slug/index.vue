@@ -19,12 +19,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewArtworkOnWall
-          :artwork-image-url="imageUrl"
-          :artwork-title="artwork.title"
-          :artwork-height="artwork.height"
-          :artwork-width="artwork.width"
-        />
+        <ViewArtworkOnWall :artwork="artwork" />
       </div>
       <img ref="WallImage" style="display: none;" :src="wall.src" />
     </section>

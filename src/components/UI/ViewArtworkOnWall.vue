@@ -1,7 +1,12 @@
 <template>
   <section class="ptb-60">
     <div id="WallImageDiv" ref="WallImageDiv">
-      <DraggableImage :src="artworkImageUrl" :alt="artworkTitle" :height="relativeImageHeight" :width="relativeImageWidth" />
+      <DraggableImage
+        :src="artworkImageUrl"
+        :alt="artwork.title"
+        :height="relativeImageHeight"
+        :width="relativeImageWidth"
+      />
     </div>
     <img ref="WallImage" style="display: none;" :src="wall.src" />
   </section>
@@ -15,27 +20,21 @@ export default {
   name: "ViewArtworkOnWall",
   components: { DraggableImage },
   props: {
-    artworkImageUrl: {
-      type: String,
-      required: true,
-    },
-    artworkTitle: {
-      type: String,
-      required: true,
-    },
-    artworkHeight: {
-      type: Number,
-      required: true,
-    },
-    artworkWidth: {
-      type: Number,
+    artwork: {
+      type: Object,
       required: true,
     },
   },
   data() {
-    return { relativeImageHeight: 120, relativeImageWidth: 120 }
+    return { relativeImageHeight: 0, relativeImageWidth: 0 }
   },
   computed: {
+    artworkImageUrl() {
+      return this.artwork.imageUrls[0]
+    },
+    artworkAspectRatio() {
+      return this.artwork.width / this.artwork.height
+    },
     wall() {
       return {
         src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/615wall.jpg",
@@ -53,11 +52,11 @@ export default {
     const wallImageDivHeight = 600
     const wallImageDivWidth = 800
     WallImage.height = wallImageDivHeight
-    WallImage.width = wallImageDivHeight * wallAspectRatio
+    WallImage.width = wallImageDivHeight * this.artworkAspectRatio
 
     const pixelsPerInch = WallImageWidth / this.wall.width
-    this.relativeImageHeight = this.artworkHeight * pixelsPerInch
-    this.relativeImageWidth = this.artworkWidth * pixelsPerInch
+    this.relativeImageHeight = this.artwork.height * pixelsPerInch
+    this.relativeImageWidth = this.artwork.width * pixelsPerInch
   },
 }
 </script>

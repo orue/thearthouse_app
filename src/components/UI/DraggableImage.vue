@@ -45,6 +45,8 @@ export default {
         top: 0,
         left: 0,
       },
+      originalHeight: this.height,
+      originalWidth: this.width,
     }
   },
 
