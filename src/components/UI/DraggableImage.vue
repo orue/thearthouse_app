@@ -4,7 +4,7 @@
       id="draggable-container"
       ref="draggableContainer"
       :src="src"
-      :style="{ top: y + 'px', left: x + 'px' }"
+      :style="{ top: y + 'px', left: x + 'px', height: height + 'px', width: width + 'px' }"
       @mousedown="dragMouseDown"
     />
   </div>
@@ -31,6 +31,8 @@ export default {
         return 1
       },
     },
+    height: { type: Number, required: true },
+    width: { type: Number, required: true },
   },
 
   data: function () {
