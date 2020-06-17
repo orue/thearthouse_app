@@ -77,7 +77,6 @@ export default {
     closeDragElement() {
       document.onmouseup = null
       document.onmousemove = null
-      console.log(`${this.left}x${this.top}`)
     },
   },
 }

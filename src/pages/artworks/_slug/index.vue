@@ -19,7 +19,12 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <DraggableImage :src="imageUrl" :alt="artwork.title" :height="relativeImageHeight" :width="relativeImageWidth" />
+        <ViewArtworkOnWall
+          :artwork-image-url="imageUrl"
+          :artwork-title="artwork.title"
+          :artwork-height="artwork.height"
+          :artwork-width="artwork.width"
+        />
       </div>
       <img ref="WallImage" style="display: none;" :src="wall.src" />
     </section>
@@ -28,16 +33,13 @@
 
 <script>
 import { mapState } from "vuex"
-import DraggableImage from "@/components/UI/DraggableImage"
+import ViewArtworkOnWall from "@/components/UI/ViewArtworkOnWall"
 
 export default {
   name: "ShowArtwork",
-  components: { DraggableImage },
+  components: { ViewArtworkOnWall },
   async fetch({ store, params }) {
     await store.dispatch("artworks/fetchArtworkBySlug", params.slug)
-  },
-  data() {
-    return { relativeImageHeight: 12, relativeImageWidth: 12 }
   },
   computed: {
     ...mapState({
@@ -56,26 +58,6 @@ export default {
       }
     },
   },
-  mounted() {
-    const WallImage = this.$refs.WallImage
-    const WallImageHeight = WallImage.height
-    const WallImageWidth = WallImage.width
-    const wallAspectRatio = WallImageWidth / WallImageHeight
-
-    const wallImageDivHeight = 600
-    const wallImageDivWidth = 800
-    WallImage.height = wallImageDivHeight
-    WallImage.width = wallImageDivHeight * wallAspectRatio
-
-    const pixelsPerInch = WallImageWidth / this.wall.width
-    const imageHeight = this.artwork.height
-    const imageWidth = this.artwork.width
-
-    this.relativeImageHeight = imageHeight * pixelsPerInch
-    this.relativeImageWidth = imageWidth * pixelsPerInch
-
-    // debugger
-  },
   head() {
     return {
       title: `${this.artwork.title} - The Art House Gallery`,
@@ -83,15 +65,4 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped>
-#WallImageDiv {
-  background-image: url("https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/615wall.jpg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 800px 600px;
-  height: 600px;
-  width: 800px;
-  position: relative;
-  margin: auto;
-}
-</style>
+<style lang="scss" scoped></style>
