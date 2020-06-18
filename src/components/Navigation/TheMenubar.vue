@@ -48,9 +48,9 @@
               <div class="others-option">
                 <div class="option-item">
                   <nuxt-link to="#" @click.prevent="toggle">
-                    Cart(0)
-                    <i class="fas fa-shopping-bag" />
-                    </a>
+                    <span>Cart</span>
+                    <i class="fas" style="font-size: 20px;">&#xf07a;</i>
+                    <span id="lblCartCount" class="badge badge-warning"> 5 </span>
                   </nuxt-link>
                 </div>
               </div>
@@ -118,7 +118,7 @@ export default {
 }
 
 .comero-nav .others-option .option-item a {
-    text-transform: none;
+  text-transform: none;
 }
 
 .comero-nav .navbar .navbar-nav {
@@ -128,5 +128,26 @@ img {
   vertical-align: middle;
   border-style: none;
   height: 104px;
+}
+
+.badge {
+  padding-left: 9px;
+  padding-right: 9px;
+  -webkit-border-radius: 9px;
+  -moz-border-radius: 9px;
+  border-radius: 9px;
+}
+
+.label-warning[href],
+.badge-warning[href] {
+  background-color: #df8023;
+}
+#lblCartCount {
+  font-size: 12px;
+  background: #df8023;
+  color: #fff;
+  padding: 0 5px;
+  vertical-align: top;
+  margin-left: -10px;
 }
 </style>

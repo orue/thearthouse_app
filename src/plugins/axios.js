@@ -8,7 +8,7 @@ export default ({ $axios, store }) => {
     if (store.state.auth.user) {
       const token = store.state.auth.user.token
       if (token) {
-        console.log("setting auth token")
+        // console.log("setting auth token")
         request.headers.common["Authorization"] = token
       }
     }
