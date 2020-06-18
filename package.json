@@ -27,9 +27,9 @@
     "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
     "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
     "winbuild": "xcopy dev.env .env /Y && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy": "xcopy dev.env .env /Y && firebase deploy -P dev --only hosting && firebase deploy -P dev --only functions:nuxtssr",
+    "windeploy": "firebase use dev && yarn winbuild && xcopy dev.env .env /Y && firebase deploy --only hosting && firebase deploy --only functions:nuxtssr",
     "winbuild:prod": "xcopy prod.env .env /Y && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy:prod": "xcopy prod.env .env /Y && firebase deploy -P prod --only hosting && firebase deploy -P prod --only functions:nuxtssr",
+    "windeploy:prod": "firebase use prod && yarn winbuild:prod && xcopy prod.env .env /Y && firebase deploy --only hosting && firebase deploy --only functions:nuxtssr",
     "start:firebase": "firebase serve --only functions,hosting",
     "use:local": "xcopy local.env .env /Y && firebase use dev",
     "use:dev": "xcopy dev.env .env /Y && firebase use dev"
