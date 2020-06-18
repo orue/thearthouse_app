@@ -7,12 +7,12 @@
           <ul class="top-header-nav">
             <li v-show="!isLoggedIn">
               <nuxt-link to="/login">
-                Login
+                Hello, Sign in
               </nuxt-link>
             </li>
             <li v-show="!isLoggedIn">
               <nuxt-link to="/signup">
-                Signup
+                Create an Account
               </nuxt-link>
             </li>
             <li v-show="isLoggedIn">

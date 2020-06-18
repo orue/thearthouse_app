@@ -117,11 +117,9 @@ export default {
   transform: scaleX(1);
 }
 
-// .comero-nav .others-option .option-item a {
-//   color: #222222;
-//   text-transform: none;
-//   position: relative;
-// }
+.comero-nav .others-option .option-item a {
+    text-transform: none;
+}
 
 .comero-nav .navbar .navbar-nav {
   margin-left: 0;
