@@ -5,6 +5,6 @@ export default function (context) {
 
   if (process.client) {
     const from = context.from
-    console.log("from=", from)
+    // console.log("from=", from)
   }
 }

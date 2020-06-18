@@ -15,7 +15,6 @@ export default class FirestoreUploadAdapter {
     return this.loader.file
       .then((file) => {
         const storageRef = this.fireStorage.ref().child(`${this.imageFolder}/${file.name}`)
-        debugger
         return storageRef
           .put(file)
           .then((result) => {

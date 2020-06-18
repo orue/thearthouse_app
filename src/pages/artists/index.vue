@@ -1,9 +1,16 @@
 <template>
-  <div>
-    <h1>Artists</h1>
+  <div ref="top">
+    <div class="page-title-area">
+      <div class="container">
+        <ul>
+          <li>
+            <nuxt-link to="/">
+              Home
+            </nuxt-link>
+          </li>
+          <li>Artists</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </template>
-
-<script>
-export default {}
-</script>

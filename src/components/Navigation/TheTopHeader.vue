@@ -7,12 +7,12 @@
           <ul class="top-header-nav">
             <li v-show="!isLoggedIn">
               <nuxt-link to="/login">
-                Login
+                Hello, Sign in
               </nuxt-link>
             </li>
             <li v-show="!isLoggedIn">
               <nuxt-link to="/signup">
-                Signup
+                Create an Account
               </nuxt-link>
             </li>
             <li v-show="isLoggedIn">
@@ -23,16 +23,16 @@
             <li v-show="isLoggedIn">
               <a @click="logout">Logout</a>
             </li>
-          </ul>
-        </div>
-
-        <div class="col-lg-5 col-md-6">
-          <ul class="top-header-right-nav">
             <li>
               <nuxt-link to="/contact">
                 Contact
               </nuxt-link>
             </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-5 col-md-6">
+          <ul class="top-header-right-nav">
             <li v-show="isContentModerator">
               <nuxt-link to="/cms">
                 CMS
