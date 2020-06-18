@@ -41,9 +41,9 @@
               <input id="password" type="password" class="form-control" placeholder="Enter your password" name="password" />
             </div>
 
-            <button type="submit" class="btn btn-primary">
+            <b-btn type="submit" class="btn btn-warning rounded-0 text-white">
               Signup
-            </button>
+            </b-btn>
 
             <nuxt-link to="/" class="return-store">
               or Return to Our Gallery
@@ -54,3 +54,12 @@
     </section>
   </div>
 </template>
+<style lang="scss" scoped>
+.section-title h2 .dot {
+  border: 1px solid #df8023;
+}
+.section-title h2 .dot::before {
+  // background: #222222;
+  background: #df8023;
+}
+</style>
