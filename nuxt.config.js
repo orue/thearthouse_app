@@ -70,7 +70,7 @@ module.exports = {
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
   ],
   router: {
-    middleware: ["fire-auth", "routing"],
+    middleware: ["fire-auth"],
   },
   /*
    ** Nuxt.js dev-modules
@@ -83,9 +83,7 @@ module.exports = {
     // Doc: https://bootstrap-vue.js.org
     "bootstrap-vue/nuxt",
     // Doc: https://axios.nuxtjs.org/usage
-    // TODO: remove proxy
     "@nuxtjs/axios",
-    "@nuxtjs/proxy",
     "@nuxtjs/firebase",
   ],
 
