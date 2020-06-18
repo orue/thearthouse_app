@@ -36,6 +36,8 @@ export default {
       return this.artwork.width / this.artwork.height
     },
     wall() {
+      //todo: this should come from the store
+      //todo: ideally, we should get imageDimensions from the image when it is loaded
       return {
         src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/615wall.jpg",
         wallDimensions: { height: 120, width: 228 },
@@ -56,7 +58,6 @@ export default {
     this.$refs.WallImageDiv.height = wallImageDivHeight
     this.$refs.WallImageDiv.width = wallImageDivHeight * this.artworkAspectRatio
 
-    // todo: these are coming out zero - and obviously shouldn't
     this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
     this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
   },
