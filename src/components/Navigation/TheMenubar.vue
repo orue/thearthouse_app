@@ -28,11 +28,6 @@
                     Auctions
                   </nuxt-link>
                 </li>
-
-                <!-- <nuxt-link class="navbar-brand" to="/">
-                  <img class="navbar-logo" src="@/static/logo.png" alt="logo" />
-                </nuxt-link> -->
-
                 <li class="nav-item">
                   <nuxt-link to="/press" class="nav-link">
                     Press
@@ -52,10 +47,11 @@
 
               <div class="others-option">
                 <div class="option-item">
-                  <a href="#" @click.prevent="toggle">
+                  <nuxt-link to="#" @click.prevent="toggle">
                     Cart(0)
-                    <i class="fa fa-shopping-cart" />
-                  </a>
+                    <i class="fas fa-shopping-bag" />
+                    </a>
+                  </nuxt-link>
                 </div>
               </div>
             </b-collapse>
@@ -88,15 +84,51 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.comero-nav .navbar .navbar-nav a {
+  font-family: "NTR";
+  text-transform: none;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: normal;
+  position: relative;
+  color: #222222;
+  text-decoration: none;
+}
+.comero-nav .navbar .navbar-nav a:hover {
+  position: relative;
+  color: #df8023;
+  text-decoration: none;
+}
+.comero-nav .navbar .navbar-nav a::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #df8023;
+  visibility: hidden;
+  transform: scaleX(0);
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.comero-nav .navbar .navbar-nav a:hover::before {
+  visibility: visible;
+  transform: scaleX(1);
+}
+
+// .comero-nav .others-option .option-item a {
+//   color: #222222;
+//   text-transform: none;
+//   position: relative;
+// }
+
 .comero-nav .navbar .navbar-nav {
-  margin-left: 5px;
+  margin-left: 0;
 }
 img {
   vertical-align: middle;
   border-style: none;
-  height: 90px;
-}
-.navbar-expand-md .navbar-collapse {
-  padding-right: 10px;
+  height: 104px;
 }
 </style>
