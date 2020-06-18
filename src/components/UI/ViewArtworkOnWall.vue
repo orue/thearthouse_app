@@ -1,6 +1,6 @@
 <template>
   <section class="ptb-60">
-    <div id="WallImageDiv" ref="WallImageDiv">
+    <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.src + ')' }">
       <DraggableImage
         :src="artworkImageUrl"
         :alt="artwork.title"
@@ -37,32 +37,33 @@ export default {
     },
     wall() {
       return {
-        src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/615wall.jpg",
-        height: 120,
-        width: 228,
+        src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/615wall.jpg",
+        wallDimensions: { height: 120, width: 228 },
+        imageDimensions: { height: 3024, width: 4032 },
       }
+    },
+    pixelsPerInch() {
+      return this.wall.imageDimensions.width / this.wall.wallDimensions.width
     },
   },
   mounted() {
-    const WallImage = this.$refs.WallImage
-    const WallImageHeight = WallImage.height
-    const WallImageWidth = WallImage.width
-    const wallAspectRatio = WallImageWidth / WallImageHeight
+    const wallImageHeight = this.wall.imageDimensions.height
+    const wallImageWidth = this.wall.imageDimensions.width
+    const wallAspectRatio = wallImageWidth / wallImageHeight
 
     const wallImageDivHeight = 600
     const wallImageDivWidth = 800
-    WallImage.height = wallImageDivHeight
-    WallImage.width = wallImageDivHeight * this.artworkAspectRatio
+    this.$refs.WallImageDiv.height = wallImageDivHeight
+    this.$refs.WallImageDiv.width = wallImageDivHeight * this.artworkAspectRatio
 
-    const pixelsPerInch = WallImageWidth / this.wall.width
-    this.relativeImageHeight = this.artwork.height * pixelsPerInch
-    this.relativeImageWidth = this.artwork.width * pixelsPerInch
+    // todo: these are coming out zero - and obviously shouldn't
+    this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
+    this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
   },
 }
 </script>
 <style lang="scss" scoped>
 #WallImageDiv {
-  background-image: url("https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/615wall.jpg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 800px 600px;

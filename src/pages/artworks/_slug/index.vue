@@ -47,7 +47,7 @@ export default {
     },
     wall() {
       return {
-        src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/615wall.jpg",
+        src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/615wall.jpg",
         height: 120,
         width: 228,
       }
