@@ -34,11 +34,15 @@ export default {
   components: { ViewArtworkOnWall },
   async fetch({ store, params }) {
     await store.dispatch("artworks/fetchArtworkBySlug", params.slug)
+    await store.dispatch("artworks/fetchWalls")
   },
   computed: {
     ...mapState({
       artwork: (state) => {
         return state.artworks.artwork
+      },
+      walls: (state) => {
+        return state.artworks.walls
       },
     }),
     imageUrl() {

@@ -9,6 +9,7 @@ export const state = () => ({
     pageSize: 6,
     pageNum: 1,
   },
+  walls: [],
 })
 
 export const actions = {
@@ -39,6 +40,24 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
+  async fetchWalls({ commit }) {
+    const walls = [
+      {
+        name: "default",
+        imageUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/background.jpg",
+        wallDimensions: { height: 120, width: 180 },
+        imageDimensions: { height: 3000, width: 4500 },
+      },
+      {
+        name: "615wall",
+        imageUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/615wall.jpg",
+        wallDimensions: { height: 120, width: 228 },
+        imageDimensions: { height: 3024, width: 4032 },
+      },
+    ]
+    commit("setWalls", walls)
+    return walls
+  },
 }
 
 export const mutations = {
@@ -57,5 +76,9 @@ export const mutations = {
   setPagination(state, { count, pageCount }) {
     Vue.set(state.pagination, "count", count)
     Vue.set(state.pagination, "pageCount", pageCount)
+  },
+
+  setWalls(state, walls) {
+    state.walls = walls
   },
 }
