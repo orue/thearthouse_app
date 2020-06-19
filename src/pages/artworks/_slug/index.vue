@@ -20,7 +20,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewArtworkOnWall :artwork="artwork" :wall="wall" />
+        <ViewArtworkOnWall :artwork="artwork" :walls="walls" />
       </div>
     </section>
   </div>

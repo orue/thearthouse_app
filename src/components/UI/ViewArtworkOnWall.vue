@@ -24,8 +24,15 @@ export default {
       type: Object,
       required: true,
     },
-    wall: {
-      type: Object,
+    currentWallName: {
+      type: String,
+      required: false,
+      default() {
+        return "default"
+      },
+    },
+    walls: {
+      type: Array,
       required: true,
     },
   },
@@ -41,6 +48,11 @@ export default {
     },
     pixelsPerInch() {
       return this.wall.imageDimensions.width / this.wall.wallDimensions.width
+    },
+    wall() {
+      return this.walls.find((wall) => {
+        return wall.name == this.currentWallName
+      })
     },
   },
   mounted() {
