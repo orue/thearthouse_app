@@ -21,7 +21,6 @@
       <div id="WallImageDiv" ref="WallImageDiv">
         <ViewArtworkOnWall :artwork="artwork" />
       </div>
-      <img ref="WallImage" style="display: none;" :src="wall.src" />
     </section>
   </div>
 </template>
@@ -44,13 +43,6 @@ export default {
     }),
     imageUrl() {
       return this.artwork.imageUrls[0]
-    },
-    wall() {
-      return {
-        src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/615wall.jpg",
-        height: 120,
-        width: 228,
-      }
     },
   },
   head() {
