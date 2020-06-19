@@ -1,6 +1,6 @@
 <template>
   <section class="ptb-60">
-    <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.src + ')' }">
+    <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
       <DraggableImage
         :src="artworkImageUrl"
         :alt="artwork.title"
@@ -8,7 +8,7 @@
         :width="relativeImageWidth"
       />
     </div>
-    <img ref="WallImage" style="display: none;" :src="wall.src" />
+    <img ref="WallImage" style="display: none;" :src="wall.imageUrl" />
   </section>
 </template>
 
@@ -24,6 +24,10 @@ export default {
       type: Object,
       required: true,
     },
+    wall: {
+      type: Object,
+      required: true,
+    },
   },
   data() {
     return { relativeImageHeight: 0, relativeImageWidth: 0 }
@@ -34,15 +38,6 @@ export default {
     },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
-    },
-    wall() {
-      //todo: this should come from the store
-      //todo: ideally, we should get imageDimensions from the image when it is loaded
-      return {
-        src: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/615wall.jpg",
-        wallDimensions: { height: 120, width: 228 },
-        imageDimensions: { height: 3024, width: 4032 },
-      }
     },
     pixelsPerInch() {
       return this.wall.imageDimensions.width / this.wall.wallDimensions.width

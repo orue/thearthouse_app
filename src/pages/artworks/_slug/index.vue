@@ -14,12 +14,13 @@
             </nuxt-link>
           </li>
           <li>{{ artwork.title }}</li>
+          <li>View Artwork on Wall</li>
         </ul>
       </div>
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewArtworkOnWall :artwork="artwork" />
+        <ViewArtworkOnWall :artwork="artwork" :wall="wall" />
       </div>
     </section>
   </div>
@@ -47,6 +48,11 @@ export default {
     }),
     imageUrl() {
       return this.artwork.imageUrls[0]
+    },
+    wall() {
+      return this.walls.find((wall) => {
+        return wall.name == "615wall"
+      })
     },
   },
   head() {
