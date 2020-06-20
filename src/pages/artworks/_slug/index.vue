@@ -20,7 +20,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewArtworkOnWall :artwork="artwork" :walls="walls" />
+        <ViewArtworkOnWall :artwork="artwork" :walls="walls" :artworks="artworks" />
       </div>
     </section>
   </div>
@@ -45,6 +45,9 @@ export default {
       },
       walls: (state) => {
         return state.artworks.walls
+      },
+      artworks: (state) => {
+        return state.artworks.artworks
       },
     }),
     imageUrl() {

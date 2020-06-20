@@ -2,17 +2,19 @@
   <section>
     <b-row>
       <div class="col-3 d-flex align-items-stretch">
-        placeholder space for artwork selector
+        <ImageSelector :image-urls="artworkUrls" :title="'Artwork Images'" />
       </div>
-      <div class="col-6 d-flex align-items-stretch">
-        <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
-          <DraggableImage
-            :src="artworkImageUrl"
-            :alt="artwork.title"
-            :height="relativeImageHeight"
-            :width="relativeImageWidth"
-          />
-        </div>
+      <div class="col-6">
+        <b-form-group label="View Artwork on Wall" label-align="center">
+          <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
+            <DraggableImage
+              :src="artworkImageUrl"
+              :alt="artwork.title"
+              :height="relativeImageHeight"
+              :width="relativeImageWidth"
+            />
+          </div>
+        </b-form-group>
       </div>
       <div class="col-3 d-flex align-items-stretch">
         <ImageSelector :image-urls="wallUrls" :title="'Wall Images'" />
@@ -47,6 +49,10 @@ export default {
       type: Array,
       required: true,
     },
+    artworks: {
+      type: Array,
+      required: true,
+    },
   },
   data() {
     return { relativeImageHeight: 0, relativeImageWidth: 0 }
@@ -68,6 +74,9 @@ export default {
     },
     wallUrls() {
       return this.walls.map((wall) => wall.imageUrl)
+    },
+    artworkUrls() {
+      return this.artworks.map((artwork) => artwork.coverImageUrl)
     },
   },
   mounted() {
