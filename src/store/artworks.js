@@ -1,34 +1,21 @@
-import Vue from "vue"
-
 export const state = () => ({
   artwork: {},
   artworks: [],
-  pagination: {
-    count: 0,
-    pageCount: 0,
-    pageSize: 6,
-    pageNum: 1,
-  },
   walls: [],
 })
 
 export const actions = {
-  async fetchArtworks({ commit, state, rootState }, filter) {
-    const params = {
-      ...filter,
-      published: 1,
-    }
-
+  async fetchArtworksByArtistId({ commit, state }, artistId) {
     await this.$axios
-      .get(`/artworks`, { params: params })
+      .get(`/artists/${artistId}/artworks`)
       .then((res) => {
-        const Artworks = res.data.Artworks
-        const { count, pageCount } = res.data
-        commit("setArtworks", Artworks)
-        commit("setPagination", { count, pageCount })
+        const artworks = res.data
+        commit("setArtworks", artworks)
         return state.artworks
       })
-      .catch((error) => Promise.reject(error))
+      .catch((error) => {
+        Promise.reject(error)
+      })
   },
 
   async fetchArtworkBySlug({ commit }, slug) {
@@ -40,6 +27,7 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
+
   async fetchWalls({ commit }) {
     const walls = [
       {
@@ -67,15 +55,6 @@ export const mutations = {
 
   setArtwork(state, artwork) {
     state.artwork = artwork
-  },
-
-  setPage(state, currentPage) {
-    Vue.set(state.pagination, "pageNum", currentPage)
-  },
-
-  setPagination(state, { count, pageCount }) {
-    Vue.set(state.pagination, "count", count)
-    Vue.set(state.pagination, "pageCount", pageCount)
   },
 
   setWalls(state, walls) {

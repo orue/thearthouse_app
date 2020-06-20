@@ -34,6 +34,7 @@ export default {
   name: "ShowArtwork",
   components: { ViewArtworkOnWall },
   async fetch({ store, params }) {
+    await store.dispatch("artworks/fetchArtworksByArtistId", "stasi-bobo-ligon")
     await store.dispatch("artworks/fetchArtworkBySlug", params.slug)
     await store.dispatch("artworks/fetchWalls")
   },

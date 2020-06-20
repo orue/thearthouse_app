@@ -2,9 +2,7 @@
   <section>
     <b-row>
       <div class="col-3 d-flex align-items-stretch">
-        <div class="col-md-12">
-          placeholder space for artwork selector
-        </div>
+        placeholder space for artwork selector
       </div>
       <div class="col-6 d-flex align-items-stretch">
         <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
