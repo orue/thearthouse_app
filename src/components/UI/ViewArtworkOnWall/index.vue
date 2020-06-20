@@ -13,6 +13,8 @@
               :alt="artwork.title"
               :height="relativeImageHeight"
               :width="relativeImageWidth"
+              :x="x"
+              :y="y"
             />
           </div>
         </b-form-group>
@@ -55,7 +57,7 @@ export default {
     },
   },
   data() {
-    return { relativeImageHeight: 0, relativeImageWidth: 0 }
+    return { relativeImageHeight: 0, relativeImageWidth: 0, x: 0, y: 0 }
   },
   computed: {
     artworkImageUrl() {
@@ -89,8 +91,13 @@ export default {
     this.$refs.WallImageDiv.height = wallImageDivHeight
     this.$refs.WallImageDiv.width = wallImageDivHeight * this.artworkAspectRatio
 
+    // set the size relative to the background wall
     this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
     this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
+
+    // center the image
+    this.x = (wallImageDivWidth - this.relativeImageWidth) / 2
+    this.y = (wallImageDivHeight - this.relativeImageHeight) / 2
   },
 }
 </script>
