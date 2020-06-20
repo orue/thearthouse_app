@@ -1,14 +1,27 @@
 <template>
-  <section class="ptb-60">
-    <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
-      <DraggableImage
-        :src="artworkImageUrl"
-        :alt="artwork.title"
-        :height="relativeImageHeight"
-        :width="relativeImageWidth"
-      />
-    </div>
-    <img ref="WallImage" style="display: none;" :src="wall.imageUrl" />
+  <section>
+    <b-row>
+      <div class="col-3 d-flex align-items-stretch">
+        <div class="col-md-12">
+          placeholder space for artwork selector
+        </div>
+      </div>
+      <div class="col-6 d-flex align-items-stretch">
+        <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
+          <DraggableImage
+            :src="artworkImageUrl"
+            :alt="artwork.title"
+            :height="relativeImageHeight"
+            :width="relativeImageWidth"
+          />
+        </div>
+      </div>
+      <div class="col-3 d-flex align-items-stretch">
+        placeholder space for wall selector
+      </div>
+      <!-- todo: this is used to get the image dimensions, there should be a better way to get that -->
+      <img ref="WallImage" style="display: none;" :src="wall.imageUrl" />
+    </b-row>
   </section>
 </template>
 
