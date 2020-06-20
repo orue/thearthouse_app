@@ -29,22 +29,16 @@ export const actions = {
   },
 
   async fetchWalls({ commit }) {
-    const walls = [
-      {
-        name: "default",
-        imageUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/background.jpg",
-        wallDimensions: { height: 120, width: 180 },
-        imageDimensions: { height: 3000, width: 4500 },
-      },
-      {
-        name: "615wall",
-        imageUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/walls/615wall.jpg",
-        wallDimensions: { height: 120, width: 228 },
-        imageDimensions: { height: 3024, width: 4032 },
-      },
-    ]
-    commit("setWalls", walls)
-    return walls
+    await this.$axios
+      .get("/resources/artworks/walls")
+      .then((res) => {
+        commit("setWalls", res.data)
+        return state.walls
+      })
+      .catch((error) => {
+        console.log(error)
+        Promise.reject(error)
+      })
   },
 }
 

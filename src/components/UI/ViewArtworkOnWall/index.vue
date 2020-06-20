@@ -19,8 +19,6 @@
       <div class="col-3 d-flex align-items-stretch">
         <ImageSelector :image-urls="wallUrls" :title="'Wall Images'" />
       </div>
-      <!-- todo: this is used to get the image dimensions, there should be a better way to get that -->
-      <img ref="WallImage" style="display: none;" :src="wall.imageUrl" />
     </b-row>
   </section>
 </template>
