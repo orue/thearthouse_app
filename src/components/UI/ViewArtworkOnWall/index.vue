@@ -1,7 +1,8 @@
 <template>
   <section>
     <b-row>
-      <div class="col-3 d-flex align-items-stretch">
+      <div class="col-1 d-flex align-items-stretch" />
+      <div class="col-2 d-flex align-items-stretch">
         <ImageSelector :image-urls="artworkUrls" :title="'Artwork Images'" />
       </div>
       <div class="col-6">
@@ -16,9 +17,10 @@
           </div>
         </b-form-group>
       </div>
-      <div class="col-3 d-flex align-items-stretch">
+      <div class="col-2 d-flex align-items-stretch">
         <ImageSelector :image-urls="wallUrls" :title="'Wall Images'" />
       </div>
+      <div class="col-1 d-flex align-items-stretch" />
     </b-row>
   </section>
 </template>
@@ -101,5 +103,6 @@ export default {
   width: 800px;
   position: relative;
   margin: auto;
+  border: 2px solid #f5a623;
 }
 </style>
