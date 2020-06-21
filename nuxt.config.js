@@ -4,6 +4,7 @@ module.exports = {
   mode: "universal",
   srcDir: "src/",
   buildDir: "functions/.nuxt",
+  telemetry: false,
 
   /*
    ** Headers of the page
