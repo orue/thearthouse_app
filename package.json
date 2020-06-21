@@ -58,7 +58,6 @@
     "popper": "^1.0.1",
     "simple-line-icons": "^2.4.1",
     "ti-icons": "^0.1.2",
-    "vee-validate": "^3.3.0",
     "velocity-animate": "^1.5.2",
     "vue-advanced-cropper": "^0.16.5",
     "vue-backtotop": "^1.6.1",
@@ -71,6 +70,7 @@
     "vue2-datepicker": "^3.5.0",
     "vue2-dragula": "^2.5.4",
     "vuejs-paginate": "^2.1.0",
+    "vuelidate": "^0.7.5",
     "vueperslides": "^2.8.3"
   },
   "devDependencies": {
