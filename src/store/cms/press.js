@@ -3,6 +3,9 @@ import Vue from "vue"
 export const state = () => ({
   items: [],
   pressItem: {},
+  pagination: {
+    pageNum: 1,
+  },
 })
 
 export const actions = {
@@ -84,6 +87,10 @@ export const mutations = {
   setThumbUrl(state, thumbUrl) {
     state.pressItem.thumbUrl = thumbUrl
   },
+
+  setPageNum(state, newPage) {
+    state.pagination.pageNum = newPage
+  },
 }
 
 export const getters = {
@@ -92,5 +99,8 @@ export const getters = {
   },
   getPressItemById(state) {
     return state.pressItem
+  },
+  getCurrentPage(state) {
+    return state.pagination.pageNum
   },
 }
