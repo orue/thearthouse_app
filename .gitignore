@@ -91,3 +91,7 @@ sw.*
 *.swp
 
 .firebase/
+
+# auto generated firebase scripts get created in /src and /public folders
+firebase-auth-sw.js
+firebase-messaging-sw.js
