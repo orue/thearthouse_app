@@ -31,8 +31,8 @@
                 autocomplete="email"
                 name="name"
               />
-              <div v-if="$v.form.email.$error" id="email-feedback">
-                Please enter a valid email address
+              <div v-if="$v.form.email.$error">
+                <span class="hasError">Please enter a valid email address</span>
               </div>
             </b-form-group>
 
@@ -88,6 +88,9 @@ export default {
   methods: {
     login() {
       this.$v.form.$touch()
+      if (this.$v.form.$anyError) {
+        return
+      }
     },
   },
 }
@@ -99,5 +102,9 @@ export default {
 .section-title h2 .dot::before {
   // background: #222222;
   background: #df8023;
+}
+
+.hasError {
+  color: red;
 }
 </style>
