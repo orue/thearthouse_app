@@ -108,6 +108,10 @@ export default {
   },
 
   props: {
+    title: {
+      type: String,
+      required: true,
+    },
     press: {
       type: Object,
       required: false,
