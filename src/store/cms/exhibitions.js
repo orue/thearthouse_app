@@ -50,7 +50,6 @@ export const actions = {
   },
 
   editExhibition({ commit, state }, editedExhibition) {
-    debugger
     return this.$axios.patch(`/exhibitions/${editedExhibition.id}`, editedExhibition).then((res) => {
       commit("setExhibition", editedExhibition)
       return state.exhibition

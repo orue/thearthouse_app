@@ -35,23 +35,13 @@
             <div class="card">
               <div class="card-body">
                 <div class="col-md-12">
-                  <b-form-group horizontal label="Event Start Date">
+                  <b-form-group horizontal label="Event Dates">
                     <client-only>
                       <date-picker
-                        v-model="editedExhibition.eventStartDate"
+                        v-model="eventDates"
+                        range
                         value-type="format"
-                        placeholder="Select Start Date"
-                        class="from-control"
-                        :format="dateFormat"
-                      />
-                    </client-only>
-                  </b-form-group>
-                  <b-form-group horizontal label="Event End Date">
-                    <client-only>
-                      <date-picker
-                        v-model="editedExhibition.eventEndDate"
-                        value-type="format"
-                        placeholder="Select End Date"
+                        placeholder="Select Dates"
                         class="from-control"
                         :format="dateFormat"
                       />
@@ -116,6 +106,7 @@ export default {
             body: "",
           },
       aspectRatio: 8 / 6,
+      eventDates: [null, null],
     }
   },
   computed: {
@@ -127,13 +118,15 @@ export default {
     },
   },
   mounted() {
-    this.editedExhibition.eventStartDate = moment(this.editedExhibition.eventStartDate).format(this.dateFormat)
-    this.editedExhibition.eventEndDate = moment(this.editedExhibition.eventEndDate).format(this.dateFormat)
+    this.eventDates = [
+      moment(this.editedExhibition.eventStartDate).format(this.dateFormat),
+      moment(this.editedExhibition.eventEndDate).format(this.dateFormat),
+    ]
   },
   methods: {
     onSave() {
-      this.editedExhibition.eventStartDate = moment(this.editedExhibition.eventStartDate, this.dateFormat)
-      this.editedExhibition.eventEndDate = moment(this.editedExhibition.eventEndDate, this.dateFormat)
+      this.editedExhibition.eventStartDate = moment(this.eventDates[0], this.dateFormat)
+      this.editedExhibition.eventEndDate = moment(this.eventDates[1], this.dateFormat)
       this.$emit("submit", this.editedExhibition)
     },
     onCancel() {
