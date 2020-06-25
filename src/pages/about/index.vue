@@ -1,5 +1,16 @@
 <template>
-  <div>
-    <h1>About Us</h1>
+  <div ref="top">
+    <div class="page-title-area">
+      <div class="container">
+        <ul>
+          <li>
+            <nuxt-link to="/">
+              Home
+            </nuxt-link>
+          </li>
+          <li>About</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </template>

@@ -28,11 +28,6 @@
                     Auctions
                   </nuxt-link>
                 </li>
-
-                <!-- <nuxt-link class="navbar-brand" to="/">
-                  <img class="navbar-logo" src="@/static/logo.png" alt="logo" />
-                </nuxt-link> -->
-
                 <li class="nav-item">
                   <nuxt-link to="/press" class="nav-link">
                     Press
@@ -52,10 +47,10 @@
 
               <div class="others-option">
                 <div class="option-item">
-                  <a href="#" @click.prevent="toggle">
-                    Cart(0)
-                    <i class="fa fa-shopping-cart" />
-                  </a>
+                  <nuxt-link to="#" @click.prevent="toggle">
+                    <i class="fas" style="font-size: 20px;">&#xf07a;</i>
+                    <span id="lblCartCount" class="badge badge-warning"> 5 </span>
+                  </nuxt-link>
                 </div>
               </div>
             </b-collapse>
@@ -88,15 +83,70 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.comero-nav .navbar .navbar-nav a {
+  font-family: "NTR";
+  text-transform: none;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: normal;
+  position: relative;
+  color: #222222;
+  text-decoration: none;
+}
+.comero-nav .navbar .navbar-nav a:hover {
+  position: relative;
+  color: #df8023;
+  text-decoration: none;
+}
+.comero-nav .navbar .navbar-nav a::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #df8023;
+  visibility: hidden;
+  transform: scaleX(0);
+  transition: all 0.3s ease-in-out 0s;
+}
+
+.comero-nav .navbar .navbar-nav a:hover::before {
+  visibility: visible;
+  transform: scaleX(1);
+}
+
+.comero-nav .others-option .option-item a {
+  text-transform: none;
+}
+
 .comero-nav .navbar .navbar-nav {
-  margin-left: 5px;
+  margin-left: 0;
 }
 img {
   vertical-align: middle;
   border-style: none;
-  height: 90px;
+  height: 104px;
 }
-.navbar-expand-md .navbar-collapse {
-  padding-right: 10px;
+
+.badge {
+  padding-left: 9px;
+  padding-right: 9px;
+  -webkit-border-radius: 9px;
+  -moz-border-radius: 9px;
+  border-radius: 9px;
+}
+
+.label-warning[href],
+.badge-warning[href] {
+  background-color: #df8023;
+}
+#lblCartCount {
+  font-size: 12px;
+  background: #df8023;
+  color: #fff;
+  padding: 0 5px;
+  vertical-align: top;
+  margin-left: -10px;
 }
 </style>

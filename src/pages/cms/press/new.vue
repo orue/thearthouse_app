@@ -1,5 +1,5 @@
 <template>
-  <PressForm @submit="onSubmitted" />
+  <PressForm :title="'New Press Item'" @submit="onSubmitted" />
 </template>
 
 <script>
