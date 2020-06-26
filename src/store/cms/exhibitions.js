@@ -1,0 +1,112 @@
+import Vue from "vue"
+
+export const state = () => ({
+  exhibition: {},
+  exhibitions: [],
+  pagination: {
+    count: 0,
+    pageCount: 0,
+    pageSize: 6,
+    pageNum: 1,
+  },
+})
+
+export const actions = {
+  async fetchExhibitions({ commit, state }, filter) {
+    await this.$axios
+      .get(`/exhibitions`, { params: filter })
+      .then((res) => {
+        const exhibitions = res.data.exhibitions
+        const { count, pageCount } = res.data
+        commit("setExhibitions", exhibitions)
+        commit("setPagination", { count, pageCount })
+        return state.exhibitions
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
+  async fetchExhibitionById({ commit }, id) {
+    await this.$axios
+      .get(`/exhibitions/${id}`)
+      .then((res) => {
+        const exhibition = res.data
+        commit("setExhibition", exhibition)
+        return state.exhibition
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
+  addExhibition({ commit }, exhibition) {
+    const createdExhibition = {
+      ...exhibition,
+      eventDate: new Date(),
+    }
+    return this.$axios
+      .post(`/exhibitions`, createdExhibition)
+      .then((res) => {
+        commit("addExhibition", { ...createdExhibition, id: res.data.id })
+      })
+      .catch((e) => console.log(e))
+  },
+
+  editExhibition({ commit, state }, editedExhibition) {
+    return this.$axios.patch(`/exhibitions/${editedExhibition.id}`, editedExhibition).then((res) => {
+      commit("setExhibition", editedExhibition)
+      return state.exhibition
+    })
+  },
+  deleteExhibition({ commit }, deleteExhibition) {
+    return this.$axios.$delete(`/exhibitions/${deleteExhibition.id}`)
+  },
+  async createThumbnail({ commit, dispatch, state }, imageUrl) {
+    try {
+      const cmsThumbDimensions = { height: 120, width: 120 }
+      const cmsResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...cmsThumbDimensions })
+      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
+
+      const featureImageDimensions = { height: 600, width: 800 }
+      const featureResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...featureImageDimensions })
+      const featureImageUrl = featureResizeResponse.data.imageUrl
+
+      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl }
+      await this.$axios.$patch(`/exhibitions/${state.exhibition.id}`, editPayload)
+
+      dispatch("editExhibition", { id: state.exhibition.Id, ...editPayload })
+      return editPayload
+    } catch (err) {
+      console.log("editedExhibition.createThumbnail failed")
+      console.log(err)
+    }
+  },
+}
+
+export const mutations = {
+  setExhibitions(state, exhibitions) {
+    state.exhibitions = exhibitions
+  },
+
+  setExhibition(state, exhibition) {
+    state.exhibition = exhibition
+  },
+
+  setPage(state, currentPage) {
+    Vue.set(state.pagination, "pageNum", currentPage)
+  },
+
+  setPagination(state, { count, pageCount }) {
+    Vue.set(state.pagination, "count", count)
+    Vue.set(state.pagination, "pageCount", pageCount)
+  },
+}
+
+export const getters = {
+  getAllExhibitions(state) {
+    return state.exhibitions
+  },
+  getExhibition(state) {
+    return state.exhibition
+  },
+  getCurrentPage(state) {
+    return state.pagination.pageNum
+  },
+}
