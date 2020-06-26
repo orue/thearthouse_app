@@ -13,13 +13,19 @@ export const state = () => ({
 
 export const actions = {
   async fetchPress({ commit, state, rootState }, filter) {
+    let url = "/press"
+    if (filter.archive) {
+      url = "/press/archive"
+      delete filter.archive
+    }
+
     const params = {
       ...filter,
       published: 1,
     }
 
     await this.$axios
-      .get(`/press`, { params: params })
+      .get(url, { params: params })
       .then((res) => {
         const pressItems = res.data.pressItems
         const { count, pageCount } = res.data

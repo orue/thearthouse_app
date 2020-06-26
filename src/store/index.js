@@ -9,7 +9,6 @@ export const actions = {
       await dispatch("auth/setUSER", {
         name: user.name,
         email: user.email,
-        avatar: user.picture,
         uid: user.user_id,
         contentModerator: contentModerator,
       })

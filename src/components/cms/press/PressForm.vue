@@ -72,7 +72,7 @@
                   <b-form-group horizontal label="Set featured image">
                     <ImageCropper
                       class="cropper"
-                      :original-server-image-url="editedPress.featureImageUrl"
+                      :original-server-image-url="editedPress.imageUrl"
                       :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
                       @fileUploaded="updateSelectedFileUrl"
@@ -108,6 +108,10 @@ export default {
   },
 
   props: {
+    title: {
+      type: String,
+      required: true,
+    },
     press: {
       type: Object,
       required: false,
