@@ -47,7 +47,6 @@
             >
               <div class="nav-profile-img">
                 {{ welcomeMessage }}
-                <img :src="avatar" alt="image" />
               </div>
             </span>
           </template>
@@ -77,7 +76,6 @@ export default {
     ...mapGetters({
       isContentModerator: "auth/isContentModerator",
       welcomeMessage: "auth/welcomeMessage",
-      avatar: "auth/avatar",
     }),
   },
   updated() {

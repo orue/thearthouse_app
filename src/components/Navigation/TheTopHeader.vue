@@ -20,7 +20,7 @@
                 {{ welcomeMessage }}
               </nuxt-link>
             </li>
-            <li v-show="isLoggedIn">
+            <li v-show="isLoggedIn" id="LogoutListItem">
               <a @click="logout">Logout</a>
             </li>
             <li>
@@ -68,3 +68,9 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+#LogoutListItem {
+  cursor: pointer;
+}
+</style>

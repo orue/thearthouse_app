@@ -61,7 +61,7 @@ export default {
       id: 0,
       sortBy: "eventDate",
       perPage: 10,
-      currentPage: 1,
+      currentPage: this.pageNum || 1,
       sortDesc: true,
       sortByFormatted: true,
       filterByFormatted: true,
@@ -79,10 +79,21 @@ export default {
       press: (state) => {
         return state.cms.press.items
       },
+      pageNum: (state) => {
+        return state.cms.press.pagination.pageNum
+      },
     }),
     rows() {
       return this.press.length
     },
+  },
+  watch: {
+    currentPage(newPage) {
+      this.$store.commit("cms/press/setPageNum", this.currentPage)
+    },
+  },
+  mounted() {
+    this.currentPage = this.pageNum
   },
 }
 </script>

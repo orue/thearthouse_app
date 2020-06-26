@@ -3,12 +3,15 @@ import Vue from "vue"
 export const state = () => ({
   items: [],
   pressItem: {},
+  pagination: {
+    pageNum: 1,
+  },
 })
 
 export const actions = {
   async fetchPress({ commit, state }) {
     await this.$axios
-      .get(`/press`)
+      .get(`/press/all`)
       .then((res) => {
         const pressItems = res.data.pressItems
         commit("setPressItems", pressItems)
@@ -84,6 +87,10 @@ export const mutations = {
   setThumbUrl(state, thumbUrl) {
     state.pressItem.thumbUrl = thumbUrl
   },
+
+  setPageNum(state, newPage) {
+    state.pagination.pageNum = newPage
+  },
 }
 
 export const getters = {
@@ -92,5 +99,8 @@ export const getters = {
   },
   getPressItemById(state) {
     return state.pressItem
+  },
+  getCurrentPage(state) {
+    return state.pagination.pageNum
   },
 }

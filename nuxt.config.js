@@ -4,6 +4,7 @@ module.exports = {
   mode: "universal",
   srcDir: "src/",
   buildDir: "functions/.nuxt",
+  telemetry: false,
 
   /*
    ** Headers of the page
@@ -88,9 +89,7 @@ module.exports = {
     // Doc: https://bootstrap-vue.js.org
     "bootstrap-vue/nuxt",
     // Doc: https://axios.nuxtjs.org/usage
-    // TODO: remove proxy
     "@nuxtjs/axios",
-    "@nuxtjs/proxy",
     "@nuxtjs/firebase",
   ],
 
