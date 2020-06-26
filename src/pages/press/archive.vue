@@ -8,11 +8,16 @@
               Home
             </nuxt-link>
           </li>
-          <li>Press Archive</li>
+          <li>
+            <nuxt-link to="/press">
+              Press
+            </nuxt-link>
+          </li>
+          <li>Archive</li>
         </ul>
       </div>
     </div>
-    <!-- <section class="news-area ptb-60">
+    <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
           <div v-for="item in publishedPress" :key="item.id" class="col-lg-6 col-md-6">
@@ -32,7 +37,16 @@
           :container-class="'paginationContainer justify-content-center'"
         />
       </client-only>
-    </div> -->
+    </div>
+    <section class="subscribe-area ptb-60">
+      <div class="container">
+        <div class="paginationContainer justify-content-center">
+          <h5>
+            <a href="/press">VIEW CURRENT LIST</a>
+          </h5>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -55,6 +69,7 @@ export default {
       filter.pageNum = store.state.press.pagination.pageNum
       filter.pageSize = store.state.press.pagination.pageSize
     }
+    filter.archive = true
     await store.dispatch("press/fetchPress", filter)
   },
 
@@ -87,7 +102,7 @@ export default {
     },
   },
   head: {
-    title: "Press Archive - The Art House Gallery",
+    title: "Press - The Art House Gallery",
   },
 }
 </script>

@@ -43,7 +43,6 @@ export default {
             token: token,
             name: authUser.displayName,
             email: authUser.email,
-            avatar: authUser.photoURL,
             contentModerator: contentModerator,
           }
           commit("setUSER", user)
