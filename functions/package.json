@@ -23,7 +23,7 @@
     "firebase-functions": "^3.3.0",
     "jwt-decode": "^2.2.0",
     "moment": "^2.24.0",
-    "nuxt": "^2.13.0",
+    "nuxt": "^2.13.2",
     "vuejs-paginate": "^2.1.0"
   },
   "devDependencies": {

@@ -54,7 +54,7 @@
     "jquery": "^3.5.0",
     "jwt-decode": "^2.2.0",
     "moment": "^2.24.0",
-    "nuxt": "^2.13.0",
+    "nuxt": "^2.13.2",
     "popper": "^1.0.1",
     "simple-line-icons": "^2.4.1",
     "ti-icons": "^0.1.2",
