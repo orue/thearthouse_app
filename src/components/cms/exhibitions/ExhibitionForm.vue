@@ -66,6 +66,7 @@
         </div>
       </div>
     </div>
+    <DraggableList />
   </section>
 </template>
 
@@ -73,6 +74,8 @@
 import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import CKEditor from "@/components/UI/CKEditor"
+import DraggableList from "@/components/UI/DraggableList"
+
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
@@ -84,6 +87,7 @@ export default {
     InputControl,
     CKEditor,
     ImageCropper,
+    DraggableList,
   },
 
   props: {
