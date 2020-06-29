@@ -53,7 +53,7 @@
                   <b-form-group horizontal label="Set featured image">
                     <ImageCropper
                       class="cropper"
-                      :original-server-image-url="editedExhibition.featureImageUrl"
+                      :original-server-image-url="editedExhibition.imageUrl"
                       :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
                       @fileUploaded="updateSelectedFileUrl"
