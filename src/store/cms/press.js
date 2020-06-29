@@ -11,7 +11,7 @@ export const state = () => ({
 export const actions = {
   async fetchPress({ commit, state }) {
     await this.$axios
-      .get(`/press`)
+      .get(`/press/all`)
       .then((res) => {
         const pressItems = res.data.pressItems
         commit("setPressItems", pressItems)
