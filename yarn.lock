@@ -11874,7 +11874,7 @@ vm-browserify@~0.0.1:
   dependencies:
     indexof "0.0.1"
 
-vue-advanced-cropper@^0.16.5:
+vue-advanced-cropper@0.16.6:
   version "0.16.6"
   resolved "https://registry.yarnpkg.com/vue-advanced-cropper/-/vue-advanced-cropper-0.16.6.tgz#5020e3aeacc32bcb7c12dcec17a8fbccebcb1fc1"
   integrity sha512-fiNegTrcNuiONGVmZA31g6IvUHGDdYlYM5SlNM6r/DTzwd9u70E++H0GUU2Ur/wgn+c8F6MWrJHNm3RQ5MyEdA==
