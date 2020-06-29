@@ -5,6 +5,7 @@ module.exports = {
   srcDir: "src/",
   buildDir: "functions/.nuxt",
   telemetry: false,
+  publicRuntimeConfig: {},
 
   /*
    ** Headers of the page
