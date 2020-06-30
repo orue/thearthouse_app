@@ -11,7 +11,7 @@ module.exports = {
    ** Headers of the page
    */
   env: {
-    fileBaseUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com",
+    fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
   },
   head: {
