@@ -7,10 +7,6 @@
             <button class="btn btn-secondary" @click="add">
               Add
             </button>
-
-            <button class="btn btn-secondary" @click="replace">
-              Replace
-            </button>
           </div>
 
           <div class="form-check">
@@ -21,10 +17,10 @@
       </div>
     </div>
     <div class="col-6">
-      <h3>Draggable {{ draggingInfo }}</h3>
+      <h3>Artwork order:</h3>
 
       <draggable
-        :list="list"
+        :list="editedArtworks"
         :disabled="!enabled"
         class="list-group"
         ghost-class="ghost"
@@ -32,48 +28,36 @@
         @start="dragging = true"
         @end="dragging = false"
       >
-        <div v-for="element in list" :key="element.name" class="list-group-item">
-          {{ element.name }}
-        </div>
+        <DraggableCard v-for="artwork in editedArtworks" :key="artwork.orderId" :artwork="artwork" class="list-group-item" />
       </draggable>
     </div>
   </div>
 </template>
 
 <script>
-let id = 1
+import DraggableCard from "./DraggableCard.vue"
 
 export default {
   name: "DraggableList",
+  components: { DraggableCard },
+  props: {
+    artworks: { type: Array, required: true },
+  },
   order: 0,
 
   data() {
     return {
       enabled: true,
-
-      list: [
-        { name: "John", id: 0 },
-        { name: "Joao", id: 1 },
-        { name: "Jean", id: 2 },
-      ],
-
+      editedArtworks: [],
       dragging: false,
     }
   },
-
-  computed: {
-    draggingInfo() {
-      return this.dragging ? "under drag" : ""
-    },
+  created() {
+    this.editedArtworks = this.artworks.map((o) => ({ ...o }))
   },
-
   methods: {
     add: function () {
-      this.list.push({ name: "Juan " + id, id: id++ })
-    },
-
-    replace: function () {
-      this.list = [{ name: "Edgard", id: id++ }]
+      this.editedArtworks.push({ coverImageUrl: " ", title: "", orderId: this.editedArtworks.length + 1 })
     },
 
     checkMove: function (e) {

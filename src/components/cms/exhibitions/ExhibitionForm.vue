@@ -66,7 +66,7 @@
         </div>
       </div>
     </div>
-    <DraggableList />
+    <DraggableList :artworks="editedExhibition.artworks" />
   </section>
 </template>
 
@@ -106,10 +106,9 @@ export default {
         ? { ...this.exhibition }
         : {
             title: "",
-            published: false,
             body: "",
           },
-      aspectRatio: 8 / 6,
+      aspectRatio: 4 / 3,
       eventDates: [null, null],
     }
   },
