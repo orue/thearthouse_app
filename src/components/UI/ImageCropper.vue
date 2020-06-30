@@ -1,7 +1,14 @@
 <template>
   <div>
     <client-only>
-      <Cropper class="upload-cropper" :src="imageUrl" :stencil-props="stencilProps" @change="onChange" />
+      <!-- <img :src="imageUrl" /> -->
+      <Cropper
+        class="upload-cropper"
+        :src="imageUrl"
+        :stencil-props="stencilProps"
+        :check-cross-origin="checkCrossOrigin"
+        @change="onChange"
+      />
     </client-only>
     <div class="d-flex justify-content-center">
       <div class="btn-primary float-center btn-sm" @click="$refs.file.click()">
@@ -60,6 +67,7 @@ export default {
       baseFileName: "",
       mimeType: "",
       canvas: null,
+      checkCrossOrigin: false,
     }
   },
   computed: {

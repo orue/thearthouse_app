@@ -5,12 +5,13 @@ module.exports = {
   srcDir: "src/",
   buildDir: "functions/.nuxt",
   telemetry: false,
+  publicRuntimeConfig: {},
 
   /*
    ** Headers of the page
    */
   env: {
-    fileBaseUrl: "https://storage.googleapis.com/thearthouse-webapp.appspot.com",
+    fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
   },
   head: {
