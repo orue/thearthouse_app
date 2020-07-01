@@ -28,11 +28,12 @@
         @start="dragging = true"
         @end="dragging = false"
       >
-        <DraggableCard
+        <ImageCard
           v-for="(artwork, idx) in editedArtworks"
           :key="artwork.orderId"
           :artwork="artwork"
           :idx="idx"
+          :draggable="true"
           class="list-group-item"
           @removeAt="removeAt(artwork)"
         />
@@ -42,12 +43,12 @@
 </template>
 
 <script>
-import DraggableCard from "./DraggableCard.vue"
+import ImageCard from "./ImageCard.vue"
 import AddArtworks from "../cms/exhibitions/AddArtworks.vue"
 
 export default {
   name: "DraggableList",
-  components: { DraggableCard, AddArtworks },
+  components: { ImageCard, AddArtworks },
   props: {
     artworks: { type: Array, required: true },
   },

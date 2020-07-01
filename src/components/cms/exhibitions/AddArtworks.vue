@@ -14,10 +14,16 @@
                 </button>
               </div>
               <div class="modal-body">
-                <input v-model="searchText" type="text" />
+                <input v-model="searchText" label="filter by artist or artwork" type="text" />
               </div>
               <div class="">
-                <img v-for="(artwork, idx) in searchResults" key="artwork.coverImageUrl" :src="artwork.coverImageUrl" />
+                <ImageCard
+                  v-for="(artwork, idx) in searchResults"
+                  :key="idx"
+                  :artwork="artwork"
+                  :idx="idx"
+                  :draggable="false"
+                />
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" @click="closeModal">
                     Close
@@ -36,8 +42,11 @@
 </template>
 
 <script>
+import ImageCard from "../../UI/ImageCard.vue"
+
 export default {
   name: "AddArtworks",
+  components: { ImageCard },
   props: {
     showModal: { type: Boolean, required: true },
     artworks: { type: Array, required: true },
@@ -61,7 +70,10 @@ export default {
         return this.allArtworks
       } else {
         return this.allArtworks.filter((a) => {
-          return a.title.toLowerCase().includes(this.searchText.toLowerCase())
+          return (
+            a.title.toLowerCase().includes(this.searchText.toLowerCase()) ||
+            a.artist.name.toLowerCase().includes(this.searchText.toLowerCase())
+          )
         })
       }
     },
@@ -74,4 +86,21 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.modal-mask {
+  position: fixed;
+  z-index: 9998;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: table;
+  transition: opacity 0.3s ease;
+}
+
+.modal-wrapper {
+  display: table-cell;
+  vertical-align: middle;
+}
+</style>
