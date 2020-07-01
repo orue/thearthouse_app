@@ -4,7 +4,7 @@
       <div class="col-2">
         <div class="form-group">
           <div class="btn-group-vertical buttons" role="group" aria-label="Basic example">
-            <button class="btn btn-secondary" @click="toggleShowArtworks">
+            <button v-show="!showAddArtworks" class="btn btn-secondary" @click="toggleShowArtworks">
               Add
             </button>
           </div>
@@ -16,7 +16,12 @@
         </div>
       </div>
     </div>
-    <AddArtworks v-show="showAddArtworks" :artworks="editedArtworks" />
+    <AddArtworks
+      v-show="showAddArtworks"
+      :artworks="editedArtworks"
+      :show-modal="showAddArtworks"
+      @closeModal="closeModal"
+    />
     <div v-show="!showAddArtworks" class="col-6">
       <h3>Artwork order:</h3>
 
@@ -87,6 +92,9 @@ export default {
       this.editedArtworks = this.editedArtworks.filter((a) => {
         return a.url !== artwork.url
       })
+    },
+    closeModal() {
+      this.toggleShowArtworks()
     },
   },
 }
