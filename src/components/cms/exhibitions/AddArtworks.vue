@@ -16,13 +16,16 @@
               <div class="modal-body">
                 <input v-model="searchText" type="text" />
               </div>
-              <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" @click="closeModal">
-                  Close
-                </button>
-                <button type="button" class="btn btn-primary">
-                  Save changes
-                </button>
+              <div class="">
+                <img v-for="(artwork, idx) in searchResults" key="artwork.coverImageUrl" :src="artwork.coverImageUrl" />
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" @click="closeModal">
+                    Close
+                  </button>
+                  <button type="button" class="btn btn-primary">
+                    Save changes
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -50,8 +53,17 @@ export default {
     }
   },
   computed: {
+    allArtworks() {
+      return this.$store.getters["cms/artworks/getAllArtworks"]
+    },
     searchResults() {
-      return {}
+      if (this.searchText.length <= 2) {
+        return this.allArtworks
+      } else {
+        return this.allArtworks.filter((a) => {
+          return a.title.toLowerCase().includes(this.searchText.toLowerCase())
+        })
+      }
     },
   },
   methods: {

@@ -8,11 +8,6 @@
               Add
             </button>
           </div>
-
-          <!-- <div class="form-check">
-            <input id="disabled" v-model="enabled" type="checkbox" class="form-check-input" />
-            <label class="form-check-label" for="disabled">DnD enabled</label>
-          </div> -->
         </div>
       </div>
     </div>
@@ -30,14 +25,14 @@
         :disabled="!enabled"
         class="list-group"
         ghost-class="ghost"
-        :move="checkMove"
         @start="dragging = true"
         @end="dragging = false"
       >
         <DraggableCard
-          v-for="artwork in editedArtworks"
+          v-for="(artwork, idx) in editedArtworks"
           :key="artwork.orderId"
           :artwork="artwork"
+          :idx="idx"
           class="list-group-item"
           @removeAt="removeAt(artwork)"
         />
@@ -66,9 +61,18 @@ export default {
       showAddArtworks: false,
     }
   },
+  watch: {
+    editedArtworks(newArtworks) {
+      this.editedArtworks.forEach((a, idx) => {
+        a.orderId = idx + 1
+      })
+    },
+  },
+
   created() {
     this.editedArtworks = this.artworks.map((o) => ({ ...o }))
   },
+
   methods: {
     add: function () {
       this.showAddArtworks = true
@@ -82,10 +86,6 @@ export default {
     },
     toggleShowArtworks() {
       this.showAddArtworks = !this.showAddArtworks
-    },
-    checkMove: function (e) {
-      e.element.OrderId = e.draggedContext.futureIndex + 1
-      window.console.log("Future index: " + e.draggedContext.futureIndex)
     },
     removeAt(artwork) {
       console.log(artwork)

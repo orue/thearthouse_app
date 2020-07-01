@@ -1,7 +1,7 @@
 <template>
   <div class="draggable-card">
     <i class="fa fa-align-justify handle" />
-    <img :src="coverImageUrl" height="100" width="100" :alt="title" />
+    <img :src="coverImageUrl" height="80" width="80" :alt="title" />
     {{ title }}
     <i class="fa fa-times close" @click="removeAt" />
   </div>
@@ -12,6 +12,7 @@ export default {
   name: "DraggableCard",
   props: {
     artwork: { type: Object, required: true },
+    idx: { type: Number, required: true },
   },
   computed: {
     coverImageUrl() {
