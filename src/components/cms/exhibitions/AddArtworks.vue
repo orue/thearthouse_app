@@ -9,7 +9,7 @@
 export default {
   name: "AddArtworks",
   props: {
-    exhibition: { type: Object, required: true },
+    artworks: { type: Array, required: true },
   },
   async fetch({ store }) {
     await store.dispatch("cms/artworks/fetchArtworks")
@@ -17,7 +17,7 @@ export default {
   },
   data() {
     return {
-      artworks: this.exhibition.artworks,
+      editedArtworks: this.artworks.map((o) => ({ ...o })),
       searchText: "",
     }
   },

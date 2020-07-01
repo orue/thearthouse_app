@@ -4,19 +4,20 @@
       <div class="col-2">
         <div class="form-group">
           <div class="btn-group-vertical buttons" role="group" aria-label="Basic example">
-            <button class="btn btn-secondary" @click="add">
+            <button class="btn btn-secondary" @click="toggleShowArtworks">
               Add
             </button>
           </div>
 
-          <div class="form-check">
+          <!-- <div class="form-check">
             <input id="disabled" v-model="enabled" type="checkbox" class="form-check-input" />
             <label class="form-check-label" for="disabled">DnD enabled</label>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>
-    <div class="col-6">
+    <AddArtworks v-show="showAddArtworks" :artworks="editedArtworks" />
+    <div v-show="!showAddArtworks" class="col-6">
       <h3>Artwork order:</h3>
 
       <draggable
@@ -28,7 +29,13 @@
         @start="dragging = true"
         @end="dragging = false"
       >
-        <DraggableCard v-for="artwork in editedArtworks" :key="artwork.orderId" :artwork="artwork" class="list-group-item" />
+        <DraggableCard
+          v-for="artwork in editedArtworks"
+          :key="artwork.orderId"
+          :artwork="artwork"
+          class="list-group-item"
+          @removeAt="removeAt(artwork)"
+        />
       </draggable>
     </div>
   </div>
@@ -36,10 +43,11 @@
 
 <script>
 import DraggableCard from "./DraggableCard.vue"
+import AddArtworks from "../cms/exhibitions/AddArtworks.vue"
 
 export default {
   name: "DraggableList",
-  components: { DraggableCard },
+  components: { DraggableCard, AddArtworks },
   props: {
     artworks: { type: Array, required: true },
   },
@@ -50,6 +58,7 @@ export default {
       enabled: true,
       editedArtworks: [],
       dragging: false,
+      showAddArtworks: false,
     }
   },
   created() {
@@ -57,11 +66,27 @@ export default {
   },
   methods: {
     add: function () {
-      this.editedArtworks.push({ coverImageUrl: " ", title: "", orderId: this.editedArtworks.length + 1 })
+      this.showAddArtworks = true
+      // this.editedArtworks.push({
+      //   orderId: this.editedArtworks.length,
+      //   title: "Untitled",
+      //   coverImageUrl:
+      //     "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artists/stasi-bobo-ligon/artworks/untitled/Untitled_120x120.jpg",
+      //   url: "artists/stasi-bobo-ligon/untitled",
+      // })
     },
-
+    toggleShowArtworks() {
+      this.showAddArtworks = !this.showAddArtworks
+    },
     checkMove: function (e) {
+      e.element.OrderId = e.draggedContext.futureIndex + 1
       window.console.log("Future index: " + e.draggedContext.futureIndex)
+    },
+    removeAt(artwork) {
+      console.log(artwork)
+      this.editedArtworks = this.editedArtworks.filter((a) => {
+        return a.url !== artwork.url
+      })
     },
   },
 }

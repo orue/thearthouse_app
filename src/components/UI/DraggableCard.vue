@@ -1,7 +1,9 @@
 <template>
   <div class="draggable-card">
-    <img :src="coverImageUrl" :alt="title" />
+    <i class="fa fa-align-justify handle" />
+    <img :src="coverImageUrl" height="100" width="100" :alt="title" />
     {{ title }}
+    <i class="fa fa-times close" @click="removeAt" />
   </div>
 </template>
 
@@ -17,6 +19,11 @@ export default {
     },
     title() {
       return this.artwork.title
+    },
+  },
+  methods: {
+    removeAt() {
+      this.$emit("removeAt")
     },
   },
 }
