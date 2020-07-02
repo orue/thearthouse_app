@@ -27,7 +27,7 @@
                 />
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary" @click="closeModal">
-                    Close
+                    Cancel
                   </button>
                   <button type="button" class="btn btn-primary" @click="saveChanges">
                     Save changes

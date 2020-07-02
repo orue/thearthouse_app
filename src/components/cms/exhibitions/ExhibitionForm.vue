@@ -66,7 +66,7 @@
         </div>
       </div>
     </div>
-    <DraggableList v-model="editedExhibition.artworks" />
+    <DraggableList v-model="editedExhibition.artworks" :title="'Artworks'" />
   </section>
 </template>
 

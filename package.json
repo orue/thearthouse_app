@@ -26,7 +26,7 @@
     "copy:nuxt": "mkdir public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
     "copy:static": "cp -r src/static/* public",
     "winlocal": "xcopy local.env .env /Y && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
-    "windev": "yarn winuse:dev && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
+    "windev": "yarn clean && yarn winuse:dev && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
     "wincopy": "yarn wincopy:nuxt && yarn wincopy:static",
     "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
     "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",

@@ -1,16 +1,5 @@
 <template>
-  <div>
-    <div class="row">
-      <div class="col-2">
-        <div class="form-group">
-          <div class="btn-group-vertical buttons" role="group" aria-label="Basic example">
-            <button v-show="!showAddArtworks" class="btn btn-secondary" @click="toggleShowArtworks">
-              Add
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="col-6">
     <AddArtworks
       v-if="showAddArtworks"
       :artworks="editedArtworks"
@@ -18,8 +7,8 @@
       @closeModal="closeModal"
       @saveChanges="saveChanges"
     />
-    <div v-show="!showAddArtworks" class="col-6">
-      <h3>Artwork order:</h3>
+    <div v-show="!showAddArtworks">
+      <h4>{{ title }}</h4>
 
       <draggable
         :list="editedArtworks"
@@ -40,6 +29,11 @@
         />
       </draggable>
     </div>
+    <div v-show="!showAddArtworks" class="d-flex justify-content-center">
+      <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
+        Add Artworks
+      </button>
+    </div>
   </div>
 </template>
 
@@ -52,6 +46,13 @@ export default {
   components: { ImageCard, AddArtworks },
   props: {
     value: { type: Array, required: true },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
   },
   order: 0,
 
@@ -74,6 +75,7 @@ export default {
 
   created() {
     this.editedArtworks = this.value.map((o) => ({ ...o }))
+    this.editedArtworks.sort((a, b) => a.orderId - b.orderId)
   },
 
   methods: {

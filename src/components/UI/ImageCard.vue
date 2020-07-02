@@ -43,7 +43,7 @@ export default {
       return this.artwork.artistName
     },
     label() {
-      return `${this.title} by ${this.artistName}`
+      return `${this.title} (${this.artistName})`
     },
   },
   methods: {
