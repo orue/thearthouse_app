@@ -12,7 +12,7 @@
       </div>
     </div>
     <AddArtworks
-      v-show="showAddArtworks"
+      v-if="showAddArtworks"
       :artworks="editedArtworks"
       :show-modal="showAddArtworks"
       @closeModal="closeModal"
@@ -85,7 +85,7 @@ export default {
     removeAt(artwork) {
       console.log(artwork)
       this.editedArtworks = this.editedArtworks.filter((a) => {
-        return a.url !== artwork.url
+        return a.coverImageUrl !== artwork.coverImageUrl
       })
     },
     closeModal() {

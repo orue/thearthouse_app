@@ -4,12 +4,20 @@
       <img :src="coverImageUrl" height="80" width="80" />
       {{ label }}
     </b-form-checkbox>
-    <div v-show="draggable">
-      <i class="fa fa-align-justify handle" />
-      <img :src="coverImageUrl" height="80" width="80" />
-      {{ label }}
-      <i class="fa fa-times close" @click="removeAt" />
-    </div>
+    <b-row v-show="draggable" align-v="center">
+      <b-col class="col-1">
+        <i class="fa fa-align-justify handle" />
+      </b-col>
+      <b-col class="col-2">
+        <img :src="coverImageUrl" height="80" width="80" />
+      </b-col>
+      <b-col class="col-8">
+        {{ label }}
+      </b-col>
+      <b-col class="col-1">
+        <i class="fa fa-times close" @click="removeAt" />
+      </b-col>
+    </b-row>
   </div>
 </template>
 
