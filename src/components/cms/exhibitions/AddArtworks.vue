@@ -66,6 +66,12 @@ export default {
     allArtworks() {
       return this.$store.getters["cms/artworks/getAllArtworks"]
     },
+    unchosenArtworks() {
+      const chosenUrls = this.editedArtworks.map((a) => a.coverImageUrl)
+      return this.allArtworks.filter(function (a) {
+        return !chosenUrls.includes(a.coverImageUrl)
+      })
+    },
     selectedArtworks() {
       const ImageCards = this.$refs.ImageCard
       const selectedImages = ImageCards.filter((ic) => {
@@ -75,9 +81,9 @@ export default {
     },
     searchResults() {
       if (this.searchText.length <= 2) {
-        return this.allArtworks
+        return this.unchosenArtworks
       } else {
-        return this.allArtworks.filter((a) => {
+        return this.unchosenArtworks.filter((a) => {
           return (
             a.title.toLowerCase().includes(this.searchText.toLowerCase()) ||
             a.artist.name.toLowerCase().includes(this.searchText.toLowerCase())
