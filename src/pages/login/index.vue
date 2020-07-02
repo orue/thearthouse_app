@@ -17,22 +17,24 @@
       <div class="container">
         <div class="signup-content">
           <div class="section-title">
-            <h2><span class="dot" /> Login</h2>
+            <h2><span class="dot" /> Welcome back!</h2>
           </div>
 
           <b-form class="login-form" @submit.stop.prevent="login">
             <b-form-group label="Email">
               <input
-                id="name"
+                id="email"
                 v-model="form.email"
                 type="text"
                 class="form-control"
                 placeholder="Enter your email"
                 autocomplete="email"
                 name="name"
+                @blur="$v.form.email.$touch()"
               />
               <div v-if="$v.form.email.$error">
-                <span class="hasError">Please enter a valid email address</span>
+                <span v-if="!$v.form.email.required" class="hasError">Email is required</span>
+                <span v-if="!$v.form.email.emailValidator" class="hasError">Email address is not valid</span>
               </div>
             </b-form-group>
 
@@ -45,22 +47,40 @@
                 placeholder="Enter your password"
                 name="password"
                 autocomplete="current-password"
+                @blur="$v.form.password.$touch()"
               />
+              <div v-if="$v.form.password.$error">
+                <span class="hasError">Password is required</span>
+              </div>
             </b-form-group>
 
-            <b-button type="submit" class="btn btn-warning rounded-0 text-white">
+            <div class="my-2 d-flex justify-content-between align-items-center">
+              <nuxt-link to="javascript:void(0);" class="auth-link text-info">
+                Forgot password?
+              </nuxt-link>
+            </div>
+            <b-button :disabled="$v.form.$invalid" type="submit" class="btn btn-warning rounded-0 text-white">
               <span>Login</span>
             </b-button>
+            <!-- <div class="my-3">
+              <a class="btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn" href="#">LOGIN</a>
+            </div> -->
+            <br />
+            <div class="mb-2 d-flex">
+              <button type="button" class="btn btn-google auth-form-btn flex-grow mr-1">
+                <i class="ti-google mr-2" />Google
+              </button>
+              <button type="button" class="btn btn-facebook auth-form-btn flex-grow ml-1">
+                <i class="ti-facebook mr-2" />Facebook
+              </button>
+            </div>
+            <div class="text-center mt-4 font-weight-light">
+              Don't have an account?
 
-            <nuxt-link to="/" class="forgot-password">
-              Sing In With Google
-            </nuxt-link>
-            <nuxt-link to="/" class="forgot-password">
-              Sing Up
-            </nuxt-link>
-            <nuxt-link to="/" class="forgot-password">
-              Need Help?
-            </nuxt-link>
+              <nuxt-link to="/" class="forgot-password">
+                Create
+              </nuxt-link>
+            </div>
           </b-form>
         </div>
       </div>
@@ -81,7 +101,7 @@ export default {
   },
   validations: {
     form: {
-      email: { required, email },
+      email: { required, emailValidator: email },
       password: { required },
     },
   },
@@ -105,6 +125,10 @@ export default {
 }
 
 .hasError {
-  color: red;
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 80%;
+  color: #dc3545;
 }
 </style>

@@ -54,6 +54,7 @@
     </section>
   </div>
 </template>
+
 <style lang="scss" scoped>
 .section-title h2 .dot {
   border: 1px solid #df8023;
