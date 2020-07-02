@@ -39,11 +39,11 @@ export default {
     title() {
       return this.artwork.title
     },
-    artist() {
-      return this.artwork.artist ? this.artwork.artist.name : ""
+    artistName() {
+      return this.artwork.artistName
     },
     label() {
-      return `${this.title} by ${this.artist}`
+      return `${this.title} by ${this.artistName}`
     },
   },
   methods: {

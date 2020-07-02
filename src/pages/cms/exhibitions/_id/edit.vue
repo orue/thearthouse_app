@@ -12,8 +12,7 @@ export default {
 
   async fetch({ store, params }) {
     await store.dispatch("cms/exhibitions/fetchExhibitionById", params.id)
-    await store.dispatch("cms/artworks/fetchArtworks")
-    await store.dispatch("cms/artists/fetchArtists")
+    await store.dispatch("cms/exhibitions/fetchAllArtworkData")
   },
 
   computed: {

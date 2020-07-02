@@ -3,6 +3,7 @@ import Vue from "vue"
 export const state = () => ({
   exhibition: {},
   exhibitions: [],
+  artworkData: [],
   pagination: {
     count: 0,
     pageCount: 0,
@@ -25,13 +26,24 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchExhibitionById({ commit }, id) {
+  async fetchExhibitionById({ commit, state }, id) {
     await this.$axios
       .get(`/exhibitions/${id}`)
       .then((res) => {
         const exhibition = res.data
         commit("setExhibition", exhibition)
         return state.exhibition
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
+  async fetchAllArtworkData({ commit, state }) {
+    await this.$axios
+      .get("/exhibitions/artworks")
+      .then((res) => {
+        const artworkData = res.data
+        commit("setArtworkData", artworkData)
+        return state.artworkData
       })
       .catch((error) => Promise.reject(error))
   },
@@ -89,6 +101,10 @@ export const mutations = {
     state.exhibition = exhibition
   },
 
+  setArtworkData(state, artworkData) {
+    state.artworkData = artworkData
+  },
+
   setPage(state, currentPage) {
     Vue.set(state.pagination, "pageNum", currentPage)
   },
@@ -108,5 +124,8 @@ export const getters = {
   },
   getCurrentPage(state) {
     return state.pagination.pageNum
+  },
+  getArtworkData(state) {
+    return state.artworkData
   },
 }

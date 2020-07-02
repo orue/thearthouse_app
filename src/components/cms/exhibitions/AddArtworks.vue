@@ -52,10 +52,6 @@ export default {
     showModal: { type: Boolean, required: true },
     artworks: { type: Array, required: true },
   },
-  async fetch({ store }) {
-    await store.dispatch("cms/artworks/fetchArtworks")
-    await store.dispatch("cms/artists/fetchArtists")
-  },
   data() {
     return {
       editedArtworks: this.artworks.map((o) => ({ ...o })),
@@ -64,7 +60,7 @@ export default {
   },
   computed: {
     allArtworks() {
-      return this.$store.getters["cms/artworks/getAllArtworks"]
+      return this.$store.getters["cms/exhibitions/getArtworkData"]
     },
     unchosenArtworks() {
       const chosenUrls = this.editedArtworks.map((a) => a.coverImageUrl)
