@@ -46,7 +46,7 @@
             </b-btn>
 
             <nuxt-link to="/" class="return-store">
-              or Return to Our Gallery
+              Return to Our Gallery
             </nuxt-link>
           </form>
         </div>

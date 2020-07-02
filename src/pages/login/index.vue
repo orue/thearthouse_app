@@ -75,10 +75,9 @@
               </button>
             </div>
             <div class="text-center mt-4 font-weight-light">
-              Don't have an account?
-
+              Need an account?
               <nuxt-link to="/" class="forgot-password">
-                Create
+                Sign up now!
               </nuxt-link>
             </div>
           </b-form>
@@ -122,6 +121,13 @@ export default {
 .section-title h2 .dot::before {
   // background: #222222;
   background: #df8023;
+}
+
+.btn-warning.disabled,
+.btn-warning:disabled {
+  color: #212529;
+  background-color: #a3a4a5;
+  border-color: #a3a4a5;
 }
 
 .hasError {
