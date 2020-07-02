@@ -16,6 +16,7 @@
       :artworks="editedArtworks"
       :show-modal="showAddArtworks"
       @closeModal="closeModal"
+      @saveChanges="saveChanges"
     />
     <div v-show="!showAddArtworks" class="col-6">
       <h3>Artwork order:</h3>
@@ -77,13 +78,6 @@ export default {
   methods: {
     add: function () {
       this.showAddArtworks = true
-      // this.editedArtworks.push({
-      //   orderId: this.editedArtworks.length,
-      //   title: "Untitled",
-      //   coverImageUrl:
-      //     "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artists/stasi-bobo-ligon/artworks/untitled/Untitled_120x120.jpg",
-      //   url: "artists/stasi-bobo-ligon/untitled",
-      // })
     },
     toggleShowArtworks() {
       this.showAddArtworks = !this.showAddArtworks
@@ -96,6 +90,10 @@ export default {
     },
     closeModal() {
       this.toggleShowArtworks()
+    },
+    saveChanges(selectedArtworks) {
+      this.editedArtworks = this.editedArtworks.concat(selectedArtworks)
+      this.closeModal()
     },
   },
 }

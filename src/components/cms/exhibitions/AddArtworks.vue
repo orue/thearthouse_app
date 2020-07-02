@@ -19,6 +19,7 @@
               <div class="">
                 <ImageCard
                   v-for="(artwork, idx) in searchResults"
+                  ref="ImageCard"
                   :key="idx"
                   :artwork="artwork"
                   :idx="idx"
@@ -28,7 +29,7 @@
                   <button type="button" class="btn btn-secondary" @click="closeModal">
                     Close
                   </button>
-                  <button type="button" class="btn btn-primary">
+                  <button type="button" class="btn btn-primary" @click="saveChanges">
                     Save changes
                   </button>
                 </div>
@@ -65,6 +66,13 @@ export default {
     allArtworks() {
       return this.$store.getters["cms/artworks/getAllArtworks"]
     },
+    selectedArtworks() {
+      const ImageCards = this.$refs.ImageCard
+      const selectedImages = ImageCards.filter((ic) => {
+        return ic.selected
+      }).map((ic) => ic.artwork)
+      return selectedImages
+    },
     searchResults() {
       if (this.searchText.length <= 2) {
         return this.allArtworks
@@ -81,6 +89,9 @@ export default {
   methods: {
     closeModal() {
       this.$emit("closeModal")
+    },
+    saveChanges() {
+      this.$emit("saveChanges", this.selectedArtworks)
     },
   },
 }

@@ -32,7 +32,7 @@ export default {
       return this.artwork.title
     },
     artist() {
-      return this.artwork.artist.name
+      return this.artwork.artist ? this.artwork.artist.name : ""
     },
     label() {
       return `${this.title} by ${this.artist}`
