@@ -54,6 +54,43 @@ export default {
     }
   },
 
+  sendPasswordReset({ commit }, form) {
+    const firebase = require("firebase")
+    const auth = firebase.auth()
+    auth
+      .sendPasswordResetEmail(form.email)
+      .then((result) => {
+        console.log("sendPasswordReset success")
+        console.log(result)
+        return true
+      })
+      .catch((error) => {
+        console.log("sendPasswordReset error: ")
+        console.log(error)
+        return false
+      })
+  },
+
+  async createUser({ dispatch }, form) {
+    try {
+      const firebase = require("firebase")
+      const auth = firebase.auth()
+      const userCredential = await auth.createUserWithEmailAndPassword(form.email, form.password)
+      console.log("createUser success")
+
+      const user = userCredential.user
+      const displayName = `${form.fname} ${form.lname}`
+      const updateProfileResult = await user.updateProfile({ displayName })
+
+      dispatch("setUserName", displayName)
+      return true
+    } catch (error) {
+      console.log("createUser error: ")
+      console.log(error)
+      return false
+    }
+  },
+
   loginWithEmail({ commit }, form) {
     const firebase = require("firebase")
     const auth = firebase.auth()
@@ -102,5 +139,8 @@ export default {
 
   setUSER({ commit }, user) {
     commit("setUSER", user)
+  },
+  setUserName({ commit }, displayName) {
+    commit("setUserName", displayName)
   },
 }

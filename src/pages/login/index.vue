@@ -55,9 +55,9 @@
             </b-form-group>
 
             <div class="my-2 d-flex justify-content-between align-items-center">
-              <nuxt-link to="javascript:void(0);" class="auth-link text-info">
+              <b-link class="auth-link text-info" @click="forgotPassword">
                 Forgot password?
-              </nuxt-link>
+              </b-link>
             </div>
             <b-button
               :disabled="$v.form.$invalid"
@@ -125,6 +125,9 @@ export default {
     },
     loginWithEmail() {
       this.$store.dispatch("auth/loginWithEmail", this.form)
+    },
+    forgotPassword() {
+      this.$store.dispatch("auth/sendPasswordReset", this.form)
     },
   },
 }
