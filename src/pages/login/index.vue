@@ -59,7 +59,12 @@
                 Forgot password?
               </nuxt-link>
             </div>
-            <b-button :disabled="$v.form.$invalid" type="submit" class="btn btn-warning rounded-0 text-white">
+            <b-button
+              :disabled="$v.form.$invalid"
+              type="submit"
+              class="btn btn-warning rounded-0 text-white"
+              @click="loginWithEmail"
+            >
               <span>Login</span>
             </b-button>
             <!-- <div class="my-3">
@@ -67,7 +72,7 @@
             </div> -->
             <br />
             <div class="mb-2 d-flex">
-              <button type="button" class="btn btn-google auth-form-btn flex-grow mr-1">
+              <button type="button" class="btn btn-google auth-form-btn flex-grow mr-1" @click="loginWithGoogle">
                 <i class="ti-google mr-2" />Google
               </button>
               <button type="button" class="btn btn-facebook auth-form-btn flex-grow ml-1">
@@ -111,6 +116,15 @@ export default {
       if (this.$v.form.$anyError) {
         return
       }
+    },
+    loginWithGoogle() {
+      this.$store.dispatch("auth/loginWithGoogle")
+    },
+    loginWithFacebook() {
+      this.$store.dispatch("auth/loginWithFacebook")
+    },
+    loginWithEmail() {
+      this.$store.dispatch("auth/loginWithEmail", this.form)
     },
   },
 }
