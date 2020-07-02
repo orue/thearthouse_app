@@ -51,7 +51,7 @@ export default {
   name: "DraggableList",
   components: { ImageCard, AddArtworks },
   props: {
-    artworks: { type: Array, required: true },
+    value: { type: Array, required: true },
   },
   order: 0,
 
@@ -68,11 +68,12 @@ export default {
       this.editedArtworks.forEach((a, idx) => {
         a.orderId = idx + 1
       })
+      this.$emit("input", this.editedArtworks)
     },
   },
 
   created() {
-    this.editedArtworks = this.artworks.map((o) => ({ ...o }))
+    this.editedArtworks = this.value.map((o) => ({ ...o }))
   },
 
   methods: {
