@@ -108,11 +108,13 @@ export default {
       password: { required },
     },
   },
+
   computed: {
     isFormValid() {
       return !this.$v.$invalid
     },
   },
+
   methods: {
     loginWithEmail() {
       this.$v.form.$touch()
@@ -126,6 +128,7 @@ export default {
           })
       }
     },
+
     loginWithGoogle() {
       this.$store
         .dispatch("auth/loginWithGoogle")
@@ -140,6 +143,17 @@ export default {
         .then(() => this.$router.push("/"))
         .catch((error) => {
           this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+        })
+    },
+
+    forgotPassword() {
+      this.$store
+        .dispatch("auth/sendPasswordReset", this.form)
+        .then((result) => {
+          //todo: snotify reset email has been sent
+        })
+        .catch((err) => {
+          //todo: snotify err -- reset email was not sent
         })
     },
   },
