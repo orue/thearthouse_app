@@ -57,18 +57,14 @@ export default {
   sendPasswordReset({ commit }, form) {
     const firebase = require("firebase")
     const auth = firebase.auth()
-    auth
-      .sendPasswordResetEmail(form.email)
-      .then((result) => {
-        console.log("sendPasswordReset success")
-        console.log(result)
-        return true
-      })
-      .catch((error) => {
-        console.log("sendPasswordReset error: ")
-        console.log(error)
-        return false
-      })
+    const url = `${process.env.rootUrl}/login?email=${form.email}`
+
+    const actionCodeSettings = {
+      url,
+      handleCodeInApp: false,
+    }
+
+    return auth.sendPasswordResetEmail(form.email, actionCodeSettings)
   },
 
   async createUser({ dispatch }, form) {
@@ -94,11 +90,6 @@ export default {
   loginWithEmail({ commit }, form) {
     const firebase = require("firebase")
     const auth = firebase.auth()
-
-    const actionCodeSettings = {
-      url: "https://www.example.com/afterPasswordReset",
-      handleCodeInApp: false,
-    }
 
     auth
       .signInWithEmailAndPassword(form.email, form.password)

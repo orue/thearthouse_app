@@ -110,6 +110,11 @@ export default {
       password: { required },
     },
   },
+  created() {
+    if (this.$route.query.email) {
+      this.form.email = this.$route.query.email
+    }
+  },
   methods: {
     login() {
       this.$v.form.$touch()
@@ -127,7 +132,14 @@ export default {
       this.$store.dispatch("auth/loginWithEmail", this.form)
     },
     forgotPassword() {
-      this.$store.dispatch("auth/sendPasswordReset", this.form)
+      this.$store
+        .dispatch("auth/sendPasswordReset", this.form)
+        .then((result) => {
+          //todo: snotify reset email has been sent
+        })
+        .catch((err) => {
+          //todo: snotify err -- reset email was not sent
+        })
     },
   },
 }

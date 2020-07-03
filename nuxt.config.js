@@ -13,6 +13,7 @@ module.exports = {
   env: {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
+    rootUrl: env.rootUrl,
   },
   head: {
     title: "The Art House Gallery",
