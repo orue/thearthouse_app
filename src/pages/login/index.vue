@@ -20,7 +20,7 @@
             <h2><span class="dot" /> Welcome back!</h2>
           </div>
 
-          <b-form class="login-form" @submit.stop.prevent="login">
+          <b-form class="login-form">
             <b-form-group label="Email">
               <input
                 id="email"
@@ -55,19 +55,20 @@
             </b-form-group>
 
             <div class="my-2 d-flex justify-content-between align-items-center">
-              <nuxt-link to="javascript:void(0);" class="auth-link text-info">
-                Forgot password?
+              <nuxt-link to="javascript:void(0);" class="forgot-password">
+                Lost your password?
               </nuxt-link>
             </div>
-            <b-button :disabled="$v.form.$invalid" type="submit" class="btn btn-warning rounded-0 text-white">
+            <b-button
+              :disabled="$v.form.$invalid"
+              class="btn btn-warning rounded-0 text-white"
+              @click.prevent="loginWithEmail"
+            >
               <span>Login</span>
             </b-button>
-            <!-- <div class="my-3">
-              <a class="btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn" href="#">LOGIN</a>
-            </div> -->
             <br />
             <div class="mb-2 d-flex">
-              <button type="button" class="btn btn-google auth-form-btn flex-grow mr-1">
+              <button type="button" class="btn btn-google auth-form-btn flex-grow mr-1" @click="loginWithGoogle">
                 <i class="ti-google mr-2" />Google
               </button>
               <button type="button" class="btn btn-facebook auth-form-btn flex-grow ml-1">
@@ -81,6 +82,9 @@
               </nuxt-link>
             </div>
           </b-form>
+          <client-only>
+            <vue-snotify />
+          </client-only>
         </div>
       </div>
     </section>
@@ -104,12 +108,39 @@ export default {
       password: { required },
     },
   },
+  computed: {
+    isFormValid() {
+      return !this.$v.$invalid
+    },
+  },
   methods: {
-    login() {
+    loginWithEmail() {
       this.$v.form.$touch()
-      if (this.$v.form.$anyError) {
-        return
+
+      if (this.isFormValid) {
+        this.$store
+          .dispatch("auth/loginWithEmail", this.form)
+          .then(() => this.$router.push("/"))
+          .catch((error) => {
+            this.$snotify.error("Wrong email or password", { duration: 3000 })
+          })
       }
+    },
+    loginWithGoogle() {
+      this.$store
+        .dispatch("auth/loginWithGoogle")
+        .then(() => this.$router.push("/"))
+        .catch((error) => {
+          this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+        })
+    },
+    loginWithFacebook() {
+      this.$store
+        .dispatch("auth/loginWithFacebook")
+        .then(() => this.$router.push("/"))
+        .catch((error) => {
+          this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+        })
     },
   },
 }

@@ -54,15 +54,72 @@ export default {
     }
   },
 
-  checkVuexStore(ctx) {
-    if (this.$fireAuth === null) {
-      throw "this.$fireAuth cannot be accessed."
+  sendPasswordReset({ commit }, form) {
+    const firebase = require("firebase")
+    const auth = firebase.auth()
+    auth
+      .sendPasswordResetEmail(form.email)
+      .then((result) => {
+        console.log("sendPasswordReset success")
+        console.log(result)
+        return true
+      })
+      .catch((error) => {
+        console.log("sendPasswordReset error: ")
+        console.log(error)
+        return false
+      })
+  },
+
+  async createUser({ dispatch }, form) {
+    try {
+      const firebase = require("firebase")
+      const auth = firebase.auth()
+      const userCredential = await auth.createUserWithEmailAndPassword(form.email, form.password)
+      console.log("createUser success")
+
+      const user = userCredential.user
+      const displayName = `${form.fname} ${form.lname}`
+      const updateProfileResult = await user.updateProfile({ displayName })
+
+      dispatch("setUserName", displayName)
+      return true
+    } catch (error) {
+      console.log("createUser error: ")
+      console.log(error)
+      return false
     }
-    alert("Success. Nuxt-fire Objects can be accessed in store actions via this.$fire___")
-    return
+  },
+
+  loginWithEmail({ commit }, form) {
+    const firebase = require("firebase")
+    const auth = firebase.auth()
+    return auth.signInWithEmailAndPassword(form.email, form.password)
+  },
+
+  loginWithCredentials({ commit }, provider) {
+    const firebase = require("firebase")
+    const auth = firebase.auth()
+    return auth.signInWithPopup(provider)
+  },
+
+  loginWithGoogle() {
+    const firebase = require("firebase")
+    var googleProvider = new firebase.auth.GoogleAuthProvider()
+    return this.dispatch("auth/loginWithCredentials", googleProvider)
+  },
+
+  loginWithFacebook() {
+    const firebase = require("firebase")
+    var facebookProvider = new firebase.auth.FacebookAuthProvider()
+    return this.loginWithCredentials(facebookProvider)
   },
 
   setUSER({ commit }, user) {
     commit("setUSER", user)
+  },
+
+  setUserName({ commit }, displayName) {
+    commit("setUserName", displayName)
   },
 }
