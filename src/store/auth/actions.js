@@ -94,6 +94,12 @@ export default {
   loginWithEmail({ commit }, form) {
     const firebase = require("firebase")
     const auth = firebase.auth()
+
+    const actionCodeSettings = {
+      url: "https://www.example.com/afterPasswordReset",
+      handleCodeInApp: false,
+    }
+
     auth
       .signInWithEmailAndPassword(form.email, form.password)
       .then((result) => {
