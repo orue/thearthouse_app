@@ -55,28 +55,21 @@ export default {
   },
 
   sendPasswordReset({ commit }, form) {
-    const firebase = require("firebase")
-    const auth = firebase.auth()
     const url = `${process.env.rootUrl}/login?email=${form.email}`
-
     const actionCodeSettings = {
       url,
       handleCodeInApp: false,
     }
-    return auth.sendPasswordResetEmail(form.email, actionCodeSettings)
+    return this.$fireAuth.sendPasswordResetEmail(form.email, actionCodeSettings)
   },
 
   async createUser({ dispatch }, form) {
     try {
-      const firebase = require("firebase")
-      const auth = firebase.auth()
-      const userCredential = await auth.createUserWithEmailAndPassword(form.email, form.password)
-      console.log("createUser success")
-
+      const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
       const user = userCredential.user
       const displayName = `${form.fname} ${form.lname}`
-      const updateProfileResult = await user.updateProfile({ displayName })
 
+      await user.updateProfile({ displayName })
       dispatch("setUserName", displayName)
       return true
     } catch (error) {
@@ -87,50 +80,23 @@ export default {
   },
 
   loginWithEmail({ commit }, form) {
-    const firebase = require("firebase")
-    const auth = firebase.auth()
-
-    auth
-      .signInWithEmailAndPassword(form.email, form.password)
-      .then((result) => {
-        console.log("loginWithEmail success")
-        console.log(result)
-        return true
-      })
-      .catch((error) => {
-        console.log("loginWithEmail error: ")
-        console.log(error)
-        return false
-      })
+    return this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
   },
 
   loginWithCredentials({ commit }, provider) {
-    const firebase = require("firebase")
-    const auth = firebase.auth()
-    auth
-      .signInWithPopup(provider)
-      .then(function (result) {
-        console.log("loginWithCredentials success")
-        console.log(result)
-        return true
-      })
-      .catch(function (error) {
-        console.log("loginWithCredentials error: ")
-        console.log(error)
-        return false
-      })
+    return this.$fireAuth.signInWithPopup(provider)
   },
 
   loginWithGoogle() {
-    const firebase = require("firebase")
+    const firebase = this.$fireAuth.app.firebase_
     var googleProvider = new firebase.auth.GoogleAuthProvider()
     return this.dispatch("auth/loginWithCredentials", googleProvider)
   },
 
   loginWithFacebook() {
-    const firebase = require("firebase")
+    const firebase = this.$fireAuth.app.firebase_
     var facebookProvider = new firebase.auth.FacebookAuthProvider()
-    return this.loginWithCredentials(facebookProvider)
+    return this.dispatch("auth/loginWithCredentials", facebookProvider)
   },
 
   setUSER({ commit }, user) {
