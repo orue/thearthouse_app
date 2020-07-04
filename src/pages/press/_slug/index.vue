@@ -23,21 +23,18 @@
           <div class="col-lg-12 col-md-12">
             <div class="blog-details">
               <div class="article-img">
-                <img :src="pressItem.imageUrl" :alt="pressItem.title" />
+                <img :src="pressItem.featureImageUrl" :alt="pressItem.title" />
               </div>
               <div class="article-content">
                 <ul class="entry-meta">
-                  <li>
-                    <i class="far fa-user" /> <a href="#">{{ pressItem.author }}</a>
-                  </li>
                   <li><i class="fas fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
                 </ul>
-                <h1 class="card-title">
+                <h2 class="card-title">
                   {{ pressItem.title }}
-                </h1>
-                <h2 class="text-muted">
-                  {{ pressItem.subtitle }}
                 </h2>
+                <h3 class="text-muted">
+                  {{ pressItem.subtitle }}
+                </h3>
                 <div class="press-body" v-html="pressItem.body" />
               </div>
             </div>
@@ -79,7 +76,7 @@ h2 {
 }
 img {
   width: 100%;
-  max-height: 32.5em;
+  // max-height: 32.5em;
 }
 ::v-deep p {
   font-size: 1rem;
