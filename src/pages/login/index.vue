@@ -55,9 +55,9 @@
             </b-form-group>
 
             <div class="my-2 d-flex justify-content-between align-items-center">
-              <nuxt-link to="javascript:void(0);" class="forgot-password">
+              <b-link class="forgot-password" @click="forgotPassword">
                 Lost your password?
-              </nuxt-link>
+              </b-link>
             </div>
             <b-button
               :disabled="$v.form.$invalid"
@@ -71,7 +71,7 @@
               <button type="button" class="btn btn-google auth-form-btn flex-grow mr-1" @click="loginWithGoogle">
                 <i class="ti-google mr-2" />Google
               </button>
-              <button type="button" class="btn btn-facebook auth-form-btn flex-grow ml-1">
+              <button type="button" class="btn btn-facebook auth-form-btn flex-grow ml-1" @click="loginWithFacebook">
                 <i class="ti-facebook mr-2" />Facebook
               </button>
             </div>
@@ -129,31 +129,33 @@ export default {
       }
     },
 
-    loginWithGoogle() {
+    loginWithCredential(actionName) {
       this.$store
-        .dispatch("auth/loginWithGoogle")
-        .then(() => this.$router.push("/"))
-        .catch((error) => {
-          this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
-        })
-    },
-    loginWithFacebook() {
-      this.$store
-        .dispatch("auth/loginWithFacebook")
+        .dispatch(actionName)
         .then(() => this.$router.push("/"))
         .catch((error) => {
           this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
         })
     },
 
+    loginWithGoogle() {
+      this.loginWithCredential("auth/loginWithGoogle")
+    },
+
+    loginWithFacebook() {
+      this.loginWithCredential("auth/loginWithFacebook")
+    },
+
     forgotPassword() {
       this.$store
-        .dispatch("auth/sendPasswordReset", this.form)
+        .dispatch("auth/sendPasswordReset")
         .then((result) => {
-          //todo: snotify reset email has been sent
+          this.$snotify.success("Email sent!  Please check your email for a link to reset your password.", {
+            duration: 3000,
+          })
         })
         .catch((err) => {
-          //todo: snotify err -- reset email was not sent
+          this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
         })
     },
   },
