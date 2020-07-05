@@ -42,6 +42,6 @@ export default {
 .single-blog-post .blog-image {
   position: relative;
   overflow: hidden;
-  height: 280px;
+  /* height: 280px; */
 }
 </style>
