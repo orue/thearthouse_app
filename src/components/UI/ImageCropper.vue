@@ -3,11 +3,13 @@
     <client-only>
       <!-- <img :src="imageUrl" /> -->
       <Cropper
+        ref="Cropper"
         class="upload-cropper"
         :src="imageUrl"
         :stencil-props="stencilProps"
         :check-cross-origin="checkCrossOrigin"
-        :check-orientation="checkCrossOrigin"
+        :check-orientation="checkOrientation"
+        :cross-origin="crossOrigin"
         @change="onChange"
       />
     </client-only>
@@ -68,7 +70,9 @@ export default {
       baseFileName: "",
       mimeType: "",
       canvas: null,
-      checkCrossOrigin: false,
+      checkCrossOrigin: true,
+      checkOrientation: false,
+      crossOrigin: "Anonymous",
     }
   },
   computed: {
@@ -89,7 +93,7 @@ export default {
       if (this.localFileUrl) {
         return this.localFileUrl
       } else if (this.serverImageUrl) {
-        return this.serverImageUrl.replace("storage.cloud.google.com", "storage.googleapis.com")
+        return this.serverImageUrl
       } else {
         return ""
       }
@@ -136,7 +140,8 @@ export default {
       console.log(`uploading image to ${targetPath}`)
 
       const self = this
-      this.canvas.toBlob(function (blob) {
+      const canvas = self.canvas
+      canvas.toBlob(function (blob) {
         self.localFileUrl = URL.createObjectURL(blob)
         const uploadPromise = storageRef.put(blob)
         return uploadPromise
