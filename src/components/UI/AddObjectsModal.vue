@@ -43,14 +43,14 @@
 </template>
 
 <script>
-import ImageCard from "../../UI/ImageCard.vue"
+import ImageCard from "./ImageCard.vue"
 
 export default {
-  name: "AddArtworks",
+  name: "AddObjects",
   components: { ImageCard },
   props: {
     showModal: { type: Boolean, required: true },
-    artworks: { type: Array, required: true },
+    objectArray: { type: Array, required: true },
     title: {
       type: String,
       required: false,
@@ -58,24 +58,38 @@ export default {
         return "Add More Items"
       },
     },
+    attributesToWatch: {
+      type: Array,
+      required: false,
+      default() {
+        return ["title", "artistName"]
+      },
+    },
+    allObjectsGetterPath: {
+      type: String,
+      requierd: false,
+      default() {
+        return "cms/exhibitions/getArtworkData"
+      },
+    },
   },
   data() {
     return {
-      editedArtworks: this.artworks.map((o) => ({ ...o })),
+      editedObjectArray: this.objectArray.map((o) => ({ ...o })),
       searchText: "",
     }
   },
   computed: {
-    allArtworks() {
-      return this.$store.getters["cms/exhibitions/getArtworkData"]
+    allObjects() {
+      return this.$store.getters[this.allObjectsGetterPath]
     },
-    unchosenArtworks() {
-      const chosenUrls = this.editedArtworks.map((a) => a.coverImageUrl)
-      return this.allArtworks.filter(function (a) {
-        return !chosenUrls.includes(a.coverImageUrl)
+    unchosenObjects() {
+      const url = this.objectArray.map((a) => a.url)
+      return this.allObjects.filter(function (a) {
+        return !url.includes(a.url)
       })
     },
-    selectedArtworks() {
+    selectedObjects() {
       const ImageCards = this.$refs.ImageCard
       const selectedImages = ImageCards.filter((ic) => {
         return ic.selected
@@ -84,13 +98,12 @@ export default {
     },
     searchResults() {
       if (this.searchText.length <= 2) {
-        return this.unchosenArtworks
+        return this.unchosenObjects
       } else {
-        return this.unchosenArtworks.filter((a) => {
-          return (
-            a.title.toLowerCase().includes(this.searchText.toLowerCase()) ||
-            a.artist.name.toLowerCase().includes(this.searchText.toLowerCase())
-          )
+        return this.unchosenObjects.filter((a) => {
+          return this.attributesToWatch.some((watcher) => {
+            a[watcher].toLowerCase().includes(this.searchText.toLowerCase())
+          })
         })
       }
     },
@@ -100,7 +113,7 @@ export default {
       this.$emit("closeModal")
     },
     saveChanges() {
-      this.$emit("saveChanges", this.selectedArtworks)
+      this.$emit("saveChanges", this.selectedObjects)
     },
   },
 }

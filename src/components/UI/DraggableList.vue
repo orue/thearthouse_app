@@ -1,9 +1,10 @@
 <template>
   <div class="col-6">
-    <AddArtworks
+    <AddObjectsModal
       v-if="showAddMoreModal"
-      :artworks="editedObjectArray"
+      :object-array="editedObjectArray"
       :show-modal="showAddMoreModal"
+      :title="'Choose artworks for this exhibition'"
       @closeModal="closeModal"
       @saveChanges="saveChanges"
     />
@@ -19,23 +20,18 @@
         @end="dragging = false"
       >
         <ImageCard
-          v-for="(artwork, idx) in editedObjectArray"
-          :key="artwork.orderId"
-          :artwork="artwork"
+          v-for="(object, idx) in editedObjectArray"
+          :key="object.orderId"
+          :artwork="object"
           :idx="idx"
           :draggable="true"
           class="list-group-item"
-          @removeAt="removeAt(artwork)"
+          @removeAt="removeAt(object)"
         />
       </draggable>
     </div>
     <div v-show="!showAddMoreModal" class="d-flex justify-content-center">
-      <button
-        type="button"
-        class="btn btn-primary"
-        :title="'Choose artworks for this exhibition'"
-        @click="toggleShowArtworks"
-      >
+      <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
         Add Artworks
       </button>
     </div>
@@ -44,11 +40,11 @@
 
 <script>
 import ImageCard from "./ImageCard.vue"
-import AddArtworks from "../cms/exhibitions/AddArtworks.vue"
+import AddObjectsModal from "./AddObjectsModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { ImageCard, AddArtworks },
+  components: { ImageCard, AddObjectsModal },
   props: {
     value: { type: Array, required: true },
     title: {
