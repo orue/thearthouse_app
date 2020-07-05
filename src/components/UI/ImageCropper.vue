@@ -7,6 +7,7 @@
         :src="imageUrl"
         :stencil-props="stencilProps"
         :check-cross-origin="checkCrossOrigin"
+        :check-orientation="checkCrossOrigin"
         @change="onChange"
       />
     </client-only>
@@ -88,7 +89,7 @@ export default {
       if (this.localFileUrl) {
         return this.localFileUrl
       } else if (this.serverImageUrl) {
-        return this.serverImageUrl
+        return this.serverImageUrl.replace("storage.cloud.google.com", "storage.googleapis.com")
       } else {
         return ""
       }
