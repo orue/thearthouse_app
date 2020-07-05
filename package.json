@@ -31,9 +31,9 @@
     "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
     "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
     "winbuild:dev": "yarn winuse:dev && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy:dev": "yarn winuse:dev && firebase deploy --only functions:nuxtssr",
+    "windeploy:dev": "yarn winuse:dev && firebase deploy --only functions:nuxtssr && firebase deploy --only hosting",
     "winbuild:prod": "yarn winuse:prod && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy:prod": "yarn winuse:prod && firebase deploy --only functions:nuxtssr",
+    "windeploy:prod": "yarn winuse:prod && firebase deploy --only functions:nuxtssr && firebase deploy --only hosting",
     "winuse:dev": "xcopy dev.env .env /Y && firebase use dev",
     "winuse:prod": "xcopy prod.env .env /Y && firebase use prod"
   },
