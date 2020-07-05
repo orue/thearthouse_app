@@ -1,17 +1,17 @@
 <template>
   <div class="col-6">
     <AddArtworks
-      v-if="showAddArtworks"
-      :artworks="editedArtworks"
-      :show-modal="showAddArtworks"
+      v-if="showAddMoreModal"
+      :artworks="editedObjectArray"
+      :show-modal="showAddMoreModal"
       @closeModal="closeModal"
       @saveChanges="saveChanges"
     />
-    <div v-show="!showAddArtworks">
+    <div v-show="!showAddMoreModal">
       <h4>{{ title }}</h4>
 
       <draggable
-        :list="editedArtworks"
+        :list="editedObjectArray"
         :disabled="!enabled"
         class="list-group"
         ghost-class="ghost"
@@ -19,7 +19,7 @@
         @end="dragging = false"
       >
         <ImageCard
-          v-for="(artwork, idx) in editedArtworks"
+          v-for="(artwork, idx) in editedObjectArray"
           :key="artwork.orderId"
           :artwork="artwork"
           :idx="idx"
@@ -29,8 +29,13 @@
         />
       </draggable>
     </div>
-    <div v-show="!showAddArtworks" class="d-flex justify-content-center">
-      <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
+    <div v-show="!showAddMoreModal" class="d-flex justify-content-center">
+      <button
+        type="button"
+        class="btn btn-primary"
+        :title="'Choose artworks for this exhibition'"
+        @click="toggleShowArtworks"
+      >
         Add Artworks
       </button>
     </div>
@@ -59,43 +64,48 @@ export default {
   data() {
     return {
       enabled: true,
-      editedArtworks: [],
+      editedObjectArray: [],
       dragging: false,
-      showAddArtworks: false,
+      showAddMoreModal: false,
     }
   },
   watch: {
-    editedArtworks(newArtworks) {
-      this.editedArtworks.forEach((a, idx) => {
+    editedObjectArray(newArtworks) {
+      this.editedObjectArray.forEach((a, idx) => {
         a.orderId = idx + 1
       })
-      this.$emit("input", this.editedArtworks)
+      this.$emit("input", this.editedObjectArray)
     },
   },
 
   created() {
-    this.editedArtworks = this.value.map((o) => ({ ...o }))
-    this.editedArtworks.sort((a, b) => a.orderId - b.orderId)
+    this.editedObjectArray = this.value.map((o) => ({ ...o }))
+    this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
   },
 
   methods: {
+    // mfd
     add: function () {
-      this.showAddArtworks = true
+      this.showAddMoreModal = true
     },
+
     toggleShowArtworks() {
-      this.showAddArtworks = !this.showAddArtworks
+      this.showAddMoreModal = !this.showAddMoreModal
     },
-    removeAt(artwork) {
-      console.log(artwork)
-      this.editedArtworks = this.editedArtworks.filter((a) => {
-        return a.coverImageUrl !== artwork.coverImageUrl
+
+    removeAt(objectToRemove) {
+      console.log(objectToRemove)
+      this.editedObjectArray = this.editedObjectArray.filter((a) => {
+        return a.coverImageUrl !== objectToRemove.coverImageUrl
       })
     },
+
     closeModal() {
       this.toggleShowArtworks()
     },
-    saveChanges(selectedArtworks) {
-      this.editedArtworks = this.editedArtworks.concat(selectedArtworks)
+
+    saveChanges(selectedOjbects) {
+      this.editedObjectArray = this.editedObjectArray.concat(selectedOjbects)
       this.closeModal()
     },
   },

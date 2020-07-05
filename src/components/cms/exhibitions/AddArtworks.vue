@@ -7,7 +7,7 @@
             <div class="modal-content">
               <div class="modal-header">
                 <h5 class="modal-title">
-                  Choose artworks for this exhibition
+                  {{ title }}
                 </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                   <span aria-hidden="true" @click="closeModal">&times;</span>
@@ -51,6 +51,13 @@ export default {
   props: {
     showModal: { type: Boolean, required: true },
     artworks: { type: Array, required: true },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return "Add More Items"
+      },
+    },
   },
   data() {
     return {
