@@ -100,6 +100,7 @@ export default {
         email: null,
         password: null,
       },
+      redirectUrl: "",
     }
   },
   validations: {
@@ -113,9 +114,6 @@ export default {
     isFormValid() {
       return !this.$v.$invalid
     },
-    redirectUrl() {
-      return this.$router.query.redirect || ""
-    },
     email() {
       return this.$store.getters["auth/email"]
     },
@@ -124,8 +122,14 @@ export default {
     email() {
       if (this.email !== "") {
         this.form.email = this.email
+        if (this.redirectUrl !== "") {
+          this.$router.push(this.redirectUrl)
+        }
       }
     },
+  },
+  mounted() {
+    this.redirectUrl = this.$router.history.current.query.redirect
   },
   methods: {
     loginWithEmail() {
