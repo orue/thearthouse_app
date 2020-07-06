@@ -59,10 +59,10 @@ export const actions = {
       const featureResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...featureImageDimensions })
       const featureImageUrl = featureResizeResponse.data.imageUrl
 
-      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl }
+      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
       await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
 
-      dispatch("editPressItem", { id: state.pressItem.Id, ...editPayload })
+      commit("setImageUrls", editPayload)
       return editPayload
     } catch (err) {
       console.log("editedPressItem.createThumbnail failed")
@@ -78,6 +78,12 @@ export const mutations = {
 
   setPressItem(state, pressItem) {
     state.pressItem = pressItem
+  },
+
+  setImageUrls(state, payload) {
+    state.pressItem.featureImageUrl = payload.featureImageUrl
+    state.pressItem.coverImageUrl = payload.coverImageUrl
+    state.pressItem.imageUrl = payload.imageUrl
   },
 
   addPressItem(state, pressItem) {

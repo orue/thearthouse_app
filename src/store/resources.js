@@ -101,7 +101,16 @@ export const state = () => ({
     salesFlagOptions: ["", "For Sale", "Auction", "Sold"],
   },
   press: {
-    categories: ["", "Review", "Press Release", "Exhibition", "Interview", "Studio Visit", "Featured Article"],
+    categories: [
+      "",
+      "Review",
+      "Press Release",
+      "Exhibition",
+      "Interview",
+      "Studio Visit",
+      "Featured Article",
+      "Books and Catalogs",
+    ],
   },
 })
 

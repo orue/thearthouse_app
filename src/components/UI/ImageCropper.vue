@@ -3,25 +3,28 @@
     <client-only>
       <!-- <img :src="imageUrl" /> -->
       <Cropper
+        ref="Cropper"
         class="upload-cropper"
         :src="imageUrl"
         :stencil-props="stencilProps"
         :check-cross-origin="checkCrossOrigin"
+        :check-orientation="checkOrientation"
+        :cross-origin="crossOrigin"
         @change="onChange"
       />
     </client-only>
     <div class="d-flex justify-content-center">
-      <div class="btn-primary float-center btn-sm" @click="$refs.file.click()">
+      <b-button variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
         <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
         <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
         <span>Choose Image</span>
-      </div>
+      </b-button>
     </div>
     <div v-show="fileSelected">
       <b-input-group class="mt-3">
         <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
         <b-input-group-append>
-          <b-button class="btn-danger btn-sm btn-icon-text" @click="uploadImage">
+          <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
             <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
             <span>Upload</span>
           </b-button>
@@ -67,7 +70,9 @@ export default {
       baseFileName: "",
       mimeType: "",
       canvas: null,
-      checkCrossOrigin: false,
+      checkCrossOrigin: true,
+      checkOrientation: false,
+      crossOrigin: "Anonymous",
     }
   },
   computed: {
@@ -135,7 +140,8 @@ export default {
       console.log(`uploading image to ${targetPath}`)
 
       const self = this
-      this.canvas.toBlob(function (blob) {
+      const canvas = self.canvas
+      canvas.toBlob(function (blob) {
         self.localFileUrl = URL.createObjectURL(blob)
         const uploadPromise = storageRef.put(blob)
         return uploadPromise

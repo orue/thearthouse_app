@@ -1,46 +1,203 @@
 <template>
-  <section>
-    <section id="firebaseui-auth-container" />
-  </section>
-</template>
+  <div>
+    <div class="page-title-area">
+      <div class="container">
+        <ul>
+          <li>
+            <nuxt-link to="/">
+              Home
+            </nuxt-link>
+          </li>
+          <li>Login</li>
+        </ul>
+      </div>
+    </div>
 
+    <section class="login-area ptb-60">
+      <div class="container">
+        <div class="signup-content">
+          <div class="section-title">
+            <h2><span class="dot" /> Welcome back!</h2>
+          </div>
+
+          <b-form class="login-form">
+            <b-form-group label="Email">
+              <input
+                id="email"
+                v-model="form.email"
+                type="text"
+                class="form-control"
+                placeholder="Enter your email"
+                autocomplete="email"
+                name="name"
+                @blur="$v.form.email.$touch()"
+              />
+              <div v-if="$v.form.email.$error">
+                <span v-if="!$v.form.email.required" class="hasError">Email is required</span>
+                <span v-if="!$v.form.email.emailValidator" class="hasError">Email address is not valid</span>
+              </div>
+            </b-form-group>
+
+            <b-form-group label="Password">
+              <input
+                id="password"
+                v-model="form.password"
+                type="password"
+                class="form-control"
+                placeholder="Enter your password"
+                name="password"
+                autocomplete="current-password"
+                @blur="$v.form.password.$touch()"
+              />
+              <div v-if="$v.form.password.$error">
+                <span class="hasError">Password is required</span>
+              </div>
+            </b-form-group>
+
+            <div class="my-2 d-flex justify-content-between align-items-center">
+              <b-link class="forgot-password" @click="forgotPassword">
+                Lost your password?
+              </b-link>
+            </div>
+            <b-button
+              :disabled="$v.form.$invalid"
+              class="btn btn-warning rounded-0 text-white"
+              @click.prevent="loginWithEmail"
+            >
+              <span>Login</span>
+            </b-button>
+            <br />
+            <div class="mb-2 d-flex">
+              <button type="button" class="btn btn-google auth-form-btn flex-grow mr-1" @click="loginWithGoogle">
+                <i class="ti-google mr-2" />Google
+              </button>
+              <button type="button" class="btn btn-facebook auth-form-btn flex-grow ml-1" @click="loginWithFacebook">
+                <i class="ti-facebook mr-2" />Facebook
+              </button>
+            </div>
+            <div class="text-center mt-4 font-weight-light">
+              Need an account?
+              <nuxt-link to="/" class="forgot-password">
+                Sign up now!
+              </nuxt-link>
+            </div>
+          </b-form>
+          <client-only>
+            <vue-snotify />
+          </client-only>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
 <script>
-import { mapActions } from "vuex"
+import { required, email } from "vuelidate/lib/validators"
 
 export default {
-  name: "Login",
   data() {
-    return {}
+    return {
+      form: {
+        email: null,
+        password: null,
+      },
+      redirectUrl: "",
+    }
+  },
+  validations: {
+    form: {
+      email: { required, emailValidator: email },
+      password: { required },
+    },
+  },
+
+  computed: {
+    isFormValid() {
+      return !this.$v.$invalid
+    },
+    email() {
+      return this.$store.getters["auth/email"]
+    },
+  },
+  watch: {
+    email() {
+      if (this.email !== "") {
+        this.form.email = this.email
+        if (this.redirectUrl !== "") {
+          this.$router.push(this.redirectUrl)
+        }
+      }
+    },
   },
   mounted() {
-    this.loadUI(this)
+    this.redirectUrl = this.$router.history.current.query.redirect
   },
   methods: {
-    ...mapActions("auth", ["onAuthStateChanged"]),
-    loadUI() {
-      const firebase = require("firebase")
-      const firebaseui = require("firebaseui")
-      require("firebaseui/dist/firebaseui.css")
+    loginWithEmail() {
+      this.$v.form.$touch()
 
-      let ui = firebaseui.auth.AuthUI.getInstance()
-      if (!ui) {
-        ui = new firebaseui.auth.AuthUI(this.$fireAuth)
+      if (this.isFormValid) {
+        this.$store
+          .dispatch("auth/loginWithEmail", this.form)
+          .then(() => this.$router.push("/"))
+          .catch((error) => {
+            this.$snotify.error("Wrong email or password", { duration: 3000 })
+          })
       }
-      let vm = this
-      const uiConfig = {
-        signInSuccessUrl: "/",
-        signInFlow: "popup",
-        signInOptions: [
-          // firebase.auth.FacebookAuthProvider.PROVIDER_ID,
-          firebase.auth.GoogleAuthProvider.PROVIDER_ID,
-          firebase.auth.EmailAuthProvider.PROVIDER_ID,
-        ],
-      }
+    },
 
-      ui.start("#firebaseui-auth-container", uiConfig)
+    loginWithCredential(actionName) {
+      this.$store
+        .dispatch(actionName)
+        .then(() => this.$router.push("/"))
+        .catch((error) => {
+          this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+        })
+    },
+
+    loginWithGoogle() {
+      this.loginWithCredential("auth/loginWithGoogle")
+    },
+
+    loginWithFacebook() {
+      this.loginWithCredential("auth/loginWithFacebook")
+    },
+
+    forgotPassword() {
+      this.$store
+        .dispatch("auth/sendPasswordReset")
+        .then((result) => {
+          this.$snotify.success("Email sent!  Please check your email for a link to reset your password.", {
+            duration: 3000,
+          })
+        })
+        .catch((err) => {
+          this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+        })
     },
   },
 }
 </script>
+<style lang="scss" scoped>
+.section-title h2 .dot {
+  border: 1px solid #df8023;
+}
+.section-title h2 .dot::before {
+  // background: #222222;
+  background: #df8023;
+}
 
-<style></style>
+.btn-warning.disabled,
+.btn-warning:disabled {
+  color: #212529;
+  background-color: #a3a4a5;
+  border-color: #a3a4a5;
+}
+
+.hasError {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 80%;
+  color: #dc3545;
+}
+</style>

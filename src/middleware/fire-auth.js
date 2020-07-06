@@ -3,7 +3,7 @@
 export default function ({ store, req, redirect, route }) {
   if (isCMSRoute(route)) {
     if (store.state.auth.user == null) {
-      redirect("/login")
+      redirect(`/login?redirect=${route.path}`)
     } else if (!store.state.auth.user.contentModerator) {
       redirect("/")
     }

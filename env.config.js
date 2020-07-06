@@ -15,4 +15,5 @@ module.exports = {
   },
   apiBaseUrl: env.parsed.apiBaseUrl,
   fileBaseUrl: env.parsed.cloudStorageBaseUrl + env.parsed.storageBucket,
+  rootUrl: env.parsed.rootUrl,
 }
