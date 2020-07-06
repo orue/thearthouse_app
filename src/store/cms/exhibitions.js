@@ -15,7 +15,7 @@ export const state = () => ({
 export const actions = {
   async fetchExhibitions({ commit, state }, filter) {
     await this.$axios
-      .get(`/exhibitions`, { params: filter })
+      .get("/exhibitions/all", { params: filter })
       .then((res) => {
         const exhibitions = res.data.exhibitions
         const { count, pageCount } = res.data
