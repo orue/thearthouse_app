@@ -26,7 +26,7 @@
     "copy:nuxt": "mkdir public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
     "copy:static": "cp -r src/static/* public",
     "winlocal": "xcopy local.env .env /Y && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
-    "windev": "yarn winuse:dev && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
+    "windev": "yarn clean && yarn winuse:dev && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
     "wincopy": "yarn wincopy:nuxt && yarn wincopy:static",
     "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
     "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
@@ -72,6 +72,7 @@
     "vue-sweetalert2": "^3.0.3",
     "vue2-datepicker": "^3.5.0",
     "vue2-dragula": "^2.5.4",
+    "vuedraggable": "^2.23.2",
     "vuejs-paginate": "^2.1.0",
     "vuelidate": "^0.7.5",
     "vueperslides": "^2.8.3"
