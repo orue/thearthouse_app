@@ -20,11 +20,11 @@ export default {
       return "Login"
     }
   },
-  avatar: (state) => {
+  email: (state) => {
     try {
-      return state.user.avatar
+      return state.user.email
     } catch {
-      return "https://via.placeholder.com/36X36"
+      return ""
     }
   },
 }

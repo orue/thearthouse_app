@@ -13,6 +13,7 @@ module.exports = {
   env: {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
+    rootUrl: env.rootUrl,
   },
   head: {
     title: "The Art House Gallery",
@@ -39,6 +40,10 @@ module.exports = {
         href:
           "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap",
       },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=NTR&family=Quattrocento+Sans&display=swap",
+      },
       { rel: "stylesheet", href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css" },
       {
         rel: "stylesheet",
@@ -63,6 +68,7 @@ module.exports = {
   plugins: [
     { src: "~/plugins/filters" },
     { src: "~/plugins/axios" },
+    { src: "~/plugins/vuelidate.js" },
     { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-snotify", ssr: false },
     { src: "~/plugins/ckeditor", ssr: false },
@@ -85,9 +91,7 @@ module.exports = {
     // Doc: https://bootstrap-vue.js.org
     "bootstrap-vue/nuxt",
     // Doc: https://axios.nuxtjs.org/usage
-    // TODO: remove proxy
     "@nuxtjs/axios",
-    "@nuxtjs/proxy",
     "@nuxtjs/firebase",
   ],
 

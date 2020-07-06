@@ -1,7 +1,7 @@
 [
     {
       "origin": ["http://localhost:3000", "https://thearthouse-webapp.web.app"],
-      "responseHeader": ["Content-Type"],
+      "responseHeader": ["Content-Type", "Access-Control-Allow-Origin"],
       "method": ["GET"],
       "maxAgeSeconds": 0
     }

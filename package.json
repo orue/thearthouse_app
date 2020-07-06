@@ -5,7 +5,7 @@
   "author": "Carlos Orue",
   "private": true,
   "scripts": {
-    "dev": "cp dev.env .env && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
+    "dev": "yarn clean && cp dev.env .env && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
     "build": "nuxt build",
     "start": "cross-env NODE_ENV=production node src/server/index.js",
     "generate": "nuxt generate",
@@ -31,9 +31,9 @@
     "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
     "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
     "winbuild:dev": "yarn winuse:dev && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy:dev": "yarn winuse:dev && firebase deploy --only functions:nuxtssr",
+    "windeploy:dev": "yarn winuse:dev && firebase deploy --only functions:nuxtssr && firebase deploy --only hosting",
     "winbuild:prod": "yarn winuse:prod && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy:prod": "yarn winuse:prod && firebase deploy --only functions:nuxtssr",
+    "windeploy:prod": "yarn winuse:prod && firebase deploy --only functions:nuxtssr && firebase deploy --only hosting",
     "winuse:dev": "xcopy dev.env .env /Y && firebase use dev",
     "winuse:prod": "xcopy prod.env .env /Y && firebase use prod"
   },
@@ -61,7 +61,6 @@
     "popper": "^1.0.1",
     "simple-line-icons": "^2.4.1",
     "ti-icons": "^0.1.2",
-    "vee-validate": "^3.3.0",
     "velocity-animate": "^1.5.2",
     "vue-advanced-cropper": "0.16.6",
     "vue-backtotop": "^1.6.1",
@@ -74,6 +73,7 @@
     "vue2-datepicker": "^3.5.0",
     "vue2-dragula": "^2.5.4",
     "vuejs-paginate": "^2.1.0",
+    "vuelidate": "^0.7.5",
     "vueperslides": "^2.8.3"
   },
   "devDependencies": {

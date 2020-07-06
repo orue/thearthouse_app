@@ -36,7 +36,9 @@
     <section class="subscribe-area ptb-60">
       <div class="container">
         <div class="paginationContainer justify-content-center">
-          VIEW ARCHIVE LIST
+          <h5>
+            <a href="/press/archive">VIEW ARCHIVE LIST</a>
+          </h5>
         </div>
       </div>
     </section>
@@ -98,3 +100,39 @@ export default {
   },
 }
 </script>
+<style lang="scss" scoped>
+h5 > a {
+  font-family: "NTR";
+  text-transform: none;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: normal;
+  position: relative;
+  color: #222222;
+  text-decoration: none;
+}
+
+h5 > a:hover {
+  position: relative;
+  color: #df8023;
+  text-decoration: none;
+}
+
+h5 > a::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #df8023;
+  visibility: hidden;
+  transform: scaleX(0);
+  transition: all 0.3s ease-in-out 0s;
+}
+
+h5 > a:hover::before {
+  visibility: visible;
+  transform: scaleX(1);
+}
+</style>

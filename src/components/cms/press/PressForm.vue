@@ -62,11 +62,11 @@
                     <DropDown v-model="editedPress.category" :options="categories" />
                   </b-form-group>
                 </div>
-                <div class="col-md-12">
+                <!-- <div class="col-md-12">
                   <b-form-group horizontal label="Author">
                     <InputControl v-model="editedPress.author" />
                   </b-form-group>
-                </div>
+                </div> -->
                 <hr />
                 <div class="col-md-12">
                   <b-form-group horizontal label="Set featured image">
@@ -108,6 +108,10 @@ export default {
   },
 
   props: {
+    title: {
+      type: String,
+      required: true,
+    },
     press: {
       type: Object,
       required: false,
