@@ -113,8 +113,20 @@ export default {
     isFormValid() {
       return !this.$v.$invalid
     },
+    redirectUrl() {
+      return this.$router.query.redirect || ""
+    },
+    email() {
+      return this.$store.getters["auth/email"]
+    },
   },
-
+  watch: {
+    email() {
+      if (this.email !== "") {
+        this.form.email = this.email
+      }
+    },
+  },
   methods: {
     loginWithEmail() {
       this.$v.form.$touch()
