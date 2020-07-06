@@ -101,6 +101,11 @@ export default {
 
   setUSER({ commit }, user) {
     commit("setUSER", user)
+
+    // // todo: try returning a promise here to fix our refresh issue:
+    // return new Promise((resolve, reject) => {
+    //   commit("setUSER", user)
+    // })
   },
 
   setUserName({ commit }, displayName) {

@@ -59,7 +59,7 @@
                 </div>
                 <div class="col-md-12">
                   <b-form-group horizontal label="Category">
-                    <DropDown v-model="editedPress.category" :options="categories" />
+                    <DropDown v-model="editedPress.category" :options="pressCategories" />
                   </b-form-group>
                 </div>
                 <!-- <div class="col-md-12">
@@ -137,7 +137,7 @@ export default {
     imageFolder() {
       return `press/${this.editedPress.slug}`
     },
-    ...mapGetters("resources", ["categories"]),
+    ...mapGetters("resources", ["pressCategories"]),
     dateFormat() {
       return "MM-DD-YYYY"
     },
