@@ -52,8 +52,11 @@ export default {
         createImageThumbnails: true,
         addRemoveLinks: false,
         acceptedFiles: ".jpg, .jpeg, .png",
-        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
-          <p class="form-text">Allowed Files: .jpg, .jpeg, .png</p>
+        maxFilesize: 30,
+        dictDefaultMessage: `
+        <p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
+        <p class="form-text">Allowed Files: .jpg, .jpeg, .png</p>
+        <p class="form-text">Max File Size: 30MB</p>
           `,
       },
       editedImageUrls: [],
@@ -84,23 +87,25 @@ export default {
   },
   methods: {
     async afterComplete(file) {
-      this.isLoading = true
-      try {
-        const fileName = file.name
-        var metadata = {
-          contentType: file.type,
-        }
-        const imagePath = `${this.targetFolder}/${file.name}`
-        const storageRef = firebase.storage().ref()
-        const imageRef = storageRef.child(imagePath)
+      if (file.accepted === true) {
+        this.isLoading = true
+        try {
+          const fileName = file.name
+          var metadata = {
+            contentType: file.type,
+          }
+          const imagePath = `${this.targetFolder}/${file.name}`
+          const storageRef = firebase.storage().ref()
+          const imageRef = storageRef.child(imagePath)
 
-        await imageRef.put(file, metadata)
-        const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
-        this.editedImageUrls.push(absoluteImagePath)
-      } catch (error) {
-        console.error(error)
+          await imageRef.put(file, metadata)
+          const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
+          this.editedImageUrls.push(absoluteImagePath)
+        } catch (error) {
+          console.error(error)
+        }
+        this.$refs.dropzone.removeFile(file)
       }
-      this.$refs.dropzone.removeFile(file)
     },
     removeImage(urlToRemove) {
       this.editedImageUrls = this.editedImageUrls.filter((imageUrl) => {
@@ -120,9 +125,9 @@ export default {
   max-width: 250px;
   margin: 15px;
 }
-/* horizontal image selector */
+/* horizontal image selector styling */
 #SelectorContainer {
-  height: 250px;
+  height: 200px;
   overflow-x: auto;
   white-space: nowrap;
   display: inline-block;
@@ -134,4 +139,5 @@ export default {
   padding: 10px;
   margin: auto;
 }
+/* end horizontal image selector styling */
 </style>
