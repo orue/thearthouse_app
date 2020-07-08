@@ -7,7 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
-    <ImageSelector :image-urls="editedImageUrls" />
+    <ImageSelector :image-urls="editedImageUrls" @removeImage="removeImage" />
   </b-form-group>
 </template>
 
@@ -101,6 +101,11 @@ export default {
         console.error(error)
       }
       this.$refs.dropzone.removeFile(file)
+    },
+    removeImage(urlToRemove) {
+      this.editedImageUrls = this.editedImageUrls.filter((imageUrl) => {
+        return imageUrl !== urlToRemove
+      })
     },
   },
 }
