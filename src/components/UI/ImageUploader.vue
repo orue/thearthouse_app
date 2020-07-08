@@ -24,6 +24,13 @@ export default {
   },
   props: {
     value: { type: Array, required: true },
+    showExisting: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
+      },
+    },
     title: {
       type: String,
       required: false,
@@ -57,10 +64,12 @@ export default {
     this.value.forEach((imageUrl) => {
       this.editedImageUrls.push(imageUrl)
 
-      const imageName = imageUrl.split("/").pop()
-      const mockFile = { name: imageName, type: "image/png", size: 123 }
-      dropZone.options.addedfile.call(dropZone, mockFile)
-      dropZone.options.thumbnail.call(dropZone, mockFile, imageUrl, null, true)
+      if (this.showExisting) {
+        const imageName = imageUrl.split("/").pop()
+        const mockFile = { name: imageName, type: "image/png", size: 123 }
+        dropZone.options.addedfile.call(dropZone, mockFile)
+        dropZone.options.thumbnail.call(dropZone, mockFile, imageUrl, null, true)
+      }
     })
   },
   methods: {
