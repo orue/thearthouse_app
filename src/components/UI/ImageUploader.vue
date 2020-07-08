@@ -7,6 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
+    <ImageSelector :image-urls="editedImageUrls" />
   </b-form-group>
 </template>
 
@@ -14,12 +15,13 @@
 import Dropzone from "nuxt-dropzone"
 import "nuxt-dropzone/dropzone.css"
 import firebase from "firebase"
-let uuid = require("uuid")
+import ImageSelector from "./ImageSelector.vue"
 
 export default {
   name: "ImageUploader",
   components: {
     Dropzone,
+    ImageSelector,
   },
   props: {
     value: { type: Array, required: true },
@@ -81,26 +83,24 @@ export default {
     })
   },
   methods: {
-    async afterComplete(upload) {
+    async afterComplete(file) {
       this.isLoading = true
       try {
-        let file = upload
-
         const fileName = file.name
         var metadata = {
           contentType: file.type,
         }
         const imagePath = `${this.targetFolder}/${file.name}`
-        var storageRef = firebase.storage().ref()
-        var imageRef = storageRef.child(imagePath)
+        const storageRef = firebase.storage().ref()
+        const imageRef = storageRef.child(imagePath)
 
         await imageRef.put(file, metadata)
         const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
         this.editedImageUrls.push(absoluteImagePath)
       } catch (error) {
-        console.log(error)
+        console.error(error)
       }
-      this.$refs.dropzone.removeFile(upload)
+      this.$refs.dropzone.removeFile(file)
     },
   },
 }

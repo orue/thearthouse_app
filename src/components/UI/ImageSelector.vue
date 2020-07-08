@@ -32,8 +32,8 @@ export default {
 </script>
 <style lang="scss" scoped>
 #SelectorContainer {
-  height: 600px;
-  overflow-y: auto;
+  height: 200px;
+  overflow-x: auto;
   border: 2px solid #f5a623;
 }
 .SelectorImage {
