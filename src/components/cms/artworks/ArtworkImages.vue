@@ -1,6 +1,6 @@
 <template>
   <div class="col-md-12">
-    <ImageUploader :title="'Upload Artwork Images'" :image-urls="artworkImages" />
+    <ImageUploader v-model="artworkImages" :title="'Upload Artwork Images'" />
   </div>
 </template>
 

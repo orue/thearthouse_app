@@ -1,6 +1,12 @@
 <template>
   <b-form-group horizontal :label="title">
-    <dropzone id="dropzone" ref="dropzone" :options="dropzoneOptions" :destroy-dropzone="true" />
+    <dropzone
+      id="dropzone"
+      ref="dropzone"
+      :options="dropzoneOptions"
+      :destroy-dropzone="true"
+      @vdropzone-complete="afterComplete"
+    />
   </b-form-group>
 </template>
 
@@ -17,13 +23,7 @@ export default {
     Dropzone,
   },
   props: {
-    imageUrls: {
-      type: Array,
-      required: false,
-      default() {
-        return []
-      },
-    },
+    value: { type: Array, required: true },
     title: {
       type: String,
       required: false,
@@ -36,24 +36,31 @@ export default {
     return {
       dropzoneOptions: {
         url: "https://httpbin.org/post",
-        thumbnailWidth: 120,
         thumbnailHeight: 120,
+        createImageThumbnails: true,
         addRemoveLinks: false,
         acceptedFiles: ".jpg, .jpeg, .png",
         dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
           <p class="form-text">Allowed Files: .jpg, .jpeg, .png</p>
           `,
       },
+      editedImageUrls: [],
     }
   },
-
+  watch: {
+    editedImageUrls(newArtworks) {
+      this.$emit("input", this.editedImageUrls)
+    },
+  },
   mounted() {
     const dropZone = this.$refs.dropzone.dropzone
-    this.imageUrls.forEach((imageUrl) => {
+    this.value.forEach((imageUrl) => {
+      this.editedImageUrls.push(imageUrl)
+
       const imageName = imageUrl.split("/").pop()
       const mockFile = { name: imageName, type: "image/png", size: 123 }
       dropZone.options.addedfile.call(dropZone, mockFile)
-      dropZone.options.thumbnail.call(dropZone, mockFile, imageUrl)
+      dropZone.options.thumbnail.call(dropZone, mockFile, imageUrl, null, true)
     })
   },
   methods: {
@@ -66,14 +73,15 @@ export default {
           contentType: "image/png",
         }
         var storageRef = firebase.storage().ref()
-        var imageRef = storageRef.child(`images/${imageName}.png`)
+        var imageRef = storageRef.child(`testing/123.png`)
+
         await imageRef.put(file, metadata)
         var downloadURL = await imageRef.getDownloadURL()
-        this.images.push({ src: downloadURL })
+        this.editedImageUrls.push(downloadURL)
       } catch (error) {
         console.log(error)
       }
-      this.$refs.imgDropZone.removeFile(upload)
+      this.$refs.dropzone.removeFile(upload)
     },
   },
 }
