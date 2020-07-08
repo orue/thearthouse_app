@@ -54,20 +54,6 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-#SelectorContainer {
-  height: 200px;
-  overflow-x: auto;
-  white-space: nowrap;
-  display: inline-block;
-  border: 2px solid #f5a623;
-}
-.SelectorImage {
-  height: 180px;
-  width: 240px;
-  padding: 10px;
-  margin: auto;
-}
-
 .SelectedImage {
   border: 2px solid black;
 }

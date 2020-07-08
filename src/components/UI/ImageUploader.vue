@@ -115,4 +115,18 @@ export default {
   max-width: 250px;
   margin: 15px;
 }
+/* horizontal image selector */
+#SelectorContainer {
+  height: 250px;
+  overflow-x: auto;
+  white-space: nowrap;
+  display: inline-block;
+  border: 2px solid #f5a623;
+}
+.SelectorImage {
+  height: 180px;
+  width: 240px;
+  padding: 10px;
+  margin: auto;
+}
 </style>
