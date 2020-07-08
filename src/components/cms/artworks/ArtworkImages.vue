@@ -1,6 +1,6 @@
 <template>
   <div class="col-md-12">
-    <ImageUploader v-model="artworkImages" :title="'Upload Artwork Images'" />
+    <ImageUploader v-model="artworkImages" :title="'Upload Artwork Images'" :target-folder="targetFolder" />
   </div>
 </template>
 
@@ -15,6 +15,11 @@ export default {
     return {
       artworkImages: [],
     }
+  },
+  computed: {
+    targetFolder() {
+      return `artworks/${this.artwork.slug}`
+    },
   },
   created() {
     this.artworkImages = this.artwork.imageUrls

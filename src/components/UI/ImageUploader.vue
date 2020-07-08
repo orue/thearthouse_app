@@ -12,7 +12,6 @@
 
 <script>
 import Dropzone from "nuxt-dropzone"
-
 import "nuxt-dropzone/dropzone.css"
 import firebase from "firebase"
 let uuid = require("uuid")
@@ -24,6 +23,10 @@ export default {
   },
   props: {
     value: { type: Array, required: true },
+    targetFolder: {
+      type: String,
+      required: true,
+    },
     showExisting: {
       type: Boolean,
       required: false,
@@ -54,6 +57,11 @@ export default {
       editedImageUrls: [],
     }
   },
+  computed: {
+    rootStorageUrl() {
+      return process.env.fileBaseUrl
+    },
+  },
   watch: {
     editedImageUrls(newArtworks) {
       this.$emit("input", this.editedImageUrls)
@@ -74,19 +82,21 @@ export default {
   },
   methods: {
     async afterComplete(upload) {
-      var imageName = uuid.v1()
       this.isLoading = true
       try {
         let file = upload
+
+        const fileName = file.name
         var metadata = {
-          contentType: "image/png",
+          contentType: file.type,
         }
+        const imagePath = `${this.targetFolder}/${file.name}`
         var storageRef = firebase.storage().ref()
-        var imageRef = storageRef.child(`testing/123.png`)
+        var imageRef = storageRef.child(imagePath)
 
         await imageRef.put(file, metadata)
-        var downloadURL = await imageRef.getDownloadURL()
-        this.editedImageUrls.push(downloadURL)
+        const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
+        this.editedImageUrls.push(absoluteImagePath)
       } catch (error) {
         console.log(error)
       }
