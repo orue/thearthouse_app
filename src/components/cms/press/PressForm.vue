@@ -151,8 +151,7 @@ export default {
     },
     updateSelectedFileUrl: function (imageUrl) {
       this.editedPress.imageUrl = imageUrl
-      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, imageUrl })
-      this.$store.dispatch("cms/press/createThumbnail", imageUrl).then((thumbnails) => {
+      this.$store.dispatch("cms/press/createThumbnails", imageUrl).then((thumbnails) => {
         this.editedPress.thumbUrl = thumbnails.thumbUrl
         this.editedPress.featureImageUrl = thumbnails.featureImageUrl
       })

@@ -1,14 +1,14 @@
 <template>
-  <ArtworkForm :title="'Edit Artwork'" :artwork="artwork" :referrer="referrer" @submitted="onArtworkSubmitted" />
+  <ArtworkForm2 :title="'Edit Artwork'" :artwork="artwork" :referrer="referrer" @submitted="onArtworkSubmitted" />
 </template>
 
 <script>
 import { mapGetters } from "vuex"
-import ArtworkForm from "@/components/cms/artworks/ArtworkForm"
+import ArtworkForm2 from "@/components/cms/artworks/ArtworkForm2"
 
 export default {
   layout: "dashboard",
-  components: { ArtworkForm },
+  components: { ArtworkForm2 },
   async fetch({ store, params }) {
     await store.dispatch("cms/artists/fetchArtists")
     await store.dispatch("cms/artworks/fetchArtworkById", { artwork_id: params.id })
@@ -28,13 +28,13 @@ export default {
   },
   methods: {
     onArtworkSubmitted(editedArtwork) {
-      if (this.referrer) {
-        this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
+      this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
+        if (this.referrer) {
           this.$router.push(this.referrer)
-        })
-      } else {
-        this.$router.push("/cms/artworks")
-      }
+        } else {
+          this.$router.push("/cms/artworks")
+        }
+      })
     },
   },
 }

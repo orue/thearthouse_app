@@ -28,19 +28,19 @@ export const mutations = {
 
 export const getters = {
   pressCategories(state) {
-    return state.press.categories
+    return state.press.categories || []
   },
   gender(state) {
-    return state.artists.gender
+    return state.artists.gender || []
   },
   classification(state) {
-    return state.artworks.classification
+    return state.artworks.classification || []
   },
   medium(state) {
-    return state.artworks.medium
+    return state.artworks.medium || []
   },
   salesFlagOptions(state) {
-    return state.artworks.salesFlagOptions
+    return state.artworks.salesFlagOptions || []
   },
   artworkCategories(state) {
     const lists = _.values(state.artworks.categories)

@@ -47,6 +47,12 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
+                  <ImageUploader
+                    v-model="editedArtwork.imageUrls"
+                    :title="'Upload Artwork Images'"
+                    :target-folder="imageFolder"
+                  />
+
                   <hr />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
                     Save
@@ -66,6 +72,8 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
+import ImageUploader from "@/components/UI/ImageUploader"
+
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import ImageCropper from "@/components/UI/ImageCropper"
@@ -82,6 +90,7 @@ export default {
     CKEditor,
     DropDown,
     CheckBoxList,
+    ImageUploader,
   },
 
   props: {
@@ -113,6 +122,7 @@ export default {
             artist: { id: "", name: "" },
           },
       artistName: "",
+      artistId: "",
     }
   },
   computed: {
@@ -134,8 +144,10 @@ export default {
     this.$store.dispatch("cms/artists/fetchArtists")
     if (this.editedArtwork.artist) {
       this.artistName = this.editedArtwork.artist.name
+      this.artistId = this.editedArtwork.artist.id
     } else {
       this.artistName = ""
+      this.artistId = "undefined"
     }
     this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
   },

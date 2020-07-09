@@ -48,6 +48,26 @@ export const actions = {
       console.log(err)
     })
   },
+
+  async createThumbnails({ commit, state }, imageUrl) {
+    try {
+      const cmsThumbDimensions = { height: 120, width: 120 }
+      const cmsResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...cmsThumbDimensions })
+      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
+      console.log(`cmsThumbUrl = ${cmsThumbUrl}`)
+
+      const feThumbImageDimensions = { height: 180 }
+      const feThumbResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...feThumbImageDimensions })
+      const feThumbUrl = feThumbResizeResponse.data.imageUrl
+      console.log(`feThumbUrl = ${feThumbUrl}`)
+
+      const editPayload = { thumbUrl: cmsThumbUrl, feThumbUrl: feThumbUrl, imageUrl: imageUrl }
+      return editPayload
+    } catch (err) {
+      console.log("editedArtwork.createThumbnails failed")
+      console.log(err)
+    }
+  },
 }
 
 export const mutations = {
