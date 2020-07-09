@@ -53,11 +53,9 @@ export default {
         addRemoveLinks: false,
         acceptedFiles: ".jpg, .jpeg, .png",
         maxFilesize: 30,
-        dictDefaultMessage: `
-        <p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
+        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
         <p class="form-text">Allowed Files: .jpg, .jpeg, .png</p>
-        <p class="form-text">Max File Size: 30MB</p>
-          `,
+        <p class="form-text">Max File Size: 30MB</p>`,
       },
       editedImageUrls: [],
     }
@@ -101,6 +99,9 @@ export default {
           await imageRef.put(file, metadata)
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           this.editedImageUrls.push(absoluteImagePath)
+
+          const thumbnails = await this.$store.dispatch("cms/artworks/createThumbnails", imagePath)
+          console.log(thumbnails)
         } catch (error) {
           console.error(error)
         }
@@ -116,7 +117,7 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss" scoped>
 .image-div {
   display: flex;
   margin: 25px;
@@ -126,8 +127,9 @@ export default {
   margin: 15px;
 }
 /* horizontal image selector styling */
+/* todo: this style is not being applied now - the same code is copied in ImageSelector */
 #SelectorContainer {
-  height: 200px;
+  height: 204px;
   overflow-x: auto;
   white-space: nowrap;
   display: inline-block;

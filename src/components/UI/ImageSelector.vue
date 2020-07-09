@@ -57,6 +57,7 @@ export default {
   border: 2px solid black;
 }
 .img-wrap {
+  margin: 10px;
   position: relative;
   display: inline-block;
   font-size: 0;
@@ -79,5 +80,19 @@ export default {
 }
 .img-wrap:hover .close {
   opacity: 1;
+}
+
+#SelectorContainer {
+  height: 204px;
+  overflow-x: auto;
+  white-space: nowrap;
+  display: inline-block;
+  border: 2px solid #f5a623;
+}
+.SelectorImage {
+  height: 180px;
+  width: 240px;
+  padding: 10px;
+  margin: auto;
 }
 </style>
