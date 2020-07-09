@@ -10,14 +10,10 @@
               </h3>
               <form class="forms-sample" @submit.prevent="onSave">
                 <div class="col-md-12">
-                  <b-form-group horizontal label="Title">
-                    <InputControl v-model="editedPress.title" />
-                  </b-form-group>
+                  <InputControl v-model="editedPress.title" :title="'Title'" />
                 </div>
                 <div class="col-md-12">
-                  <b-form-group horizontal label="Subtitle">
-                    <InputControl v-model="editedPress.subtitle" />
-                  </b-form-group>
+                  <InputControl v-model="editedPress.subtitle" :title="'Subtitle'" />
                 </div>
                 <div class="col-md-12">
                   <b-form-group horizontal label="Content">

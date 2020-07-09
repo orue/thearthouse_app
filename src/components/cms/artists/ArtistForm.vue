@@ -1,27 +1,27 @@
 <template>
   <section class="form">
     <div class="row">
-      <div class="col-12 grid-margi">
-        <div class="row flex-grow">
-          <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <h4 class="card-title">
-                  {{ title }}
-                </h4>
-                <b-form class="forms-sample" @submit.prevent="onSave">
+      <div class="col-10 grid-margi">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">
+              {{ title }}
+            </h4>
+
+            <h2 class="card title">
+              {{ editedArtist.name }}
+            </h2>
+            <hr />
+            <b-form @submit.prevent="onSave">
+              <b-tabs content-class="mt-3">
+                <b-tab active>
+                  <template slot="title"> <i class="ti-home" /> Info </template>
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
                   <InputControl v-model="editedArtist.email">
                     Email
                   </InputControl>
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="editedArtist.coverImageUrl"
-                    :target-folder="targetFolder"
-                    @fileUploaded="updateSelectedFileUrl"
-                  />
                   <b-form-checkbox v-model="editedArtist.represented" switch>
                     Represented
                   </b-form-checkbox>
@@ -29,39 +29,61 @@
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> Cover Image </template>
+                  <ImageCropper
+                    title="Cover Image"
+                    :original-server-image-url="editedArtist.coverImageUrl"
+                    :target-folder="targetFolder"
+                    @fileUploaded="updateSelectedFileUrl"
+                  />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> Bio </template>
                   <CKEditor
                     v-model="editedArtist.bio"
                     :body="editedArtist.bio"
                     :image-folder="targetFolder"
                     :title="'Bio'"
                   />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> Overview </template>
                   <CKEditor
                     v-model="editedArtist.overview"
                     :body="editedArtist.overview"
                     :image-folder="targetFolder"
                     :title="'Overview'"
                   />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> Artist Statement </template>
                   <CKEditor
                     v-model="editedArtist.artistStatement"
                     :body="editedArtist.artistStatement"
                     :image-folder="targetFolder"
                     :title="'Artist Statement'"
                   />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> CV </template>
                   <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
-                  <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
-                    Save
-                  </b-btn>
-                  <b-btn variant="light" @click="onCancel">
-                    Cancel
-                  </b-btn>
-                </b-form>
-              </div>
-            </div>
+                </b-tab>
+                <hr />
+                <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
+              </b-tabs>
+            </b-form>
           </div>
         </div>
       </div>
     </div>
-    <ArtworksTable :filter-by-artist-id="editedArtist.id" :referrer="referrer" />
+    <!-- <ArtworksTable :filter-by-artist-id="editedArtist.id" :referrer="referrer" /> -->
   </section>
 </template>
 
@@ -129,3 +151,8 @@ export default {
   },
 }
 </script>
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 700px;
+}
+</style>
