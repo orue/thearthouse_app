@@ -51,6 +51,12 @@ export default {
       })
     },
   },
+  created() {
+    const selectedImage = this.extendedImages.find((img) => {
+      return img.imageUrl === this.value
+    })
+    if (selectedImage) this.selectImage(selectedImage)
+  },
   methods: {
     selectImage(img) {
       this.selectedImageUrl = img.imageUrl
