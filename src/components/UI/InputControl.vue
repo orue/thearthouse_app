@@ -1,16 +1,17 @@
 <template>
   <div>
-    <b-form-input
-      v-if="controlType === 'input'"
-      v-bind="$attrs"
-      :value="value"
-      :formatter="formatter"
-      @keydown.enter.prevent="() => {}"
-      @input="$emit('input', $event)"
-    />
+    <b-form-group horizontal :label="title">
+      <b-form-input
+        v-if="controlType === 'input'"
+        v-bind="$attrs"
+        :value="value"
+        :formatter="formatter"
+        @keydown.enter.prevent="() => {}"
+        @input="$emit('input', $event)"
+      />
+    </b-form-group>
   </div>
 </template>
-
 <script>
 export default {
   name: "InputControl",
@@ -22,6 +23,13 @@ export default {
     value: {
       type: String,
       default: "",
+    },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
     },
   },
   methods: {
