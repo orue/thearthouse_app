@@ -15,7 +15,7 @@
             <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3">
                 <b-tab active>
-                  <template slot="title"> <i class="ti-home" /> Info </template>
+                  <template slot="title"> <i class="ti-home" />Info </template>
                   <InputControl v-model="editedArtist.name">
                     Name
                   </InputControl>
@@ -32,12 +32,7 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Cover Image </template>
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="editedArtist.coverImageUrl"
-                    :target-folder="targetFolder"
-                    @fileUploaded="updateSelectedFileUrl"
-                  />
+                  <ImageSelector v-model="editedArtist.coverImageUrl" :images="coverImages" :show-remove-button="false" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
@@ -91,9 +86,9 @@
 import InputControl from "@/components/UI/InputControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageCropper from "@/components/UI/ImageCropper"
+import ImageSelector from "@/components/UI/ImageSelector"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
-import { mapGetters } from "vuex"
+import { mapGetters, mapState } from "vuex"
 
 export default {
   layout: "dashboard",
@@ -103,8 +98,7 @@ export default {
     InputControl,
     CKEditor,
     DropDown,
-    ImageCropper,
-    ArtworksTable,
+    ImageSelector,
   },
 
   props: {
@@ -130,9 +124,23 @@ export default {
     }
   },
   computed: {
+    ...mapState({
+      artworks: (state) => {
+        return state.cms.artworks.artworks
+      },
+    }),
     ...mapGetters("resources", ["gender"]),
     targetFolder() {
       return `artists/${this.editedArtist.id}`
+    },
+    coverImages() {
+      return this.artworks
+        .filter((artwork) => {
+          return artwork.artist.id === this.artist.id
+        })
+        .map((artwork) => {
+          return { title: artwork.title, imageUrl: artwork.coverImageUrl }
+        })
     },
   },
   created() {

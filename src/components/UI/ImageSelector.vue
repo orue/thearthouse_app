@@ -1,11 +1,12 @@
 <template>
   <b-form-group :label="title" label-align="center">
     <div id="SelectorContainer" class="col-12">
-      <div v-for="img in images" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
-        <span class="close" @click="removeImage(img)">&times;</span>
+      <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
         <img ref="selectedImage" :src="img.imageUrl" :class="img.class" />
+        <span v-show="showRemoveButton" class="close" @click="removeImage(img)">&times;</span>
       </div>
     </div>
+    <p>Selected Image: {{ selectedImageTitle }}</p>
   </b-form-group>
 </template>
 <script>
@@ -19,32 +20,48 @@ export default {
         return ""
       },
     },
-    imageUrls: { type: Array, required: true },
-    preSelectedImage: {
-      type: String,
-      require: false,
+    images: { type: Array, required: true },
+    showRemoveButton: {
+      type: Boolean,
+      required: false,
       default() {
-        return ""
+        return true
       },
+    },
+    value: {
+      type: String,
+      required: true,
     },
   },
   data() {
-    return { imageUrl: "", selectedImage: this.preSelectedImage }
+    return {
+      selectedImageUrl: "",
+      selectedImageTitle: "",
+    }
   },
   computed: {
-    images() {
-      return this.imageUrls.map((imageUrl) => {
+    extendedImages() {
+      return this.images.map((image) => {
         return {
-          imageUrl,
-          selected: imageUrl === this.selectedImage,
-          class: imageUrl === this.selectedImage ? "SelectorImage SelectedImage" : "SelectorImage",
+          imageUrl: image.imageUrl,
+          title: image.title,
+          selected: image.imageUrl === this.selectedImageUrl,
+          class: image.imageUrl === this.selectedImageUrl ? "SquareSelectorImage SelectedImage" : "SquareSelectorImage",
         }
       })
     },
   },
+  created() {
+    const selectedImage = this.extendedImages.find((img) => {
+      return img.imageUrl === this.value
+    })
+    if (selectedImage) this.selectImage(selectedImage)
+  },
   methods: {
     selectImage(img) {
-      this.selectedImage = img.imageUrl
+      this.selectedImageUrl = img.imageUrl
+      this.selectedImageTitle = img.title
+      this.$emit("input", img.imageUrl)
     },
     removeImage(img) {
       this.$emit("removeImage", img.imageUrl)
@@ -92,6 +109,12 @@ export default {
 .SelectorImage {
   height: 180px;
   width: 240px;
+  padding: 10px;
+  margin: auto;
+}
+.SquareSelectorImage {
+  height: 120px;
+  width: 120px;
   padding: 10px;
   margin: auto;
 }
