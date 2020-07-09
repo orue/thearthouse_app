@@ -24,5 +24,6 @@ module.exports = {
     "vue/max-attributes-per-line": "off",
     "vue/html-self-closing": ["error", { html: { void: "always" } }],
     "prettier/prettier": ["error", { semi: false }],
+    "vue/singleline-html-element-content-newline": "off",
   },
-};
+}

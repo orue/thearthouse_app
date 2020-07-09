@@ -1,7 +1,7 @@
 <template>
   <b-form-group :label="title" label-align="center">
     <div id="SelectorContainer" class="col-12">
-      <div v-for="img in images" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
+      <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
         <span class="close" @click="removeImage(img)">&times;</span>
         <img ref="selectedImage" :src="img.imageUrl" :class="img.class" />
       </div>
@@ -19,7 +19,7 @@ export default {
         return ""
       },
     },
-    imageUrls: { type: Array, required: true },
+    images: { type: Array, required: true },
     preSelectedImage: {
       type: String,
       require: false,
@@ -32,12 +32,13 @@ export default {
     return { imageUrl: "", selectedImage: this.preSelectedImage }
   },
   computed: {
-    images() {
-      return this.imageUrls.map((imageUrl) => {
+    extendedImages() {
+      return this.images.map((image) => {
         return {
-          imageUrl,
-          selected: imageUrl === this.selectedImage,
-          class: imageUrl === this.selectedImage ? "SelectorImage SelectedImage" : "SelectorImage",
+          imageUrl: image.imageUrl,
+          title: image.title,
+          selected: image.imageUrl === this.selectedImage,
+          class: image.imageUrl === this.selectedImage ? "SelectorImage SelectedImage" : "SelectorImage",
         }
       })
     },
