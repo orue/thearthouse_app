@@ -32,7 +32,7 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Cover Image </template>
-                  <ImageSelector :images="coverImages" />
+                  <ImageSelector v-model="editedArtist.coverImageUrl" :images="coverImages" :show-remove-button="false" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
@@ -145,7 +145,6 @@ export default {
   },
   created() {
     this.editedArtist = { ...this.artist }
-    this.coverImages = this.$store.state.cms.artists.artworkCoverImages
   },
   methods: {
     onSave() {
