@@ -7,7 +7,7 @@ export function getUserFromCookie(req) {
 
   if (req.headers.cookie) {
     const parsed = cookieparser.parse(req.headers.cookie)
-    const accessTokenCookie = parsed.access_token
+    const accessTokenCookie = parsed.__session
     if (!accessTokenCookie) return
 
     const decodedToken = jwtDecode(accessTokenCookie)

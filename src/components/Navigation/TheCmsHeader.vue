@@ -93,7 +93,7 @@ export default {
     },
     logout() {
       this.$fireAuth.signOut()
-      document.cookie = "access_token=;path=/"
+      document.cookie = "__session=;path=/"
       window.location.replace("/")
     },
   },
