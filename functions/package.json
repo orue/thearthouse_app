@@ -25,6 +25,7 @@
     "moment": "^2.24.0",
     "nuxt": "^2.13.2",
     "nuxt-dropzone": "^1.0.4",
+    "vue-advanced-cropper": "^0.16.8",
     "vuejs-paginate": "^2.1.0",
     "vuelidate": "^0.7.5"
   },
