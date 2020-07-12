@@ -28,13 +28,13 @@ export default {
   },
   methods: {
     onArtworkSubmitted(editedArtwork) {
-      if (this.referrer) {
-        this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
+      this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
+        if (this.referrer) {
           this.$router.push(this.referrer)
-        })
-      } else {
-        this.$router.push("/cms/artworks")
-      }
+        } else {
+          this.$router.push("/cms/artworks")
+        }
+      })
     },
   },
 }

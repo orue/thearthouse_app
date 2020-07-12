@@ -20,4 +20,11 @@ export default {
       return "Login"
     }
   },
+  email: (state) => {
+    try {
+      return state.user.email
+    } catch {
+      return ""
+    }
+  },
 }

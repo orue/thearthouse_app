@@ -26,15 +26,56 @@ export default {
     }
   },
 
-  checkVuexStore(ctx) {
-    if (this.$fireAuth === null) {
-      throw "this.$fireAuth cannot be accessed."
+  sendPasswordReset({ commit }, form) {
+    const url = `${process.env.rootUrl}/login?email=${form.email}`
+    const actionCodeSettings = {
+      url,
+      handleCodeInApp: false,
     }
-    alert("Success. Nuxt-fire Objects can be accessed in store actions via this.$fire___")
-    return
+    return this.$fireAuth.sendPasswordResetEmail(form.email, actionCodeSettings)
+  },
+
+  async createUser({ dispatch }, form) {
+    try {
+      const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
+      const user = userCredential.user
+      const displayName = `${form.fname} ${form.lname}`
+
+      await user.updateProfile({ displayName })
+      dispatch("setUserName", displayName)
+      return true
+    } catch (error) {
+      console.log("createUser error: ")
+      console.log(error)
+      return false
+    }
+  },
+
+  loginWithEmail({ commit }, form) {
+    return this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
+  },
+
+  loginWithCredentials({ commit }, provider) {
+    return this.$fireAuth.signInWithPopup(provider)
+  },
+
+  loginWithGoogle() {
+    const firebase = this.$fireAuth.app.firebase_
+    var googleProvider = new firebase.auth.GoogleAuthProvider()
+    return this.dispatch("auth/loginWithCredentials", googleProvider)
+  },
+
+  loginWithFacebook() {
+    const firebase = this.$fireAuth.app.firebase_
+    var facebookProvider = new firebase.auth.FacebookAuthProvider()
+    return this.dispatch("auth/loginWithCredentials", facebookProvider)
   },
 
   setUSER({ commit }, user) {
     commit("setUSER", user)
+  },
+
+  setUserName({ commit }, displayName) {
+    commit("setUserName", displayName)
   },
 }

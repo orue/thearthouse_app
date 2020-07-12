@@ -10,14 +10,10 @@
               </h3>
               <form class="forms-sample" @submit.prevent="onSave">
                 <div class="col-md-12">
-                  <b-form-group horizontal label="Title">
-                    <InputControl v-model="editedPress.title" />
-                  </b-form-group>
+                  <InputControl v-model="editedPress.title" :title="'Title'" />
                 </div>
                 <div class="col-md-12">
-                  <b-form-group horizontal label="Subtitle">
-                    <InputControl v-model="editedPress.subtitle" />
-                  </b-form-group>
+                  <InputControl v-model="editedPress.subtitle" :title="'Subtitle'" />
                 </div>
                 <div class="col-md-12">
                   <b-form-group horizontal label="Content">
@@ -59,14 +55,14 @@
                 </div>
                 <div class="col-md-12">
                   <b-form-group horizontal label="Category">
-                    <DropDown v-model="editedPress.category" :options="categories" />
+                    <DropDown v-model="editedPress.category" :options="pressCategories" />
                   </b-form-group>
                 </div>
-                <div class="col-md-12">
+                <!-- <div class="col-md-12">
                   <b-form-group horizontal label="Author">
                     <InputControl v-model="editedPress.author" />
                   </b-form-group>
-                </div>
+                </div> -->
                 <hr />
                 <div class="col-md-12">
                   <b-form-group horizontal label="Set featured image">
@@ -137,7 +133,7 @@ export default {
     imageFolder() {
       return `press/${this.editedPress.slug}`
     },
-    ...mapGetters("resources", ["categories"]),
+    ...mapGetters("resources", ["pressCategories"]),
     dateFormat() {
       return "MM-DD-YYYY"
     },
@@ -155,8 +151,7 @@ export default {
     },
     updateSelectedFileUrl: function (imageUrl) {
       this.editedPress.imageUrl = imageUrl
-      this.$store.dispatch("cms/press/editPressItem", { id: this.editedPress.id, imageUrl })
-      this.$store.dispatch("cms/press/createThumbnail", imageUrl).then((thumbnails) => {
+      this.$store.dispatch("cms/press/createThumbnails", imageUrl).then((thumbnails) => {
         this.editedPress.thumbUrl = thumbnails.thumbUrl
         this.editedPress.featureImageUrl = thumbnails.featureImageUrl
       })

@@ -1,0 +1,145 @@
+<template>
+  <b-form-group horizontal :label="title">
+    <dropzone
+      id="dropzone"
+      ref="dropzone"
+      :options="dropzoneOptions"
+      :destroy-dropzone="true"
+      @vdropzone-complete="afterComplete"
+    />
+    <ImageSelector :image-urls="editedImageUrls" @removeImage="removeImage" />
+  </b-form-group>
+</template>
+
+<script>
+import Dropzone from "nuxt-dropzone"
+import "nuxt-dropzone/dropzone.css"
+import firebase from "firebase"
+import ImageSelector from "./ImageSelector.vue"
+
+export default {
+  name: "ImageUploader",
+  components: {
+    Dropzone,
+    ImageSelector,
+  },
+  props: {
+    value: { type: Array, required: true },
+    targetFolder: {
+      type: String,
+      required: true,
+    },
+    showExisting: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
+      },
+    },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return "Image Uploader"
+      },
+    },
+  },
+  data() {
+    return {
+      dropzoneOptions: {
+        url: "https://httpbin.org/post",
+        thumbnailHeight: 120,
+        createImageThumbnails: true,
+        addRemoveLinks: false,
+        acceptedFiles: ".jpg, .jpeg, .png",
+        maxFilesize: 30,
+        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
+        <p class="form-text">Allowed Files: .jpg, .jpeg, .png</p>
+        <p class="form-text">Max File Size: 30MB</p>`,
+      },
+      editedImageUrls: [],
+    }
+  },
+  computed: {
+    rootStorageUrl() {
+      return process.env.fileBaseUrl
+    },
+  },
+  watch: {
+    editedImageUrls(newArtworks) {
+      this.$emit("input", this.editedImageUrls)
+    },
+  },
+  mounted() {
+    const dropZone = this.$refs.dropzone.dropzone
+    this.value.forEach((imageUrl) => {
+      this.editedImageUrls.push(imageUrl)
+
+      if (this.showExisting) {
+        const imageName = imageUrl.split("/").pop()
+        const mockFile = { name: imageName, type: "image/png", size: 123 }
+        dropZone.options.addedfile.call(dropZone, mockFile)
+        dropZone.options.thumbnail.call(dropZone, mockFile, imageUrl, null, true)
+      }
+    })
+  },
+  methods: {
+    async afterComplete(file) {
+      if (file.accepted === true) {
+        this.isLoading = true
+        try {
+          const fileName = file.name
+          var metadata = {
+            contentType: file.type,
+          }
+          const imagePath = `${this.targetFolder}/${file.name}`
+          const storageRef = firebase.storage().ref()
+          const imageRef = storageRef.child(imagePath)
+
+          await imageRef.put(file, metadata)
+          const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
+          this.editedImageUrls.push(absoluteImagePath)
+
+          const thumbnails = await this.$store.dispatch("cms/artworks/createThumbnails", imagePath)
+          console.log(thumbnails)
+        } catch (error) {
+          console.error(error)
+        }
+        this.$refs.dropzone.removeFile(file)
+      }
+    },
+    removeImage(urlToRemove) {
+      this.editedImageUrls = this.editedImageUrls.filter((imageUrl) => {
+        return imageUrl !== urlToRemove
+      })
+    },
+  },
+}
+</script>
+
+<style lang="scss" scoped>
+.image-div {
+  display: flex;
+  margin: 25px;
+}
+.image {
+  max-width: 250px;
+  margin: 15px;
+}
+/* horizontal image selector styling */
+/* todo: this style is not being applied now - the same code is copied in ImageSelector */
+#SelectorContainer {
+  height: 204px;
+  overflow-x: auto;
+  white-space: nowrap;
+  display: inline-block;
+  border: 2px solid #f5a623;
+}
+.SelectorImage {
+  height: 180px;
+  width: 240px;
+  padding: 10px;
+  margin: auto;
+}
+/* end horizontal image selector styling */
+</style>

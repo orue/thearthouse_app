@@ -13,6 +13,7 @@ module.exports = {
   env: {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
+    rootUrl: env.rootUrl,
   },
   head: {
     title: "The Art House Gallery",
@@ -67,9 +68,11 @@ module.exports = {
   plugins: [
     { src: "~/plugins/filters" },
     { src: "~/plugins/axios" },
+    { src: "~/plugins/vuelidate.js" },
     { src: "~/plugins/vue-carousel", ssr: false },
     { src: "~/plugins/vue-snotify", ssr: false },
     { src: "~/plugins/ckeditor", ssr: false },
+    { src: "~/plugins/vuedraggable", ssr: false },
     { src: "~/plugins/vue-advanced-cropper", ssr: false },
     { src: "~/plugins/vue-datepicker", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
