@@ -72,6 +72,7 @@ export const actions = {
 
 export const mutations = {
   setArtworks(state, artworks) {
+    debugger
     state.artworks = artworks
   },
 

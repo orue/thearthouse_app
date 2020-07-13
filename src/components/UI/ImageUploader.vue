@@ -7,7 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
-    <ImageSelector :image-urls="editedImageUrls" @removeImage="removeImage" />
+    <ImageSelector v-model="selectedImage" :images="editedImages" @removeImage="removeImage" />
   </b-form-group>
 </template>
 
@@ -57,7 +57,8 @@ export default {
         <p class="form-text">Allowed Files: .jpg, .jpeg, .png</p>
         <p class="form-text">Max File Size: 30MB</p>`,
       },
-      editedImageUrls: [],
+      editedImages: [],
+      selectedImage: "",
     }
   },
   computed: {
@@ -66,20 +67,20 @@ export default {
     },
   },
   watch: {
-    editedImageUrls(newArtworks) {
-      this.$emit("input", this.editedImageUrls)
+    editedImages(newArtworks) {
+      this.$emit("input", this.editedImages)
     },
   },
   mounted() {
     const dropZone = this.$refs.dropzone.dropzone
-    this.value.forEach((imageUrl) => {
-      this.editedImageUrls.push(imageUrl)
+    this.value.forEach((image) => {
+      this.editedImages.push(image)
 
       if (this.showExisting) {
-        const imageName = imageUrl.split("/").pop()
+        const imageName = image.imageUrl.split("/").pop()
         const mockFile = { name: imageName, type: "image/png", size: 123 }
         dropZone.options.addedfile.call(dropZone, mockFile)
-        dropZone.options.thumbnail.call(dropZone, mockFile, imageUrl, null, true)
+        dropZone.options.thumbnail.call(dropZone, mockFile, image.imageUrl, null, true)
       }
     })
   },
@@ -109,8 +110,8 @@ export default {
       }
     },
     removeImage(urlToRemove) {
-      this.editedImageUrls = this.editedImageUrls.filter((imageUrl) => {
-        return imageUrl !== urlToRemove
+      this.editedImages = this.editedImages.filter((image) => {
+        return image.imageUrl !== urlToRemove
       })
     },
   },

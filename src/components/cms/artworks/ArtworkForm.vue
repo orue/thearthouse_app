@@ -150,6 +150,9 @@ export default {
       this.artistId = "undefined"
     }
     this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+    this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
+      return this.editedArtwork.images[imageName].imageUrl
+    })
   },
   methods: {
     onSave() {
