@@ -94,7 +94,7 @@ export default {
       this.$router.push({ query: { pageNum, pageSize } })
     },
     fetchPress() {
-      const filter = {}
+      const filter = { archive: true }
       filter.pageSize = this.pagination.pageSize
       filter.pageNum = this.pagination.pageNum
       this.$refs.top.scrollIntoView()
