@@ -65,6 +65,7 @@ export default {
     },
     removeImage(img) {
       this.$emit("removeImage", img.imageUrl)
+      this.selectImage({})
     },
   },
 }
