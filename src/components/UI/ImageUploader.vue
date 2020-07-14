@@ -70,6 +70,9 @@ export default {
     editedImages(newArtworks) {
       this.$emit("input", this.editedImages)
     },
+    selectedImageUrl() {
+      this.$emit("selectedImage", this.selectedImageUrl)
+    },
   },
   mounted() {
     const dropZone = this.$refs.dropzone.dropzone

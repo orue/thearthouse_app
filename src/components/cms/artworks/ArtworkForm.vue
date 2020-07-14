@@ -21,12 +21,6 @@
                     :title="'Description'"
                   />
                   <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="editedArtwork.coverImageUrl"
-                    :target-folder="imageFolder"
-                    @fileUploaded="updateCoverImageUrl"
-                  />
                   <b-form-group horizontal label="Event Date">
                     <client-only>
                       <date-picker
@@ -51,6 +45,15 @@
                     v-model="editedArtwork.images"
                     :title="'Upload Artwork Images'"
                     :target-folder="imageFolder"
+                    @selectedImage="updateSelectedImage"
+                  />
+                  <ImageCropper
+                    title="Cover Image"
+                    :original-server-image-url="coverImageUrl"
+                    :target-folder="imageFolder"
+                    :show-choose-image-button="false"
+                    :aspect-ratio="1"
+                    @fileUploaded="updateCoverImageUrl"
                   />
 
                   <hr />
@@ -123,6 +126,7 @@ export default {
           },
       artistName: "",
       artistId: "",
+      coverImageUrl: "",
     }
   },
   computed: {
@@ -167,6 +171,9 @@ export default {
     },
     onCancel() {
       this.$router.push(this.referrer)
+    },
+    updateSelectedImage: function (url) {
+      this.coverImageUrl = url
     },
     updateCoverImageUrl: function (url) {
       this.editedArtwork.coverImageUrl = url
