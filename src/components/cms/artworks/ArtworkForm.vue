@@ -47,11 +47,7 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
-                  <ImageUploader
-                    v-model="editedArtwork.imageUrls"
-                    :title="'Upload Artwork Images'"
-                    :target-folder="imageFolder"
-                  />
+                  <ImageUploader v-model="images" :title="'Upload Artwork Images'" :target-folder="imageFolder" />
 
                   <hr />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
@@ -137,6 +133,11 @@ export default {
     artistNames() {
       return this.artists.map((artist) => {
         return artist.name
+      })
+    },
+    images() {
+      return Object.values(this.editedArtwork.images).map((image) => {
+        return { title: image.fileName, imageUrl: image.coverImageUrl }
       })
     },
   },
