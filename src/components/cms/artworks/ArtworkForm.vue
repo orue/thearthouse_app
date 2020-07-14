@@ -48,7 +48,7 @@
                     />
                   </b-form-group>
                   <ImageUploader
-                    v-model="editedArtwork.imageUrls"
+                    v-model="editedArtwork.images"
                     :title="'Upload Artwork Images'"
                     :target-folder="imageFolder"
                   />
