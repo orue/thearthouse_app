@@ -14,7 +14,7 @@
       />
     </client-only>
     <div class="d-flex justify-content-center">
-      <b-button variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
+      <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
         <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
         <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
         <span>Choose Image</span>
@@ -59,6 +59,13 @@ export default {
       required: false,
       default() {
         return null
+      },
+    },
+    showChooseImageButton: {
+      type: Boolean,
+      required: false,
+      default() {
+        return true
       },
     },
   },
@@ -106,6 +113,13 @@ export default {
     },
     stencilProps() {
       return { aspectRatio: this.aspectRatio }
+    },
+  },
+  watch: {
+    originalServerImageUrl() {
+      this.serverImageUrl = this.originalServerImageUrl
+      this.fileName = this.serverImageUrl.split("/").pop()
+      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
     },
   },
   mounted() {
