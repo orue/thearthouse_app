@@ -6,7 +6,6 @@
         <span v-show="showRemoveButton" class="close" @click="removeImage(img)">&times;</span>
       </div>
     </div>
-    <p>Selected Image: {{ selectedImageTitle }}</p>
   </b-form-group>
 </template>
 <script>
@@ -46,7 +45,7 @@ export default {
           imageUrl: image.imageUrl,
           title: image.title,
           selected: image.imageUrl === this.selectedImageUrl,
-          class: image.imageUrl === this.selectedImageUrl ? "SquareSelectorImage SelectedImage" : "SquareSelectorImage",
+          class: image.imageUrl === this.selectedImageUrl ? "SelectorImage SelectedImage" : "SelectorImage",
         }
       })
     },
@@ -61,6 +60,7 @@ export default {
     selectImage(img) {
       this.selectedImageUrl = img.imageUrl
       this.selectedImageTitle = img.title
+      console.log(img)
       this.$emit("input", img.imageUrl)
     },
     removeImage(img) {
