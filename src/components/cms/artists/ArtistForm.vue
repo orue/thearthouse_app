@@ -18,7 +18,7 @@
                   <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedArtist.nationality }}</h5>
                 </div>
                 <div class="d-flex align-items-center">
-                  <a class="modal-link text-primay" href="#" @click="$bvModal.show('modal-cover-img')">Choose Cover Image</a>
+                  <a class="modal-link" href="#" @click="$bvModal.show('modal-cover-img')">Choose Cover Image</a>
                   <b-modal
                     id="modal-cover-img"
                     button-size="sm"
@@ -43,19 +43,14 @@
               <b-tabs content-class="mt-3">
                 <b-tab active>
                   <template slot="title"> <i class="ti-home" />Info </template>
-                  <InputControl v-model="editedArtist.name">
-                    Name
-                  </InputControl>
-                  <InputControl v-model="editedArtist.email">
-                    Email
-                  </InputControl>
+                  <InputControl v-model="editedArtist.name" :title="'Name'" />
+                  <InputControl v-model="editedArtist.email" :title="'Email'" />
+                  <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
                   <b-form-checkbox v-model="editedArtist.represented" switch>
                     Represented
                   </b-form-checkbox>
                   <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
-                  <InputControl v-model="editedArtist.nationality">
-                    Nationality
-                  </InputControl>
+                  <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
@@ -88,6 +83,15 @@
                   <template slot="title"> <i class="ti-file" /> CV </template>
                   <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                 </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> Behind the Scenes </template>
+                  <CKEditor
+                    v-model="editedArtist.cv"
+                    :body="editedArtist.cv"
+                    :image-folder="targetFolder"
+                    :title="'Artist\'s Philosophy:'"
+                  />
+                </b-tab>
                 <hr />
                 <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
                   Save
@@ -107,6 +111,7 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
+import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
@@ -119,6 +124,7 @@ export default {
 
   components: {
     InputControl,
+    SwitchControl,
     CKEditor,
     DropDown,
     ArtistsImageSelector,

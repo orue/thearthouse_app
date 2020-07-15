@@ -1,12 +1,13 @@
 <template>
-  <section>
-    {{ formattedTitle }}
-    <b-form-select v-model="selectedOption" @input="onInput">
-      <option v-for="option in options" :key="option" :value="option">
-        {{ option }}
-      </option>
-    </b-form-select>
-  </section>
+  <div>
+    <b-form-group horizontal :label="title">
+      <b-form-select v-model="selectedOption" @input="onInput">
+        <option v-for="option in options" :key="option" :value="option">
+          {{ option }}
+        </option>
+      </b-form-select>
+    </b-form-group>
+  </div>
 </template>
 
 <script>
