@@ -14,7 +14,6 @@
 <script>
 import Dropzone from "nuxt-dropzone"
 import "nuxt-dropzone/dropzone.css"
-import firebase from "firebase"
 import ArtworksImageSelector from "./ArtworksImageSelector.vue"
 
 export default {
@@ -97,7 +96,8 @@ export default {
             contentType: file.type,
           }
           const imagePath = `${this.targetFolder}/${file.name}`
-          const storageRef = firebase.storage().ref()
+          const storage = require("firebase").storage()
+          const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
 
           await imageRef.put(file, metadata)
