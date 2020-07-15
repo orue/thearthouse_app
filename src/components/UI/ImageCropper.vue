@@ -26,7 +26,7 @@
         <b-input-group-append>
           <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
             <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-            <span>Upload</span>
+            <span>Save</span>
           </b-button>
         </b-input-group-append>
       </b-input-group>
@@ -66,6 +66,13 @@ export default {
       required: false,
       default() {
         return true
+      },
+    },
+    croppedFileSuffix: {
+      type: String,
+      required: false,
+      default() {
+        return ""
       },
     },
   },
@@ -146,7 +153,7 @@ export default {
     },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
-      const targetPath = `${this.targetFolder}/${this.baseFileName}.${this.fileExtension}`
+      const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}.${this.fileExtension}`
 
       const fireStorage = require("firebase").storage()
       const bucketName = fireStorage.ref().bucket
