@@ -99,10 +99,7 @@ export default {
   props: {
     artwork: {
       type: Object,
-      required: false,
-      default() {
-        return {}
-      },
+      required: true,
     },
     title: {
       type: String,
@@ -118,12 +115,7 @@ export default {
   },
   data() {
     return {
-      editedArtwork: this.artwork
-        ? { ...this.artwork }
-        : {
-            title: "",
-            artist: { id: "", name: "" },
-          },
+      editedArtwork: { ...this.artwork },
       artistName: "",
       artistId: "",
       coverImageUrl: "",
