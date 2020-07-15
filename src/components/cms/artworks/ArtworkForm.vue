@@ -75,6 +75,8 @@
 </template>
 
 <script>
+const cloneDeep = require("lodash/clonedeep")
+
 import ArtworksImageUploader from "./ArtworksImageUploader"
 import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
@@ -115,7 +117,7 @@ export default {
   },
   data() {
     return {
-      editedArtwork: { ...this.artwork },
+      editedArtwork: cloneDeep(this.artwork),
       artistName: "",
       artistId: "",
       coverImageUrl: "",
