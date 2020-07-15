@@ -175,14 +175,15 @@ export default {
     updateSelectedImage: function (url) {
       this.coverImageUrl = url
     },
-    updateCoverImageUrl: async function (url) {
-      const thumbs = await this.$store.dispatch("cms/artworks/createCoverImageThumbnails", url)
-      let coverImage = this.editedArtwork.images.find((image) => {
-        return image.imageUrl === this.coverImageUrl
-      })
-      coverImage.cmsThumbUrl = thumbs.cmsThumbUrl
-      coverImage.coverImageUrl = thumbs.coverImageUrl
-      this.editedArtwork.coverImageUrl = url
+    updateCoverImageUrl: function (url) {
+      this.$store
+        .dispatch("cms/artworks/createCoverImageThumbnails", {
+          imageUrl: url,
+          uncroppedImageUrl: this.coverImageUrl,
+        })
+        .then((coverImageUrl) => {
+          this.editedArtwork.coverImageUrl = url
+        })
     },
   },
 }

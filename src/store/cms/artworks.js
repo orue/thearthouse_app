@@ -34,7 +34,6 @@ export const actions = {
   },
 
   editArtwork({ commit, state }, editedArtwork) {
-    debugger
     return this.$axios
       .patch(`/artists/${editedArtwork.artist.id}/artworks/${editedArtwork.id}`, editedArtwork)
       .then((res) => {
@@ -65,7 +64,7 @@ export const actions = {
     }
   },
 
-  async createCoverImageThumbnails({ commit, state }, imageUrl) {
+  async createCoverImageThumbnails({ commit, state }, { imageUrl, uncroppedImageUrl }) {
     try {
       const coverImageResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
@@ -82,7 +81,9 @@ export const actions = {
         overwrite: true,
       })
       const cmsThumbUrl = cmsResizeResponse.data.imageUrl
-      return { coverImageUrl, cmsThumbUrl }
+
+      commit("setCoverImageThumbnails", { imageUrl, coverImageUrl, cmsThumbUrl, uncroppedImageUrl })
+      return coverImageUrl
     } catch (err) {
       console.log("editedArtwork.createThumbnails failed")
       console.log(err)
@@ -97,6 +98,17 @@ export const mutations = {
 
   setArtwork(state, artwork) {
     state.artwork = artwork
+  },
+
+  setCoverImageThumbnails(state, coverImages) {
+    let coverImage = state.artwork.images.find((image) => {
+      return image.imageUrl === coverImages.uncroppedImageUrl
+    })
+    coverImage.cmsThumbUrl = coverImages.cmsThumbUrl
+    coverImage.coverImageUrl = coverImages.coverImageUrl
+
+    state.artwork.coverImageUrl = coverImages.coverImageUrl
+    state.artwork.cmsThumbUrl = coverImages.cmsThumbUrl
   },
 
   setEmails(state, emails) {
