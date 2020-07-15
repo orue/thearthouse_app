@@ -7,7 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
-    <ImageSelector v-model="selectedImage" :images="editedImages" @removeImage="removeImage" />
+    <ImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
   </b-form-group>
 </template>
 
@@ -58,7 +58,7 @@ export default {
         <p class="form-text">Max File Size: 30MB</p>`,
       },
       editedImages: [],
-      selectedImage: "",
+      selectedImageUrl: "",
     }
   },
   computed: {
@@ -77,7 +77,7 @@ export default {
       this.editedImages.push(image)
 
       if (this.showExisting) {
-        const imageName = image.imageUrl.split("/").pop()
+        const imageName = image.imageName
         const mockFile = { name: imageName, type: "image/png", size: 123 }
         dropZone.options.addedfile.call(dropZone, mockFile)
         dropZone.options.thumbnail.call(dropZone, mockFile, image.imageUrl, null, true)
@@ -99,7 +99,8 @@ export default {
 
           await imageRef.put(file, metadata)
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
-          this.editedImageUrls.push(absoluteImagePath)
+          const newImage = { fileName: fileName, imageUrl: absoluteImagePath }
+          this.editedImages.push(newImage)
 
           const thumbnails = await this.$store.dispatch("cms/artworks/createThumbnails", imagePath)
           console.log(thumbnails)

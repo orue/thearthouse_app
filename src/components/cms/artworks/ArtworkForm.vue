@@ -47,7 +47,11 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
-                  <ImageUploader v-model="images" :title="'Upload Artwork Images'" :target-folder="imageFolder" />
+                  <ImageUploader
+                    v-model="editedArtwork.images"
+                    :title="'Upload Artwork Images'"
+                    :target-folder="imageFolder"
+                  />
 
                   <hr />
                   <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
