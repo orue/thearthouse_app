@@ -60,7 +60,6 @@ export default {
     selectImage(img) {
       this.selectedImageUrl = img.imageUrl
       this.selectedImageTitle = img.title
-      console.log(img)
       this.$emit("input", img.imageUrl)
     },
     removeImage(img) {
@@ -109,7 +108,6 @@ export default {
 }
 .SelectorImage {
   height: 180px;
-  width: 240px;
   padding: 10px;
   margin: auto;
 }
