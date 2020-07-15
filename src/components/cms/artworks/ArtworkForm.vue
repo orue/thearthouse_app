@@ -41,7 +41,7 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
-                  <ImageUploader
+                  <ArtworksImageUploader
                     v-model="editedArtwork.images"
                     :title="'Upload Artwork Images'"
                     :target-folder="imageFolder"
@@ -75,12 +75,11 @@
 </template>
 
 <script>
+import ArtworksImageUploader from "./ArtworksImageUploader"
+import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
-import ImageUploader from "@/components/UI/ImageUploader"
-
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageCropper from "@/components/UI/ImageCropper"
 import CheckBoxList from "@/components/UI/CheckBoxList"
 import { mapGetters } from "vuex"
 const moment = require("moment")
@@ -94,7 +93,7 @@ export default {
     CKEditor,
     DropDown,
     CheckBoxList,
-    ImageUploader,
+    ArtworksImageUploader,
   },
 
   props: {

@@ -7,7 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
-    <ImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
+    <ArtworksImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
   </b-form-group>
 </template>
 
@@ -15,13 +15,13 @@
 import Dropzone from "nuxt-dropzone"
 import "nuxt-dropzone/dropzone.css"
 import firebase from "firebase"
-import ImageSelector from "./ImageSelector.vue"
+import ArtworksImageSelector from "./ArtworksImageSelector.vue"
 
 export default {
   name: "ImageUploader",
   components: {
     Dropzone,
-    ImageSelector,
+    ArtworksImageSelector,
   },
   props: {
     value: { type: Array, required: true },

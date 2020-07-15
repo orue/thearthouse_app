@@ -32,7 +32,6 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Cover Image </template>
-                  <ImageSelector v-model="editedArtist.coverImageUrl" :images="coverImages" :show-remove-button="false" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
@@ -86,7 +85,6 @@
 import InputControl from "@/components/UI/InputControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageSelector from "@/components/UI/ImageSelector"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import { mapGetters, mapState } from "vuex"
 
@@ -98,7 +96,6 @@ export default {
     InputControl,
     CKEditor,
     DropDown,
-    ImageSelector,
   },
 
   props: {
