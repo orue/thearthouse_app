@@ -8,9 +8,36 @@
               {{ title }}
             </h4>
 
-            <h2 class="card title">
-              {{ editedArtist.name }}
-            </h2>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" :src="editedArtist.coverImageUrl" class="cms-img-profile" />
+              </div>
+              <div class="cms-artits-title">
+                <h3 class="mt-3 mt-lg-0">{{ editedArtist.name }}</h3>
+                <div class="d-flex align-items-center">
+                  <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedArtist.nationality }}</h5>
+                </div>
+                <div class="d-flex align-items-center">
+                  <a class="modal-link text-primay" href="#" @click="$bvModal.show('modal-cover-img')">Choose Cover Image</a>
+                  <b-modal
+                    id="modal-cover-img"
+                    button-size="sm"
+                    hide-header-close
+                    hide-backdrop
+                    ok-only
+                    class="modal-xl"
+                    content-class="shadow"
+                    title="Artists Cover Images"
+                  >
+                    <ArtistsImageSelector
+                      v-model="editedArtist.coverImageUrl"
+                      :images="coverImages"
+                      :show-remove-button="false"
+                    />
+                  </b-modal>
+                </div>
+              </div>
+            </div>
             <hr />
             <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3">
@@ -29,10 +56,6 @@
                   <InputControl v-model="editedArtist.nationality">
                     Nationality
                   </InputControl>
-                </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Cover Image </template>
-                  <ImageSelector v-model="editedArtist.coverImageUrl" :images="coverImages" :show-remove-button="false" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
@@ -86,8 +109,8 @@
 import InputControl from "@/components/UI/InputControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageSelector from "@/components/UI/ImageSelector"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
+import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import { mapGetters, mapState } from "vuex"
 
 export default {
@@ -98,7 +121,7 @@ export default {
     InputControl,
     CKEditor,
     DropDown,
-    ImageSelector,
+    ArtistsImageSelector,
   },
 
   props: {
@@ -161,6 +184,18 @@ export default {
 </script>
 <style lang="scss">
 .ck-editor__editable:not(.ck-editor__nested-editable) {
-  min-height: 700px;
+  min-height: 500px;
+}
+
+.cms-img-profile {
+  width: 130px;
+  height: 130px;
+}
+.cms-artits-title {
+  padding: 1rem;
+}
+
+.modal-link {
+  padding-top: 2.1875rem;
 }
 </style>
