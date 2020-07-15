@@ -58,7 +58,7 @@
                   />
 
                   <hr />
-                  <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
+                  <b-btn variant="success" class="mr-2" type="submit">
                     Save
                   </b-btn>
                   <b-btn variant="light" @click="onCancel">
@@ -149,6 +149,7 @@ export default {
   },
   methods: {
     onSave() {
+      debugger
       if (this.artistName) {
         // sync up the artist id with the name
         const artist = this.artists.find((artist) => {
@@ -159,7 +160,7 @@ export default {
         }
       }
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)
-      this.$emit("submit", this.editedArtwork, this.referrer)
+      this.$emit("submitted", this.editedArtwork, this.referrer)
     },
     onCancel() {
       this.$router.push(this.referrer)

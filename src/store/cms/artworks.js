@@ -25,12 +25,17 @@ export const actions = {
   },
 
   addArtwork({ commit }, artwork) {
+    const url = `/artists/${artwork.artist.id}/artworks`
+    debugger
     return this.$axios
-      .post("/artworks", artwork)
+      .post(url, artwork)
       .then((res) => {
         commit("addArtwork", { ...artwork, id: res.data.id })
       })
-      .catch((e) => console.log(e))
+      .catch((e) => {
+        debugger
+        console.log(e)
+      })
   },
 
   editArtwork({ commit, state }, editedArtwork) {
