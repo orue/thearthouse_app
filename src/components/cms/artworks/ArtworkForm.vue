@@ -176,14 +176,7 @@ export default {
       this.coverImageUrl = url
     },
     updateCoverImageUrl: function (url) {
-      this.$store
-        .dispatch("cms/artworks/createCoverImageThumbnails", {
-          imageUrl: url,
-          uncroppedImageUrl: this.coverImageUrl,
-        })
-        .then((coverImageUrl) => {
-          this.editedArtwork.coverImageUrl = url
-        })
+      this.editedArtwork.coverImageUrl = url
     },
   },
 }

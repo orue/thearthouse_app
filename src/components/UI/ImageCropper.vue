@@ -172,17 +172,27 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
               self.$emit("fileUploaded", fullImageUrl)
-
-              if (self.serverImageUrl !== fullImageUrl) {
-                self.serverImageUrl = fullImageUrl
-                self.localFileUrl = ""
-              }
-              self.$snotify.success("Image saved!", {
-                timeout: 2000,
-                showProgressBar: false,
-                closeOnClick: false,
-                pauseOnHover: true,
-              })
+              self.$store
+                .dispatch("cms/artworks/createCoverImageThumbnails", {
+                  imageUrl: fullImageUrl,
+                  uncroppedImageUrl: self.originalServerImageUrl,
+                })
+                .then((coverImageUrl) => {
+                  if (self.serverImageUrl !== fullImageUrl) {
+                    self.serverImageUrl = fullImageUrl
+                    self.localFileUrl = ""
+                  }
+                  self.$snotify.success("Image saved!", {
+                    timeout: 2000,
+                    showProgressBar: false,
+                    closeOnClick: false,
+                    pauseOnHover: true,
+                  })
+                })
+                .catch((err) => {
+                  console.error(err.message)
+                  debugger
+                })
             } else {
               console.log("not success")
               console.log(result)
