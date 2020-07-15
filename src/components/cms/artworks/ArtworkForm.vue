@@ -149,7 +149,6 @@ export default {
   },
   methods: {
     onSave() {
-      debugger
       if (this.artistName) {
         // sync up the artist id with the name
         const artist = this.artists.find((artist) => {

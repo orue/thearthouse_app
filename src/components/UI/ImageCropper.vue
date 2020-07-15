@@ -191,7 +191,6 @@ export default {
                 })
                 .catch((err) => {
                   console.error(err.message)
-                  debugger
                 })
             } else {
               console.log("not success")
