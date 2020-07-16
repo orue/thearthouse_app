@@ -39,6 +39,8 @@ export default {
           okTitle: "YES",
           cancelTitle: "NO",
           noCloseOnBackdrop: true,
+          hideBackdrop: true,
+          contentClass: "shadow",
         })
         .then((value) => {
           if (value) {
