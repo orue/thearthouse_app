@@ -1,5 +1,5 @@
 <template>
-  <ArtworkForm :title="'New Artwork'" @submitted="onSubmitted" />
+  <ArtworkForm :title="'New Artwork'" :artwork="artwork" @submitted="onSubmitted" />
 </template>
 
 <script>
@@ -10,6 +10,15 @@ export default {
   components: { ArtworkForm },
   async fetch({ store }) {
     await store.dispatch("cms/artists/fetchArtists")
+  },
+  data() {
+    return {
+      artwork: {
+        title: "",
+        artist: { id: "", name: "" },
+        images: [],
+      },
+    }
   },
   methods: {
     onSubmitted(artworkData) {
