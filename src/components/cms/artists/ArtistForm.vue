@@ -58,16 +58,18 @@
                       <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
                     </div>
                     <div class="col-sm-3">
-                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
+                      <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
                     </div>
                     <div class="col-sm-3">
-                      <InputControl v-model="editedArtist.basedIn" :title="'Base In'" />
+                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
                     </div>
+                  </div>
+                  <div class="form-group row">
                     <div class="col-sm-3">
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                     </div>
+                    <div class="col-sm-3" />
                   </div>
-
                   <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
                 </b-tab>
                 <!-- End Info Tab -->
@@ -103,7 +105,7 @@
                   <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-paint-bucket" /> Behind the Scenes </template>
+                  <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
                   <CKEditor
                     v-model="editedArtist.artistPhilosophy"
                     :body="editedArtist.artistPhilosophy"
@@ -138,6 +140,7 @@ import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
+
 import { mapGetters, mapState } from "vuex"
 
 export default {

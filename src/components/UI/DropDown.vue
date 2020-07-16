@@ -1,11 +1,7 @@
 <template>
   <div>
     <b-form-group horizontal :label="title">
-      <b-form-select v-model="selectedOption" @input="onInput">
-        <option v-for="option in options" :key="option" :value="option">
-          {{ option }}
-        </option>
-      </b-form-select>
+      <b-form-select v-model="selectedOption" :options="options" @input="onInput" />
     </b-form-group>
   </div>
 </template>
@@ -37,15 +33,7 @@ export default {
       selectedOption: null,
     }
   },
-  computed: {
-    formattedTitle() {
-      if (this.title !== "") {
-        return `${this.title}:  `
-      } else {
-        return ""
-      }
-    },
-  },
+
   watch: {
     value: function (newValue) {
       this.selectedOption = newValue
