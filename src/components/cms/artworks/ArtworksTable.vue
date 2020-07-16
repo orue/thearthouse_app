@@ -16,7 +16,7 @@
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link @click="$router.push(`/cms/artworks/${data.item.id}/edit`)">
+              <b-link @click="$router.push(`/cms/artworks/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -26,7 +26,7 @@
 
             <template v-slot:cell(artist.name)="data">
               <span class="title">
-                <b-link :href="`/cms/artists/${data.item.artist.id}/edit`">
+                <b-link :href="`/cms/artists/${data.item.artist.slug}/edit`">
                   <span class="title">
                     {{ data.item.artist.name }}
                   </span>
@@ -44,7 +44,7 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'artwork'"
-                :edit-method="`/cms/artworks/${data.item.id}/edit`"
+                :edit-method="`/cms/artworks/${data.item.slug}/edit`"
                 :delete-method="`cms/artworks/deleteArtwork`"
                 :fetch-method="'cms/artworks/fetchArtworks'"
                 :referrer="referrer"

@@ -10,8 +10,9 @@ export default {
   layout: "dashboard",
   components: { ArtworkForm },
   async fetch({ store, params }) {
+    console.log(params)
     await store.dispatch("cms/artists/fetchArtists")
-    await store.dispatch("cms/artworks/fetchArtworkById", { artwork_id: params.id })
+    await store.dispatch("cms/artworks/fetchArtworkById", { artwork_id: params.slug })
   },
   computed: {
     ...mapGetters({
