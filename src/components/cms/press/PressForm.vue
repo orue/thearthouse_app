@@ -41,17 +41,7 @@
                   </b-form-group>
                 </div>
                 <div class="col-md-12">
-                  <b-form-group horizontal label="Event Date">
-                    <client-only>
-                      <date-picker
-                        v-model="editedPress.eventDate"
-                        value-type="format"
-                        placeholder="Select Date"
-                        class="from-control"
-                        :format="dateFormat"
-                      />
-                    </client-only>
-                  </b-form-group>
+                  <DatePickerControl v-model="editedPress.eventDate" :title="'Event Date'" />
                 </div>
                 <div class="col-md-12">
                   <b-form-group horizontal label="Category">
@@ -89,6 +79,7 @@ import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
+import DatePickerControl from "@/components/UI/DatePickerControl"
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
@@ -101,6 +92,7 @@ export default {
     CKEditor,
     DropDown,
     ImageCropper,
+    DatePickerControl,
   },
 
   props: {
@@ -134,9 +126,6 @@ export default {
       return `press/${this.editedPress.slug}`
     },
     ...mapGetters("resources", ["pressCategories"]),
-    dateFormat() {
-      return "MM-DD-YYYY"
-    },
   },
   mounted() {
     this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
