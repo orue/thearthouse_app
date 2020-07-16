@@ -8,32 +8,71 @@
               {{ title }}
             </h4>
 
-            <h2 class="card title">
-              {{ editedArtist.name }}
-            </h2>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" :src="editedArtist.coverImageUrl" class="cms-img-profile" />
+              </div>
+              <div class="cms-artits-title">
+                <h3 class="mt-3 mt-lg-0">{{ editedArtist.name }}</h3>
+                <div class="d-flex align-items-center">
+                  <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedArtist.nationality }}</h5>
+                </div>
+                <div class="d-flex align-items-center">
+                  <a class="modal-link" href="#" @click="$bvModal.show('modal-cover-img')">Select a Cover</a>
+                  <b-modal
+                    id="modal-cover-img"
+                    button-size="sm"
+                    hide-header-close
+                    hide-backdrop
+                    ok-only
+                    class="modal-xl"
+                    content-class="shadow"
+                    title="Artists Cover Images"
+                  >
+                    <ArtistsImageSelector
+                      v-model="editedArtist.coverImageUrl"
+                      :images="coverImages"
+                      :show-remove-button="false"
+                    />
+                  </b-modal>
+                </div>
+              </div>
+            </div>
             <hr />
             <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3">
+                <!-- Info Tab -->
                 <b-tab active>
-                  <template slot="title"> <i class="ti-home" />Info </template>
-                  <InputControl v-model="editedArtist.name">
-                    Name
-                  </InputControl>
-                  <InputControl v-model="editedArtist.email">
-                    Email
-                  </InputControl>
-                  <b-form-checkbox v-model="editedArtist.represented" switch>
-                    Represented
-                  </b-form-checkbox>
-                  <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
-                  <InputControl v-model="editedArtist.nationality">
-                    Nationality
-                  </InputControl>
+                  <template slot="title"> <i class="ti-user" />General Info</template>
+                  <div class="form-group row">
+                    <div class="col-sm-6">
+                      <InputControl v-model="editedArtist.name" :title="'Name'" />
+                    </div>
+                    <div class="col-sm-6">
+                      <InputControl v-model="editedArtist.email" :title="'Email'" />
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
+                    </div>
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
+                    </div>
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <div class="col-sm-3">
+                      <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
+                    </div>
+                    <div class="col-sm-3" />
+                  </div>
+                  <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
                 </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Cover Image </template>
-                  <ImageSelector v-model="editedArtist.coverImageUrl" :images="coverImages" :show-remove-button="false" />
-                </b-tab>
+                <!-- End Info Tab -->
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
                   <CKEditor
@@ -44,7 +83,7 @@
                   />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Overview </template>
+                  <template slot="title"> <i class="ti-eye" /> Overview </template>
                   <CKEditor
                     v-model="editedArtist.overview"
                     :body="editedArtist.overview"
@@ -53,7 +92,7 @@
                   />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Artist Statement </template>
+                  <template slot="title"> <i class="ti-pencil-alt" /> Artist Statement </template>
                   <CKEditor
                     v-model="editedArtist.artistStatement"
                     :body="editedArtist.artistStatement"
@@ -64,6 +103,18 @@
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> CV </template>
                   <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
+                  <CKEditor
+                    v-model="editedArtist.artistPhilosophy"
+                    :body="editedArtist.artistPhilosophy"
+                    :image-folder="targetFolder"
+                    :title="'Artist\'s Philosophy:'"
+                  />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-gallery" /> Artworks </template>
                 </b-tab>
                 <hr />
                 <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
@@ -84,10 +135,12 @@
 
 <script>
 import InputControl from "@/components/UI/InputControl"
+import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageSelector from "@/components/UI/ImageSelector"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
+import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
+
 import { mapGetters, mapState } from "vuex"
 
 export default {
@@ -96,9 +149,10 @@ export default {
 
   components: {
     InputControl,
+    SwitchControl,
     CKEditor,
     DropDown,
-    ImageSelector,
+    ArtistsImageSelector,
   },
 
   props: {
@@ -161,6 +215,18 @@ export default {
 </script>
 <style lang="scss">
 .ck-editor__editable:not(.ck-editor__nested-editable) {
-  min-height: 700px;
+  min-height: 500px;
+}
+
+.cms-img-profile {
+  width: 130px;
+  height: 130px;
+}
+.cms-artits-title {
+  padding: 1rem;
+}
+
+.modal-link {
+  padding-top: 2.1875rem;
 }
 </style>
