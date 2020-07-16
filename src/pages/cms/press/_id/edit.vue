@@ -12,7 +12,7 @@ export default {
   components: { PressForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/press/fetchPressItemById", { pressItem_id: params.id })
+    await store.dispatch("cms/press/fetchPressItemById", { slug: params.slug })
   },
 
   computed: {

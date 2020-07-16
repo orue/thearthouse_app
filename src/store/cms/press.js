@@ -21,7 +21,7 @@ export const actions = {
   },
 
   async fetchPressItemById({ commit }, params) {
-    await this.$axios.get(`/press/${params.pressItem_id}`).then((res) => {
+    await this.$axios.get(`/press/${params.slug}`).then((res) => {
       let pressItem = res.data
       commit("setPressItem", pressItem)
     })
@@ -41,13 +41,13 @@ export const actions = {
   },
 
   editPressItem({ commit, state }, editedPressItem) {
-    return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
+    return this.$axios.patch(`/press/${editedPressItem.slug}`, editedPressItem).then((res) => {
       commit("setPressItem", editedPressItem)
       return state.pressItem
     })
   },
   deletePressItem({ commit }, deletePressItem) {
-    return this.$axios.$delete(`/press/${deletePressItem.id}`)
+    return this.$axios.$delete(`/press/${deletePressItem.slug}`)
   },
   async createThumbnails({ commit, state }, imageUrl) {
     try {
@@ -63,8 +63,8 @@ export const actions = {
 
       // don't patch for new press items
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
-      if (state.pressItem.id) {
-        await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
+      if (state.pressItem.slug) {
+        await this.$axios.$patch(`/press/${state.pressItem.slug}`, editPayload)
         commit("setImageUrls", editPayload)
       }
       return editPayload

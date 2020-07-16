@@ -104,7 +104,7 @@ export default {
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
-      artistId: null,
+      artistSlug: null,
     }
   },
   computed: {
@@ -114,9 +114,9 @@ export default {
         return artworks
       },
       filteredArtworks() {
-        if (this.artistId) {
+        if (this.artistSlug) {
           return this.artworks.filter((a) => {
-            return a.artist.id == this.artistId
+            return a.artist.artistSlug == this.artistSlug
           })
         } else {
           return this.artworks
@@ -129,11 +129,11 @@ export default {
   },
   created() {
     if (this.filterByArtistId) {
-      this.artistId = this.filterByArtistId
-    } else if (this.$route.query && this.$route.query.artistId) {
-      this.artistId = this.$route.query.artistId
+      this.artistSlug = this.filterByArtistId
+    } else if (this.$route.query && this.$route.query.artistSlug) {
+      this.artistSlug = this.$route.query.artistSlug
     } else if (this.filterByArtistId) {
-      this.artistId = this.filterByArtistId
+      this.artistSlug = this.filterByArtistId
     }
   },
 }

@@ -11,7 +11,7 @@ export default {
   components: { ExhibitionForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/exhibitions/fetchExhibitionById", params.id)
+    await store.dispatch("cms/exhibitions/fetchExhibitionById", params.slug)
     await store.dispatch("cms/exhibitions/fetchAllArtworkData")
   },
 

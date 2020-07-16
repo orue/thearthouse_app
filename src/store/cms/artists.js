@@ -17,7 +17,7 @@ export const actions = {
   },
 
   async fetchArtistById({ commit }, params) {
-    await this.$axios.get(`/artists/${params.artist_id}`).then((res) => {
+    await this.$axios.get(`/artists/${params.artist_slug}`).then((res) => {
       let artist = res.data
       commit("setArtist", artist)
     })
@@ -39,14 +39,14 @@ export const actions = {
   },
 
   editArtist({ commit, state }, artist) {
-    return this.$axios.patch(`/artists/${artist.id}`, artist).then((res) => {
+    return this.$axios.patch(`/artists/${artist.slug}`, artist).then((res) => {
       commit("setArtist", artist)
       return state.artist
     })
   },
 
   deleteArtist({ commit }, artist) {
-    return this.$axios.delete(`/artists/${artist.id}`).catch((err) => {
+    return this.$axios.delete(`/artists/${artist.slug}`).catch((err) => {
       console.log(err)
     })
   },
@@ -79,7 +79,7 @@ export const getters = {
   },
   artistNames(state) {
     return state.artists.map((artist) => {
-      return { name: artist.name, value: artist.id }
+      return { name: artist.name, value: artist.slug }
     })
   },
 }

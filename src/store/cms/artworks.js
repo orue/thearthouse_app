@@ -25,7 +25,7 @@ export const actions = {
   },
 
   addArtwork({ commit }, artwork) {
-    const url = `/artists/${artwork.artist.id}/artworks`
+    const url = `/artists/${artwork.artist.slug}/artworks`
     return this.$axios
       .post(url, artwork)
       .then((res) => {
@@ -38,7 +38,7 @@ export const actions = {
 
   editArtwork({ commit, state }, editedArtwork) {
     return this.$axios
-      .patch(`/artists/${editedArtwork.artist.id}/artworks/${editedArtwork.id}`, editedArtwork)
+      .patch(`/artists/${editedArtwork.artist.slug}/artworks/${editedArtwork.slug}`, editedArtwork)
       .then((res) => {
         commit("setArtwork", editedArtwork)
         return state.artwork
@@ -46,8 +46,8 @@ export const actions = {
   },
 
   deleteArtwork({ commit }, artwork) {
-    const artistId = artwork.artist.id
-    return this.$axios.delete(`/artists/${artistId}/artworks/${artwork.id}`).catch((err) => {
+    const artistSlug = artwork.artist.slug
+    return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.slug}`).catch((err) => {
       console.log(err)
     })
   },

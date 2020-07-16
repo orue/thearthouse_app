@@ -26,9 +26,9 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchExhibitionById({ commit, state }, id) {
+  async fetchExhibitionById({ commit, state }, slug) {
     await this.$axios
-      .get(`/exhibitions/${id}`)
+      .get(`/exhibitions/${slug}`)
       .then((res) => {
         const exhibition = res.data
         commit("setExhibition", exhibition)
@@ -62,13 +62,13 @@ export const actions = {
   },
 
   editExhibition({ commit, state }, editedExhibition) {
-    return this.$axios.patch(`/exhibitions/${editedExhibition.id}`, editedExhibition).then((res) => {
+    return this.$axios.patch(`/exhibitions/${editedExhibition.slug}`, editedExhibition).then((res) => {
       commit("setExhibition", editedExhibition)
       return state.exhibition
     })
   },
   deleteExhibition({ commit }, deleteExhibition) {
-    return this.$axios.$delete(`/exhibitions/${deleteExhibition.id}`)
+    return this.$axios.$delete(`/exhibitions/${deleteExhibition.slug}`)
   },
   async createThumbnail({ commit, dispatch, state }, imageUrl) {
     try {
@@ -81,9 +81,9 @@ export const actions = {
       const featureImageUrl = featureResizeResponse.data.imageUrl
 
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl }
-      await this.$axios.$patch(`/exhibitions/${state.exhibition.id}`, editPayload)
+      await this.$axios.$patch(`/exhibitions/${state.exhibition.slug}`, editPayload)
 
-      dispatch("editExhibition", { id: state.exhibition.Id, ...editPayload })
+      dispatch("editExhibition", { id: state.exhibition.slug, ...editPayload })
       return editPayload
     } catch (err) {
       console.log("editedExhibition.createThumbnail failed")
