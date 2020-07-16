@@ -41,7 +41,7 @@
                   </b-form-group>
                 </div>
                 <div class="col-md-12">
-                  <DatePickerControl v-model="editedPress.eventDate" :title="'Event Date'" />
+                  <DatePicker v-model="editedPress.eventDate" :title="'Event Date'" />
                 </div>
                 <div class="col-md-12">
                   <b-form-group horizontal label="Category">
@@ -79,7 +79,7 @@ import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
-import DatePickerControl from "@/components/UI/DatePickerControl"
+import DatePicker from "@/components/UI/DatePicker"
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
@@ -92,7 +92,7 @@ export default {
     CKEditor,
     DropDown,
     ImageCropper,
-    DatePickerControl,
+    DatePicker,
   },
 
   props: {
