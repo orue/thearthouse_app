@@ -18,7 +18,7 @@
                   <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedArtist.nationality }}</h5>
                 </div>
                 <div class="d-flex align-items-center">
-                  <a class="modal-link" href="#" @click="$bvModal.show('modal-cover-img')">Choose Cover Image</a>
+                  <a class="modal-link" href="#" @click="$bvModal.show('modal-cover-img')">Select a Cover</a>
                   <b-modal
                     id="modal-cover-img"
                     button-size="sm"
@@ -41,17 +41,36 @@
             <hr />
             <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3">
+                <!-- Info Tab -->
                 <b-tab active>
-                  <template slot="title"> <i class="ti-home" />Info </template>
-                  <InputControl v-model="editedArtist.name" :title="'Name'" />
-                  <InputControl v-model="editedArtist.email" :title="'Email'" />
+                  <template slot="title"> <i class="ti-user" />General Info</template>
+                  <div class="form-group row">
+                    <div class="col-sm-6">
+                      <InputControl v-model="editedArtist.name" :title="'Name'" />
+                    </div>
+                    <div class="col-sm-6">
+                      <InputControl v-model="editedArtist.email" :title="'Email'" />
+                    </div>
+                  </div>
+
+                  <div class="form-group row">
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
+                    </div>
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
+                    </div>
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.basedIn" :title="'Base In'" />
+                    </div>
+                    <div class="col-sm-3">
+                      <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
+                    </div>
+                  </div>
+
                   <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
-                  <b-form-checkbox v-model="editedArtist.represented" switch>
-                    Represented
-                  </b-form-checkbox>
-                  <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
-                  <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
                 </b-tab>
+                <!-- End Info Tab -->
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
                   <CKEditor
@@ -62,7 +81,7 @@
                   />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Overview </template>
+                  <template slot="title"> <i class="ti-eye" /> Overview </template>
                   <CKEditor
                     v-model="editedArtist.overview"
                     :body="editedArtist.overview"
@@ -71,7 +90,7 @@
                   />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Artist Statement </template>
+                  <template slot="title"> <i class="ti-pencil-alt" /> Artist Statement </template>
                   <CKEditor
                     v-model="editedArtist.artistStatement"
                     :body="editedArtist.artistStatement"
@@ -84,13 +103,16 @@
                   <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Behind the Scenes </template>
+                  <template slot="title"> <i class="ti-paint-bucket" /> Behind the Scenes </template>
                   <CKEditor
-                    v-model="editedArtist.cv"
-                    :body="editedArtist.cv"
+                    v-model="editedArtist.artistPhilosophy"
+                    :body="editedArtist.artistPhilosophy"
                     :image-folder="targetFolder"
                     :title="'Artist\'s Philosophy:'"
                   />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-gallery" /> Artworks </template>
                 </b-tab>
                 <hr />
                 <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
