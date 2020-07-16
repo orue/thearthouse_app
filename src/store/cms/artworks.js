@@ -25,12 +25,15 @@ export const actions = {
   },
 
   addArtwork({ commit }, artwork) {
+    const url = `/artists/${artwork.artist.id}/artworks`
     return this.$axios
-      .post("/artworks", artwork)
+      .post(url, artwork)
       .then((res) => {
         commit("addArtwork", { ...artwork, id: res.data.id })
       })
-      .catch((e) => console.log(e))
+      .catch((e) => {
+        console.log(e)
+      })
   },
 
   editArtwork({ commit, state }, editedArtwork) {
@@ -49,20 +52,41 @@ export const actions = {
     })
   },
 
-  async createThumbnails({ commit, state }, imageUrl) {
+  async createFrontEndThumbnail({ commit, state }, imageUrl) {
     try {
-      const cmsThumbDimensions = { height: 120, width: 120 }
-      const cmsResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...cmsThumbDimensions })
+      const feThumbResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 180,
+        overwrite: true,
+      })
+      const frontEndThumbUrl = feThumbResizeResponse.data.imageUrl
+      return frontEndThumbUrl
+    } catch (err) {
+      console.log("editedArtwork.createThumbnails failed")
+      console.log(err)
+    }
+  },
+
+  async createCoverImageThumbnails({ commit, state }, { imageUrl, uncroppedImageUrl }) {
+    try {
+      const coverImageResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 270,
+        width: 270,
+        overwrite: true,
+      })
+      const coverImageUrl = coverImageResizeResponse.data.imageUrl
+
+      const cmsResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 120,
+        width: 120,
+        overwrite: true,
+      })
       const cmsThumbUrl = cmsResizeResponse.data.imageUrl
-      console.log(`cmsThumbUrl = ${cmsThumbUrl}`)
 
-      const feThumbImageDimensions = { height: 180 }
-      const feThumbResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...feThumbImageDimensions })
-      const feThumbUrl = feThumbResizeResponse.data.imageUrl
-      console.log(`feThumbUrl = ${feThumbUrl}`)
-
-      const editPayload = { thumbUrl: cmsThumbUrl, feThumbUrl: feThumbUrl, imageUrl: imageUrl }
-      return editPayload
+      commit("setCoverImageThumbnails", { imageUrl, coverImageUrl, cmsThumbUrl, uncroppedImageUrl })
+      return coverImageUrl
     } catch (err) {
       console.log("editedArtwork.createThumbnails failed")
       console.log(err)
@@ -77,6 +101,17 @@ export const mutations = {
 
   setArtwork(state, artwork) {
     state.artwork = artwork
+  },
+
+  setCoverImageThumbnails(state, coverImages) {
+    let coverImage = state.artwork.images.find((image) => {
+      return image.imageUrl === coverImages.uncroppedImageUrl
+    })
+    coverImage.cmsThumbUrl = coverImages.cmsThumbUrl
+    coverImage.coverImageUrl = coverImages.coverImageUrl
+
+    state.artwork.coverImageUrl = coverImages.coverImageUrl
+    state.artwork.cmsThumbUrl = coverImages.cmsThumbUrl
   },
 
   setEmails(state, emails) {

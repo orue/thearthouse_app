@@ -14,7 +14,7 @@
       />
     </client-only>
     <div class="d-flex justify-content-center">
-      <b-button variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
+      <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
         <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
         <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
         <span>Choose Image</span>
@@ -26,7 +26,7 @@
         <b-input-group-append>
           <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
             <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-            <span>Upload</span>
+            <span>Save</span>
           </b-button>
         </b-input-group-append>
       </b-input-group>
@@ -59,6 +59,20 @@ export default {
       required: false,
       default() {
         return null
+      },
+    },
+    showChooseImageButton: {
+      type: Boolean,
+      required: false,
+      default() {
+        return true
+      },
+    },
+    croppedFileSuffix: {
+      type: String,
+      required: false,
+      default() {
+        return ""
       },
     },
   },
@@ -108,6 +122,13 @@ export default {
       return { aspectRatio: this.aspectRatio }
     },
   },
+  watch: {
+    originalServerImageUrl() {
+      this.serverImageUrl = this.originalServerImageUrl
+      this.fileName = this.serverImageUrl.split("/").pop()
+      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
+    },
+  },
   mounted() {
     if (this.originalServerImageUrl) {
       this.serverImageUrl = this.originalServerImageUrl
@@ -132,7 +153,7 @@ export default {
     },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
-      const targetPath = `${this.targetFolder}/${this.baseFileName}.${this.fileExtension}`
+      const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}.${this.fileExtension}`
 
       const fireStorage = require("firebase").storage()
       const bucketName = fireStorage.ref().bucket
@@ -151,17 +172,26 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
               self.$emit("fileUploaded", fullImageUrl)
-
-              if (self.serverImageUrl !== fullImageUrl) {
-                self.serverImageUrl = fullImageUrl
-                self.localFileUrl = ""
-              }
-              self.$snotify.success("Image saved!", {
-                timeout: 2000,
-                showProgressBar: false,
-                closeOnClick: false,
-                pauseOnHover: true,
-              })
+              self.$store
+                .dispatch("cms/artworks/createCoverImageThumbnails", {
+                  imageUrl: fullImageUrl,
+                  uncroppedImageUrl: self.originalServerImageUrl,
+                })
+                .then((coverImageUrl) => {
+                  if (self.serverImageUrl !== fullImageUrl) {
+                    self.serverImageUrl = fullImageUrl
+                    self.localFileUrl = ""
+                  }
+                  self.$snotify.success("Image saved!", {
+                    timeout: 2000,
+                    showProgressBar: false,
+                    closeOnClick: false,
+                    pauseOnHover: true,
+                  })
+                })
+                .catch((err) => {
+                  console.error(err.message)
+                })
             } else {
               console.log("not success")
               console.log(result)

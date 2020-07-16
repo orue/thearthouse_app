@@ -22,18 +22,14 @@ export default {
       if (query.referrer) {
         return query.referrer
       } else {
-        return ""
+        return "/cms/artworks"
       }
     },
   },
   methods: {
     onArtworkSubmitted(editedArtwork) {
       this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
-        if (this.referrer) {
-          this.$router.push(this.referrer)
-        } else {
-          this.$router.push("/cms/artworks")
-        }
+        this.$router.push(this.referrer)
       })
     },
   },

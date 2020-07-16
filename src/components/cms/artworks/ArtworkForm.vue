@@ -21,12 +21,6 @@
                     :title="'Description'"
                   />
                   <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="editedArtwork.coverImageUrl"
-                    :target-folder="imageFolder"
-                    @fileUploaded="updateCoverImageUrl"
-                  />
                   <b-form-group horizontal label="Event Date">
                     <client-only>
                       <date-picker
@@ -47,14 +41,24 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
-                  <ImageUploader
+                  <ArtworksImageUploader
                     v-model="editedArtwork.images"
                     :title="'Upload Artwork Images'"
                     :target-folder="imageFolder"
+                    @selectedImage="updateSelectedImage"
+                  />
+                  <ImageCropper
+                    title="Cover Image"
+                    :original-server-image-url="coverImageUrl"
+                    :target-folder="imageFolder"
+                    :show-choose-image-button="false"
+                    :aspect-ratio="1"
+                    :cropped-file-suffix="'_cropped'"
+                    @fileUploaded="updateCoverImageUrl"
                   />
 
                   <hr />
-                  <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
+                  <b-btn variant="success" class="mr-2" type="submit">
                     Save
                   </b-btn>
                   <b-btn variant="light" @click="onCancel">
@@ -71,12 +75,13 @@
 </template>
 
 <script>
-import InputControl from "@/components/UI/InputControl"
-import ImageUploader from "@/components/UI/ImageUploader"
+const cloneDeep = require("lodash/clonedeep")
 
+import ArtworksImageUploader from "./ArtworksImageUploader"
+import ImageCropper from "@/components/UI/ImageCropper"
+import InputControl from "@/components/UI/InputControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageCropper from "@/components/UI/ImageCropper"
 import CheckBoxList from "@/components/UI/CheckBoxList"
 import { mapGetters } from "vuex"
 const moment = require("moment")
@@ -90,16 +95,13 @@ export default {
     CKEditor,
     DropDown,
     CheckBoxList,
-    ImageUploader,
+    ArtworksImageUploader,
   },
 
   props: {
     artwork: {
       type: Object,
-      required: false,
-      default() {
-        return {}
-      },
+      required: true,
     },
     title: {
       type: String,
@@ -115,14 +117,10 @@ export default {
   },
   data() {
     return {
-      editedArtwork: this.artwork
-        ? { ...this.artwork }
-        : {
-            title: "",
-            artist: { id: "", name: "" },
-          },
+      editedArtwork: cloneDeep(this.artwork),
       artistName: "",
       artistId: "",
+      coverImageUrl: "",
     }
   },
   computed: {
@@ -163,10 +161,13 @@ export default {
         }
       }
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)
-      this.$emit("submit", this.editedArtwork, this.referrer)
+      this.$emit("submitted", this.editedArtwork, this.referrer)
     },
     onCancel() {
       this.$router.push(this.referrer)
+    },
+    updateSelectedImage: function (url) {
+      this.coverImageUrl = url
     },
     updateCoverImageUrl: function (url) {
       this.editedArtwork.coverImageUrl = url

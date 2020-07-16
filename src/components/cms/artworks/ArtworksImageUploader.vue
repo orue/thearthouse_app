@@ -7,21 +7,20 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
-    <ImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
+    <ArtworksImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
   </b-form-group>
 </template>
 
 <script>
 import Dropzone from "nuxt-dropzone"
 import "nuxt-dropzone/dropzone.css"
-import firebase from "firebase"
-import ImageSelector from "./ImageSelector.vue"
+import ArtworksImageSelector from "./ArtworksImageSelector.vue"
 
 export default {
   name: "ImageUploader",
   components: {
     Dropzone,
-    ImageSelector,
+    ArtworksImageSelector,
   },
   props: {
     value: { type: Array, required: true },
@@ -70,6 +69,9 @@ export default {
     editedImages(newArtworks) {
       this.$emit("input", this.editedImages)
     },
+    selectedImageUrl() {
+      this.$emit("selectedImage", this.selectedImageUrl)
+    },
   },
   mounted() {
     const dropZone = this.$refs.dropzone.dropzone
@@ -94,16 +96,16 @@ export default {
             contentType: file.type,
           }
           const imagePath = `${this.targetFolder}/${file.name}`
-          const storageRef = firebase.storage().ref()
+          const storage = require("firebase").storage()
+          const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
 
           await imageRef.put(file, metadata)
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
-          const newImage = { fileName: fileName, imageUrl: absoluteImagePath }
-          this.editedImages.push(newImage)
+          const frontEndThumbUrl = await this.$store.dispatch("cms/artworks/createFrontEndThumbnail", imagePath)
 
-          const thumbnails = await this.$store.dispatch("cms/artworks/createThumbnails", imagePath)
-          console.log(thumbnails)
+          const newImage = { fileName: fileName, imageUrl: absoluteImagePath, frontEndThumbUrl }
+          this.editedImages.push(newImage)
         } catch (error) {
           console.error(error)
         }
