@@ -48,7 +48,7 @@
                     <div class="col-sm-6">
                       <InputControl v-model="editedArtist.name" :title="'Name'" />
                     </div>
-                    <div class="col-sm-6">
+                    <div class="col-sm-4">
                       <InputControl v-model="editedArtist.email" :title="'Email'" />
                     </div>
                   </div>
@@ -63,25 +63,23 @@
                     <div class="col-sm-3">
                       <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
                     </div>
+                    <div class="col-sm-2">
+                      <DatePicker v-model="editedArtist.dateOfBirth" :title="'Date of Birth'" />
+                    </div>
                   </div>
                   <div class="form-group row">
                     <div class="col-sm-3">
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                     </div>
-                    <div class="col-sm-3" />
                   </div>
-                  <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
+                  <div class="form-group row">
+                    <div class="col-sm-3">
+                      <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
+                    </div>
+                  </div>
                 </b-tab>
                 <!-- End Info Tab -->
-                <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Bio </template>
-                  <CKEditor
-                    v-model="editedArtist.bio"
-                    :body="editedArtist.bio"
-                    :image-folder="targetFolder"
-                    :title="'Bio'"
-                  />
-                </b-tab>
+
                 <b-tab>
                   <template slot="title"> <i class="ti-eye" /> Overview </template>
                   <CKEditor
@@ -92,6 +90,19 @@
                   />
                 </b-tab>
                 <b-tab>
+                  <template slot="title"> <i class="ti-file" /> Bio </template>
+                  <CKEditor
+                    v-model="editedArtist.bio"
+                    :body="editedArtist.bio"
+                    :image-folder="targetFolder"
+                    :title="'Bio'"
+                  />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> CV </template>
+                  <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
+                </b-tab>
+                <b-tab>
                   <template slot="title"> <i class="ti-pencil-alt" /> Artist Statement </template>
                   <CKEditor
                     v-model="editedArtist.artistStatement"
@@ -100,18 +111,17 @@
                     :title="'Artist Statement'"
                   />
                 </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-file" /> CV </template>
-                  <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
-                </b-tab>
+
                 <b-tab>
                   <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
-                  <CKEditor
-                    v-model="editedArtist.artistPhilosophy"
-                    :body="editedArtist.artistPhilosophy"
-                    :image-folder="targetFolder"
-                    :title="'Artist\'s Philosophy:'"
-                  />
+                  <b-form-group horizontal label="Artist Philosophy">
+                    <CKEditor
+                      v-model="editedArtist.artistPhilosophy"
+                      :body="editedArtist.artistPhilosophy"
+                      :image-folder="targetFolder"
+                      :title="'Artist\'s Philosophy:'"
+                    />
+                  </b-form-group>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
@@ -138,6 +148,7 @@ import InputControl from "@/components/UI/InputControl"
 import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
+import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 
@@ -152,6 +163,7 @@ export default {
     SwitchControl,
     CKEditor,
     DropDown,
+    DatePicker,
     ArtistsImageSelector,
   },
 
