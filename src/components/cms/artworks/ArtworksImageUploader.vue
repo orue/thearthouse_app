@@ -96,7 +96,7 @@ export default {
             contentType: file.type,
           }
           const imagePath = `${this.targetFolder}/${file.name}`
-          const storage = require("firebase").storage()
+          const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
 
