@@ -16,7 +16,7 @@
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link @click="$router.push(`/cms/artworks/${data.item.id}/edit`)">
+              <b-link @click="$router.push(`/cms/artworks/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -26,7 +26,7 @@
 
             <template v-slot:cell(artist.name)="data">
               <span class="title">
-                <b-link :href="`/cms/artists/${data.item.artist.id}/edit`">
+                <b-link :href="`/cms/artists/${data.item.artist.slug}/edit`">
                   <span class="title">
                     {{ data.item.artist.name }}
                   </span>
@@ -44,7 +44,7 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'artwork'"
-                :edit-method="`/cms/artworks/${data.item.id}/edit`"
+                :edit-method="`/cms/artworks/${data.item.slug}/edit`"
                 :delete-method="`cms/artworks/deleteArtwork`"
                 :fetch-method="'cms/artworks/fetchArtworks'"
                 :referrer="referrer"
@@ -104,7 +104,7 @@ export default {
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
-      artistId: null,
+      artistSlug: null,
     }
   },
   computed: {
@@ -114,9 +114,9 @@ export default {
         return artworks
       },
       filteredArtworks() {
-        if (this.artistId) {
+        if (this.artistSlug) {
           return this.artworks.filter((a) => {
-            return a.artist.id == this.artistId
+            return a.artist.artistSlug == this.artistSlug
           })
         } else {
           return this.artworks
@@ -129,11 +129,11 @@ export default {
   },
   created() {
     if (this.filterByArtistId) {
-      this.artistId = this.filterByArtistId
-    } else if (this.$route.query && this.$route.query.artistId) {
-      this.artistId = this.$route.query.artistId
+      this.artistSlug = this.filterByArtistId
+    } else if (this.$route.query && this.$route.query.artistSlug) {
+      this.artistSlug = this.$route.query.artistSlug
     } else if (this.filterByArtistId) {
-      this.artistId = this.filterByArtistId
+      this.artistSlug = this.filterByArtistId
     }
   },
 }

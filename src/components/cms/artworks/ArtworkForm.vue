@@ -119,7 +119,7 @@ export default {
     return {
       editedArtwork: cloneDeep(this.artwork),
       artistName: "",
-      artistId: "",
+      artistSlug: "",
       coverImageUrl: "",
     }
   },
@@ -127,7 +127,7 @@ export default {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
-      return `artists/${this.artistId}`
+      return `artists/${this.artistSlug}`
     },
     imageFolder() {
       return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
@@ -142,10 +142,10 @@ export default {
     this.$store.dispatch("cms/artists/fetchArtists")
     if (this.editedArtwork.artist) {
       this.artistName = this.editedArtwork.artist.name
-      this.artistId = this.editedArtwork.artist.id
+      this.artistSlug = this.editedArtwork.artist.slug
     } else {
       this.artistName = ""
-      this.artistId = "undefined"
+      this.artistSlug = "undefined"
     }
     this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
   },
@@ -157,7 +157,7 @@ export default {
           return artist.name === this.artistName
         })
         if (artist) {
-          this.editedArtwork.artist = { id: artist.id, name: artist.name }
+          this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
         }
       }
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)

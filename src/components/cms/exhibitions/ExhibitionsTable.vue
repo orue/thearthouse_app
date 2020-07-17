@@ -17,7 +17,7 @@
             :sort-compare="customSortCompare"
           >
             <template v-slot:cell(thumbUrl)="data">
-              <b-link @click="$router.push(`/cms/exhibitions/${data.item.id}/edit`)">
+              <b-link @click="$router.push(`/cms/exhibitions/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.thumbUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -34,7 +34,7 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'exhibition'"
-                :edit-method="`/cms/exhibitions/${data.item.id}/edit`"
+                :edit-method="`/cms/exhibitions/${data.item.slug}/edit`"
                 :delete-method="`cms/exhibitions/deleteExhibition`"
                 :fetch-method="'cms/exhibitions/fetchExhibitions'"
               />

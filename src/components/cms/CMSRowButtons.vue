@@ -32,7 +32,7 @@ export default {
   methods: {
     destroy() {
       this.$bvModal
-        .msgBoxConfirm(`Are you sure you want to remove ${this.recordType} ${this.record.id}?`, {
+        .msgBoxConfirm(`Are you sure you want to remove ${this.recordType} ${this.record.slug}?`, {
           title: "Delete Confirmation",
           size: "md",
           okVariant: "danger",

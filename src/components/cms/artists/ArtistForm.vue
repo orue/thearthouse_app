@@ -139,7 +139,7 @@
         </div>
       </div>
     </div>
-    <!-- <ArtworksTable :filter-by-artist-id="editedArtist.id" :referrer="referrer" /> -->
+    <!-- <ArtworksTable :filter-by-artist-id="editedArtist.slug" :referrer="referrer" /> -->
   </section>
 </template>
 
@@ -186,7 +186,7 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      referrer: `/cms/artists/${this.artist.id}/edit`,
+      referrer: `/cms/artists/${this.artist.slug}/edit`,
     }
   },
   computed: {
@@ -202,7 +202,7 @@ export default {
     coverImages() {
       return this.artworks
         .filter((artwork) => {
-          return artwork.artist.id === this.artist.id
+          return artwork.artist.slug === this.artist.slug
         })
         .map((artwork) => {
           return { title: artwork.title, imageUrl: artwork.coverImageUrl }
