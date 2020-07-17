@@ -1,5 +1,3 @@
-import Vue from "vue"
-
 export const state = () => ({
   artworks: [],
   artwork: {},
@@ -60,17 +58,20 @@ export const actions = {
     })
   },
 
-  async createFrontEndThumbnail({ commit, state }, imageUrl) {
+  async addImage({ commit, state }, imageUrl) {
     try {
+      const fileName = imageUrl.split("/").pop()
       const feThumbResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
         height: 180,
         overwrite: true,
       })
       const frontEndThumbUrl = feThumbResizeResponse.data.imageUrl
+      commit("addImage", { imageUrl, fileName, frontEndThumbUrl })
+
       return frontEndThumbUrl
     } catch (err) {
-      console.log("editedArtwork.createThumbnails failed")
+      console.log("editedArtwork.addImage failed")
       console.log(err)
     }
   },
@@ -96,7 +97,7 @@ export const actions = {
       commit("setCoverImageThumbnails", { imageUrl, coverImageUrl, cmsThumbUrl, uncroppedImageUrl })
       return coverImageUrl
     } catch (err) {
-      console.log("editedArtwork.createThumbnails failed")
+      console.log("editedArtwork.createCoverImageThumbnails failed")
       console.log(err)
     }
   },
@@ -111,12 +112,20 @@ export const mutations = {
     state.artwork = artwork
   },
 
+  addImage(state, image) {
+    state.artwork.images.push(image)
+  },
+
   setCoverImageThumbnails(state, coverImages) {
     let coverImage = state.artwork.images.find((image) => {
       return image.imageUrl === coverImages.uncroppedImageUrl
     })
-    coverImage.cmsThumbUrl = coverImages.cmsThumbUrl
-    coverImage.coverImageUrl = coverImages.coverImageUrl
+    if (coverImage) {
+      coverImage.cmsThumbUrl = coverImages.cmsThumbUrl
+      coverImage.coverImageUrl = coverImages.coverImageUrl
+    } else {
+      console.log("no coverImage set yet")
+    }
 
     state.artwork.coverImageUrl = coverImages.coverImageUrl
     state.artwork.cmsThumbUrl = coverImages.cmsThumbUrl
