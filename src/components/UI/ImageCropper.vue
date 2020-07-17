@@ -155,7 +155,7 @@ export default {
       const rootUrl = "https://storage.googleapis.com"
       const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}.${this.fileExtension}`
 
-      const fireStorage = require("firebase").storage()
+      const fireStorage = require("firebase/app").storage()
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
       console.log(`uploading image to ${targetPath}`)
