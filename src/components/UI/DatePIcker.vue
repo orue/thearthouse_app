@@ -5,16 +5,17 @@
         v-model="formattedValue"
         value-type="format"
         placeholder="Select Date"
-        class="from-control"
         :format="dateFormat"
         @change="onChange"
+        @keydown.enter.prevent="() => {}"
       />
     </client-only>
   </b-form-group>
 </template>
 
 <script>
-const moment = require("moment")
+import moment from "moment"
+// const moment = require("moment")
 export default {
   name: "DatePickerControl",
   props: {
