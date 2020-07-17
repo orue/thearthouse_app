@@ -127,12 +127,11 @@ export default {
     },
     ...mapGetters("resources", ["pressCategories"]),
   },
-  mounted() {
-    this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
+  created() {
+    this.editedPress.eventDate = moment(this.editedPress.eventDate).format("MM-DD-YYYY")
   },
   methods: {
     onSave() {
-      this.editedPress.eventDate = moment(this.editedPress.eventDate, this.dateFormat)
       this.$emit("submit", this.editedPress)
     },
     onCancel() {
