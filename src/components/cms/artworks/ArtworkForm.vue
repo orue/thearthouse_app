@@ -158,7 +158,7 @@ export default {
           this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
         }
       }
-      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)
+      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
       this.$emit("submitted", this.editedArtwork, this.referrer)
     },
     onCancel() {
