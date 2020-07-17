@@ -1,5 +1,7 @@
 <template>
-  <ckeditor ref="ckeditor" v-model="editedBody" :editor="editor" :config="editorConfig" @input="onEditorInput" />
+  <client-only>
+    <ckeditor ref="ckeditor" v-model="editedBody" :editor="editor" :config="editorConfig" @input="onEditorInput" />
+  </client-only>
 </template>
 
 <script>
