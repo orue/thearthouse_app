@@ -14,8 +14,6 @@
 </template>
 
 <script>
-import moment from "moment"
-// const moment = require("moment")
 export default {
   name: "DatePickerControl",
   props: {
@@ -36,7 +34,7 @@ export default {
     },
   },
   data() {
-    return { formattedValue: moment(this.value).format(this.dateFormat) }
+    return { formattedValue: this.value }
   },
   methods: {
     onChange() {
