@@ -1,72 +1,69 @@
 <template>
   <section class="form">
     <div class="row">
-      <div class="col-12 grid-margi">
-        <div class="row flex-grow">
-          <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <h4 class="card-title">
-                  {{ title }}
-                </h4>
-                <b-form class="forms-sample" @submit.prevent="onSave">
-                  <InputControl v-model="editedArtwork.title">
-                    Title
-                  </InputControl>
-                  <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-                  <CKEditor
-                    v-model="editedArtwork.description"
-                    :body="editedArtwork.description"
-                    :image-folder="imageFolder"
-                    :title="'Description'"
-                  />
-                  <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-                  <b-form-group horizontal label="Event Date">
-                    <client-only>
-                      <date-picker
-                        v-model="editedArtwork.publishDate"
-                        value-type="format"
-                        placeholder="Select Date"
-                        class="from-control"
-                        format="MM-DD-YYYY"
-                      />
-                    </client-only>
-                  </b-form-group>
-                  <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
-                  <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
-                  <b-form-group horizontal label="Categories">
-                    <CheckBoxList
-                      v-model="editedArtwork.categories"
-                      :options="artworkCategories"
-                      :initial-values="editedArtwork.categories"
-                    />
-                  </b-form-group>
-                  <ArtworksImageUploader
-                    v-model="editedArtwork.images"
-                    :title="'Upload Artwork Images'"
-                    :target-folder="imageFolder"
-                    @selectedImage="updateSelectedImage"
-                  />
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="coverImageUrl"
-                    :target-folder="imageFolder"
-                    :show-choose-image-button="false"
-                    :aspect-ratio="1"
-                    :cropped-file-suffix="'_cropped'"
-                    @fileUploaded="updateCoverImageUrl"
-                  />
+      <div class="col-10 grid-margi">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title">
+              {{ title }}
+            </h2>
 
-                  <hr />
-                  <b-btn variant="success" class="mr-2" type="submit">
-                    Save
-                  </b-btn>
-                  <b-btn variant="light" @click="onCancel">
-                    Cancel
-                  </b-btn>
-                </b-form>
-              </div>
-            </div>
+            <b-form class="forms-sample" @submit.prevent="onSave">
+              <InputControl v-model="editedArtwork.title">
+                Title
+              </InputControl>
+              <DropDown v-model="artistName" title="Artist" :options="artistNames" />
+              <CKEditor
+                v-model="editedArtwork.description"
+                :body="editedArtwork.description"
+                :image-folder="imageFolder"
+                :title="'Description'"
+              />
+              <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
+              <b-form-group horizontal label="Event Date">
+                <client-only>
+                  <date-picker
+                    v-model="editedArtwork.publishDate"
+                    value-type="format"
+                    placeholder="Select Date"
+                    class="from-control"
+                    format="MM-DD-YYYY"
+                  />
+                </client-only>
+              </b-form-group>
+              <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
+              <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+              <b-form-group horizontal label="Categories">
+                <CheckBoxList
+                  v-model="editedArtwork.categories"
+                  :options="artworkCategories"
+                  :initial-values="editedArtwork.categories"
+                />
+              </b-form-group>
+              <ArtworksImageUploader
+                v-model="editedArtwork.images"
+                :title="'Upload Artwork Images'"
+                :target-folder="imageFolder"
+                @selectedImage="updateSelectedImage"
+              />
+              <ImageCropper
+                title="Cover Image"
+                :original-server-image-url="coverImageUrl"
+                :target-folder="imageFolder"
+                :show-choose-image-button="false"
+                :aspect-ratio="1"
+                :cropped-file-suffix="'_cropped'"
+                @fileUploaded="updateCoverImageUrl"
+              />
+
+              <hr />
+              <b-btn variant="success" class="mr-2" type="submit">
+                Save
+              </b-btn>
+              <b-btn variant="light" @click="onCancel">
+                Cancel
+              </b-btn>
+            </b-form>
           </div>
         </div>
       </div>
