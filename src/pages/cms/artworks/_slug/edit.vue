@@ -10,13 +10,12 @@ export default {
   layout: "dashboard",
   components: { ArtworkForm },
   async fetch({ store, params }) {
-    console.log(params)
     await store.dispatch("cms/artists/fetchArtists")
-    await store.dispatch("cms/artworks/fetchArtworkById", { artwork_id: params.slug })
+    await store.dispatch("cms/artworks/fetchArtworkBySlug", params.slug)
   },
   computed: {
     ...mapGetters({
-      artwork: "cms/artworks/getArtworkById",
+      artwork: "cms/artworks/getArtwork",
     }),
     referrer() {
       const query = this.$router.history.current.query

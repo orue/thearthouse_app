@@ -10,6 +10,7 @@ export default {
   components: { ArtworkForm },
   async fetch({ store }) {
     await store.dispatch("cms/artists/fetchArtists")
+    // await store.dispatch("cms/artworks/createNew")
   },
   data() {
     return {
