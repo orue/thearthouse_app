@@ -122,6 +122,12 @@
                       :title="'Artist\'s Philosophy:'"
                     />
                   </b-form-group>
+                  <BTSImageUploader
+                    v-model="editedArtist.btsImages"
+                    :title="'Upload Behind-the-Scenes Images'"
+                    :target-folder="targetFolder"
+                    @selectedImage="updateSelectedImage"
+                  />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
@@ -139,7 +145,7 @@
         </div>
       </div>
     </div>
-    <!-- <ArtworksTable :filter-by-artist-id="editedArtist.slug" :referrer="referrer" /> -->
+    <!-- <ArtworksTable :filter-by-artist-slug="editedArtist.slug" :referrer="referrer" /> -->
   </section>
 </template>
 
@@ -151,6 +157,7 @@ import DropDown from "@/components/UI/DropDown"
 import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
+import BTSImageUploader from "./BTSImageUploader"
 
 import { mapGetters, mapState } from "vuex"
 
@@ -165,6 +172,7 @@ export default {
     DropDown,
     DatePicker,
     ArtistsImageSelector,
+    BTSImageUploader,
   },
 
   props: {
@@ -221,6 +229,9 @@ export default {
     },
     updateSelectedFileUrl: function (url) {
       this.editedArtist.coverImageUrl = url
+    },
+    updateSelectedImage: function (url) {
+      console.log("selected " + url)
     },
   },
 }
