@@ -45,6 +45,24 @@ export const actions = {
     })
   },
 
+  async addBTSImage({ commit, state }, imageUrl) {
+    try {
+      const fileName = imageUrl.split("/").pop()
+      const feThumbResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 180,
+        overwrite: true,
+      })
+      const frontEndThumbUrl = feThumbResizeResponse.data.imageUrl
+      commit("addBTSImage", { imageUrl, fileName, frontEndThumbUrl })
+
+      return frontEndThumbUrl
+    } catch (err) {
+      console.log("editedArtist.addBTSImage failed")
+      console.log(err)
+    }
+  },
+
   deleteArtist({ commit }, artist) {
     return this.$axios.delete(`/artists/${artist.slug}`).catch((err) => {
       console.log(err)
@@ -59,6 +77,10 @@ export const mutations = {
 
   setArtist(state, artist) {
     state.artist = artist
+  },
+
+  addBTSImage(state, image) {
+    state.artist.btsImages.push(image)
   },
 
   setEmails(state, emails) {

@@ -41,8 +41,12 @@ export const actions = {
   },
 
   editPressItem({ commit, state }, editedPressItem) {
-    return this.$axios.patch(`/press/${editedPressItem.slug}`, editedPressItem).then((res) => {
-      commit("setPressItem", editedPressItem)
+    const moment = require("moment")
+    const pressItem = { ...editedPressItem }
+    pressItem.eventDate = moment(pressItem.eventDate, "MM-DD-YYYY")
+
+    return this.$axios.patch(`/press/${pressItem.slug}`, pressItem).then((res) => {
+      commit("setPressItem", pressItem)
       return state.pressItem
     })
   },
