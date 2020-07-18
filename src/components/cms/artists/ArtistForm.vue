@@ -145,7 +145,7 @@
         </div>
       </div>
     </div>
-    <!-- <ArtworksTable :filter-by-artist-id="editedArtist.slug" :referrer="referrer" /> -->
+    <!-- <ArtworksTable :filter-by-artist-slug="editedArtist.slug" :referrer="referrer" /> -->
   </section>
 </template>
 
