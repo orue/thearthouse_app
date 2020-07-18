@@ -39,6 +39,8 @@ export const actions = {
   },
 
   editArtist({ commit, state }, artist) {
+    artist.behindTheScenes.images = artist.btsImages
+    debugger
     return this.$axios.patch(`/artists/${artist.slug}`, artist).then((res) => {
       commit("setArtist", artist)
       return state.artist
