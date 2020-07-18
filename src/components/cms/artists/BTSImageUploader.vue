@@ -102,7 +102,7 @@ export default {
 
           await imageRef.put(file, metadata)
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
-          const frontEndThumbUrl = await this.$store.dispatch("cms/artworks/addImage", absoluteImagePath)
+          const frontEndThumbUrl = await this.$store.dispatch("cms/artists/addBTSImage", absoluteImagePath)
 
           const newImage = { fileName: fileName, imageUrl: absoluteImagePath, frontEndThumbUrl }
           this.editedImages.push(newImage)
