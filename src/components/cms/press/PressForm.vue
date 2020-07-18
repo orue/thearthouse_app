@@ -135,7 +135,7 @@ export default {
       this.$emit("submit", this.editedPress)
     },
     onCancel() {
-      this.$router.push("/cms/press")
+      this.$emit("cancel", this.editedPress)
     },
     updateSelectedFileUrl: function (imageUrl) {
       this.editedPress.imageUrl = imageUrl

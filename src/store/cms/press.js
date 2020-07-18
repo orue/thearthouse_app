@@ -20,7 +20,7 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchPressItemById({ commit }, params) {
+  async fetchPressItemBySlug({ commit }, params) {
     await this.$axios.get(`/press/${params.slug}`).then((res) => {
       let pressItem = res.data
       commit("setPressItem", pressItem)
@@ -35,7 +35,9 @@ export const actions = {
     return this.$axios
       .post(`/press`, createdPressItem)
       .then((res) => {
-        commit("addPressItem", { ...createdPressItem, id: res.data.id })
+        const newPressItem = { ...createdPressItem, id: res.data.id }
+        commit("addPressItem", newPressItem)
+        commit("setPressItem", newPressItem)
       })
       .catch((e) => console.log(e))
   },
@@ -51,7 +53,7 @@ export const actions = {
     })
   },
   deletePressItem({ commit }, deletePressItem) {
-    return this.$axios.$delete(`/press/${deletePressItem.slug}`)
+    return this.$axios.$delete(`/press/${deletePressItem.id}`)
   },
   async createThumbnails({ commit, state }, imageUrl) {
     try {
@@ -111,7 +113,7 @@ export const getters = {
   getAllPressItems(state) {
     return state.items
   },
-  getPressItemById(state) {
+  getPressItemBySlug(state) {
     return state.pressItem
   },
   getCurrentPage(state) {
