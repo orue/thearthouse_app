@@ -7,62 +7,88 @@
             <h2 class="card-title">
               {{ title }}
             </h2>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-profile" />
+              </div>
+              <div class="cms-artits-title">
+                <h3 class="mt-3 mt-lg-0">{{ editedArtwork.title }}</h3>
+                <div class="d-flex align-items-center">
+                  <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ artistName }}</h5>
+                </div>
+              </div>
+            </div>
+            <hr />
+            <b-form @submit.prevent="onSave">
+              <b-tabs content-class="mt-3">
+                <b-tab active>
+                  <template slot="title"> <i class="ti-eye" />Overview</template>
+                  <InputControl v-model="editedArtwork.title" :title="'Title'" />
+                  <InputControl v-model="editedArtwork.location" :title="'Location'" />
+                  <DropDown v-model="artistName" title="Artist" :options="artistNames" />
 
-            <b-form class="forms-sample" @submit.prevent="onSave">
-              <InputControl v-model="editedArtwork.title">
-                Title
-              </InputControl>
-              <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-              <CKEditor
-                v-model="editedArtwork.description"
-                :body="editedArtwork.description"
-                :image-folder="imageFolder"
-                :title="'Description'"
-              />
-              <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-              <b-form-group horizontal label="Event Date">
-                <client-only>
-                  <date-picker
-                    v-model="editedArtwork.publishDate"
-                    value-type="format"
-                    placeholder="Select Date"
-                    class="from-control"
-                    format="MM-DD-YYYY"
+                  <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
+                  <b-form-group horizontal label="Event Date">
+                    <client-only>
+                      <date-picker
+                        v-model="editedArtwork.publishDate"
+                        value-type="format"
+                        placeholder="Select Date"
+                        class="from-control"
+                        format="MM-DD-YYYY"
+                      />
+                    </client-only>
+                  </b-form-group>
+                  <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
+                  <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-check-box" />Categories</template>
+                  <b-form-group horizontal label="Categories">
+                    <CheckBoxList
+                      v-model="editedArtwork.categories"
+                      :options="artworkCategories"
+                      :initial-values="editedArtwork.categories"
+                    />
+                  </b-form-group>
+                </b-tab>
+
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />About the artwork</template>
+                  <CKEditor
+                    v-model="editedArtwork.description"
+                    :body="editedArtwork.description"
+                    :image-folder="imageFolder"
+                    :title="'Description'"
                   />
-                </client-only>
-              </b-form-group>
-              <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
-              <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
-              <b-form-group horizontal label="Categories">
-                <CheckBoxList
-                  v-model="editedArtwork.categories"
-                  :options="artworkCategories"
-                  :initial-values="editedArtwork.categories"
-                />
-              </b-form-group>
-              <ArtworksImageUploader
-                v-model="editedArtwork.images"
-                :title="'Upload Artwork Images'"
-                :target-folder="imageFolder"
-                @selectedImage="updateSelectedImage"
-              />
-              <ImageCropper
-                title="Cover Image"
-                :original-server-image-url="coverImageUrl"
-                :target-folder="imageFolder"
-                :show-choose-image-button="false"
-                :aspect-ratio="1"
-                :cropped-file-suffix="'_cropped'"
-                @fileUploaded="updateCoverImageUrl"
-              />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-gallery" />Images</template>
+                  <ArtworksImageUploader
+                    v-model="editedArtwork.images"
+                    :title="'Upload Artwork Images'"
+                    :target-folder="imageFolder"
+                    @selectedImage="updateSelectedImage"
+                  />
+                  <ImageCropper
+                    title="Cover Image"
+                    :original-server-image-url="coverImageUrl"
+                    :target-folder="imageFolder"
+                    :show-choose-image-button="false"
+                    :aspect-ratio="1"
+                    :cropped-file-suffix="'_cropped'"
+                    @fileUploaded="updateCoverImageUrl"
+                  />
+                </b-tab>
 
-              <hr />
-              <b-btn variant="success" class="mr-2" type="submit">
-                Save
-              </b-btn>
-              <b-btn variant="light" @click="onCancel">
-                Cancel
-              </b-btn>
+                <hr />
+                <b-btn variant="success" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
+              </b-tabs>
             </b-form>
           </div>
         </div>
@@ -170,3 +196,20 @@ export default {
   },
 }
 </script>
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 250px;
+}
+
+.cms-img-profile {
+  width: 130px;
+  height: 130px;
+}
+.cms-artits-title {
+  padding: 1rem;
+}
+
+.modal-link {
+  padding-top: 2.1875rem;
+}
+</style>
