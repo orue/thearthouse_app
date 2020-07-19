@@ -47,7 +47,7 @@ export const actions = {
     const pressItem = { ...editedPressItem }
     pressItem.eventDate = moment(pressItem.eventDate, "MM-DD-YYYY")
 
-    return this.$axios.patch(`/press/${pressItem.slug}`, pressItem).then((res) => {
+    return this.$axios.patch(`/press/${pressItem.id}`, pressItem).then((res) => {
       commit("setPressItem", pressItem)
       return state.pressItem
     })
@@ -67,12 +67,10 @@ export const actions = {
       const featureImageUrl = featureResizeResponse.data.imageUrl
       console.log(`featureImageUrl = ${featureImageUrl}`)
 
-      // don't patch for new press items
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
-      if (state.pressItem.slug) {
-        await this.$axios.$patch(`/press/${state.pressItem.slug}`, editPayload)
-        commit("setImageUrls", editPayload)
-      }
+      await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
+      commit("setImageUrls", editPayload)
+
       return editPayload
     } catch (err) {
       console.log("editedPressItem.createThumbnails failed")

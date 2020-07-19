@@ -123,7 +123,7 @@ export default {
   },
   computed: {
     imageFolder() {
-      return `press/${this.editedPress.slug}`
+      return `press/${this.editedPress.id}`
     },
     ...mapGetters("resources", ["pressCategories"]),
   },
