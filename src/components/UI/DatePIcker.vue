@@ -17,7 +17,13 @@
 export default {
   name: "DatePickerControl",
   props: {
-    value: { type: String, required: true },
+    value: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
     title: {
       type: String,
       required: false,
