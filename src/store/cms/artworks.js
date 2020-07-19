@@ -1,6 +1,7 @@
 export const state = () => ({
   artworks: [],
   artwork: {},
+  pagination: {},
 })
 
 export const actions = {
@@ -137,6 +138,10 @@ export const mutations = {
 
   addArtwork(state, artwork) {
     state.artworks.push(artwork)
+  },
+
+  setPageNum(state, newPage) {
+    state.pagination.pageNum = newPage
   },
 }
 

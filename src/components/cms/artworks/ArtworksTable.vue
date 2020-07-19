@@ -93,7 +93,7 @@ export default {
       id: 0,
       sortBy: "title",
       perPage: 10,
-      currentPage: 1,
+      currentPage: this.pageNum || 1,
       sortDesc: false,
       sortByFormatted: true,
       filterByFormatted: true,
@@ -113,6 +113,9 @@ export default {
         let artworks = state.cms.artworks.artworks
         return artworks
       },
+      pageNum: (state) => {
+        return state.cms.artworks.pagination.pageNum
+      },
       filteredArtworks() {
         if (this.artistSlug) {
           return this.artworks.filter((a) => {
@@ -124,7 +127,12 @@ export default {
       },
     }),
     rows() {
-      return 3
+      return this.artworks.length
+    },
+  },
+  watch: {
+    currentPage(newPage) {
+      this.$store.commit("cms/artworks/setPageNum", this.currentPage)
     },
   },
   created() {
