@@ -142,6 +142,9 @@ export default {
       this.artistSlug = this.$route.query.artist
     }
   },
+  mounted() {
+    this.currentPage = this.pageNum
+  },
 }
 </script>
 
