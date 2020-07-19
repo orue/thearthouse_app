@@ -33,20 +33,23 @@ export const actions = {
     return this.$axios
       .post("/artists", artist)
       .then((res) => {
-        commit("addArtist", { ...artist, id: res.data.id })
+        const newArtist = res.data
+        commit("addArtist", newArtist)
+        commit("setArtist", newArtist)
       })
       .catch((e) => console.log(e))
   },
 
   editArtist({ commit, state }, artist) {
-    return this.$axios.patch(`/artists/${artist.slug}`, artist).then((res) => {
+    return this.$axios.patch(`/artists/${artist.id}`, artist).then((res) => {
       commit("setArtist", artist)
       return state.artist
     })
   },
 
-  async addBTSImage({ commit, state }, imageUrl) {
+  async addBTSImage({ commit }, imageUrl) {
     try {
+      // todo: what should be the dimensions of the front end thumb image?
       const fileName = imageUrl.split("/").pop()
       const feThumbResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
@@ -64,7 +67,7 @@ export const actions = {
   },
 
   deleteArtist({ commit }, artist) {
-    return this.$axios.delete(`/artists/${artist.slug}`).catch((err) => {
+    return this.$axios.delete(`/artists/${artist.id}`).catch((err) => {
       console.log(err)
     })
   },
@@ -96,7 +99,7 @@ export const getters = {
   getAllArtists(state) {
     return state.artists
   },
-  getArtistById(state) {
+  getArtist(state) {
     return state.artist
   },
   artistNames(state) {
