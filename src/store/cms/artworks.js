@@ -40,7 +40,11 @@ export const actions = {
   },
 
   editArtwork({ commit, state }, editedArtwork) {
-    const url = `/artists/${editedArtwork.artist.slug}/artworks/${editedArtwork.slug}`
+    let originalArtist
+    if (state.artwork.artist) originalArtist = state.artwork.artist.slug
+    else originalArtist = "no-artist"
+
+    const url = `/artists/${originalArtist}/artworks/${editedArtwork.id}`
     return this.$axios.patch(url, editedArtwork).then((res) => {
       commit("setArtwork", editedArtwork)
       return state.artwork
