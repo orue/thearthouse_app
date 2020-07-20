@@ -185,7 +185,7 @@ export default {
       this.$emit("submitted", this.editedArtwork, this.referrer)
     },
     onCancel() {
-      this.$router.push(this.referrer)
+      this.$emit("canceled", this.editedArtwork, this.referrer)
     },
     updateSelectedImage: function (url) {
       this.coverImageUrl = url

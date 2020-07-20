@@ -23,21 +23,16 @@ export const actions = {
     })
   },
 
-  async createNew({ commit }) {
-    return this.$axios.post("artworks", {}).then((res) => {
-      const artwork = res.data
-      if (!artwork.title) artwork.title = ""
-      if (!artwork.artist) artwork.artist = { slug: "", name: "" }
-      if (!artwork.images) artwork.images = []
-    })
-  },
-
   addArtwork({ commit }, artwork) {
-    const url = `/artists/${artwork.artist.slug}/artworks`
+    const url = `/artworks`
     return this.$axios
       .post(url, artwork)
       .then((res) => {
-        commit("addArtwork", { ...artwork, id: res.data.id })
+        let artworkData = res.data
+        // artworkData.artist = { slug: "", name: "" }
+        // artworkData.images = []
+        commit("addArtwork", artworkData)
+        commit("setArtwork", artworkData)
       })
       .catch((e) => {
         console.log(e)
@@ -53,7 +48,7 @@ export const actions = {
   },
 
   deleteArtwork({ commit }, artwork) {
-    const artistSlug = artwork.artist.slug
+    const artistSlug = artwork.artist.slug || "no-artist"
     return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.slug}`).catch((err) => {
       console.log(err)
     })

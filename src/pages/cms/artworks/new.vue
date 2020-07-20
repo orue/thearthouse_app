@@ -1,29 +1,34 @@
 <template>
-  <ArtworkForm :title="'New Artwork'" :artwork="artwork" @submitted="onSubmitted" />
+  <ArtworkForm :artwork="artwork" :title="'New Artwork'" @submited="onSubmitted" @canceled="onCanceled" />
 </template>
 
 <script>
+import { mapGetters } from "vuex"
 import ArtworkForm from "@/components/cms/artworks/ArtworkForm"
 
 export default {
   layout: "dashboard",
+
   components: { ArtworkForm },
-  async fetch({ store }) {
-    await store.dispatch("cms/artists/fetchArtists")
-    // await store.dispatch("cms/artworks/createNew")
+
+  async fetch({ store, params }) {
+    await store.dispatch("cms/artworks/addArtwork", { title: "", artist: { slug: "", name: "" }, images: [] })
   },
-  data() {
-    return {
-      artwork: {
-        title: "",
-        artist: { id: "", name: "" },
-        images: [],
-      },
-    }
+
+  computed: {
+    ...mapGetters({
+      artwork: "cms/artworks/getArtwork",
+    }),
   },
+
   methods: {
-    onSubmitted(artworkData) {
-      this.$store.dispatch("cms/artworks/addArtwork", artworkData).then((res) => {
+    onSubmitted(editedArtwork) {
+      this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
+        this.$router.push("/cms/artworks")
+      })
+    },
+    onCanceled(editedArtwork) {
+      this.$store.dispatch("cms/artworks/deleteArtwork", editedArtwork).then(() => {
         this.$router.push("/cms/artworks")
       })
     },

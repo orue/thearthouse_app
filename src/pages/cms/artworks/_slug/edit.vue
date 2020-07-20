@@ -1,5 +1,11 @@
 <template>
-  <ArtworkForm :title="'Edit Artwork'" :artwork="artwork" :referrer="referrer" @submitted="onArtworkSubmitted" />
+  <ArtworkForm
+    :title="'Edit Artwork'"
+    :artwork="artwork"
+    :referrer="referrer"
+    @submitted="onArtworkSubmitted"
+    @canceled="onArtworkCanceled"
+  />
 </template>
 
 <script>
@@ -31,6 +37,9 @@ export default {
       this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
         this.$router.push(this.referrer)
       })
+    },
+    onCanceled(editedArtwork) {
+      this.$router.push(this.referrer)
     },
   },
 }
