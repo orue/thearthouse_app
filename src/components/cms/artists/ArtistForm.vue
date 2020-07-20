@@ -222,10 +222,10 @@ export default {
   },
   methods: {
     onSave() {
-      this.$emit("submit", this.editedArtist)
+      this.$emit("submitted", this.editedArtist)
     },
     onCancel() {
-      this.$router.push("/cms/artists")
+      this.$emit("canceled", this.editedArtist)
     },
     updateSelectedFileUrl: function (url) {
       this.editedArtist.coverImageUrl = url
