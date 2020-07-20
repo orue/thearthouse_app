@@ -23,10 +23,10 @@
                 </span>
               </b-link>
             </template>
-            <template v-slot:cell(represented)="data">
-              <span class="title">
-                {{ data.item.represented }}
-              </span>
+            <template v-slot:cell(totalArtworksCount)="data">
+              <b-link @click="$router.push(`/cms/artworks?artist=${data.item.slug}`)">
+                <span class="title"> View all {{ data.item.totalArtworksCount }} Artworks </span>
+              </b-link>
             </template>
 
             <template v-slot:cell(action)="data" class="col-sm-3">
@@ -71,7 +71,7 @@ export default {
       sortable: true,
       fields: [
         { key: "coverImageUrl", label: "Name", sortable: true },
-        { key: "totalArtworksCount", label: "Total Artworks", sortable: true },
+        { key: "totalArtworksCount", label: "Artworks", sortable: true },
         { key: "soldArtworksCount", label: "Sold", sortable: true },
         { key: "forSaleArtworksCount", label: "For Sale", sortable: true },
         { key: "action", sortable: false },
