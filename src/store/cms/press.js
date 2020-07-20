@@ -20,7 +20,7 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchPressItemById({ commit }, params) {
+  async fetchPressItemBySlug({ commit }, params) {
     await this.$axios.get(`/press/${params.slug}`).then((res) => {
       let pressItem = res.data
       commit("setPressItem", pressItem)
@@ -35,7 +35,9 @@ export const actions = {
     return this.$axios
       .post(`/press`, createdPressItem)
       .then((res) => {
-        commit("addPressItem", { ...createdPressItem, id: res.data.id })
+        const newPressItem = { ...createdPressItem, id: res.data.id }
+        commit("addPressItem", newPressItem)
+        commit("setPressItem", newPressItem)
       })
       .catch((e) => console.log(e))
   },
@@ -45,13 +47,13 @@ export const actions = {
     const pressItem = { ...editedPressItem }
     pressItem.eventDate = moment(pressItem.eventDate, "MM-DD-YYYY")
 
-    return this.$axios.patch(`/press/${pressItem.slug}`, pressItem).then((res) => {
+    return this.$axios.patch(`/press/${pressItem.id}`, pressItem).then((res) => {
       commit("setPressItem", pressItem)
       return state.pressItem
     })
   },
   deletePressItem({ commit }, deletePressItem) {
-    return this.$axios.$delete(`/press/${deletePressItem.slug}`)
+    return this.$axios.$delete(`/press/${deletePressItem.id}`)
   },
   async createThumbnails({ commit, state }, imageUrl) {
     try {
@@ -65,12 +67,10 @@ export const actions = {
       const featureImageUrl = featureResizeResponse.data.imageUrl
       console.log(`featureImageUrl = ${featureImageUrl}`)
 
-      // don't patch for new press items
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
-      if (state.pressItem.slug) {
-        await this.$axios.$patch(`/press/${state.pressItem.slug}`, editPayload)
-        commit("setImageUrls", editPayload)
-      }
+      await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
+      commit("setImageUrls", editPayload)
+
       return editPayload
     } catch (err) {
       console.log("editedPressItem.createThumbnails failed")
@@ -111,7 +111,7 @@ export const getters = {
   getAllPressItems(state) {
     return state.items
   },
-  getPressItemById(state) {
+  getPressItemBySlug(state) {
     return state.pressItem
   },
   getCurrentPage(state) {

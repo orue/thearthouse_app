@@ -1,5 +1,5 @@
 <template>
-  <ArtistForm :title="'Edit Artist'" :artist="artist" @submitted="onArtistSubmitted" />
+  <ArtistForm :title="'Edit Artist'" :artist="artist" @submitted="onArtistSubmitted" @canceled="onArtistCanceled" />
 </template>
 
 <script>
@@ -18,7 +18,7 @@ export default {
 
   computed: {
     ...mapGetters({
-      artist: "cms/artists/getArtistById",
+      artist: "cms/artists/getArtist",
     }),
   },
   methods: {
@@ -26,6 +26,9 @@ export default {
       this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
         this.$router.push("/cms/artists")
       })
+    },
+    onArtistCanceled() {
+      this.$router.push("/cms/artists")
     },
   },
 }
