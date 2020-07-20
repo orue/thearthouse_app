@@ -3,8 +3,8 @@
     :title="'Edit Artwork'"
     :artwork="artwork"
     :referrer="referrer"
-    @submitted="onArtworkSubmitted"
-    @canceled="onArtworkCanceled"
+    @submitted="onSubmitted"
+    @canceled="onCanceled"
   />
 </template>
 
@@ -33,7 +33,7 @@ export default {
     },
   },
   methods: {
-    onArtworkSubmitted(editedArtwork) {
+    onSubmitted(editedArtwork) {
       this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
         this.$router.push(this.referrer)
       })
