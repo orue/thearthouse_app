@@ -4,9 +4,9 @@
       <div class="col-10 grid-margi">
         <div class="card">
           <div class="card-body">
-            <h4 class="card-title">
+            <h2 class="card-title">
               {{ title }}
-            </h4>
+            </h2>
 
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
@@ -60,11 +60,11 @@
                     <div class="col-sm-3">
                       <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
                     </div>
-                    <div class="col-sm-3">
-                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
-                    </div>
                     <div class="col-sm-2">
                       <DatePicker v-model="editedArtist.dateOfBirth" :title="'Date of Birth'" />
+                    </div>
+                    <div class="col-sm-2">
+                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
                     </div>
                   </div>
                   <div class="form-group row">
@@ -210,7 +210,7 @@ export default {
     coverImages() {
       return this.artworks
         .filter((artwork) => {
-          return artwork.artist.slug === this.artist.slug
+          return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
         })
         .map((artwork) => {
           return { title: artwork.title, imageUrl: artwork.coverImageUrl }
