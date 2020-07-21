@@ -107,4 +107,11 @@ export const getters = {
       return { name: artist.name, value: artist.slug }
     })
   },
+  artistSlugs(state) {
+    const dict = {}
+    state.artists.forEach((artist) => {
+      dict[artist.slug] = artist.name
+    })
+    return dict
+  },
 }
