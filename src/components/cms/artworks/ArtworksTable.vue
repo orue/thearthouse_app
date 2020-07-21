@@ -116,13 +116,9 @@ export default {
         return ""
       }
     },
-    tableTitle() {
-      return "Artworks" + this.artistSlug ? `: ${this.artistSlug}` : ""
-    },
     ...mapState({
       artworks: (state) => {
-        let artworks = state.cms.artworks.artworks
-        return artworks
+        return state.cms.artworks.artworks
       },
       pageNum: (state) => {
         return state.cms.artworks.pagination.pageNum
