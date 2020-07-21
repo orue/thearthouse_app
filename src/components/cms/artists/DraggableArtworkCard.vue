@@ -39,7 +39,7 @@ export default {
       return this.artwork.orderId
     },
     label() {
-      return `(${this.orderId}) ${this.title}`
+      return `(${this.orderId || ""}) ${this.title}`
     },
   },
 }

@@ -51,42 +51,24 @@ export default {
   },
   watch: {
     editedObjectArray(newArtworks) {
-      this.editedObjectArray.forEach((a, idx) => {
-        a.orderId = idx + 1
-      })
+      this.updateOrder()
       this.$emit("input", this.editedObjectArray)
     },
   },
 
   created() {
     this.editedObjectArray = this.value.map((o) => ({ ...o }))
+    if (!this.editedObjectArray[0].orderId) {
+      this.updateOrder()
+    }
     this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
   },
-
   methods: {
-    // mfd
-    add: function () {
-      this.showAddMoreModal = true
-    },
-
-    toggleShowArtworks() {
-      this.showAddMoreModal = !this.showAddMoreModal
-    },
-
-    removeAt(objectToRemove) {
-      console.log(objectToRemove)
-      this.editedObjectArray = this.editedObjectArray.filter((a) => {
-        return a.coverImageUrl !== objectToRemove.coverImageUrl
+    updateOrder() {
+      this.editedObjectArray.forEach((a, idx) => {
+        a.orderId = idx + 1
       })
-    },
-
-    closeModal() {
-      this.toggleShowArtworks()
-    },
-
-    saveChanges(selectedOjbects) {
-      this.editedObjectArray = this.editedObjectArray.concat(selectedOjbects)
-      this.closeModal()
+      this.$store.dispatch("cms/artworks/trackArtworkOrder", this.editedObjectArray)
     },
   },
 }
