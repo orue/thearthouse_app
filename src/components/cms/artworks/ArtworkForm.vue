@@ -28,7 +28,7 @@
                   <DropDown v-model="artistName" title="Artist" :options="artistNames" />
 
                   <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-                  <b-form-group horizontal label="Event Date">
+                  <b-form-group horizontal label="Date Published">
                     <client-only>
                       <date-picker
                         v-model="editedArtwork.publishDate"
@@ -159,7 +159,7 @@ export default {
       return `artists/${this.artistSlug}`
     },
     imageFolder() {
-      return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
+      return `artworks/${this.artwork.id}`
     },
     artistNames() {
       return this.artists.map((artist) => {
