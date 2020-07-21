@@ -29,8 +29,6 @@ export const actions = {
       .post(url, artwork)
       .then((res) => {
         let artworkData = res.data
-        // artworkData.artist = { slug: "", name: "" }
-        // artworkData.images = []
         commit("addArtwork", artworkData)
         commit("setArtwork", artworkData)
       })
@@ -41,8 +39,9 @@ export const actions = {
 
   editArtwork({ commit, state }, editedArtwork) {
     let originalArtist
-    if (state.artwork.artist) originalArtist = state.artwork.artist.slug
+    if (state.artwork.artist) originalArtist = state.artwork.artist.slug || "no-artist"
     else originalArtist = "no-artist"
+    if (!editedArtwork.artist) editedArtwork.artist = { slug: "no-artist", name: "no-artist" }
 
     const url = `/artists/${originalArtist}/artworks/${editedArtwork.id}`
     return this.$axios.patch(url, editedArtwork).then((res) => {
