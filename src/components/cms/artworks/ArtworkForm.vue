@@ -64,21 +64,29 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" />Images</template>
-                  <ArtworksImageUploader
-                    v-model="editedArtwork.images"
-                    :title="'Upload Artwork Images'"
-                    :target-folder="imageFolder"
-                    @selectedImage="updateSelectedImage"
-                  />
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="coverImageUrl"
-                    :target-folder="imageFolder"
-                    :show-choose-image-button="false"
-                    :aspect-ratio="1"
-                    :cropped-file-suffix="'_cropped'"
-                    @fileUploaded="updateCoverImageUrl"
-                  />
+                  <div class="form-group row">
+                    <div class="col-sm-8">
+                      <ArtworksImageUploader
+                        v-model="editedArtwork.images"
+                        :title="'Upload Additional Images'"
+                        :target-folder="imageFolder"
+                        @selectedImage="updateSelectedImage"
+                      />
+                    </div>
+                    <div class="col-sm-4">
+                      <b-form-group label="Cropper">
+                        <ImageCropper
+                          title="Cover Image"
+                          :original-server-image-url="coverImageUrl"
+                          :target-folder="imageFolder"
+                          :show-choose-image-button="false"
+                          :aspect-ratio="1"
+                          :cropped-file-suffix="'_cropped'"
+                          @fileUploaded="updateCoverImageUrl"
+                        />
+                      </b-form-group>
+                    </div>
+                  </div>
                 </b-tab>
 
                 <hr />
