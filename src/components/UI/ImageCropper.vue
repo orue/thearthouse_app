@@ -14,7 +14,7 @@
         />
       </client-only>
     </div>
-    <div v-show="uploading" class="loader">uploading</div>
+    <div v-show="uploading" class="loader" />
 
     <div class="d-flex justify-content-center">
       <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
@@ -229,15 +229,11 @@ export default {
 }
 
 .loader {
-  border: 16px solid #71c016;
-  border-top: 16px solid #ffffff;
+  border: 16px solid #f3f3f3; /* Light grey */
+  border-top: 16px solid #333; /* Blue */
   border-radius: 50%;
-  padding: 5px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  min-width: 300px;
-  width: 300px;
-  height: 300px;
+  width: 100px;
+  height: 100px;
   animation: spin 2s linear infinite;
 }
 
