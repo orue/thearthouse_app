@@ -116,6 +116,9 @@ export default {
         return ""
       }
     },
+    tableTitle() {
+      return "Artworks" + this.artistSlug ? `: ${this.artistSlug}` : ""
+    },
     ...mapState({
       artworks: (state) => {
         let artworks = state.cms.artworks.artworks

@@ -1,6 +1,11 @@
 <template>
   <section class="tables">
-    <CMSTableHeader :title="'Artworks'" :button-text="'Add Artwork'" :button-to="'/cms/artworks/new'" />
+    <CMSTableHeader
+      :title="title"
+      :show-all-link="artistSlug"
+      :button-text="'Add Artwork'"
+      :button-to="'/cms/artworks/new'"
+    />
     <ArtworksTable />
     <div />
   </section>
@@ -9,6 +14,7 @@
 <script>
 import CMSTableHeader from "@/components/cms/CMSTableHeader"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
+import { mapGetters } from "vuex"
 
 export default {
   layout: "dashboard",
@@ -21,26 +27,23 @@ export default {
     await store.dispatch("cms/artworks/fetchArtworks")
     await store.dispatch("cms/artists/fetchArtists")
   },
-  data: function () {
-    return {
-      artistId: {
-        type: String,
-        required: false,
-        default() {
-          return ""
-        },
-      },
-    }
-  },
   computed: {
-    title() {
-      return this.artistId ? `Artworks: ${this.artistId} <show all>` : "Artworks"
+    artistSlug() {
+      if (this.$route.query) {
+        return this.$route.query.artist
+      } else {
+        return ""
+      }
     },
-  },
-  created() {
-    if (this.$route.query) {
-      this.artistId = this.$route.query.artistId
-    }
+    artistSlugs() {
+      return this.$store.getters["cms/artists/artistSlugs"]
+    },
+    title() {
+      return this.artistSlug ? `Artworks: ${this.artistName}` : "Artworks"
+    },
+    artistName() {
+      return this.artistSlugs[this.artistSlug] || this.artistSlug || ""
+    },
   },
 }
 </script>
