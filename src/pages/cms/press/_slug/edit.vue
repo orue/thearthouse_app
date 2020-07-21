@@ -21,7 +21,7 @@ export default {
     }),
   },
   methods: {
-    onPressFormSubmitted(editedPressItem) {
+    onSubmitted(editedPressItem) {
       this.$store.dispatch("cms/press/editPressItem", editedPressItem).then(() => {
         this.$router.push("/cms/press")
       })
