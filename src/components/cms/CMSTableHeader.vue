@@ -6,7 +6,7 @@
           <h4 class="font-weight-bold">
             {{ title }}
           </h4>
-          <nuxt-link v-show="showAllLink" to="/cms/artworks">remove filter</nuxt-link>
+          <nuxt-link v-show="showAllLink" :to="showAllLinkHref">remove filter</nuxt-link>
         </div>
         <div class="col-12 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
@@ -49,6 +49,13 @@ export default {
       required: false,
       default() {
         return false
+      },
+    },
+    showAllLinkHref: {
+      type: String,
+      required: false,
+      default() {
+        return ""
       },
     },
   },
