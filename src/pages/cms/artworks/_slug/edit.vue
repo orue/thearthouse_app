@@ -38,7 +38,7 @@ export default {
         this.$router.push(this.referrer)
       })
     },
-    onCanceled(editedArtwork) {
+    onArtworkCanceled(editedArtwork) {
       this.$router.push(this.referrer)
     },
   },

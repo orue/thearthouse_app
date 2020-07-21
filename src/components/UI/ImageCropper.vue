@@ -211,7 +211,7 @@ export default {
 
 <style lang="scss" scoped>
 .upload-cropper {
-  border: solid 1px #eee;
+  // border: solid 1px #eee;
   padding: 5px;
   margin-top: 10px;
   margin-bottom: 10px;
