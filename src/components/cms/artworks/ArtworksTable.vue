@@ -104,10 +104,18 @@ export default {
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
-      artistSlug: null,
     }
   },
   computed: {
+    artistSlug() {
+      if (this.filterByArtistSlug) {
+        return this.filterByArtistSlug
+      } else if (this.$route.query && this.$route.query.artist) {
+        return this.$route.query.artist
+      } else {
+        return ""
+      }
+    },
     ...mapState({
       artworks: (state) => {
         let artworks = state.cms.artworks.artworks
@@ -134,13 +142,6 @@ export default {
     currentPage(newPage) {
       this.$store.commit("cms/artworks/setPageNum", this.currentPage)
     },
-  },
-  created() {
-    if (this.filterByArtistSlug) {
-      this.artistSlug = this.filterByArtistSlug
-    } else if (this.$route.query && this.$route.query.artist) {
-      this.artistSlug = this.$route.query.artist
-    }
   },
   mounted() {
     this.currentPage = this.pageNum
