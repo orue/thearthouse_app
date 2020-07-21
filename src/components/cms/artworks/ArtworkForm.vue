@@ -167,6 +167,13 @@ export default {
       })
     },
   },
+  watch: {
+    artistName() {
+      this.artistSlug = this.artists.find((artist) => {
+        return artist.name === this.artistName
+      }).slug
+    },
+  },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")
     if (this.editedArtwork.artist) {
