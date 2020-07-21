@@ -13,27 +13,27 @@
           @change="onChange"
         />
       </client-only>
-    </div>
-    <div v-show="uploading" class="loader" />
+      <div class="d-flex justify-content-center">
+        <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
+          <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
+          <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
+          <span>Choose Image</span>
+        </b-button>
+      </div>
 
-    <div class="d-flex justify-content-center">
-      <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
-        <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
-        <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
-        <span>Choose Image</span>
-      </b-button>
+      <div v-show="fileSelected">
+        <b-input-group class="mt-3">
+          <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
+          <b-input-group-append>
+            <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
+              <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
+              <span>Save</span>
+            </b-button>
+          </b-input-group-append>
+        </b-input-group>
+      </div>
     </div>
-    <div v-show="fileSelected">
-      <b-input-group class="mt-3">
-        <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
-        <b-input-group-append>
-          <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
-            <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-            <span>Save</span>
-          </b-button>
-        </b-input-group-append>
-      </b-input-group>
-    </div>
+    <div v-show="uploading" class="circle-loader" />
     <client-only>
       <vue-snotify />
     </client-only>
@@ -227,14 +227,12 @@ export default {
   width: 100%;
   height: 300px;
 }
-
-.loader {
-  border: 16px solid #f3f3f3; /* Light grey */
-  border-top: 16px solid #333; /* Blue */
-  border-radius: 50%;
-  width: 100px;
-  height: 100px;
-  animation: spin 2s linear infinite;
+.circle-loader {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  position: relative;
+  margin: 0 auto;
 }
 
 @keyframes spin {
