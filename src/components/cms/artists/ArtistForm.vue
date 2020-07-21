@@ -131,6 +131,7 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
+                  <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
                 </b-tab>
                 <hr />
                 <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
@@ -158,6 +159,7 @@ import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageUploader from "./BTSImageUploader"
+import DraggableArtworks from "./DraggableArtworks"
 
 import { mapGetters, mapState } from "vuex"
 
@@ -173,6 +175,7 @@ export default {
     DatePicker,
     ArtistsImageSelector,
     BTSImageUploader,
+    DraggableArtworks,
   },
 
   props: {
@@ -195,6 +198,7 @@ export default {
     return {
       editedArtist: {},
       referrer: `/cms/artists/${this.artist.slug}/edit`,
+      filteredArtworks: [],
     }
   },
   computed: {
@@ -208,17 +212,16 @@ export default {
       return `artists/${this.editedArtist.id}`
     },
     coverImages() {
-      return this.artworks
-        .filter((artwork) => {
-          return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
-        })
-        .map((artwork) => {
-          return { title: artwork.title, imageUrl: artwork.coverImageUrl }
-        })
+      return this.filteredArtworks.map((artwork) => {
+        return { title: artwork.title, imageUrl: artwork.coverImageUrl }
+      })
     },
   },
   created() {
     this.editedArtist = { ...this.artist }
+    this.filteredArtworks = this.artworks.filter((artwork) => {
+      return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
+    })
   },
   methods: {
     onSave() {
