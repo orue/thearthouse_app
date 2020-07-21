@@ -55,28 +55,29 @@
 
                   <div class="form-group row">
                     <div class="col-sm-3">
+                      <DatePicker v-model="editedArtist.dateOfBirth" :title="'Date of Birth'" />
+                    </div>
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <div class="col-sm-3">
                       <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
                     </div>
                     <div class="col-sm-3">
                       <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
-                    </div>
-                    <div class="col-sm-2">
-                      <DatePicker v-model="editedArtist.dateOfBirth" :title="'Date of Birth'" />
-                    </div>
-                    <div class="col-sm-2">
-                      <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
                     </div>
                   </div>
                   <div class="form-group row">
                     <div class="col-sm-3">
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                     </div>
-                  </div>
-                  <div class="form-group row">
                     <div class="col-sm-3">
                       <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
                     </div>
                   </div>
+                  <div class="form-group row" />
                 </b-tab>
                 <!-- End Info Tab -->
 
