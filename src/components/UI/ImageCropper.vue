@@ -236,7 +236,7 @@ export default {
   margin-top: 10px;
   margin-bottom: 10px;
   min-width: 300px;
-  width: 100%;
+  width: 300px;
   height: 300px;
   animation: spin 2s linear infinite;
 }
