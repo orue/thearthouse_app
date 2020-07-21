@@ -225,6 +225,7 @@ export default {
   },
   methods: {
     onSave() {
+      this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
       this.$emit("submitted", this.editedArtist)
     },
     onCancel() {

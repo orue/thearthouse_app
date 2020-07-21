@@ -2,6 +2,7 @@ export const state = () => ({
   artworks: [],
   artwork: {},
   pagination: {},
+  artworkOrder: [],
 })
 
 export const actions = {
@@ -100,6 +101,19 @@ export const actions = {
       console.log(err)
     }
   },
+
+  async trackArtworkOrder({ commit }, newArtworks) {
+    const newOrder = newArtworks.map((artwork) => {
+      return { id: artwork.id, orderId: artwork.orderId }
+    })
+    commit("setArtworkOrder", newOrder)
+  },
+
+  async updateArtworkOrder({ state }, artistId) {
+    if (state.artworkOrder.length > 0) {
+      await this.$axios.patch(`/artists/${artistId}/artworkOrder`, state.artworkOrder)
+    }
+  },
 }
 
 export const mutations = {
@@ -140,6 +154,10 @@ export const mutations = {
 
   setPageNum(state, newPage) {
     state.pagination.pageNum = newPage
+  },
+
+  setArtworkOrder(state, artworkOrder) {
+    state.artworkOrder = artworkOrder
   },
 }
 
