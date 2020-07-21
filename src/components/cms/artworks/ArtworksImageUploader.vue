@@ -7,6 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
+    <hr />
     <ArtworksImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
   </b-form-group>
 </template>
