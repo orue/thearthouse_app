@@ -1,18 +1,21 @@
 <template>
   <div>
-    <client-only>
-      <!-- <img :src="imageUrl" /> -->
-      <Cropper
-        ref="Cropper"
-        class="upload-cropper"
-        :src="imageUrl"
-        :stencil-props="stencilProps"
-        :check-cross-origin="checkCrossOrigin"
-        :check-orientation="checkOrientation"
-        :cross-origin="crossOrigin"
-        @change="onChange"
-      />
-    </client-only>
+    <div v-show="!uploading">
+      <client-only>
+        <Cropper
+          ref="Cropper"
+          class="upload-cropper"
+          :src="imageUrl"
+          :stencil-props="stencilProps"
+          :check-cross-origin="checkCrossOrigin"
+          :check-orientation="checkOrientation"
+          :cross-origin="crossOrigin"
+          @change="onChange"
+        />
+      </client-only>
+    </div>
+    <div v-show="uploading" class="loader">uploading</div>
+
     <div class="d-flex justify-content-center">
       <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
         <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
@@ -34,6 +37,7 @@
     <client-only>
       <vue-snotify />
     </client-only>
+    <div class="loader" />
   </div>
 </template>
 
@@ -87,6 +91,7 @@ export default {
       checkCrossOrigin: true,
       checkOrientation: false,
       crossOrigin: "Anonymous",
+      uploading: false,
     }
   },
   computed: {
@@ -163,6 +168,8 @@ export default {
       const self = this
       const canvas = self.canvas
       canvas.toBlob(function (blob) {
+        self.uploading = true
+
         self.localFileUrl = URL.createObjectURL(blob)
         const uploadPromise = storageRef.put(blob)
         return uploadPromise
@@ -171,17 +178,19 @@ export default {
               const relativeImageUrl = result.metadata.ref.fullPath
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
-              self.$emit("fileUploaded", fullImageUrl)
               self.$store
                 .dispatch("cms/artworks/createCoverImageThumbnails", {
                   imageUrl: fullImageUrl,
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
                 .then((coverImageUrl) => {
-                  if (self.serverImageUrl !== fullImageUrl) {
-                    self.serverImageUrl = fullImageUrl
+                  if (self.serverImageUrl !== coverImageUrl) {
+                    self.serverImageUrl = coverImageUrl
                     self.localFileUrl = ""
                   }
+                  self.$emit("fileUploaded", coverImageUrl)
+
+                  self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,
                     showProgressBar: false,
@@ -218,5 +227,27 @@ export default {
   min-width: 300px;
   width: 100%;
   height: 300px;
+}
+
+.loader {
+  border: 16px solid #71c016;
+  border-top: 16px solid #ffffff;
+  border-radius: 50%;
+  padding: 5px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  min-width: 300px;
+  width: 100%;
+  height: 300px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 </style>
