@@ -37,7 +37,6 @@
     <client-only>
       <vue-snotify />
     </client-only>
-    <div class="loader" />
   </div>
 </template>
 
