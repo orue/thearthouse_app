@@ -49,7 +49,7 @@
                       <InputControl v-model="editedArtist.name" :title="'Name'" />
                     </div>
                     <div class="col-sm-4">
-                      <InputControl v-model="editedArtist.email" :title="'Email'" />
+                      <InputControl v-model="editedArtist.email" :title="'Email'" :prepend="'@'" />
                     </div>
                   </div>
 

@@ -1,7 +1,5 @@
 <template>
-  <div class="col-6">
-    <h4>{{ title }}</h4>
-
+  <b-form-group horizontal :label="title">
     <draggable
       :list="editedObjectArray"
       :disabled="!enabled"
@@ -20,7 +18,7 @@
         @removeAt="removeAt(object)"
       />
     </draggable>
-  </div>
+  </b-form-group>
 </template>
 
 <script>
@@ -74,7 +72,7 @@ export default {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 .buttons {
   margin-top: 35px;
 }

@@ -25,6 +25,8 @@
                   <template slot="title"> <i class="ti-eye" />Overview</template>
                   <InputControl v-model="editedArtwork.title" :title="'Title'" />
                   <InputControl v-model="editedArtwork.location" :title="'Location'" />
+                  <InputControl v-model="editedArtwork.classification" :title="'Classification'" />
+                  <InputControl v-model="editedArtwork.price" :title="'Price'" :prepend="'$'" />
                   <DropDown v-model="artistName" title="Artist" :options="artistNames" />
 
                   <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
@@ -42,6 +44,7 @@
                   <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
                   <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
                 </b-tab>
+
                 <b-tab>
                   <template slot="title"> <i class="ti-check-box" />Categories</template>
                   <b-form-group horizontal label="Categories">
