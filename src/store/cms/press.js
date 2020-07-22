@@ -43,13 +43,9 @@ export const actions = {
   },
 
   editPressItem({ commit, state }, editedPressItem) {
-    const moment = require("moment")
-    const pressItem = { ...editedPressItem }
-    pressItem.eventDate = moment(pressItem.eventDate, "MM-DD-YYYY")
-
-    return this.$axios.patch(`/press/${pressItem.id}`, pressItem).then((res) => {
-      commit("setPressItem", pressItem)
-      return state.pressItem
+    return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
+      commit("setPressItem", editedPressItem)
+      return state.editedPressItem
     })
   },
   deletePressItem({ commit }, deletePressItem) {
@@ -96,7 +92,7 @@ export const mutations = {
 
   setImageUrls(state, payload) {
     state.pressItem.featureImageUrl = payload.featureImageUrl
-    state.pressItem.coverImageUrl = payload.coverImageUrl
+    state.pressItem.cmsThumbUrl = payload.cmsThumbUrl
     state.pressItem.imageUrl = payload.imageUrl
   },
 
