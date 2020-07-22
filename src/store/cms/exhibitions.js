@@ -72,19 +72,27 @@ export const actions = {
   },
   async createThumbnail({ commit, dispatch, state }, imageUrl) {
     try {
-      const cmsThumbDimensions = { height: 120, width: 120 }
-      const cmsResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...cmsThumbDimensions })
+      const cmsResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 120,
+        width: 120,
+        overwrite: true,
+      })
       const cmsThumbUrl = cmsResizeResponse.data.imageUrl
 
-      const featureImageDimensions = { height: 600, width: 800 }
-      const featureResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...featureImageDimensions })
+      const featureResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 600,
+        width: 800,
+        overwrite: true,
+      })
       const featureImageUrl = featureResizeResponse.data.imageUrl
 
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl }
       await this.$axios.$patch(`/exhibitions/${state.exhibition.slug}`, editPayload)
+      commit("setImageUrls", editPayload)
 
-      dispatch("editExhibition", { id: state.exhibition.slug, ...editPayload })
-      return editPayload
+      return cmsThumbUrl
     } catch (err) {
       console.log("editedExhibition.createThumbnail failed")
       console.log(err)
@@ -103,6 +111,12 @@ export const mutations = {
 
   setArtworkData(state, artworkData) {
     state.artworkData = artworkData
+  },
+
+  setImageUrls(state, payload) {
+    state.exhibition.featureImageUrl = payload.featureImageUrl
+    state.exhibition.cmsThumbUrl = payload.cmsThumbUrl
+    state.exhibition.imageUrl = payload.imageUrl
   },
 
   setPage(state, currentPage) {
