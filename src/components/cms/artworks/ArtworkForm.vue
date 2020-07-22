@@ -81,6 +81,7 @@
                           :target-folder="imageFolder"
                           :show-choose-image-button="false"
                           :aspect-ratio="1"
+                          :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
                           :cropped-file-suffix="'_cropped'"
                           @fileUploaded="updateCoverImageUrl"
                         />

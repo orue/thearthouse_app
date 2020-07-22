@@ -61,6 +61,7 @@
                       :original-server-image-url="editedPress.imageUrl"
                       :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
+                      :cover-image-action="'cms/press/createThumbnails'"
                       @fileUploaded="updateSelectedFileUrl"
                     />
                   </b-form-group>
@@ -137,12 +138,12 @@ export default {
     onCancel() {
       this.$emit("cancel", this.editedPress)
     },
-    updateSelectedFileUrl: function (imageUrl) {
+    updateSelectedFileUrl: function ({ imageUrl }) {
       this.editedPress.imageUrl = imageUrl
-      this.$store.dispatch("cms/press/createThumbnails", imageUrl).then((thumbnails) => {
-        this.editedPress.thumbUrl = thumbnails.thumbUrl
-        this.editedPress.featureImageUrl = thumbnails.featureImageUrl
-      })
+      // this.$store.dispatch("cms/press/createThumbnails", imageUrl).then((thumbnails) => {
+      //   this.editedPress.thumbUrl = thumbnails.thumbUrl
+      //   this.editedPress.featureImageUrl = thumbnails.featureImageUrl
+      // })
     },
   },
 }

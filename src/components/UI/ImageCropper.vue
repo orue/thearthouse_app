@@ -64,6 +64,10 @@ export default {
         return null
       },
     },
+    coverImageAction: {
+      type: String,
+      required: true,
+    },
     showChooseImageButton: {
       type: Boolean,
       required: false,
@@ -162,7 +166,6 @@ export default {
       const fireStorage = require("firebase/app").storage()
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
-      console.log(`uploading image to ${targetPath}`)
 
       const self = this
       const canvas = self.canvas
@@ -178,15 +181,17 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
               self.$store
-                .dispatch("cms/artworks/createCoverImageThumbnails", {
+                .dispatch(self.coverImageAction, {
                   imageUrl: fullImageUrl,
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
                 .then((coverImageUrl) => {
-                  if (self.serverImageUrl !== coverImageUrl) {
-                    self.serverImageUrl = coverImageUrl
-                    self.localFileUrl = ""
-                  }
+                  // console.log(coverImageUrl)
+                  // console.log(self.serverImageUrl)
+                  // if (self.serverImageUrl !== coverImageUrl) {
+                  //   self.serverImageUrl = coverImageUrl
+                  //   self.localFileUrl = ""
+                  // }
                   self.$emit("fileUploaded", coverImageUrl)
 
                   self.uploading = false
@@ -201,8 +206,7 @@ export default {
                   console.error(err.message)
                 })
             } else {
-              console.log("not success")
-              console.log(result)
+              console.error(result)
               return Promise.reject(result)
             }
           })
