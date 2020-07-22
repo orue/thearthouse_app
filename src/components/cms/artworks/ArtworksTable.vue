@@ -134,7 +134,7 @@ export default {
       },
     }),
     rows() {
-      return this.artworks.length
+      return this.filteredArtworks.length
     },
   },
   watch: {

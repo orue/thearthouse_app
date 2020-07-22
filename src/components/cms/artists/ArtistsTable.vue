@@ -85,7 +85,7 @@ export default {
       },
     }),
     rows() {
-      return 3
+      return this.artists.length
     },
   },
 }
