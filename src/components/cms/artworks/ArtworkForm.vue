@@ -84,6 +84,7 @@
                           :target-folder="imageFolder"
                           :show-choose-image-button="false"
                           :aspect-ratio="1"
+                          :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
                           :cropped-file-suffix="'_cropped'"
                           @fileUploaded="updateCoverImageUrl"
                         />
@@ -208,8 +209,8 @@ export default {
     updateSelectedImage: function (url) {
       this.coverImageUrl = url
     },
-    updateCoverImageUrl: function (url) {
-      this.editedArtwork.coverImageUrl = url
+    updateCoverImageUrl: function ({ coverImageUrl }) {
+      this.editedArtwork.coverImageUrl = coverImageUrl
     },
   },
 }

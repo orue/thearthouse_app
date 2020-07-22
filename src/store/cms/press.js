@@ -43,35 +43,37 @@ export const actions = {
   },
 
   editPressItem({ commit, state }, editedPressItem) {
-    const moment = require("moment")
-    const pressItem = { ...editedPressItem }
-    pressItem.eventDate = moment(pressItem.eventDate, "MM-DD-YYYY")
-
-    return this.$axios.patch(`/press/${pressItem.id}`, pressItem).then((res) => {
-      commit("setPressItem", pressItem)
-      return state.pressItem
+    return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
+      commit("setPressItem", editedPressItem)
+      return state.editedPressItem
     })
   },
   deletePressItem({ commit }, deletePressItem) {
     return this.$axios.$delete(`/press/${deletePressItem.id}`)
   },
-  async createThumbnails({ commit, state }, imageUrl) {
+  async createThumbnails({ commit, state }, { imageUrl }) {
     try {
-      const cmsThumbDimensions = { height: 120, width: 120 }
-      const cmsResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...cmsThumbDimensions })
+      const cmsResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 120,
+        width: 120,
+        overwrite: true,
+      })
       const cmsThumbUrl = cmsResizeResponse.data.imageUrl
-      console.log(`cmsThumbUrl = ${cmsThumbUrl}`)
 
-      const featureImageDimensions = { height: 600, width: 800 }
-      const featureResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...featureImageDimensions })
+      const featureResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 600,
+        width: 800,
+        overwrite: true,
+      })
       const featureImageUrl = featureResizeResponse.data.imageUrl
-      console.log(`featureImageUrl = ${featureImageUrl}`)
 
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
       await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
       commit("setImageUrls", editPayload)
 
-      return editPayload
+      return cmsThumbUrl
     } catch (err) {
       console.log("editedPressItem.createThumbnails failed")
       console.log(err)
@@ -90,7 +92,7 @@ export const mutations = {
 
   setImageUrls(state, payload) {
     state.pressItem.featureImageUrl = payload.featureImageUrl
-    state.pressItem.coverImageUrl = payload.coverImageUrl
+    state.pressItem.cmsThumbUrl = payload.cmsThumbUrl
     state.pressItem.imageUrl = payload.imageUrl
   },
 

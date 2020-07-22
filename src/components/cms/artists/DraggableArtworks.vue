@@ -56,10 +56,12 @@ export default {
 
   created() {
     this.editedObjectArray = this.value.map((o) => ({ ...o }))
-    if (!this.editedObjectArray[0].orderId) {
-      this.updateOrder()
+    if (this.editedObjectArray && this.editedObjectArray[0]) {
+      if (!this.editedObjectArray[0].orderId) {
+        this.updateOrder()
+      }
+      this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
     }
-    this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
   },
   methods: {
     updateOrder() {

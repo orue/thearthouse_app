@@ -14,6 +14,7 @@
             :current-page="currentPage"
             :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc"
+            :sort-compare="customSortCompare"
           >
             <template v-slot:cell(coverImageUrl)="data">
               <b-link @click="$router.push(`/cms/artworks/${data.item.slug}/edit`)">
@@ -99,7 +100,7 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Title" },
+        { key: "coverImageUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
@@ -134,7 +135,7 @@ export default {
       },
     }),
     rows() {
-      return this.artworks.length
+      return this.filteredArtworks.length
     },
   },
   watch: {
@@ -144,6 +145,15 @@ export default {
   },
   mounted() {
     this.currentPage = this.pageNum
+  },
+  methods: {
+    customSortCompare(a, b, key) {
+      if (key === "coverImageUrl") {
+        return a["title"].localeCompare(b["title"])
+      } else {
+        return false
+      }
+    },
   },
 }
 </script>

@@ -54,6 +54,7 @@
                     <ImageCropper
                       class="cropper"
                       :original-server-image-url="editedExhibition.imageUrl"
+                      :cover-image-action="'cms/exhibitions/createThumbnail'"
                       :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
                       @fileUploaded="updateSelectedFileUrl"
@@ -137,11 +138,6 @@ export default {
     },
     updateSelectedFileUrl: function (imageUrl) {
       this.editedExhibition.imageUrl = imageUrl
-      this.$store.dispatch("cms/exhibitions/editExhibition", { slug: this.editedExhibition.slug, imageUrl })
-      this.$store.dispatch("cms/exhibitions/createThumbnail", imageUrl).then((thumbnails) => {
-        this.editedExhibition.thumbUrl = thumbnails.thumbUrl
-        this.editedExhibition.featureImageUrl = thumbnails.featureImageUrl
-      })
     },
   },
 }
