@@ -14,6 +14,8 @@
 </template>
 
 <script>
+const moment = require("moment")
+
 export default {
   name: "DatePickerControl",
   props: {
@@ -38,13 +40,20 @@ export default {
         return "MM-DD-YYYY"
       },
     },
+    originalDateFormat: {
+      type: String,
+      required: false,
+      default() {
+        return "YYYY-MM-DD HH:mm:ss"
+      },
+    },
   },
   data() {
-    return { formattedValue: this.value }
+    return { formattedValue: moment(this.value, this.originalDateFormat).format("MM-DD-YYYY") }
   },
   methods: {
     onChange() {
-      this.$emit("input", this.formattedValue)
+      this.$emit("input", moment(this.formattedValue, this.dateFormat).format(this.originalDateFormat))
     },
   },
 }
