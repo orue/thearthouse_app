@@ -206,8 +206,8 @@ export default {
     updateSelectedImage: function (url) {
       this.coverImageUrl = url
     },
-    updateCoverImageUrl: function (url) {
-      this.editedArtwork.coverImageUrl = url
+    updateCoverImageUrl: function ({ coverImageUrl }) {
+      this.editedArtwork.coverImageUrl = coverImageUrl
     },
   },
 }
