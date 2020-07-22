@@ -82,13 +82,12 @@
                 <!-- End Info Tab -->
 
                 <b-tab>
-                  <template slot="title"> <i class="ti-eye" /> Overview </template>
-                  <CKEditor
-                    v-model="editedArtist.overview"
-                    :body="editedArtist.overview"
-                    :image-folder="targetFolder"
-                    :title="'Overview'"
-                  />
+                  <template slot="title"> <i class="ti-eye" /> Related Categories </template>
+                  <ul>
+                    <li v-for="category in editedArtist.artworkCategories" :key="category.category">
+                      {{ category.category }}
+                    </li>
+                  </ul>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
