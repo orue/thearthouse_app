@@ -5,10 +5,13 @@
         <i class="fa fa-align-justify handle" />
       </b-col>
       <b-col class="col-2">
-        <img :src="coverImageUrl" height="80" width="80" />
+        <b-img :src="coverImageUrl" thumbnail fload rounded="0" />
       </b-col>
       <b-col class="col-8">
-        {{ label }}
+        <span class="title">
+          <b-badge pill variant="warning">{{ orderId }}</b-badge> </b-badge>
+          {{ title }}
+        </span>
       </b-col>
     </b-row>
   </div>
@@ -36,13 +39,16 @@ export default {
       return this.artwork.artistName
     },
     orderId() {
-      return this.artwork.orderId
-    },
-    label() {
-      return `(${this.orderId || ""}) ${this.title}`
+      return this.artwork.orderId || 0
     },
   },
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+img {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+}
+</style>

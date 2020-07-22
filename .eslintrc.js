@@ -25,5 +25,6 @@ module.exports = {
     "vue/html-self-closing": ["error", { html: { void: "always" } }],
     "prettier/prettier": ["error", { semi: false }],
     "vue/singleline-html-element-content-newline": "off",
+    "vue/html-closing-bracket-newline": "off",
   },
 }

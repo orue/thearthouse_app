@@ -1,7 +1,9 @@
 <template>
   <div>
     <b-form-group horizontal :label="title">
-      <b-form-input :value="value" @keydown.enter.prevent="() => {}" @input="$emit('input', $event)" />
+      <b-input-group :prepend="prepend">
+        <b-form-input :value="value" @keydown.enter.prevent="() => {}" @input="$emit('input', $event)" />
+      </b-input-group>
     </b-form-group>
   </div>
 </template>
@@ -14,6 +16,13 @@ export default {
       default: "",
     },
     title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
+    prepend: {
       type: String,
       required: false,
       default() {
