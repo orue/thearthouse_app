@@ -40,7 +40,7 @@
             </div>
             <hr />
             <b-form @submit.prevent="onSave">
-              <b-tabs content-class="mt-3">
+              <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
                   <template slot="title"> <i class="ti-user" />General Info</template>

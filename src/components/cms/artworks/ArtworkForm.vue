@@ -20,7 +20,7 @@
             </div>
             <hr />
             <b-form @submit.prevent="onSave">
-              <b-tabs content-class="mt-3">
+              <b-tabs content-class="mt-3" :lazy="true">
                 <b-tab active>
                   <template slot="title"> <i class="ti-eye" />Overview</template>
                   <InputControl v-model="editedArtwork.title" :title="'Title'" />
