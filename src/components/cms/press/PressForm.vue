@@ -138,12 +138,8 @@ export default {
     onCancel() {
       this.$emit("cancel", this.editedPress)
     },
-    updateSelectedFileUrl: function ({ imageUrl }) {
-      this.editedPress.imageUrl = imageUrl
-      // this.$store.dispatch("cms/press/createThumbnails", imageUrl).then((thumbnails) => {
-      //   this.editedPress.thumbUrl = thumbnails.thumbUrl
-      //   this.editedPress.featureImageUrl = thumbnails.featureImageUrl
-      // })
+    updateSelectedFileUrl: function ({ coverImageUrl }) {
+      this.editedPress.imageUrl = coverImageUrl
     },
   },
 }
