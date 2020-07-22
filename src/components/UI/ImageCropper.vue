@@ -186,14 +186,11 @@ export default {
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
                 .then((coverImageUrl) => {
-                  // console.log(coverImageUrl)
-                  // console.log(self.serverImageUrl)
-                  // if (self.serverImageUrl !== coverImageUrl) {
-                  //   self.serverImageUrl = coverImageUrl
-                  //   self.localFileUrl = ""
-                  // }
-                  self.$emit("fileUploaded", coverImageUrl)
-
+                  if (self.serverImageUrl !== coverImageUrl) {
+                    self.serverImageUrl = coverImageUrl
+                    self.localFileUrl = ""
+                  }
+                  self.$emit("fileUploaded", { coverImageUrl })
                   self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,
