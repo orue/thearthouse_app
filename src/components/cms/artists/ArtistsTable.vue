@@ -25,7 +25,12 @@
             </template>
             <template v-slot:cell(totalArtworksCount)="data">
               <b-link @click="$router.push(`/cms/artworks?artist=${data.item.slug}`)">
-                <span class="title"> View all {{ data.item.totalArtworksCount }} Artworks </span>
+                <span class="title">
+                  <b-badge pill variant="outline-warning">
+                    {{ data.item.totalArtworksCount }}
+                  </b-badge>
+                  View all
+                </span>
               </b-link>
             </template>
 

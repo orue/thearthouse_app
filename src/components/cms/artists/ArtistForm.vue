@@ -40,7 +40,7 @@
             </div>
             <hr />
             <b-form @submit.prevent="onSave">
-              <b-tabs content-class="mt-3">
+              <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
                   <template slot="title"> <i class="ti-user" />General Info</template>
@@ -49,7 +49,7 @@
                       <InputControl v-model="editedArtist.name" :title="'Name'" />
                     </div>
                     <div class="col-sm-4">
-                      <InputControl v-model="editedArtist.email" :title="'Email'" />
+                      <InputControl v-model="editedArtist.email" :title="'Email'" :prepend="'@'" />
                     </div>
                   </div>
 
