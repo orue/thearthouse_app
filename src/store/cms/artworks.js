@@ -122,6 +122,7 @@ export const mutations = {
   },
 
   setArtwork(state, artwork) {
+    if (artwork.price) artwork.price = artwork.price.toString()
     state.artwork = artwork
   },
 
