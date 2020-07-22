@@ -2,7 +2,7 @@
   <section class="tables">
     <CMSTableHeader
       :title="title"
-      :show-all-link="artistSlug"
+      :show-all-link="Boolean(artistSlug)"
       :show-all-link-href="'/cms/artworks'"
       :button-text="'Add Artwork'"
       :button-to="'/cms/artworks/new'"
