@@ -39,7 +39,7 @@
               </div>
             </div>
             <hr />
-            <b-form @submit.prevent="onSave">
+            <b-form @submit.prevent="onSubmitted">
               <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
