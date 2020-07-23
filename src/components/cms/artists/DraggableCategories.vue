@@ -74,6 +74,9 @@ export default {
 
   computed: {
     allCategories() {
+      this.includedCategories.forEach((category) => {
+        category.include = true
+      })
       this.excludedCategories.forEach((category) => {
         category.include = false
       })
