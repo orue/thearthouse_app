@@ -83,11 +83,7 @@
 
                 <b-tab>
                   <template slot="title"> <i class="ti-eye" /> Related Categories </template>
-                  <ul>
-                    <li v-for="category in editedArtist.artworkCategories" :key="category.category">
-                      {{ category.category }}
-                    </li>
-                  </ul>
+                  <DraggableCategories v-model="editedArtist.artworkCategories" :title="'Related Categories'" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
@@ -146,7 +142,6 @@
         </div>
       </div>
     </div>
-    <!-- <ArtworksTable :filter-by-artist-slug="editedArtist.slug" :referrer="referrer" /> -->
   </section>
 </template>
 
@@ -160,6 +155,7 @@ import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageUploader from "./BTSImageUploader"
 import DraggableArtworks from "./DraggableArtworks"
+import DraggableCategories from "./DraggableCategories"
 
 import { mapGetters, mapState } from "vuex"
 
@@ -176,6 +172,7 @@ export default {
     ArtistsImageSelector,
     BTSImageUploader,
     DraggableArtworks,
+    DraggableCategories,
   },
 
   props: {
