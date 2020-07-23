@@ -39,7 +39,7 @@
               </div>
             </div>
             <hr />
-            <b-form @submit.prevent="onSubmitted">
+            <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
@@ -130,7 +130,7 @@
                   <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
+                <b-btn variant="success" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
