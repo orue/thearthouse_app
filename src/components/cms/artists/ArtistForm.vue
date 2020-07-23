@@ -215,7 +215,7 @@ export default {
     },
   },
   created() {
-    this.editedArtist = { ...this.artist }
+    this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
     this.filteredArtworks = this.artworks.filter((artwork) => {
       return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
     })
