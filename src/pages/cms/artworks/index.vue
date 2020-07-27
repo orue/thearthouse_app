@@ -1,6 +1,6 @@
 <template>
   <section class="tables">
-    <CMSTableHeader
+    <ArtworkTableHeader
       :title="title"
       :show-all-link="Boolean(artistSlug)"
       :show-all-link-href="'/cms/artworks'"
@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import CMSTableHeader from "@/components/cms/CMSTableHeader"
+import ArtworkTableHeader from "@/components/cms/artworks/ArtworkTableHeader"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import { mapGetters } from "vuex"
 
@@ -22,7 +22,7 @@ export default {
 
   components: {
     ArtworksTable,
-    CMSTableHeader,
+    ArtworkTableHeader,
   },
   async fetch({ store }) {
     await store.dispatch("cms/artworks/fetchArtworks")
