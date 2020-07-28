@@ -21,6 +21,7 @@
         </div>
         <b-modal
           id="modal-select-artist"
+          header-bg-variant="secondary"
           button-size="sm"
           ok-title="Next"
           hide-backdrop
