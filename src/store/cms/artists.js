@@ -102,12 +102,14 @@ export const getters = {
   getArtist(state) {
     return state.artist
   },
-  artistNames(state) {
-    return state.artists.map((artist) => {
-      return { name: artist.name, value: artist.slug }
+  artistNameSlugs(state) {
+    const dict = {}
+    state.artists.forEach((artist) => {
+      dict[artist.name] = artist.slug
     })
+    return dict
   },
-  artistSlugs(state) {
+  artistSlugNames(state) {
     const dict = {}
     state.artists.forEach((artist) => {
       dict[artist.slug] = artist.name

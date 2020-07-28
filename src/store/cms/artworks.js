@@ -1,6 +1,7 @@
 export const state = () => ({
   artworks: [],
   artwork: {},
+  artistSlug: "",
   pagination: {},
   artworkOrder: [],
 })
@@ -24,8 +25,8 @@ export const actions = {
     })
   },
 
-  addArtwork({ commit }, artwork) {
-    const url = `/artworks`
+  addArtwork({ commit, state }, artwork) {
+    const url = state.artistSlug ? `/artists/${state.artistSlug}/artworks` : `/artworks`
     return this.$axios
       .post(url, artwork)
       .then((res) => {
@@ -53,7 +54,7 @@ export const actions = {
 
   deleteArtwork({ commit }, artwork) {
     const artistSlug = artwork.artist.slug || "no-artist"
-    return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.slug}`).catch((err) => {
+    return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`).catch((err) => {
       console.log(err)
     })
   },
@@ -159,6 +160,10 @@ export const mutations = {
 
   setArtworkOrder(state, artworkOrder) {
     state.artworkOrder = artworkOrder
+  },
+
+  setArtistSlug(state, artistSlug) {
+    state.artistSlug = artistSlug
   },
 }
 

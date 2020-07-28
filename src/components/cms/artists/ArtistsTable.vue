@@ -38,6 +38,8 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'artist'"
+                :record-identifier="data.item.name"
+                :custom-message="'This will delete all of the artworks associated with this artist.'"
                 :edit-method="`/cms/artists/${data.item.slug}/edit`"
                 :delete-method="'cms/artists/deleteArtist'"
                 :fetch-method="'cms/artists/fetchArtists'"
