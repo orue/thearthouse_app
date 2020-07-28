@@ -12,22 +12,39 @@
           <div class="d-flex align-items-center justify-content-between flex-wrap">
             <div class="border-right pr-4 mb-3 mb-xl-0" />
             <div class="mb-3 mb-xl-0">
-              <b-btn class="btn btn-warning rounded-0 text-white" :to="buttonTo">
-                <span>
-                  {{ buttonText }}
-                </span>
+              <b-btn class="btn btn-warning rounded-0 text-white" @click="$bvModal.show('modal-select-artist')">
+                <span>Add Artwork</span>
                 <i class="far fa-plus-square" />
               </b-btn>
             </div>
           </div>
         </div>
+        <b-modal
+          id="modal-select-artist"
+          button-size="sm"
+          ok-title="Next"
+          hide-backdrop
+          class="modal-xl"
+          content-class="shadow"
+          title="Select an Artist"
+          @ok="handleOk"
+        >
+          <form ref="form" @submit.stop.prevent="handleNext">
+            <DropDown title="Please select one of your existing artists." />
+          </form>
+        </b-modal>
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import DropDown from "@/components/UI/DropDown"
+
 export default {
+  components: {
+    DropDown,
+  },
   props: {
     title: { type: String, required: true },
     buttonText: {
@@ -57,6 +74,14 @@ export default {
       default() {
         return ""
       },
+    },
+  },
+  methods: {
+    handleOk() {
+      this.handleNext()
+    },
+    handleNext() {
+      return this.$router.push("/cms/artworks/new")
     },
   },
 }
