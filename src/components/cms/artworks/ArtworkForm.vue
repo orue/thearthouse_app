@@ -14,7 +14,10 @@
               <div class="cms-artits-title">
                 <h3 class="mt-3 mt-lg-0">{{ editedArtwork.title }}</h3>
                 <div class="d-flex align-items-center">
-                  <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ artistName }}</h5>
+                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ artistName }}</h4>
+                </div>
+                <div class="d-flex align-items-center">
+                  <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ publishYear }}</h5>
                 </div>
               </div>
             </div>
@@ -170,12 +173,16 @@ export default {
         return artist.name
       })
     },
+    publishYear() {
+      return moment(this.editedArtwork.publishDate).format("YYYY")
+    },
   },
   watch: {
     artistName() {
-      this.artistSlug = this.artists.find((artist) => {
+      const artist = this.artists.find((artist) => {
         return artist.name === this.artistName
-      }).slug
+      })
+      if (artist) this.artistSlug = artist.slug
     },
   },
   created() {

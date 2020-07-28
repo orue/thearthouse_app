@@ -54,7 +54,7 @@ export const actions = {
 
   deleteArtwork({ commit }, artwork) {
     const artistSlug = artwork.artist.slug || "no-artist"
-    return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.slug}`).catch((err) => {
+    return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`).catch((err) => {
       console.log(err)
     })
   },

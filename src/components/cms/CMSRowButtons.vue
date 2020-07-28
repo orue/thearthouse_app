@@ -35,9 +35,12 @@ export default {
         .msgBoxConfirm(`Are you sure you want to remove ${this.recordType} ${this.record.slug}?`, {
           title: "Delete Confirmation",
           size: "md",
+          buttonSize: "sm",
           okVariant: "danger",
           okTitle: "YES",
           cancelTitle: "NO",
+          headerBgVariant: "danger",
+          headerTextVariant: "light",
           noCloseOnBackdrop: true,
           hideBackdrop: true,
           contentClass: "shadow",
