@@ -31,6 +31,7 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'press item'"
+                :record-identifier="data.item.title"
                 :edit-method="`/cms/press/${data.item.slug}/edit`"
                 :delete-method="`cms/press/deletePressItem`"
                 :fetch-method="'cms/press/fetchPress'"
