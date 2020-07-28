@@ -174,7 +174,8 @@ export default {
       })
     },
     publishYear() {
-      return moment(this.editedArtwork.publishDate).format("YYYY")
+      if (this.editedArtwork.publishDate) return moment(this.editedArtwork.publishDate, "MM-DD-YYYY").format("YYYY")
+      else return ""
     },
   },
   watch: {
@@ -194,7 +195,8 @@ export default {
       this.artistName = ""
       this.artistSlug = "undefined"
     }
-    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+    if (this.editedArtwork.publishDate)
+      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
   },
   methods: {
     onSave() {

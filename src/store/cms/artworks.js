@@ -125,6 +125,7 @@ export const mutations = {
 
   setArtwork(state, artwork) {
     if (artwork.price) artwork.price = artwork.price.toString()
+    if (!artwork.publishDate) artwork.publishDate = undefined
     state.artwork = artwork
   },
 
