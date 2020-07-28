@@ -97,7 +97,8 @@ export default {
       this.handleNext()
     },
     handleNext() {
-      const url = `/cms/artworks/new?artist=${this.artistSlug}`
+      this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
+      const url = `/cms/artworks/new`
       this.$router.push(url)
     },
   },
