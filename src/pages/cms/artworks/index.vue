@@ -36,14 +36,14 @@ export default {
         return ""
       }
     },
-    artistSlugs() {
-      return this.$store.getters["cms/artists/artistSlugs"]
+    artistSlugNames() {
+      return this.$store.getters["cms/artists/artistSlugNames"]
     },
     title() {
       return this.artistSlug ? `Artworks: ${this.artistName}` : "Artworks"
     },
     artistName() {
-      return this.artistSlugs[this.artistSlug] || this.artistSlug || ""
+      return this.artistSlugNames[this.artistSlug] || this.artistSlug || ""
     },
   },
 }

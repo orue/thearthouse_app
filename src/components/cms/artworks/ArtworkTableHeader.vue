@@ -30,7 +30,7 @@
           @ok="handleOk"
         >
           <form ref="form" @submit.stop.prevent="handleNext">
-            <DropDown title="Please select one of your existing artists." />
+            <DropDown v-model="artistName" title="Please select one of your existing artists." :options="artistNames" />
           </form>
         </b-modal>
       </div>
@@ -40,6 +40,7 @@
 
 <script>
 import DropDown from "@/components/UI/DropDown"
+import { mapGetters } from "vuex"
 
 export default {
   components: {
@@ -76,12 +77,28 @@ export default {
       },
     },
   },
+  data() {
+    return {
+      artistName: "",
+      options: [],
+    }
+  },
+  computed: {
+    ...mapGetters({ artistNameSlugs: "cms/artists/artistNameSlugs" }),
+    artistNames() {
+      return Object.keys(this.artistNameSlugs)
+    },
+    artistSlug() {
+      return this.artistNameSlugs[this.artistName]
+    },
+  },
   methods: {
     handleOk() {
       this.handleNext()
     },
     handleNext() {
-      return this.$router.push("/cms/artworks/new")
+      const url = `/cms/artworks/new?artist=${this.artistSlug}`
+      this.$router.push(url)
     },
   },
 }
