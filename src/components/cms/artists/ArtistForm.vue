@@ -82,13 +82,8 @@
                 <!-- End Info Tab -->
 
                 <b-tab>
-                  <template slot="title"> <i class="ti-eye" /> Overview </template>
-                  <CKEditor
-                    v-model="editedArtist.overview"
-                    :body="editedArtist.overview"
-                    :image-folder="targetFolder"
-                    :title="'Overview'"
-                  />
+                  <template slot="title"> <i class="ti-eye" /> Related Categories </template>
+                  <DraggableCategories v-model="editedArtist.artworkCategories" :title="'Related Categories'" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
@@ -135,7 +130,7 @@
                   <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
+                <b-btn variant="success" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -147,7 +142,6 @@
         </div>
       </div>
     </div>
-    <!-- <ArtworksTable :filter-by-artist-slug="editedArtist.slug" :referrer="referrer" /> -->
   </section>
 </template>
 
@@ -161,6 +155,7 @@ import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageUploader from "./BTSImageUploader"
 import DraggableArtworks from "./DraggableArtworks"
+import DraggableCategories from "./DraggableCategories"
 
 import { mapGetters, mapState } from "vuex"
 
@@ -177,6 +172,7 @@ export default {
     ArtistsImageSelector,
     BTSImageUploader,
     DraggableArtworks,
+    DraggableCategories,
   },
 
   props: {
@@ -219,7 +215,7 @@ export default {
     },
   },
   created() {
-    this.editedArtist = { ...this.artist }
+    this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
     this.filteredArtworks = this.artworks.filter((artwork) => {
       return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
     })

@@ -40,6 +40,7 @@ export const actions = {
   },
 
   editArtwork({ commit, state }, editedArtwork) {
+    //+0:  all this no-artist stuff can be removed after we have a "choose artist" modal before getting to the ArtistForm
     let originalArtist
     if (state.artwork.artist) originalArtist = state.artwork.artist.slug || "no-artist"
     else originalArtist = "no-artist"
