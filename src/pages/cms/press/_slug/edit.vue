@@ -1,5 +1,5 @@
 <template>
-  <PressForm :press="pressItem" :title="'Edit Press Item'" @submit="onSubmitted" />
+  <PressForm :press="pressItem" :title="'Edit Press Item'" @submit="onSubmitted" @cancel="onCanceled" />
 </template>
 
 <script>
@@ -12,12 +12,12 @@ export default {
   components: { PressForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/press/fetchPressItemById", { pressItem_id: params.id })
+    await store.dispatch("cms/press/fetchPressItemBySlug", { slug: params.slug })
   },
 
   computed: {
     ...mapGetters({
-      pressItem: "cms/press/getPressItemById",
+      pressItem: "cms/press/getPressItemBySlug",
     }),
   },
   methods: {
@@ -25,6 +25,9 @@ export default {
       this.$store.dispatch("cms/press/editPressItem", editedPressItem).then(() => {
         this.$router.push("/cms/press")
       })
+    },
+    onCanceled(editedPressItem) {
+      this.$router.push("/cms/press")
     },
   },
 }

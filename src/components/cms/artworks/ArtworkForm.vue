@@ -1,27 +1,39 @@
 <template>
   <section class="form">
     <div class="row">
-      <div class="col-12 grid-margi">
-        <div class="row flex-grow">
-          <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <h4 class="card-title">
-                  {{ title }}
-                </h4>
-                <b-form class="forms-sample" @submit.prevent="onSave">
-                  <InputControl v-model="editedArtwork.title">
-                    Title
-                  </InputControl>
+      <div class="col-10 grid-margi">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title">
+              {{ title }}
+            </h2>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-profile" />
+              </div>
+              <div class="cms-artits-title">
+                <h3 class="mt-3 mt-lg-0">{{ editedArtwork.title }}</h3>
+                <div class="d-flex align-items-center">
+                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ artistName }}</h4>
+                </div>
+                <div class="d-flex align-items-center">
+                  <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ publishYear }}</h5>
+                </div>
+              </div>
+            </div>
+            <hr />
+            <b-form @submit.prevent="onSave">
+              <b-tabs content-class="mt-3" :lazy="true">
+                <b-tab active>
+                  <template slot="title"> <i class="ti-eye" />Overview</template>
+                  <InputControl v-model="editedArtwork.title" :title="'Title'" />
+                  <InputControl v-model="editedArtwork.location" :title="'Location'" />
+                  <InputControl v-model="editedArtwork.classification" :title="'Classification'" />
+                  <InputControl v-model="editedArtwork.price" :title="'Price'" :prepend="'$'" />
                   <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-                  <CKEditor
-                    v-model="editedArtwork.description"
-                    :body="editedArtwork.description"
-                    :image-folder="imageFolder"
-                    :title="'Description'"
-                  />
+
                   <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-                  <b-form-group horizontal label="Event Date">
+                  <b-form-group horizontal label="Date Published">
                     <client-only>
                       <date-picker
                         v-model="editedArtwork.publishDate"
@@ -34,6 +46,10 @@
                   </b-form-group>
                   <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
                   <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+                </b-tab>
+
+                <b-tab>
+                  <template slot="title"> <i class="ti-check-box" />Categories</template>
                   <b-form-group horizontal label="Categories">
                     <CheckBoxList
                       v-model="editedArtwork.categories"
@@ -41,32 +57,54 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
-                  <ArtworksImageUploader
-                    v-model="editedArtwork.images"
-                    :title="'Upload Artwork Images'"
-                    :target-folder="imageFolder"
-                    @selectedImage="updateSelectedImage"
-                  />
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="coverImageUrl"
-                    :target-folder="imageFolder"
-                    :show-choose-image-button="false"
-                    :aspect-ratio="1"
-                    :cropped-file-suffix="'_cropped'"
-                    @fileUploaded="updateCoverImageUrl"
-                  />
+                </b-tab>
 
-                  <hr />
-                  <b-btn variant="success" class="mr-2" type="submit">
-                    Save
-                  </b-btn>
-                  <b-btn variant="light" @click="onCancel">
-                    Cancel
-                  </b-btn>
-                </b-form>
-              </div>
-            </div>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />About the artwork</template>
+                  <CKEditor
+                    v-model="editedArtwork.description"
+                    :body="editedArtwork.description"
+                    :image-folder="imageFolder"
+                    :title="'Description'"
+                  />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-gallery" />Images</template>
+                  <div class="form-group row">
+                    <div class="col-sm-8">
+                      <ArtworksImageUploader
+                        v-model="editedArtwork.images"
+                        :title="'Upload Additional Images'"
+                        :target-folder="imageFolder"
+                        @selectedImage="updateSelectedImage"
+                      />
+                    </div>
+                    <div class="col-sm-4">
+                      <b-form-group label="Cropper">
+                        <ImageCropper
+                          title="Cover Image"
+                          :original-server-image-url="coverImageUrl"
+                          :target-folder="imageFolder"
+                          :show-choose-image-button="false"
+                          :aspect-ratio="1"
+                          :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
+                          :cropped-file-suffix="'_cropped'"
+                          @fileUploaded="updateCoverImageUrl"
+                        />
+                      </b-form-group>
+                    </div>
+                  </div>
+                </b-tab>
+
+                <hr />
+                <b-btn variant="success" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
+              </b-tabs>
+            </b-form>
           </div>
         </div>
       </div>
@@ -75,8 +113,6 @@
 </template>
 
 <script>
-const cloneDeep = require("lodash/clonedeep")
-
 import ArtworksImageUploader from "./ArtworksImageUploader"
 import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
@@ -117,9 +153,9 @@ export default {
   },
   data() {
     return {
-      editedArtwork: cloneDeep(this.artwork),
+      editedArtwork: { ...this.artwork },
       artistName: "",
-      artistId: "",
+      artistSlug: "",
       coverImageUrl: "",
     }
   },
@@ -127,15 +163,19 @@ export default {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
-      return `artists/${this.artistId}`
+      return `artists/${this.artistSlug}`
     },
     imageFolder() {
-      return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
+      return `artworks/${this.artwork.id}`
     },
     artistNames() {
       return this.artists.map((artist) => {
         return artist.name
       })
+    },
+    publishYear() {
+      if (this.editedArtwork.publishDate) return moment(this.editedArtwork.publishDate, "MM-DD-YYYY").format("YYYY")
+      else return ""
     },
     images() {
       return Object.values(this.editedArtwork.images).map((image) => {
@@ -143,16 +183,25 @@ export default {
       })
     },
   },
+  watch: {
+    artistName() {
+      const artist = this.artists.find((artist) => {
+        return artist.name === this.artistName
+      })
+      if (artist) this.artistSlug = artist.slug
+    },
+  },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")
     if (this.editedArtwork.artist) {
       this.artistName = this.editedArtwork.artist.name
-      this.artistId = this.editedArtwork.artist.id
+      this.artistSlug = this.editedArtwork.artist.slug
     } else {
       this.artistName = ""
-      this.artistId = "undefined"
+      this.artistSlug = "undefined"
     }
-    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+    if (this.editedArtwork.publishDate)
+      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
     this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
       return this.editedArtwork.images[imageName].imageUrl
     })
@@ -165,21 +214,38 @@ export default {
           return artist.name === this.artistName
         })
         if (artist) {
-          this.editedArtwork.artist = { id: artist.id, name: artist.name }
+          this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
         }
       }
-      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)
+      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
       this.$emit("submitted", this.editedArtwork, this.referrer)
     },
     onCancel() {
-      this.$router.push(this.referrer)
+      this.$emit("canceled", this.editedArtwork, this.referrer)
     },
     updateSelectedImage: function (url) {
       this.coverImageUrl = url
     },
-    updateCoverImageUrl: function (url) {
-      this.editedArtwork.coverImageUrl = url
+    updateCoverImageUrl: function ({ coverImageUrl }) {
+      this.editedArtwork.coverImageUrl = coverImageUrl
     },
   },
 }
 </script>
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 250px;
+}
+
+.cms-img-profile {
+  width: 130px;
+  height: 130px;
+}
+.cms-artits-title {
+  padding: 1rem;
+}
+
+.modal-link {
+  padding-top: 2.1875rem;
+}
+</style>

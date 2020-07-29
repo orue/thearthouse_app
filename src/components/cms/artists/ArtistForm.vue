@@ -4,9 +4,9 @@
       <div class="col-10 grid-margi">
         <div class="card">
           <div class="card-body">
-            <h4 class="card-title">
+            <h2 class="card-title">
               {{ title }}
-            </h4>
+            </h2>
 
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
@@ -40,7 +40,7 @@
             </div>
             <hr />
             <b-form @submit.prevent="onSave">
-              <b-tabs content-class="mt-3">
+              <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
                   <template slot="title"> <i class="ti-user" />General Info</template>
@@ -48,17 +48,14 @@
                     <div class="col-sm-6">
                       <InputControl v-model="editedArtist.name" :title="'Name'" />
                     </div>
-                    <div class="col-sm-6">
-                      <InputControl v-model="editedArtist.email" :title="'Email'" />
+                    <div class="col-sm-4">
+                      <InputControl v-model="editedArtist.email" :title="'Email'" :prepend="'@'" />
                     </div>
                   </div>
 
                   <div class="form-group row">
                     <div class="col-sm-3">
-                      <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
-                    </div>
-                    <div class="col-sm-3">
-                      <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
+                      <DatePicker v-model="editedArtist.dateOfBirth" :title="'Date of Birth'" />
                     </div>
                     <div class="col-sm-3">
                       <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
@@ -66,13 +63,28 @@
                   </div>
                   <div class="form-group row">
                     <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
+                    </div>
+                    <div class="col-sm-3">
+                      <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <div class="col-sm-3">
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
                     </div>
-                    <div class="col-sm-3" />
+                    <div class="col-sm-3">
+                      <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
+                    </div>
                   </div>
-                  <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
+                  <div class="form-group row" />
                 </b-tab>
                 <!-- End Info Tab -->
+
+                <b-tab>
+                  <template slot="title"> <i class="ti-eye" /> Related Categories </template>
+                  <DraggableCategories v-model="editedArtist.artworkCategories" :title="'Related Categories'" />
+                </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-file" /> Bio </template>
                   <CKEditor
@@ -83,13 +95,8 @@
                   />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-eye" /> Overview </template>
-                  <CKEditor
-                    v-model="editedArtist.overview"
-                    :body="editedArtist.overview"
-                    :image-folder="targetFolder"
-                    :title="'Overview'"
-                  />
+                  <template slot="title"> <i class="ti-file" /> CV </template>
+                  <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-pencil-alt" /> Artist Statement </template>
@@ -100,24 +107,30 @@
                     :title="'Artist Statement'"
                   />
                 </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-file" /> CV </template>
-                  <CKEditor v-model="editedArtist.cv" :body="editedArtist.cv" :image-folder="targetFolder" :title="'CV'" />
-                </b-tab>
+
                 <b-tab>
                   <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
-                  <CKEditor
-                    v-model="editedArtist.artistPhilosophy"
-                    :body="editedArtist.artistPhilosophy"
-                    :image-folder="targetFolder"
-                    :title="'Artist\'s Philosophy:'"
+                  <b-form-group horizontal label="Artist Philosophy">
+                    <CKEditor
+                      v-model="editedArtist.artistPhilosophy"
+                      :body="editedArtist.artistPhilosophy"
+                      :image-folder="targetFolder"
+                      :title="'Artist\'s Philosophy:'"
+                    />
+                  </b-form-group>
+                  <BTSImageUploader
+                    v-model="editedArtist.btsImages"
+                    :title="'Upload Behind-the-Scenes Images'"
+                    :target-folder="targetFolder"
+                    @selectedImage="updateSelectedImage"
                   />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
+                  <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtist)">
+                <b-btn variant="success" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -129,7 +142,6 @@
         </div>
       </div>
     </div>
-    <!-- <ArtworksTable :filter-by-artist-id="editedArtist.id" :referrer="referrer" /> -->
   </section>
 </template>
 
@@ -138,8 +150,12 @@ import InputControl from "@/components/UI/InputControl"
 import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
+import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
+import BTSImageUploader from "./BTSImageUploader"
+import DraggableArtworks from "./DraggableArtworks"
+import DraggableCategories from "./DraggableCategories"
 
 import { mapGetters, mapState } from "vuex"
 
@@ -152,7 +168,11 @@ export default {
     SwitchControl,
     CKEditor,
     DropDown,
+    DatePicker,
     ArtistsImageSelector,
+    BTSImageUploader,
+    DraggableArtworks,
+    DraggableCategories,
   },
 
   props: {
@@ -174,7 +194,8 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      referrer: `/cms/artists/${this.artist.id}/edit`,
+      referrer: `/cms/artists/${this.artist.slug}/edit`,
+      filteredArtworks: [],
     }
   },
   computed: {
@@ -188,27 +209,30 @@ export default {
       return `artists/${this.editedArtist.id}`
     },
     coverImages() {
-      return this.artworks
-        .filter((artwork) => {
-          return artwork.artist.id === this.artist.id
-        })
-        .map((artwork) => {
-          return { title: artwork.title, imageUrl: artwork.coverImageUrl }
-        })
+      return this.filteredArtworks.map((artwork) => {
+        return { title: artwork.title, imageUrl: artwork.coverImageUrl }
+      })
     },
   },
   created() {
-    this.editedArtist = { ...this.artist }
+    this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
+    this.filteredArtworks = this.artworks.filter((artwork) => {
+      return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
+    })
   },
   methods: {
     onSave() {
-      this.$emit("submit", this.editedArtist)
+      this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
+      this.$emit("submitted", this.editedArtist)
     },
     onCancel() {
-      this.$router.push("/cms/artists")
+      this.$emit("canceled", this.editedArtist)
     },
     updateSelectedFileUrl: function (url) {
       this.editedArtist.coverImageUrl = url
+    },
+    updateSelectedImage: function (url) {
+      console.log("selected " + url)
     },
   },
 }

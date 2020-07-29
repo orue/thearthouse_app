@@ -1,36 +1,39 @@
 <template>
   <div>
-    <client-only>
-      <!-- <img :src="imageUrl" /> -->
-      <Cropper
-        ref="Cropper"
-        class="upload-cropper"
-        :src="imageUrl"
-        :stencil-props="stencilProps"
-        :check-cross-origin="checkCrossOrigin"
-        :check-orientation="checkOrientation"
-        :cross-origin="crossOrigin"
-        @change="onChange"
-      />
-    </client-only>
-    <div class="d-flex justify-content-center">
-      <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
-        <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
-        <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
-        <span>Choose Image</span>
-      </b-button>
+    <div v-show="!uploading">
+      <client-only>
+        <Cropper
+          ref="Cropper"
+          class="upload-cropper"
+          :src="imageUrl"
+          :stencil-props="stencilProps"
+          :check-cross-origin="checkCrossOrigin"
+          :check-orientation="checkOrientation"
+          :cross-origin="crossOrigin"
+          @change="onChange"
+        />
+      </client-only>
+      <div class="d-flex justify-content-center">
+        <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
+          <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
+          <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
+          <span>Choose Image</span>
+        </b-button>
+      </div>
+
+      <div v-show="fileSelected">
+        <b-input-group class="mt-3">
+          <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
+          <b-input-group-append>
+            <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
+              <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
+              <span>Save</span>
+            </b-button>
+          </b-input-group-append>
+        </b-input-group>
+      </div>
     </div>
-    <div v-show="fileSelected">
-      <b-input-group class="mt-3">
-        <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
-        <b-input-group-append>
-          <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
-            <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-            <span>Save</span>
-          </b-button>
-        </b-input-group-append>
-      </b-input-group>
-    </div>
+    <div v-show="uploading" class="circle-loader" />
     <client-only>
       <vue-snotify />
     </client-only>
@@ -61,6 +64,10 @@ export default {
         return null
       },
     },
+    coverImageAction: {
+      type: String,
+      required: true,
+    },
     showChooseImageButton: {
       type: Boolean,
       required: false,
@@ -87,6 +94,7 @@ export default {
       checkCrossOrigin: true,
       checkOrientation: false,
       crossOrigin: "Anonymous",
+      uploading: false,
     }
   },
   computed: {
@@ -155,14 +163,15 @@ export default {
       const rootUrl = "https://storage.googleapis.com"
       const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}.${this.fileExtension}`
 
-      const fireStorage = require("firebase").storage()
+      const fireStorage = require("firebase/app").storage()
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
-      console.log(`uploading image to ${targetPath}`)
 
       const self = this
       const canvas = self.canvas
       canvas.toBlob(function (blob) {
+        self.uploading = true
+
         self.localFileUrl = URL.createObjectURL(blob)
         const uploadPromise = storageRef.put(blob)
         return uploadPromise
@@ -171,17 +180,18 @@ export default {
               const relativeImageUrl = result.metadata.ref.fullPath
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
-              self.$emit("fileUploaded", fullImageUrl)
               self.$store
-                .dispatch("cms/artworks/createCoverImageThumbnails", {
+                .dispatch(self.coverImageAction, {
                   imageUrl: fullImageUrl,
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
                 .then((coverImageUrl) => {
-                  if (self.serverImageUrl !== fullImageUrl) {
-                    self.serverImageUrl = fullImageUrl
+                  if (self.serverImageUrl !== coverImageUrl) {
+                    self.serverImageUrl = coverImageUrl
                     self.localFileUrl = ""
                   }
+                  self.$emit("fileUploaded", { coverImageUrl })
+                  self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,
                     showProgressBar: false,
@@ -193,8 +203,7 @@ export default {
                   console.error(err.message)
                 })
             } else {
-              console.log("not success")
-              console.log(result)
+              console.error(result)
               return Promise.reject(result)
             }
           })
@@ -211,12 +220,28 @@ export default {
 
 <style lang="scss" scoped>
 .upload-cropper {
-  border: solid 1px #eee;
+  // border: solid 1px #eee;
   padding: 5px;
   margin-top: 10px;
   margin-bottom: 10px;
   min-width: 300px;
   width: 100%;
   height: 300px;
+}
+.circle-loader {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  position: relative;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 </style>

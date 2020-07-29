@@ -7,6 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
+    <hr />
     <ArtworksImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
   </b-form-group>
 </template>
@@ -96,13 +97,13 @@ export default {
             contentType: file.type,
           }
           const imagePath = `${this.targetFolder}/${file.name}`
-          const storage = require("firebase").storage()
+          const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
 
           await imageRef.put(file, metadata)
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
-          const frontEndThumbUrl = await this.$store.dispatch("cms/artworks/createFrontEndThumbnail", imagePath)
+          const frontEndThumbUrl = await this.$store.dispatch("cms/artworks/addImage", absoluteImagePath)
 
           const newImage = { fileName: fileName, imageUrl: absoluteImagePath, frontEndThumbUrl }
           this.editedImages.push(newImage)

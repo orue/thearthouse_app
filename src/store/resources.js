@@ -1,5 +1,3 @@
-const _ = require("Lodash")
-
 export const state = () => ({
   artists: {},
   artworks: {},
@@ -43,7 +41,12 @@ export const getters = {
     return state.artworks.salesFlagOptions || []
   },
   artworkCategories(state) {
-    const lists = _.values(state.artworks.categories)
-    return [].concat.apply([], lists)
+    const categoryKeys = Object.keys(state.artworks.categories)
+    let categories = []
+    categoryKeys.forEach((categoryKey) => {
+      const subList = state.artworks.categories[categoryKey]
+      categories = categories.concat(subList)
+    })
+    return categories
   },
 }

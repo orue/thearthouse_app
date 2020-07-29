@@ -41,17 +41,7 @@
                   </b-form-group>
                 </div>
                 <div class="col-md-12">
-                  <b-form-group horizontal label="Event Date">
-                    <client-only>
-                      <date-picker
-                        v-model="editedPress.eventDate"
-                        value-type="format"
-                        placeholder="Select Date"
-                        class="from-control"
-                        :format="dateFormat"
-                      />
-                    </client-only>
-                  </b-form-group>
+                  <DatePicker v-model="editedPress.eventDate" :title="'Event Date'" />
                 </div>
                 <div class="col-md-12">
                   <b-form-group horizontal label="Category">
@@ -71,6 +61,7 @@
                       :original-server-image-url="editedPress.imageUrl"
                       :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
+                      :cover-image-action="'cms/press/createThumbnails'"
                       @fileUploaded="updateSelectedFileUrl"
                     />
                   </b-form-group>
@@ -89,6 +80,7 @@ import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
+import DatePicker from "@/components/UI/DatePicker"
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
@@ -101,6 +93,7 @@ export default {
     CKEditor,
     DropDown,
     ImageCropper,
+    DatePicker,
   },
 
   props: {
@@ -131,30 +124,22 @@ export default {
   },
   computed: {
     imageFolder() {
-      return `press/${this.editedPress.slug}`
+      return `press/${this.editedPress.id}`
     },
     ...mapGetters("resources", ["pressCategories"]),
-    dateFormat() {
-      return "MM-DD-YYYY"
-    },
   },
-  mounted() {
-    this.editedPress.eventDate = moment(this.editedPress.eventDate).format(this.dateFormat)
+  created() {
+    this.editedPress.eventDate = moment(this.editedPress.eventDate).format("MM-DD-YYYY")
   },
   methods: {
     onSave() {
-      this.editedPress.eventDate = moment(this.editedPress.eventDate, this.dateFormat)
       this.$emit("submit", this.editedPress)
     },
     onCancel() {
-      this.$router.push("/cms/press")
+      this.$emit("cancel", this.editedPress)
     },
-    updateSelectedFileUrl: function (imageUrl) {
-      this.editedPress.imageUrl = imageUrl
-      this.$store.dispatch("cms/press/createThumbnails", imageUrl).then((thumbnails) => {
-        this.editedPress.thumbUrl = thumbnails.thumbUrl
-        this.editedPress.featureImageUrl = thumbnails.featureImageUrl
-      })
+    updateSelectedFileUrl: function ({ coverImageUrl }) {
+      this.editedPress.imageUrl = coverImageUrl
     },
   },
 }

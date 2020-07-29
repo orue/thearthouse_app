@@ -17,7 +17,7 @@ export const actions = {
   },
 
   async fetchArtistById({ commit }, params) {
-    await this.$axios.get(`/artists/${params.artist_id}`).then((res) => {
+    await this.$axios.get(`/artists/${params.artist_slug}`).then((res) => {
       let artist = res.data
       commit("setArtist", artist)
     })
@@ -33,7 +33,9 @@ export const actions = {
     return this.$axios
       .post("/artists", artist)
       .then((res) => {
-        commit("addArtist", { ...artist, id: res.data.id })
+        const newArtist = res.data
+        commit("addArtist", newArtist)
+        commit("setArtist", newArtist)
       })
       .catch((e) => console.log(e))
   },
@@ -43,6 +45,25 @@ export const actions = {
       commit("setArtist", artist)
       return state.artist
     })
+  },
+
+  async addBTSImage({ commit }, imageUrl) {
+    try {
+      // todo: what should be the dimensions of the front end thumb image?
+      const fileName = imageUrl.split("/").pop()
+      const feThumbResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 180,
+        overwrite: true,
+      })
+      const frontEndThumbUrl = feThumbResizeResponse.data.imageUrl
+      commit("addBTSImage", { imageUrl, fileName, frontEndThumbUrl })
+
+      return frontEndThumbUrl
+    } catch (err) {
+      console.log("editedArtist.addBTSImage failed")
+      console.log(err)
+    }
   },
 
   deleteArtist({ commit }, artist) {
@@ -61,6 +82,10 @@ export const mutations = {
     state.artist = artist
   },
 
+  addBTSImage(state, image) {
+    state.artist.btsImages.push(image)
+  },
+
   setEmails(state, emails) {
     state.emails = emails
   },
@@ -74,12 +99,21 @@ export const getters = {
   getAllArtists(state) {
     return state.artists
   },
-  getArtistById(state) {
+  getArtist(state) {
     return state.artist
   },
-  artistNames(state) {
-    return state.artists.map((artist) => {
-      return { name: artist.name, value: artist.id }
+  artistNameSlugs(state) {
+    const dict = {}
+    state.artists.forEach((artist) => {
+      dict[artist.name] = artist.slug
     })
+    return dict
+  },
+  artistSlugNames(state) {
+    const dict = {}
+    state.artists.forEach((artist) => {
+      dict[artist.slug] = artist.name
+    })
+    return dict
   },
 }

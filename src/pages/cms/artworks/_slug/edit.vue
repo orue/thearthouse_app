@@ -1,5 +1,11 @@
 <template>
-  <ArtworkForm :title="'Edit Artwork'" :artwork="artwork" :referrer="referrer" @submitted="onArtworkSubmitted" />
+  <ArtworkForm
+    :title="'Edit Artwork'"
+    :artwork="artwork"
+    :referrer="referrer"
+    @submitted="onSubmitted"
+    @canceled="onCanceled"
+  />
 </template>
 
 <script>
@@ -11,11 +17,11 @@ export default {
   components: { ArtworkForm },
   async fetch({ store, params }) {
     await store.dispatch("cms/artists/fetchArtists")
-    await store.dispatch("cms/artworks/fetchArtworkById", { artwork_id: params.id })
+    await store.dispatch("cms/artworks/fetchArtworkBySlug", params.slug)
   },
   computed: {
     ...mapGetters({
-      artwork: "cms/artworks/getArtworkById",
+      artwork: "cms/artworks/getArtwork",
     }),
     referrer() {
       const query = this.$router.history.current.query
@@ -27,10 +33,13 @@ export default {
     },
   },
   methods: {
-    onArtworkSubmitted(editedArtwork) {
+    onSubmitted(editedArtwork) {
       this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
         this.$router.push(this.referrer)
       })
+    },
+    onCanceled(editedArtwork) {
+      this.$router.push(this.referrer)
     },
   },
 }

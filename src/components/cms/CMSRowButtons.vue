@@ -18,6 +18,14 @@ export default {
   props: {
     record: { type: Object, required: true },
     recordType: { type: String, required: true },
+    recordIdentifier: { type: String, required: true },
+    customMessage: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
     editMethod: { type: String, required: true },
     deleteMethod: { type: String, required: true },
     fetchMethod: { type: String, required: true },
@@ -32,16 +40,22 @@ export default {
   methods: {
     destroy() {
       this.$bvModal
-        .msgBoxConfirm(`Are you sure you want to remove ${this.recordType} ${this.record.id}?`, {
-          title: "Delete Confirmation",
-          size: "md",
-          okVariant: "danger",
-          okTitle: "YES",
-          cancelTitle: "NO",
-          noCloseOnBackdrop: true,
-          hideBackdrop: true,
-          contentClass: "shadow",
-        })
+        .msgBoxConfirm(
+          `Are you sure you want to remove ${this.recordType} "${this.recordIdentifier}"? \n ${this.customMessage}`,
+          {
+            title: "Delete Confirmation",
+            size: "md",
+            buttonSize: "sm",
+            okVariant: "danger",
+            okTitle: "YES",
+            cancelTitle: "NO",
+            headerBgVariant: "danger",
+            headerTextVariant: "light",
+            noCloseOnBackdrop: true,
+            hideBackdrop: true,
+            contentClass: "shadow",
+          }
+        )
         .then((value) => {
           if (value) {
             this.$store
