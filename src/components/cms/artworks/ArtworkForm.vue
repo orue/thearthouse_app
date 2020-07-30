@@ -11,13 +11,13 @@
               <div class="mt-3 mt-lg-0">
                 <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-profile" />
               </div>
-              <div class="cms-artits-title">
-                <h3 class="mt-3 mt-lg-0">{{ editedArtwork.title }}</h3>
+              <div class="artwork-title">
+                <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
                 <div class="d-flex align-items-center">
-                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ artistName }}</h4>
+                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 artist-name">{{ editedArtwork.title }}</h3>
                 </div>
                 <div class="d-flex align-items-center">
-                  <h5 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ publishYear }}</h5>
+                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pub-year">{{ publishYear }}</h4>
                 </div>
               </div>
             </div>
@@ -26,13 +26,10 @@
               <b-tabs content-class="mt-3" :lazy="true">
                 <b-tab active>
                   <template slot="title"> <i class="ti-eye" />Overview</template>
-                  <InputControl v-model="editedArtwork.title" :title="'Title'" />
-                  <InputControl v-model="editedArtwork.location" :title="'Location'" />
-                  <InputControl v-model="editedArtwork.classification" :title="'Classification'" />
-                  <InputControl v-model="editedArtwork.price" :title="'Price'" :prepend="'$'" />
+                  <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
+                  <hr />
                   <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-
-                  <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
+                  <InputControl v-model="editedArtwork.title" :title="'Title'" />
                   <b-form-group horizontal label="Date Published">
                     <client-only>
                       <date-picker
@@ -44,8 +41,24 @@
                       />
                     </client-only>
                   </b-form-group>
-                  <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
                   <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+                  <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
+                  <InputControl v-model="editedArtwork.series" :title="'Series'" />
+                  <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork already framed?'" />
+                  <SwitchControl v-model="editedArtwork.isEditioned" :title="'Is this an editioned work?'" />
+                  <hr />
+                  <InputControl v-model="editedArtwork.width" :title="'Width'" />
+                  <InputControl v-model="editedArtwork.height" :title="'Height'" />
+                  <InputControl v-model="editedArtwork.depth" :title="'Depth'" />
+                  <hr />
+                  <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
+                  <InputControl v-model="editedArtwork.price" :title="'Price'" :prepend="'$'" />
+                  <hr />
+                  <SwitchControl
+                    v-model="editedArtwork.certificateOfAuthenticity"
+                    :title="'Does this artwork include a certificate of authenticity?'"
+                  />
+                  <InputControl v-model="editedArtwork.condition" :title="'Condition'" />
                 </b-tab>
 
                 <b-tab>
@@ -116,11 +129,12 @@
 import ArtworksImageUploader from "./ArtworksImageUploader"
 import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
+import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
 import { mapGetters } from "vuex"
-const moment = require("moment")
+import moment from "moment"
 
 export default {
   layout: "dashboard",
@@ -128,6 +142,7 @@ export default {
   components: {
     InputControl,
     ImageCropper,
+    SwitchControl,
     CKEditor,
     DropDown,
     CheckBoxList,
@@ -233,11 +248,13 @@ export default {
   width: 130px;
   height: 130px;
 }
-.cms-artits-title {
-  padding: 1rem;
+.artwork-title {
+  padding: 0 0 0 1rem;
 }
-
-.modal-link {
-  padding-top: 2.1875rem;
+.artist-name {
+  padding-top: 1rem;
+}
+.pub-year {
+  padding-top: 0.55rem;
 }
 </style>
