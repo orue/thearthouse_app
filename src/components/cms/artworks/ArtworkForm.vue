@@ -33,6 +33,16 @@
                     <div class="col-sm-4">
                       <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
                     </div>
+                    <div v-show="editedArtwork.salesFlag == 'For Sale'" class="col-sm-4">
+                      <DropDown v-model="editedArtwork.buyNowOptions" :options="buyNowOptions" title="Buy Now Option" />
+                    </div>
+                    <div v-show="editedArtwork.buyNowOptions == 'Buy Now'" class="col-sm-4">
+                      <DropDown v-model="editedArtwork.shippingType" :options="shippingTypes" title="Shipping Type" />
+                    </div>
+                    <div v-show="editedArtwork.shippingType == 'Flat Rate'" class="col-sm-4">
+                      <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
+                      <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
+                    </div>
                   </div>
                   <hr />
                   <div class="form-group row">
@@ -229,6 +239,14 @@ export default {
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
+    ...mapGetters("resources", [
+      "classification",
+      "medium",
+      "artworkCategories",
+      "salesFlagOptions",
+      "buyNowOptions",
+      "shippingTypes",
+    ]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
