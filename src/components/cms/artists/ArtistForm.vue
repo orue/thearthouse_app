@@ -43,46 +43,28 @@
               <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
-                  <template slot="title"> <i class="ti-user" />General Info</template>
+                  <template slot="title"> <i class="ti-eye" />Overview</template>
                   <div class="form-group row">
+                    <div class="col-sm-3">
+                      <h6>General Info</h6>
+                    </div>
                     <div class="col-sm-6">
                       <InputControl v-model="editedArtist.name" :title="'Name'" />
-                    </div>
-                    <div class="col-sm-4">
                       <InputControl v-model="editedArtist.email" :title="'Email'" :prepend="'@'" />
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <div class="col-sm-3">
+                      <hr />
                       <DatePicker v-model="editedArtist.dateOfBirth" :title="'Date of Birth'" />
-                    </div>
-                    <div class="col-sm-3">
                       <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
-                    </div>
-                  </div>
-                  <div class="form-group row">
-                    <div class="col-sm-3">
                       <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
-                    </div>
-                    <div class="col-sm-3">
                       <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
-                    </div>
-                  </div>
-                  <div class="form-group row">
-                    <div class="col-sm-3">
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
-                    </div>
-                    <div class="col-sm-3">
                       <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
                     </div>
                   </div>
-                  <div class="form-group row" />
                 </b-tab>
                 <!-- End Info Tab -->
 
                 <b-tab>
-                  <template slot="title"> <i class="ti-eye" /> Related Categories </template>
+                  <template slot="title"> <i class="ti-menu-alt" /> Related Categories </template>
                   <DraggableCategories v-model="editedArtist.artworkCategories" :title="'Related Categories'" />
                 </b-tab>
                 <b-tab>
