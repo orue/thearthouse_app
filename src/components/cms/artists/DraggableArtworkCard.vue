@@ -51,4 +51,7 @@ img {
   height: 80px;
   border-radius: 100%;
 }
+.draggable-card {
+  cursor: move;
+}
 </style>

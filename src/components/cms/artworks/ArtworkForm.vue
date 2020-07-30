@@ -26,39 +26,98 @@
               <b-tabs content-class="mt-3" :lazy="true">
                 <b-tab active>
                   <template slot="title"> <i class="ti-eye" />Overview</template>
-                  <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Status</h6>
+                    </div>
+                    <div class="col-sm-4">
+                      <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
+                    </div>
+                  </div>
                   <hr />
-                  <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-                  <InputControl v-model="editedArtwork.title" :title="'Title'" />
-                  <b-form-group horizontal label="Date Published">
-                    <client-only>
-                      <date-picker
-                        v-model="editedArtwork.publishDate"
-                        value-type="format"
-                        placeholder="Select Date"
-                        class="from-control"
-                        format="MM-DD-YYYY"
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Basics</h6>
+                    </div>
+                    <div class="col-sm-8">
+                      <DropDown v-model="artistName" title="Artist" :options="artistNames" />
+                      <InputControl v-model="editedArtwork.title" :title="'Title'" />
+                      <b-form-group horizontal label="Date Published">
+                        <client-only>
+                          <date-picker
+                            v-model="editedArtwork.publishDate"
+                            value-type="format"
+                            placeholder="Select Date"
+                            class="from-control"
+                            format="MM-DD-YYYY"
+                          />
+                        </client-only>
+                      </b-form-group>
+                      <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+                      <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
+                      <InputControl v-model="editedArtwork.series" :title="'Series'" />
+                      <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork already framed?'" />
+                      <SwitchControl v-model="editedArtwork.isEditioned" :title="'Is this an editioned work?'" />
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Size</h6>
+                      <p>Units: Inch</p>
+                    </div>
+                    <div class="col-sm-8">
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>Height - Width - Depth</span>
+                          </b-input-group-text>
+                          <b-form-input v-model="editedArtwork.height" placeholder="Height" />
+                          <b-form-input v-model="editedArtwork.width" placeholder="Width" />
+                          <b-form-input v-model="editedArtwork.depth" placeholder="Depth" />
+                        </b-input-group>
+                      </b-form-group>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Location</h6>
+                    </div>
+                    <div class="col-sm-8">
+                      <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Pricing</h6>
+                      <p>USD</p>
+                    </div>
+                    <div class="col-sm-4">
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>$</span>
+                          </b-input-group-text>
+                          <b-form-input v-model="editedArtwork.price" placeholder="Price" />
+                        </b-input-group>
+                      </b-form-group>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Condition and Authenticity</h6>
+                    </div>
+                    <div class="col-sm-8">
+                      <SwitchControl
+                        v-model="editedArtwork.certificateOfAuthenticity"
+                        :title="'Does this artwork include a certificate of authenticity?'"
                       />
-                    </client-only>
-                  </b-form-group>
-                  <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
-                  <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
-                  <InputControl v-model="editedArtwork.series" :title="'Series'" />
-                  <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork already framed?'" />
-                  <SwitchControl v-model="editedArtwork.isEditioned" :title="'Is this an editioned work?'" />
-                  <hr />
-                  <InputControl v-model="editedArtwork.width" :title="'Width'" />
-                  <InputControl v-model="editedArtwork.height" :title="'Height'" />
-                  <InputControl v-model="editedArtwork.depth" :title="'Depth'" />
-                  <hr />
-                  <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
-                  <InputControl v-model="editedArtwork.price" :title="'Price'" :prepend="'$'" />
-                  <hr />
-                  <SwitchControl
-                    v-model="editedArtwork.certificateOfAuthenticity"
-                    :title="'Does this artwork include a certificate of authenticity?'"
-                  />
-                  <InputControl v-model="editedArtwork.condition" :title="'Condition'" />
+                      <InputControl v-model="editedArtwork.condition" :title="'Condition'" />
+                    </div>
+                  </div>
                 </b-tab>
 
                 <b-tab>
