@@ -5,6 +5,17 @@ export const state = () => ({
 })
 
 export const actions = {
+  async fetchArtworks({ commit, state }) {
+    await this.$axios
+      .get("/artworks")
+      .then((res) => {
+        const artworks = res.data
+        commit("setArtworks", artworks)
+        return state.artworks
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
   async fetchArtworksByArtistId({ commit, state }, artistId) {
     await this.$axios
       .get(`/artists/${artistId}/artworks`)

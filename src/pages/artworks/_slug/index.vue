@@ -20,7 +20,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewArtworkOnWall :artwork="artwork" :walls="walls" :artworks="artworks" />
+        <ViewOnWall :artwork="artwork" :walls="walls" :artworks="artworks" />
       </div>
     </section>
   </div>
@@ -28,15 +28,15 @@
 
 <script>
 import { mapState } from "vuex"
-import ViewArtworkOnWall from "@/components/UI/ViewArtworkOnWall"
+import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
 
 export default {
   name: "ShowArtwork",
-  components: { ViewArtworkOnWall },
-  async fetch({ store, params }) {
-    await store.dispatch("artworks/fetchArtworksByArtistId", "stasi-bobo-ligon")
-    await store.dispatch("artworks/fetchArtworkBySlug", params.slug)
-    await store.dispatch("artworks/fetchWalls")
+  components: { ViewOnWall },
+  middleware({ store, params }) {
+    store.dispatch("artworks/fetchArtworksByArtistId", "stasi-bobo-ligon")
+    store.dispatch("artworks/fetchArtworkBySlug", params.slug)
+    store.dispatch("artworks/fetchWalls")
   },
   computed: {
     ...mapState({

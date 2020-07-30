@@ -7,15 +7,16 @@
       </div>
       <div class="col-6">
         <b-form-group label="View Artwork on Wall" label-align="center">
-          <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
-            <DraggableImage
+          <div id="WallImageDiv" ref="WallImageDiv">
+            <!-- <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }"> -->
+            <!-- <DraggableImage
               :src="artworkImageUrl"
               :alt="artwork.title"
               :height="relativeImageHeight"
               :width="relativeImageWidth"
               :x="x"
               :y="y"
-            />
+            /> -->
           </div>
         </b-form-group>
       </div>
@@ -61,7 +62,7 @@ export default {
   },
   computed: {
     artworkImageUrl() {
-      return this.artwork.imageUrls[0]
+      return this.artwork.images[0].imageUrl
     },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
@@ -82,6 +83,8 @@ export default {
     },
   },
   mounted() {
+    debugger
+
     const wallImageHeight = this.wall.imageDimensions.height
     const wallImageWidth = this.wall.imageDimensions.width
     const wallAspectRatio = wallImageWidth / wallImageHeight
