@@ -108,14 +108,13 @@
                   <hr />
                   <div class="form-group row">
                     <div class="col-sm-4">
-                      <h6>Condition and Authenticity</h6>
+                      <h6>Authenticity</h6>
                     </div>
                     <div class="col-sm-8">
                       <SwitchControl
-                        v-model="editedArtwork.certificateOfAuthenticity"
+                        v-model="editedArtwork.hasCertificateOfAuthenticity"
                         :title="'Does this artwork include a certificate of authenticity?'"
                       />
-                      <InputControl v-model="editedArtwork.condition" :title="'Condition'" />
                     </div>
                   </div>
                 </b-tab>
