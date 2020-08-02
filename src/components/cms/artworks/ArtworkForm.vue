@@ -291,8 +291,11 @@ export default {
     updateSelectedImage: function (url) {
       this.coverImageUrl = url
     },
-    updateCoverImageUrl: function ({ coverImageUrl }) {
+    updateCoverImageUrl: function ({ imageUrl, uncroppedImageUrl, coverImageUrl, cmsThumbUrl }) {
+      this.editedArtwork.imageUrl = imageUrl
       this.editedArtwork.coverImageUrl = coverImageUrl
+      this.editedArtwork.cmsThumbUrl = cmsThumbUrl
+      // this.editedArtwork.uncroppedImageUrl = uncroppedImageUrl
     },
   },
 }
