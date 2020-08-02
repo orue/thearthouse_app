@@ -82,7 +82,6 @@ import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
 import DatePicker from "@/components/UI/DatePicker"
 import { mapGetters } from "vuex"
-const moment = require("moment")
 
 export default {
   layout: "dashboard",
@@ -127,9 +126,6 @@ export default {
       return `press/${this.editedPress.id}`
     },
     ...mapGetters("resources", ["pressCategories"]),
-  },
-  created() {
-    this.editedPress.eventDate = moment(this.editedPress.eventDate).format("MM-DD-YYYY")
   },
   methods: {
     onSave() {
