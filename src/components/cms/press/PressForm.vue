@@ -134,8 +134,10 @@ export default {
     onCancel() {
       this.$emit("cancel", this.editedPress)
     },
-    updateSelectedFileUrl: function ({ coverImageUrl }) {
-      this.editedPress.imageUrl = coverImageUrl
+    updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
+      this.editedPress.imageUrl = imageUrl
+      this.editedPress.thumbUrl = thumbUrl
+      this.editedPress.featureImageUrl = featureImageUrl
     },
   },
 }
