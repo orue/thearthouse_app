@@ -272,6 +272,15 @@ export default {
       })
       if (artist) this.artistSlug = artist.slug
     },
+    editedArtwork() {
+      if (this.editedArtwork.salesFlag !== "For Sale") {
+        debugger
+        this.editedArtwork.buyNowOptions = ""
+        this.editedArtwork.shippingType = ""
+        this.editedArtwork.domesticShipping = ""
+        this.editedArtwork.internationalShipping = ""
+      }
+    },
   },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")
