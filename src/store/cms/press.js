@@ -72,8 +72,7 @@ export const actions = {
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
       await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
       commit("setImageUrls", editPayload)
-
-      return cmsThumbUrl
+      return editPayload
     } catch (err) {
       console.log("editedPressItem.createThumbnails failed")
       console.log(err)

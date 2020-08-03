@@ -87,7 +87,6 @@ export const actions = {
         overwrite: true,
       })
       const coverImageUrl = coverImageResizeResponse.data.imageUrl
-
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
         height: 120,
@@ -96,8 +95,11 @@ export const actions = {
       })
       const cmsThumbUrl = cmsResizeResponse.data.imageUrl
 
-      commit("setCoverImageThumbnails", { imageUrl, coverImageUrl, cmsThumbUrl, uncroppedImageUrl })
-      return coverImageUrl
+      const editPayload = { imageUrl, coverImageUrl, cmsThumbUrl, uncroppedImageUrl }
+
+      await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}`, editPayload)
+      commit("setCoverImageThumbnails", editPayload)
+      return editPayload
     } catch (err) {
       console.log("editedArtwork.createCoverImageThumbnails failed")
       console.log(err)
@@ -143,7 +145,6 @@ export const mutations = {
     } else {
       console.log("no coverImage set yet")
     }
-
     state.artwork.coverImageUrl = coverImages.coverImageUrl
     state.artwork.cmsThumbUrl = coverImages.cmsThumbUrl
   },

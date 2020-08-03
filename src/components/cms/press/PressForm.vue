@@ -87,7 +87,6 @@ import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
 import DatePicker from "@/components/UI/DatePicker"
 import { mapGetters } from "vuex"
-const moment = require("moment")
 
 export default {
   layout: "dashboard",
@@ -133,9 +132,6 @@ export default {
     },
     ...mapGetters("resources", ["pressCategories"]),
   },
-  created() {
-    this.editedPress.eventDate = moment(this.editedPress.eventDate).format("MM-DD-YYYY")
-  },
   methods: {
     onSave() {
       this.$emit("submit", this.editedPress)
@@ -143,8 +139,16 @@ export default {
     onCancel() {
       this.$emit("cancel", this.editedPress)
     },
-    updateSelectedFileUrl: function ({ coverImageUrl }) {
-      this.editedPress.imageUrl = coverImageUrl
+    updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
+      this.editedPress.imageUrl = ""
+      this.editedPress.thumbUrl = ""
+      this.editedPress.featureImageUrl = ""
+
+      this.$nextTick(() => {
+        this.editedPress.imageUrl = imageUrl
+        this.editedPress.thumbUrl = thumbUrl
+        this.editedPress.featureImageUrl = featureImageUrl
+      })
     },
   },
 }
