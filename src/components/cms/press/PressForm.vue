@@ -140,9 +140,15 @@ export default {
       this.$emit("cancel", this.editedPress)
     },
     updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
-      this.editedPress.imageUrl = imageUrl
-      this.editedPress.thumbUrl = thumbUrl
-      this.editedPress.featureImageUrl = featureImageUrl
+      this.editedPress.imageUrl = ""
+      this.editedPress.thumbUrl = ""
+      this.editedPress.featureImageUrl = ""
+
+      this.$nextTick(() => {
+        this.editedPress.imageUrl = imageUrl
+        this.editedPress.thumbUrl = thumbUrl
+        this.editedPress.featureImageUrl = featureImageUrl
+      })
     },
   },
 }

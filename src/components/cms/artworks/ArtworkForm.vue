@@ -292,10 +292,15 @@ export default {
       this.coverImageUrl = url
     },
     updateCoverImageUrl: function ({ imageUrl, uncroppedImageUrl, coverImageUrl, cmsThumbUrl }) {
-      this.editedArtwork.imageUrl = imageUrl
-      this.editedArtwork.coverImageUrl = coverImageUrl
-      this.editedArtwork.cmsThumbUrl = cmsThumbUrl
-      // this.editedArtwork.uncroppedImageUrl = uncroppedImageUrl
+      this.editedArtwork.coverImageUrl = ""
+      this.editedArtwork.imageUrl = ""
+      this.editedArtwork.cmsThumbUrl = ""
+
+      this.$nextTick(() => {
+        this.editedArtwork.coverImageUrl = coverImageUrl
+        this.editedArtwork.imageUrl = imageUrl
+        this.editedArtwork.cmsThumbUrl = cmsThumbUrl
+      })
     },
   },
 }
