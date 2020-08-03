@@ -1,45 +1,126 @@
 <template>
   <section class="form">
     <div class="row">
-      <div class="col-12 grid-margi">
-        <div class="row flex-grow">
-          <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-              <div class="card-body">
-                <h4 class="card-title">
-                  {{ title }}
-                </h4>
-                <b-form class="forms-sample" @submit.prevent="onSave">
-                  <InputControl v-model="editedArtwork.title">
-                    Title
-                  </InputControl>
-                  <DropDown v-model="artistName" title="Artist" :options="artistNames" />
-                  <CKEditor
-                    v-model="editedArtwork.description"
-                    :body="editedArtwork.description"
-                    :image-folder="imageFolder"
-                    :title="'Description'"
-                  />
-                  <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Sales Status" />
-                  <ImageCropper
-                    title="Cover Image"
-                    :original-server-image-url="editedArtwork.coverImageUrl"
-                    :target-folder="imageFolder"
-                    @fileUploaded="updateCoverImageUrl"
-                  />
-                  <b-form-group horizontal label="Event Date">
-                    <client-only>
-                      <date-picker
-                        v-model="editedArtwork.publishDate"
-                        value-type="format"
-                        placeholder="Select Date"
-                        class="from-control"
-                        format="MM-DD-YYYY"
+      <div class="col-10 grid-margi">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title">
+              {{ title }}
+            </h2>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-profile" />
+              </div>
+              <div class="artwork-title">
+                <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
+                <div class="d-flex align-items-center">
+                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 artist-name">{{ editedArtwork.title }}</h3>
+                </div>
+                <div class="d-flex align-items-center">
+                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pub-year">{{ publishYear }}</h4>
+                </div>
+              </div>
+            </div>
+            <hr />
+            <b-form @submit.prevent="onSave">
+              <b-tabs content-class="mt-3" :lazy="true">
+                <b-tab active>
+                  <template slot="title"> <i class="ti-eye" />Overview</template>
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Status</h6>
+                    </div>
+                    <div class="col-sm-4">
+                      <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Basics</h6>
+                    </div>
+                    <div class="col-sm-8">
+                      <DropDown v-model="artistName" title="Artist" :options="artistNames" />
+                      <InputControl v-model="editedArtwork.title" :title="'Title'" />
+                      <b-form-group horizontal label="Date Published">
+                        <client-only>
+                          <date-picker
+                            v-model="editedArtwork.publishDate"
+                            value-type="format"
+                            placeholder="Select Date"
+                            class="from-control"
+                            format="MM-DD-YYYY"
+                          />
+                        </client-only>
+                      </b-form-group>
+                      <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+                      <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
+                      <InputControl v-model="editedArtwork.series" :title="'Series'" />
+                      <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork already framed?'" />
+                      <SwitchControl v-model="editedArtwork.isEditioned" :title="'Is this an editioned work?'" />
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Size</h6>
+                      <p>Units: Inch</p>
+                    </div>
+                    <div class="col-sm-8">
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>Height - Width - Depth</span>
+                          </b-input-group-text>
+                          <b-form-input v-model="editedArtwork.height" placeholder="Height" />
+                          <b-form-input v-model="editedArtwork.width" placeholder="Width" />
+                          <b-form-input v-model="editedArtwork.depth" placeholder="Depth" />
+                        </b-input-group>
+                      </b-form-group>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Location</h6>
+                    </div>
+                    <div class="col-sm-8">
+                      <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Pricing</h6>
+                      <p>USD</p>
+                    </div>
+                    <div class="col-sm-4">
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>$</span>
+                          </b-input-group-text>
+                          <b-form-input v-model="editedArtwork.price" placeholder="Price" />
+                        </b-input-group>
+                      </b-form-group>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
+                      <h6>Authenticity</h6>
+                    </div>
+                    <div class="col-sm-8">
+                      <SwitchControl
+                        v-model="editedArtwork.hasCertificateOfAuthenticity"
+                        :title="'Does this artwork include a certificate of authenticity?'"
                       />
-                    </client-only>
-                  </b-form-group>
-                  <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
-                  <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+                    </div>
+                  </div>
+                </b-tab>
+
+                <b-tab>
+                  <template slot="title"> <i class="ti-check-box" />Categories</template>
                   <b-form-group horizontal label="Categories">
                     <CheckBoxList
                       v-model="editedArtwork.categories"
@@ -47,16 +128,54 @@
                       :initial-values="editedArtwork.categories"
                     />
                   </b-form-group>
-                  <hr />
-                  <b-btn variant="success" class="mr-2" type="submit" @click="$emit('submitted', editedArtwork)">
-                    Save
-                  </b-btn>
-                  <b-btn variant="light" @click="onCancel">
-                    Cancel
-                  </b-btn>
-                </b-form>
-              </div>
-            </div>
+                </b-tab>
+
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />About the artwork</template>
+                  <CKEditor
+                    v-model="editedArtwork.description"
+                    :body="editedArtwork.description"
+                    :image-folder="imageFolder"
+                    :title="'Description'"
+                  />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-gallery" />Images</template>
+                  <div class="form-group row">
+                    <div class="col-sm-8">
+                      <ArtworksImageUploader
+                        v-model="editedArtwork.images"
+                        :title="'Upload Additional Images'"
+                        :target-folder="imageFolder"
+                        @selectedImage="updateSelectedImage"
+                      />
+                    </div>
+                    <div class="col-sm-4">
+                      <b-form-group label="Cropper">
+                        <ImageCropper
+                          title="Cover Image"
+                          :original-server-image-url="coverImageUrl"
+                          :target-folder="imageFolder"
+                          :show-choose-image-button="false"
+                          :aspect-ratio="1"
+                          :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
+                          :cropped-file-suffix="'_cropped'"
+                          @fileUploaded="updateCoverImageUrl"
+                        />
+                      </b-form-group>
+                    </div>
+                  </div>
+                </b-tab>
+
+                <hr />
+                <b-btn variant="success" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
+              </b-tabs>
+            </b-form>
           </div>
         </div>
       </div>
@@ -65,13 +184,15 @@
 </template>
 
 <script>
+import ArtworksImageUploader from "./ArtworksImageUploader"
+import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
+import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import ImageCropper from "@/components/UI/ImageCropper"
 import CheckBoxList from "@/components/UI/CheckBoxList"
 import { mapGetters } from "vuex"
-const moment = require("moment")
+import moment from "moment"
 
 export default {
   layout: "dashboard",
@@ -79,18 +200,17 @@ export default {
   components: {
     InputControl,
     ImageCropper,
+    SwitchControl,
     CKEditor,
     DropDown,
     CheckBoxList,
+    ArtworksImageUploader,
   },
 
   props: {
     artwork: {
       type: Object,
-      required: false,
-      default() {
-        return {}
-      },
+      required: true,
     },
     title: {
       type: String,
@@ -106,38 +226,50 @@ export default {
   },
   data() {
     return {
-      editedArtwork: this.artwork
-        ? { ...this.artwork }
-        : {
-            title: "",
-            artist: { id: "", name: "" },
-          },
+      editedArtwork: { ...this.artwork },
       artistName: "",
+      artistSlug: "",
+      coverImageUrl: "",
     }
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
-      return `artists/${this.artistId}`
+      return `artists/${this.artistSlug}`
     },
     imageFolder() {
-      return `${this.artistUrl}/artworks/${this.editedArtwork.slug}`
+      return `artworks/${this.artwork.id}`
     },
     artistNames() {
       return this.artists.map((artist) => {
         return artist.name
       })
     },
+    publishYear() {
+      if (this.editedArtwork.publishDate) return moment(this.editedArtwork.publishDate, "MM-DD-YYYY").format("YYYY")
+      else return ""
+    },
+  },
+  watch: {
+    artistName() {
+      const artist = this.artists.find((artist) => {
+        return artist.name === this.artistName
+      })
+      if (artist) this.artistSlug = artist.slug
+    },
   },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")
     if (this.editedArtwork.artist) {
       this.artistName = this.editedArtwork.artist.name
+      this.artistSlug = this.editedArtwork.artist.slug
     } else {
       this.artistName = ""
+      this.artistSlug = "undefined"
     }
-    this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+    if (this.editedArtwork.publishDate)
+      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
   },
   methods: {
     onSave() {
@@ -147,18 +279,48 @@ export default {
           return artist.name === this.artistName
         })
         if (artist) {
-          this.editedArtwork.artist = { id: artist.id, name: artist.name }
+          this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
         }
       }
-      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate)
-      this.$emit("submit", this.editedArtwork, this.referrer)
+      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
+      this.$emit("submitted", this.editedArtwork, this.referrer)
     },
     onCancel() {
-      this.$router.push(this.referrer)
+      this.$emit("canceled", this.editedArtwork, this.referrer)
     },
-    updateCoverImageUrl: function (url) {
-      this.editedArtwork.coverImageUrl = url
+    updateSelectedImage: function (url) {
+      this.coverImageUrl = url
+    },
+    updateCoverImageUrl: function ({ imageUrl, uncroppedImageUrl, coverImageUrl, cmsThumbUrl }) {
+      this.editedArtwork.coverImageUrl = ""
+      this.editedArtwork.imageUrl = ""
+      this.editedArtwork.cmsThumbUrl = ""
+
+      this.$nextTick(() => {
+        this.editedArtwork.coverImageUrl = coverImageUrl
+        this.editedArtwork.imageUrl = imageUrl
+        this.editedArtwork.cmsThumbUrl = cmsThumbUrl
+      })
     },
   },
 }
 </script>
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 250px;
+}
+
+.cms-img-profile {
+  width: 130px;
+  height: 130px;
+}
+.artwork-title {
+  padding: 0 0 0 1rem;
+}
+.artist-name {
+  padding-top: 1rem;
+}
+.pub-year {
+  padding-top: 0.55rem;
+}
+</style>

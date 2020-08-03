@@ -14,9 +14,10 @@
             :current-page="currentPage"
             :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc"
+            :sort-compare="customSortCompare"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link @click="$router.push(`/cms/artworks/${data.item.id}/edit`)">
+              <b-link @click="$router.push(`/cms/artworks/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -26,7 +27,7 @@
 
             <template v-slot:cell(artist.name)="data">
               <span class="title">
-                <b-link :href="`/cms/artists/${data.item.artist.id}/edit`">
+                <b-link :href="`/cms/artists/${data.item.artist.slug}/edit`">
                   <span class="title">
                     {{ data.item.artist.name }}
                   </span>
@@ -44,7 +45,8 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'artwork'"
-                :edit-method="`/cms/artworks/${data.item.id}/edit`"
+                :record-identifier="data.item.title"
+                :edit-method="`/cms/artworks/${data.item.slug}/edit`"
                 :delete-method="`cms/artworks/deleteArtwork`"
                 :fetch-method="'cms/artworks/fetchArtworks'"
                 :referrer="referrer"
@@ -73,7 +75,7 @@ import { mapState } from "vuex"
 export default {
   components: { CMSRowButtons },
   props: {
-    filterByArtistId: {
+    filterByArtistSlug: {
       type: String,
       required: false,
       default() {
@@ -93,30 +95,40 @@ export default {
       id: 0,
       sortBy: "title",
       perPage: 10,
-      currentPage: 1,
+      currentPage: this.pageNum || 1,
       sortDesc: false,
       sortByFormatted: true,
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Title" },
+        { key: "coverImageUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
       ],
-      artistId: null,
     }
   },
   computed: {
+    artistSlug() {
+      if (this.filterByArtistSlug) {
+        return this.filterByArtistSlug
+      } else if (this.$route.query && this.$route.query.artist) {
+        return this.$route.query.artist
+      } else {
+        return ""
+      }
+    },
     ...mapState({
       artworks: (state) => {
-        let artworks = state.cms.artworks.artworks
-        return artworks
+        return state.cms.artworks.artworks
+      },
+      pageNum: (state) => {
+        return state.cms.artworks.pagination.pageNum
       },
       filteredArtworks() {
-        if (this.artistId) {
+        if (this.artistSlug) {
           return this.artworks.filter((a) => {
-            return a.artist.id == this.artistId
+            return a.artist.slug == this.artistSlug
           })
         } else {
           return this.artworks
@@ -124,17 +136,25 @@ export default {
       },
     }),
     rows() {
-      return 3
+      return this.filteredArtworks.length
     },
   },
-  created() {
-    if (this.filterByArtistId) {
-      this.artistId = this.filterByArtistId
-    } else if (this.$route.query && this.$route.query.artistId) {
-      this.artistId = this.$route.query.artistId
-    } else if (this.filterByArtistId) {
-      this.artistId = this.filterByArtistId
-    }
+  watch: {
+    currentPage(newPage) {
+      this.$store.commit("cms/artworks/setPageNum", this.currentPage)
+    },
+  },
+  mounted() {
+    this.currentPage = this.pageNum
+  },
+  methods: {
+    customSortCompare(a, b, key) {
+      if (key === "coverImageUrl") {
+        return a["title"].localeCompare(b["title"])
+      } else {
+        return false
+      }
+    },
   },
 }
 </script>

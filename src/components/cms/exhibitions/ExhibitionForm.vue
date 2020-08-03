@@ -53,7 +53,8 @@
                   <b-form-group horizontal label="Set featured image">
                     <ImageCropper
                       class="cropper"
-                      :original-server-image-url="editedExhibition.featureImageUrl"
+                      :original-server-image-url="editedExhibition.imageUrl"
+                      :cover-image-action="'cms/exhibitions/createThumbnail'"
                       :aspect-ratio="aspectRatio"
                       :target-folder="imageFolder"
                       @fileUploaded="updateSelectedFileUrl"
@@ -66,6 +67,7 @@
         </div>
       </div>
     </div>
+    <DraggableList v-model="editedExhibition.artworks" :title="'Artworks'" />
   </section>
 </template>
 
@@ -73,6 +75,8 @@
 import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import CKEditor from "@/components/UI/CKEditor"
+import DraggableList from "@/components/UI/DraggableList"
+
 import { mapGetters } from "vuex"
 const moment = require("moment")
 
@@ -84,6 +88,7 @@ export default {
     InputControl,
     CKEditor,
     ImageCropper,
+    DraggableList,
   },
 
   props: {
@@ -102,10 +107,9 @@ export default {
         ? { ...this.exhibition }
         : {
             title: "",
-            published: false,
             body: "",
           },
-      aspectRatio: 8 / 6,
+      aspectRatio: 4 / 3,
       eventDates: [null, null],
     }
   },
@@ -134,11 +138,6 @@ export default {
     },
     updateSelectedFileUrl: function (imageUrl) {
       this.editedExhibition.imageUrl = imageUrl
-      this.$store.dispatch("cms/exhibitions/editExhibition", { id: this.editedExhibition.id, imageUrl })
-      this.$store.dispatch("cms/exhibitions/createThumbnail", imageUrl).then((thumbnails) => {
-        this.editedExhibition.thumbUrl = thumbnails.thumbUrl
-        this.editedExhibition.featureImageUrl = thumbnails.featureImageUrl
-      })
     },
   },
 }

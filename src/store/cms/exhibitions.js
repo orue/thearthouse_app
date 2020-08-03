@@ -3,6 +3,7 @@ import Vue from "vue"
 export const state = () => ({
   exhibition: {},
   exhibitions: [],
+  artworkData: [],
   pagination: {
     count: 0,
     pageCount: 0,
@@ -14,7 +15,7 @@ export const state = () => ({
 export const actions = {
   async fetchExhibitions({ commit, state }, filter) {
     await this.$axios
-      .get(`/exhibitions`, { params: filter })
+      .get("/exhibitions/all", { params: filter })
       .then((res) => {
         const exhibitions = res.data.exhibitions
         const { count, pageCount } = res.data
@@ -25,13 +26,24 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchExhibitionById({ commit }, id) {
+  async fetchExhibitionById({ commit, state }, slug) {
     await this.$axios
-      .get(`/exhibitions/${id}`)
+      .get(`/exhibitions/${slug}`)
       .then((res) => {
         const exhibition = res.data
         commit("setExhibition", exhibition)
         return state.exhibition
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
+  async fetchAllArtworkData({ commit, state }) {
+    await this.$axios
+      .get("/exhibitions/artworks")
+      .then((res) => {
+        const artworkData = res.data
+        commit("setArtworkData", artworkData)
+        return state.artworkData
       })
       .catch((error) => Promise.reject(error))
   },
@@ -50,29 +62,37 @@ export const actions = {
   },
 
   editExhibition({ commit, state }, editedExhibition) {
-    return this.$axios.patch(`/exhibitions/${editedExhibition.id}`, editedExhibition).then((res) => {
+    return this.$axios.patch(`/exhibitions/${editedExhibition.slug}`, editedExhibition).then((res) => {
       commit("setExhibition", editedExhibition)
       return state.exhibition
     })
   },
   deleteExhibition({ commit }, deleteExhibition) {
-    return this.$axios.$delete(`/exhibitions/${deleteExhibition.id}`)
+    return this.$axios.$delete(`/exhibitions/${deleteExhibition.slug}`)
   },
   async createThumbnail({ commit, dispatch, state }, imageUrl) {
     try {
-      const cmsThumbDimensions = { height: 120, width: 120 }
-      const cmsResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...cmsThumbDimensions })
+      const cmsResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 120,
+        width: 120,
+        overwrite: true,
+      })
       const cmsThumbUrl = cmsResizeResponse.data.imageUrl
 
-      const featureImageDimensions = { height: 600, width: 800 }
-      const featureResizeResponse = await this.$axios.post("/images/resize", { imageUrl, ...featureImageDimensions })
+      const featureResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 600,
+        width: 800,
+        overwrite: true,
+      })
       const featureImageUrl = featureResizeResponse.data.imageUrl
 
       const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl }
-      await this.$axios.$patch(`/exhibitions/${state.exhibition.id}`, editPayload)
+      await this.$axios.$patch(`/exhibitions/${state.exhibition.slug}`, editPayload)
+      commit("setImageUrls", editPayload)
 
-      dispatch("editExhibition", { id: state.exhibition.Id, ...editPayload })
-      return editPayload
+      return cmsThumbUrl
     } catch (err) {
       console.log("editedExhibition.createThumbnail failed")
       console.log(err)
@@ -87,6 +107,16 @@ export const mutations = {
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
+  },
+
+  setArtworkData(state, artworkData) {
+    state.artworkData = artworkData
+  },
+
+  setImageUrls(state, payload) {
+    state.exhibition.featureImageUrl = payload.featureImageUrl
+    state.exhibition.cmsThumbUrl = payload.cmsThumbUrl
+    state.exhibition.imageUrl = payload.imageUrl
   },
 
   setPage(state, currentPage) {
@@ -108,5 +138,8 @@ export const getters = {
   },
   getCurrentPage(state) {
     return state.pagination.pageNum
+  },
+  getArtworkData(state) {
+    return state.artworkData
   },
 }

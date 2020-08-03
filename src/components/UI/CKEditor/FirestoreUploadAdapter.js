@@ -5,7 +5,7 @@ export default class FirestoreUploadAdapter {
     this.imageFolder = imageFolder
 
     this.rootUrl = "https://storage.googleapis.com"
-    this.fireStorage = require("firebase").storage()
+    this.fireStorage = require("firebase/app").storage()
 
     this.bucketName = this.fireStorage.ref().bucket
   }

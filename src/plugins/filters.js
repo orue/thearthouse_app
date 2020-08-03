@@ -2,5 +2,6 @@ import Vue from "vue"
 import moment from "moment"
 
 Vue.filter("formatDate", (date) => {
-  return moment(date).format("LL")
+  if (date) return moment(date, "YYYY-MM-DD HH:mm:ss").format("LL")
+  else return ""
 })

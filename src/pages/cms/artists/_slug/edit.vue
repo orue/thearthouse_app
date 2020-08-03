@@ -1,5 +1,5 @@
 <template>
-  <ArtistForm :title="'Edit Artist'" :artist="artist" @submitted="onArtistSubmitted" />
+  <ArtistForm :title="'Edit Artist'" :artist="artist" @submitted="onArtistSubmitted" @canceled="onArtistCanceled" />
 </template>
 
 <script>
@@ -11,14 +11,14 @@ export default {
   components: { ArtistForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/artists/fetchArtistById", { artist_id: params.id })
+    await store.dispatch("cms/artists/fetchArtistById", { artist_slug: params.slug })
     await store.dispatch("cms/artists/fetchEmails")
     await store.dispatch("cms/artworks/fetchArtworks")
   },
 
   computed: {
     ...mapGetters({
-      artist: "cms/artists/getArtistById",
+      artist: "cms/artists/getArtist",
     }),
   },
   methods: {
@@ -26,6 +26,9 @@ export default {
       this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
         this.$router.push("/cms/artists")
       })
+    },
+    onArtistCanceled() {
+      this.$router.push("/cms/artists")
     },
   },
 }

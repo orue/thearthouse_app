@@ -14,9 +14,10 @@
             :current-page="currentPage"
             :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc"
+            :sort-compare="customSortCompare"
           >
             <template v-slot:cell(thumbUrl)="data">
-              <b-link @click="$router.push(`/cms/exhibitions/${data.item.id}/edit`)">
+              <b-link @click="$router.push(`/cms/exhibitions/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.thumbUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -33,7 +34,8 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'exhibition'"
-                :edit-method="`/cms/exhibitions/${data.item.id}/edit`"
+                :record-identifier="data.item.title"
+                :edit-method="`/cms/exhibitions/${data.item.slug}/edit`"
                 :delete-method="`cms/exhibitions/deleteExhibition`"
                 :fetch-method="'cms/exhibitions/fetchExhibitions'"
               />
@@ -70,7 +72,7 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "thumbUrl", label: "Title" },
+        { key: "thumbUrl", label: "Title", sortable: true },
         { key: "eventStartDate", label: "Start Date", sortable: true },
         { key: "eventEndDate", label: "End Date", sortable: true },
         { key: "action", sortable: false },
@@ -97,6 +99,15 @@ export default {
   },
   mounted() {
     this.currentPage = this.pageNum
+  },
+  methods: {
+    customSortCompare(a, b, key) {
+      if (key === "thumbUrl") {
+        return a["title"].localeCompare(b["title"])
+      } else {
+        return false
+      }
+    },
   },
 }
 </script>

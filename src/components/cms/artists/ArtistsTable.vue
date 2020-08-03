@@ -16,24 +16,31 @@
             :sort-desc.sync="sortDesc"
           >
             <template v-slot:cell(coverImageUrl)="data">
-              <b-link @click="$router.push(`/cms/artists/${data.item.id}/edit`)">
+              <b-link @click="$router.push(`/cms/artists/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.name }}
                 </span>
               </b-link>
             </template>
-            <template v-slot:cell(represented)="data">
-              <span class="title">
-                {{ data.item.represented }}
-              </span>
+            <template v-slot:cell(totalArtworksCount)="data">
+              <b-link @click="$router.push(`/cms/artworks?artist=${data.item.slug}`)">
+                <span class="title">
+                  <b-badge pill variant="outline-warning">
+                    {{ data.item.totalArtworksCount }}
+                  </b-badge>
+                  View all
+                </span>
+              </b-link>
             </template>
 
             <template v-slot:cell(action)="data" class="col-sm-3">
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'artist'"
-                :edit-method="`/cms/artists/${data.item.id}/edit`"
+                :record-identifier="data.item.name"
+                :custom-message="'This will delete all of the artworks associated with this artist.'"
+                :edit-method="`/cms/artists/${data.item.slug}/edit`"
                 :delete-method="'cms/artists/deleteArtist'"
                 :fetch-method="'cms/artists/fetchArtists'"
               />
@@ -71,7 +78,7 @@ export default {
       sortable: true,
       fields: [
         { key: "coverImageUrl", label: "Name", sortable: true },
-        { key: "totalArtworksCount", label: "Total Artworks", sortable: true },
+        { key: "totalArtworksCount", label: "Artworks", sortable: true },
         { key: "soldArtworksCount", label: "Sold", sortable: true },
         { key: "forSaleArtworksCount", label: "For Sale", sortable: true },
         { key: "action", sortable: false },
@@ -85,7 +92,7 @@ export default {
       },
     }),
     rows() {
-      return 3
+      return this.artists.length
     },
   },
 }
