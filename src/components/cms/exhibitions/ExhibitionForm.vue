@@ -12,7 +12,7 @@
                 <b-img thumbnail rounded="0" :src="editedExhibition.thumbUrl" class="exhibition-img-profile" />
               </div>
               <div class="exhibition-title">
-                <p class="mt-3 mt-lg-0">Event Date: {{ eventDates }}</p>
+                <p class="mt-3 mt-lg-0">Event Dates: {{ eventDates[0] }} - {{ eventDates[1] }}</p>
                 <div class="d-flex align-items-center">
                   <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedExhibition.title }}</h3>
                 </div>
