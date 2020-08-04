@@ -7,7 +7,7 @@ export const state = () => ({
 export const actions = {
   async fetchArtists({ commit, state }) {
     await this.$axios
-      .get("/artists")
+      .get("/cms/artists")
       .then((res) => {
         const artists = res.data
         commit("setArtists", artists)

@@ -14,7 +14,12 @@
                 </button>
               </div>
               <div class="modal-body">
-                <input v-model="searchText" label="filter by artist or artwork" type="text" />
+                <input
+                  v-model="searchText"
+                  label="filter by artist or artwork"
+                  type="text"
+                  @keydown.enter.prevent="() => {}"
+                />
               </div>
               <div class="">
                 <ImageCard
@@ -102,7 +107,7 @@ export default {
       } else {
         return this.unchosenObjects.filter((a) => {
           return this.attributesToWatch.some((watcher) => {
-            a[watcher].toLowerCase().includes(this.searchText.toLowerCase())
+            return a[watcher].toLowerCase().includes(this.searchText.toLowerCase())
           })
         })
       }
