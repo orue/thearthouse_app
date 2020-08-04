@@ -12,7 +12,7 @@
                 <b-img thumbnail rounded="0" :src="editedExhibition.thumbUrl" class="exhibition-img-profile" />
               </div>
               <div class="exhibition-title">
-                <p class="mt-3 mt-lg-0">Event Date: {{ editedExhibition.eventDate }}</p>
+                <p class="mt-3 mt-lg-0">Event Date: {{ eventDates }}</p>
                 <div class="d-flex align-items-center">
                   <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedExhibition.title }}</h3>
                 </div>
@@ -31,7 +31,19 @@
                       <InputControl v-model="editedExhibition.title" :title="'Title'" />
                       <InputControl v-model="editedExhibition.subtitle" :title="'Subtitle'" />
                       <hr />
-                      <DatePicker v-model="editedExhibition.eventDate" :title="'Event Date'" />
+                      <b-form-group horizontal label="Event Dates">
+                        <client-only>
+                          <date-picker
+                            v-model="eventDates"
+                            range
+                            value-type="format"
+                            placeholder="Select Dates"
+                            class="from-control"
+                            :format="dateFormat"
+                          />
+                        </client-only>
+                      </b-form-group>
+
                       <b-form-group horizontal label="Publish">
                         <b-form-checkbox id="switch" v-model="editedExhibition.published" variant="success" switch />
                       </b-form-group>
@@ -85,10 +97,10 @@
 import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import CKEditor from "@/components/UI/CKEditor"
-import DatePicker from "@/components/UI/DatePicker"
 import DraggableList from "@/components/UI/DraggableList"
 
 import { mapGetters } from "vuex"
+const moment = require("moment")
 
 export default {
   layout: "dashboard",
@@ -98,7 +110,6 @@ export default {
     InputControl,
     CKEditor,
     ImageCropper,
-    DatePicker,
     DraggableList,
   },
 
@@ -126,15 +137,25 @@ export default {
             body: "",
           },
       aspectRatio: 8 / 6,
+      eventDates: [null, null],
     }
   },
   computed: {
     imageFolder() {
       return `exhibitions/${this.editedExhibition.id}`
     },
+    dateFormat() {
+      return "MM-DD-YYYY"
+    },
+  },
+  created() {
+    if (this.exhibition.eventStartDate) this.eventDates[0] = moment(this.exhibition.eventStartDate).format(this.dateFormat)
+    if (this.exhibition.eventEndDate) this.eventDates[1] = moment(this.exhibition.eventEndDate).format(this.dateFormat)
   },
   methods: {
     onSave() {
+      this.editedExhibition.eventStartDate = moment(this.eventDates[0], this.dateFormat)
+      this.editedExhibition.eventEndDate = moment(this.eventDates[1], this.dateFormat)
       this.$emit("submit", this.editedExhibition)
     },
     onCancel() {
