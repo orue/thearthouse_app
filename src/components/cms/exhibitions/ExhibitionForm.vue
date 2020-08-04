@@ -97,7 +97,7 @@
 import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import CKEditor from "@/components/UI/CKEditor"
-import DraggableList from "@/components/UI/DraggableList"
+import DraggableList from "./DraggableList"
 
 import { mapGetters } from "vuex"
 const moment = require("moment")
