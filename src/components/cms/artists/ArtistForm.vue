@@ -176,7 +176,6 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      referrer: `/cms/artists/${this.artist.slug}/edit`,
       filteredArtworks: [],
     }
   },

@@ -216,13 +216,6 @@ export default {
       type: String,
       required: true,
     },
-    referrer: {
-      type: String,
-      required: false,
-      default() {
-        return "/cms/artworks"
-      },
-    },
   },
   data() {
     return {
@@ -295,10 +288,10 @@ export default {
         }
       }
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
-      this.$emit("submitted", this.editedArtwork, this.referrer)
+      this.$emit("submitted", this.editedArtwork)
     },
     onCancel() {
-      this.$emit("canceled", this.editedArtwork, this.referrer)
+      this.$emit("canceled", this.editedArtwork)
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
