@@ -19,17 +19,21 @@ export default {
     ...mapGetters({
       artwork: "cms/artworks/getArtwork",
     }),
+    referrer() {
+      if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
+      else return "/cms/artworks"
+    },
   },
 
   methods: {
     onSubmitted(editedArtwork) {
       this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
-        this.$router.push("/cms/artworks")
+        this.$router.push(this.referrer)
       })
     },
     onCanceled(editedArtwork) {
       this.$store.dispatch("cms/artworks/deleteArtwork", editedArtwork).then(() => {
-        this.$router.push("/cms/artworks")
+        this.$router.push(this.referrer)
       })
     },
   },
