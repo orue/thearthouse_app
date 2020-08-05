@@ -1,5 +1,5 @@
 <template>
-  <ExhibitionForm :exhibition="exhibition" @submit="onSubmitted" />
+  <ExhibitionForm :exhibition="exhibition" :title="'Edit Exhibition'" @submit="onSubmitted" @cancel="onCanceled" />
 </template>
 
 <script>
@@ -25,6 +25,9 @@ export default {
       this.$store.dispatch("cms/exhibitions/editExhibition", editedExhibition).then(() => {
         this.$router.push("/cms/exhibitions")
       })
+    },
+    onCanceled() {
+      this.$router.push("/cms/exhibitions")
     },
   },
 }

@@ -9,7 +9,7 @@
             </h2>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
               </div>
               <div class="artwork-title">
                 <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
@@ -154,13 +154,13 @@
                       <b-form-group label="Cropper">
                         <ImageCropper
                           title="Cover Image"
-                          :original-server-image-url="coverImageUrl"
+                          :original-server-image-url="selectedImageUrl"
                           :target-folder="imageFolder"
                           :show-choose-image-button="false"
                           :aspect-ratio="1"
                           :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
                           :cropped-file-suffix="'_cropped'"
-                          @fileUploaded="updateCoverImageUrl"
+                          @fileUploaded="updateCoverImage"
                         />
                       </b-form-group>
                     </div>
@@ -230,10 +230,12 @@ export default {
       artistName: "",
       artistSlug: "",
       coverImageUrl: "",
+      selectedImageUrl: "",
     }
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
+    ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
       return `artists/${this.artistSlug}`
@@ -270,8 +272,18 @@ export default {
     }
     if (this.editedArtwork.publishDate)
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+
+    const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
+    if (coverImageUrl) this.coverImageUrl = coverImageUrl
   },
   methods: {
+    getCoverImage(coverImageUrl) {
+      const coverImage = this.editedArtwork.images.find((i) => {
+        return i.fileName === this.editedArtwork.coverImage
+      })
+      if (coverImage) return coverImage
+      else return { fileName: "", coverImageUrl: "" }
+    },
     onSave() {
       if (this.artistName) {
         // sync up the artist id with the name
@@ -289,18 +301,12 @@ export default {
       this.$emit("canceled", this.editedArtwork, this.referrer)
     },
     updateSelectedImage: function (url) {
-      this.coverImageUrl = url
+      this.selectedImageUrl = url
     },
-    updateCoverImageUrl: function ({ imageUrl, uncroppedImageUrl, coverImageUrl, cmsThumbUrl }) {
-      this.editedArtwork.coverImageUrl = ""
-      this.editedArtwork.imageUrl = ""
-      this.editedArtwork.cmsThumbUrl = ""
-
-      this.$nextTick(() => {
-        this.editedArtwork.coverImageUrl = coverImageUrl
-        this.editedArtwork.imageUrl = imageUrl
-        this.editedArtwork.cmsThumbUrl = cmsThumbUrl
-      })
+    updateCoverImage: function (image) {
+      this.coverImageUrl = image.coverImageUrl
+      this.editedArtwork.coverImage = image.fileName
+      this.editedArtwork.images = this.artworkImages
     },
   },
 }
