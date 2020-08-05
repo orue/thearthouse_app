@@ -160,7 +160,7 @@
                           :aspect-ratio="1"
                           :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
                           :cropped-file-suffix="'_cropped'"
-                          @fileUploaded="updateCoverImageUrl"
+                          @fileUploaded="updateCoverImage"
                         />
                       </b-form-group>
                     </div>
@@ -291,16 +291,14 @@ export default {
     updateSelectedImage: function (url) {
       this.coverImageUrl = url
     },
-    updateCoverImageUrl: function ({ imageUrl, uncroppedImageUrl, coverImageUrl, cmsThumbUrl }) {
-      this.editedArtwork.coverImageUrl = ""
-      this.editedArtwork.imageUrl = ""
-      this.editedArtwork.cmsThumbUrl = ""
-
-      this.$nextTick(() => {
-        this.editedArtwork.coverImageUrl = coverImageUrl
-        this.editedArtwork.imageUrl = imageUrl
-        this.editedArtwork.cmsThumbUrl = cmsThumbUrl
+    updateCoverImage: function (image) {
+      const fileName = image.fileName
+      const images = this.editedArtwork.images.filter((i) => {
+        return i.fileName === fileName
       })
+      images.push(image)
+      this.editedArtwork.images = images
+      this.editedArtwork.coverImage = fileName
     },
   },
 }

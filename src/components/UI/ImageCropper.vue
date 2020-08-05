@@ -189,12 +189,12 @@ export default {
                   imageUrl: fullImageUrl,
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
-                .then((imageUrls) => {
+                .then((image) => {
                   if (self.serverImageUrl !== fullImageUrl) {
                     self.serverImageUrl = fullImageUrl
                     self.localFileUrl = ""
                   }
-                  self.$emit("fileUploaded", imageUrls)
+                  self.$emit("fileUploaded", image)
                   self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,
