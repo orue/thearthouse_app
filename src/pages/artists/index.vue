@@ -12,7 +12,7 @@
         </ul>
       </div>
       <div v-for="artist in artists" :key="artist.id" class="container">
-        <div class="card-columns">
+        <div class="row">
           <div class="card">
             <div class="col">
               <div class="card-block px-2">
@@ -22,8 +22,28 @@
               </div>
             </div>
           </div>
-          <div v-for="artwork in artist.artworks" :key="artwork.id" class="card">
-            <img :src="artwork.thumbUrl_x180" class="card-img-top" alt="artwork.title" />
+          <!-- <b-carousel ...>
+            <b-carousel-slide>
+              <template v-slot:img>
+                <b-card-group v-for="artwork in artist.artworks" :key="artwork.id">
+                  <b-card :src="artwork.thumbUrl_x180" overlay />
+                </b-card-group>
+              </template>
+            </b-carousel-slide>
+          </b-carousel> -->
+
+          <div class="carousel slide">
+            <div class="carousel-inner">
+              <div class="row">
+                <div v-for="artwork in artist.artworks" :key="artwork.id" class="card">
+                  <img
+                    :src="artwork.thumbUrl_x180"
+                    class="col-12 col-md d-flex align-items-center justify-content-center"
+                    alt="artwork.title"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -49,35 +69,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.card {
-  border: none;
-}
-img,
-.card-img-top {
-  border-radius: 0em;
-}
-
-@media (min-width: 576px) {
-  .card-columns {
-    column-count: 2;
-  }
-}
-
-@media (min-width: 768px) {
-  .card-columns {
-    column-count: 3;
-  }
-}
-
-@media (min-width: 992px) {
-  .card-columns {
-    column-count: 4;
-  }
-}
-
-@media (min-width: 1200px) {
-  .card-columns {
-    column-count: 5;
+.carousel-item {
+  .col,
+  .col-sm,
+  .col-md {
+    margin: 2px;
+    height: 180px;
+    // background-size: cover;
+    // background-position: center center;
   }
 }
 </style>
