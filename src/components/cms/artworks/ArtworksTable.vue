@@ -146,6 +146,12 @@ export default {
   },
   mounted() {
     this.currentPage = this.pageNum
+    const referrer = this.$nuxt.context.from
+    if (referrer !== undefined) {
+      if (!referrer.fullPath.endsWith("edit")) {
+        this.currentPage = 1
+      }
+    }
   },
   methods: {
     customSortCompare(a, b, key) {
