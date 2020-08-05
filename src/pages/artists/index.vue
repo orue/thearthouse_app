@@ -35,7 +35,7 @@
           <div class="carousel slide">
             <div class="carousel-inner">
               <div class="row">
-                <div v-for="artwork in artist.artworks" :key="artwork.id" class="card">
+                <div v-for="artwork in artist.artworks" :key="artwork.id">
                   <img
                     :src="artwork.thumbUrl_x180"
                     class="col-12 col-md d-flex align-items-center justify-content-center"
