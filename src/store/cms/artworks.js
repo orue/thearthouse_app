@@ -6,9 +6,11 @@ export const state = () => ({
   artworkOrder: [],
 })
 
-async function ResizeImage(imageUrl, height, width, axios, overwrite) {
+async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName) {
   const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite })
-  return response.data.imageUrl
+  const result = {}
+  result[imageName] = response.data.imageUrl
+  return result
 }
 
 export const actions = {
@@ -81,12 +83,16 @@ export const actions = {
 
   async createCoverImageThumbnails({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
-      // todo: parallelize me
-      const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios, true)
-      const cmsThumbUrl = await ResizeImage(imageUrl, 120, 120, this.$axios, true)
-      const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios, false)
-      const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios, false)
-      const coverImage = { fileName, imageUrl, coverImageUrl, cmsThumbUrl, thumbUrl_x180, thumbUrl_180x, uncroppedImageUrl }
+      const promises = []
+      promises.push(ResizeImage(imageUrl, 270, 270, this.$axios, true, "coverImageUrl"))
+      promises.push(ResizeImage(imageUrl, 120, 120, this.$axios, true, "cmsThumbUrl"))
+      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, false, "thumbUrl_x180"))
+      promises.push(ResizeImage(imageUrl, 180, 0, this.$axios, false, "thumbUrl_180x"))
+
+      const results = await Promise.all(promises)
+      const coverImage = Object.assign({}, results[0], results[1], results[2], results[3])
+      coverImage.fileName = fileName
+      coverImage.imageUrl = imageUrl
 
       await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/images`, coverImage)
       commit("setCoverImage", coverImage)
