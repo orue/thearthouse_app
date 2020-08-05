@@ -16,9 +16,9 @@
             :sort-desc.sync="sortDesc"
             :sort-compare="customSortCompare"
           >
-            <template v-slot:cell(coverImageUrl)="data">
+            <template v-slot:cell(cmsThumbUrl)="data">
               <b-link @click="$router.push(`/cms/artworks/${data.item.slug}/edit`)">
-                <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
+                <b-img thumbnail fload rounded="0" :src="data.item.cmsThumbUrl" />
                 <span class="title">
                   {{ data.item.title }}
                 </span>
@@ -101,7 +101,7 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Title", sortable: true },
+        { key: "cmsThumbUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "publishDate", sortable: true },
         { key: "action", sortable: false },
@@ -149,7 +149,7 @@ export default {
   },
   methods: {
     customSortCompare(a, b, key) {
-      if (key === "coverImageUrl") {
+      if (key === "cmsThumbUrl") {
         return a["title"].localeCompare(b["title"])
       } else {
         return false
