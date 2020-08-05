@@ -6,6 +6,13 @@ export const state = () => ({
   artworkOrder: [],
 })
 
+async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName) {
+  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite })
+  const result = {}
+  result[imageName] = response.data.imageUrl
+  return result
+}
+
 export const actions = {
   async fetchArtworks({ commit, state }) {
     await this.$axios
@@ -63,43 +70,33 @@ export const actions = {
   async addImage({ commit, state }, imageUrl) {
     try {
       const fileName = imageUrl.split("/").pop()
-      const feThumbResizeResponse = await this.$axios.post("/images/resize", {
-        imageUrl,
-        height: 180,
-        overwrite: true,
-      })
-      const frontEndThumbUrl = feThumbResizeResponse.data.imageUrl
-      commit("addImage", { imageUrl, fileName, frontEndThumbUrl })
+      const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios, true)
+      const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios, true)
+      commit("addImage", { imageUrl, fileName, thumbUrl_x180, thumbUrl_180x })
 
-      return frontEndThumbUrl
+      return { thumbUrl_x180, thumbUrl_180x }
     } catch (err) {
       console.log("editedArtwork.addImage failed")
       console.log(err)
     }
   },
 
-  async createCoverImageThumbnails({ commit, state }, { imageUrl, uncroppedImageUrl }) {
+  async createCoverImageThumbnails({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
-      const coverImageResizeResponse = await this.$axios.post("/images/resize", {
-        imageUrl,
-        height: 270,
-        width: 270,
-        overwrite: true,
-      })
-      const coverImageUrl = coverImageResizeResponse.data.imageUrl
-      const cmsResizeResponse = await this.$axios.post("/images/resize", {
-        imageUrl,
-        height: 120,
-        width: 120,
-        overwrite: true,
-      })
-      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
+      const promises = []
+      promises.push(ResizeImage(imageUrl, 270, 270, this.$axios, true, "coverImageUrl"))
+      promises.push(ResizeImage(imageUrl, 120, 120, this.$axios, true, "cmsThumbUrl"))
+      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, false, "thumbUrl_x180"))
+      promises.push(ResizeImage(imageUrl, 180, 0, this.$axios, false, "thumbUrl_180x"))
 
-      const editPayload = { imageUrl, coverImageUrl, cmsThumbUrl, uncroppedImageUrl }
+      const results = await Promise.all(promises)
+      const coverImage = Object.assign({}, results[0], results[1], results[2], results[3])
+      coverImage.fileName = fileName
+      coverImage.imageUrl = uncroppedImageUrl
 
-      await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}`, editPayload)
-      commit("setCoverImageThumbnails", editPayload)
-      return editPayload
+      await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`, coverImage)
+      commit("setCoverImage", coverImage)
+      return coverImage
     } catch (err) {
       console.log("editedArtwork.createCoverImageThumbnails failed")
       console.log(err)
@@ -135,18 +132,13 @@ export const mutations = {
     state.artwork.images.push(image)
   },
 
-  setCoverImageThumbnails(state, coverImages) {
-    let coverImage = state.artwork.images.find((image) => {
-      return image.imageUrl === coverImages.uncroppedImageUrl
+  setCoverImage(state, coverImage) {
+    const images = state.artwork.images.filter((i) => {
+      return i.fileName !== coverImage.fileName
     })
-    if (coverImage) {
-      coverImage.cmsThumbUrl = coverImages.cmsThumbUrl
-      coverImage.coverImageUrl = coverImages.coverImageUrl
-    } else {
-      console.log("no coverImage set yet")
-    }
-    state.artwork.coverImageUrl = coverImages.coverImageUrl
-    state.artwork.cmsThumbUrl = coverImages.cmsThumbUrl
+    images.push(coverImage)
+    state.artwork.images = images
+    state.artwork.coverImage = coverImage.fileName
   },
 
   setEmails(state, emails) {
@@ -176,5 +168,8 @@ export const getters = {
   },
   getArtwork(state) {
     return state.artwork
+  },
+  getArtworkImages(state) {
+    return state.artwork.images
   },
 }

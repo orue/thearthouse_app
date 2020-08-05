@@ -27,7 +27,7 @@
                     ok-only
                     class="modal-xl"
                     content-class="shadow"
-                    title="Artists Cover Images"
+                    title="Artist Cover Images"
                   >
                     <ArtistsImageSelector
                       v-model="editedArtist.coverImageUrl"
