@@ -185,6 +185,7 @@ export default {
 
               self.$store
                 .dispatch(self.coverImageAction, {
+                  fileName: self.fileName,
                   imageUrl: fullImageUrl,
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
