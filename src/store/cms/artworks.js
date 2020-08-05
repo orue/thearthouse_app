@@ -6,11 +6,8 @@ export const state = () => ({
   artworkOrder: [],
 })
 
-async function ResizeImage(imageUrl, height, width, axios) {
-  const payload = { imageUrl, overwrite: true }
-  if (height > 0) payload.height = height
-  if (width > 0) payload.width = width
-  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite: true })
+async function ResizeImage(imageUrl, height, width, axios, overwrite) {
+  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite })
   return response.data.imageUrl
 }
 
@@ -71,8 +68,8 @@ export const actions = {
   async addImage({ commit, state }, imageUrl) {
     try {
       const fileName = imageUrl.split("/").pop()
-      const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios)
-      const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios)
+      const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios, true)
+      const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios, true)
       commit("addImage", { imageUrl, fileName, thumbUrl_x180, thumbUrl_180x })
 
       return { thumbUrl_x180, thumbUrl_180x }
@@ -85,10 +82,10 @@ export const actions = {
   async createCoverImageThumbnails({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
       // todo: parallelize me
-      const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios)
-      const cmsThumbUrl = await ResizeImage(imageUrl, 120, 120, this.$axios)
-      const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios)
-      const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios)
+      const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios, true)
+      const cmsThumbUrl = await ResizeImage(imageUrl, 120, 120, this.$axios, true)
+      const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios, false)
+      const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios, false)
       const coverImage = { fileName, imageUrl, coverImageUrl, cmsThumbUrl, thumbUrl_x180, thumbUrl_180x, uncroppedImageUrl }
 
       await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/images`, coverImage)
