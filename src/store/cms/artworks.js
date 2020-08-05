@@ -92,9 +92,9 @@ export const actions = {
       const results = await Promise.all(promises)
       const coverImage = Object.assign({}, results[0], results[1], results[2], results[3])
       coverImage.fileName = fileName
-      coverImage.imageUrl = imageUrl
+      coverImage.imageUrl = uncroppedImageUrl
 
-      await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/images`, coverImage)
+      await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`, coverImage)
       commit("setCoverImage", coverImage)
       return coverImage
     } catch (err) {
@@ -168,5 +168,8 @@ export const getters = {
   },
   getArtwork(state) {
     return state.artwork
+  },
+  getArtworkImages(state) {
+    return state.artwork.images
   },
 }
