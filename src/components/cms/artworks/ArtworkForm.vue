@@ -168,7 +168,7 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -224,6 +224,7 @@ export default {
       artistSlug: "",
       coverImageUrl: "",
       selectedImageUrl: "",
+      saving: false,
     }
   },
   computed: {
@@ -278,6 +279,7 @@ export default {
       else return { fileName: "", coverImageUrl: "" }
     },
     onSave() {
+      this.saving = true
       if (this.artistName) {
         // sync up the artist id with the name
         const artist = this.artists.find((artist) => {
