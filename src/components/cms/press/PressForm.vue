@@ -65,7 +65,7 @@
                   </div>
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   <span>Save</span>
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -124,6 +124,7 @@ export default {
             body: "",
           },
       aspectRatio: 8 / 6,
+      saving: false,
     }
   },
   computed: {
@@ -134,6 +135,7 @@ export default {
   },
   methods: {
     onSave() {
+      this.saving = true
       this.$emit("submit", this.editedPress)
     },
     onCancel() {

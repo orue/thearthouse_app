@@ -112,7 +112,7 @@
                   <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -177,6 +177,7 @@ export default {
     return {
       editedArtist: {},
       filteredArtworks: [],
+      saving: false,
     }
   },
   computed: {
@@ -203,6 +204,7 @@ export default {
   },
   methods: {
     onSave() {
+      this.saving = true
       this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
       this.$emit("submitted", this.editedArtist)
     },

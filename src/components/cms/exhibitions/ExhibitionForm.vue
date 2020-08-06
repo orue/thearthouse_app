@@ -78,7 +78,7 @@
                   <DraggableList v-model="editedExhibition.artworks" :title="'Artworks'" />
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   <span>Save</span>
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -138,6 +138,7 @@ export default {
           },
       aspectRatio: 8 / 6,
       eventDates: [null, null],
+      saving: false,
     }
   },
   computed: {
@@ -154,6 +155,7 @@ export default {
   },
   methods: {
     onSave() {
+      this.saving = true
       this.editedExhibition.eventStartDate = moment(this.eventDates[0], this.dateFormat)
       this.editedExhibition.eventEndDate = moment(this.eventDates[1], this.dateFormat)
       this.$emit("submit", this.editedExhibition)
