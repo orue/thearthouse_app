@@ -203,7 +203,7 @@ export default {
   methods: {
     onSave() {
       this.saving = true
-      this.editedArtwork.coverImageArtworkId = this.coverImage.artworkId
+      this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
       this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
       this.$emit("submitted", this.editedArtist)
     },
