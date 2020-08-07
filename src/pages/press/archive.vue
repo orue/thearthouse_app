@@ -66,8 +66,8 @@ export default {
       filter.pageSize = parseInt(pageSize, 10)
       store.commit("frontEnd/press/setPage", filter.pageNum)
     } else {
-      filter.pageNum = store.state.press.pagination.pageNum
-      filter.pageSize = store.state.press.pagination.pageSize
+      filter.pageNum = store.state.frontEnd.press.pagination.pageNum
+      filter.pageSize = store.state.frontEnd.press.pagination.pageSize
     }
     filter.archive = true
     await store.dispatch("frontEnd/press/fetchPress", filter)
@@ -75,12 +75,12 @@ export default {
 
   computed: {
     ...mapState({
-      publishedPress: (state) => state.press.items,
-      pagination: (state) => state.press.pagination,
+      publishedPress: (state) => state.frontEnd.press.items,
+      pagination: (state) => state.frontEnd.press.pagination,
     }),
     currentPage: {
       get() {
-        let pageNum = this.$store.state.press.pagination.pageNum
+        let pageNum = this.$store.state.frontEnd.press.pagination.pageNum
         return pageNum
       },
       set(value) {

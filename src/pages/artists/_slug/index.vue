@@ -52,7 +52,7 @@ export default {
   computed: {
     ...mapState({
       artist: (state) => {
-        return state.artists.artist
+        return state.frontEnd.artists.artist
       },
     }),
   },

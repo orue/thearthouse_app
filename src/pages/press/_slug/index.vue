@@ -56,7 +56,7 @@ export default {
   computed: {
     ...mapState({
       pressItem: (state) => {
-        return state.press.pressItem
+        return state.frontEnd.press.pressItem
       },
     }),
   },
