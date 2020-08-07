@@ -46,7 +46,7 @@
 </template>
 
 <script>
-import PressCard from "~/components/press/PressCard"
+import PressCard from "~/components/frontEnd/press/PressCard"
 import { mapState } from "vuex"
 
 export default {

@@ -25,7 +25,7 @@
 script
 <script>
 import { mapState } from "vuex"
-import ArtistCard from "@/components/artists/ArtistCard"
+import ArtistCard from "@/components/frontEnd/artists/ArtistCard"
 
 export default {
   components: { ArtistCard },
