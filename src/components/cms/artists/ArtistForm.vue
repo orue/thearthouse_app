@@ -10,7 +10,7 @@
 
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedArtist.cmsThumbUrl" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" :src="coverImage.imageUrl" class="cms-img-profile" />
               </div>
               <div class="cms-artits-title">
                 <h3 class="mt-3 mt-lg-0">{{ editedArtist.name }}</h3>
@@ -29,11 +29,7 @@
                     content-class="shadow"
                     title="Artist Cover Images"
                   >
-                    <ArtistsImageSelector
-                      v-model="editedArtist.cmsThumbUrl"
-                      :images="coverImages"
-                      :show-remove-button="false"
-                    />
+                    <ArtistsImageSelector v-model="coverImage" :images="coverImages" />
                   </b-modal>
                 </div>
               </div>
@@ -178,6 +174,7 @@ export default {
       editedArtist: {},
       filteredArtworks: [],
       saving: false,
+      coverImage: {},
     }
   },
   computed: {
@@ -192,12 +189,13 @@ export default {
     },
     coverImages() {
       return this.filteredArtworks.map((artwork) => {
-        return { title: artwork.title, imageUrl: artwork.cmsThumbUrl }
+        return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsThumbUrl }
       })
     },
   },
   created() {
     this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
+    this.coverImage = { imageUrl: this.artist.coverImageUrl }
     this.filteredArtworks = this.artworks.filter((artwork) => {
       return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
     })
@@ -205,6 +203,7 @@ export default {
   methods: {
     onSave() {
       this.saving = true
+      this.editedArtwork.coverImageArtworkId = this.coverImage.artworkId
       this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
       this.$emit("submitted", this.editedArtist)
     },
