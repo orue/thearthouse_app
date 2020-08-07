@@ -25,17 +25,17 @@
 script
 <script>
 import { mapState } from "vuex"
-import ArtistCard from "@/components/artists/ArtistCard"
+import ArtistCard from "@/components/frontEnd/artists/ArtistCard"
 
 export default {
   components: { ArtistCard },
   async fetch({ store }) {
-    await store.dispatch("artists/fetchArtists")
+    await store.dispatch("frontEnd/artists/fetchArtists")
   },
 
   computed: {
     ...mapState({
-      artists: (state) => state.artists.artists,
+      artists: (state) => state.frontEnd.artists.artists,
     }),
   },
 }

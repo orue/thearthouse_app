@@ -47,12 +47,12 @@ import { mapState } from "vuex"
 export default {
   name: "Artist",
   async fetch({ store, params }) {
-    await store.dispatch("artists/fetchArtistBySlug", params.slug)
+    await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.slug)
   },
   computed: {
     ...mapState({
       artist: (state) => {
-        return state.artists.artist
+        return state.frontEnd.artists.artist
       },
     }),
   },
