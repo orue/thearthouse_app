@@ -10,7 +10,7 @@
 
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedArtist.coverImageUrl" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" :src="editedArtist.cmsThumbUrl" class="cms-img-profile" />
               </div>
               <div class="cms-artits-title">
                 <h3 class="mt-3 mt-lg-0">{{ editedArtist.name }}</h3>
@@ -30,7 +30,7 @@
                     title="Artist Cover Images"
                   >
                     <ArtistsImageSelector
-                      v-model="editedArtist.coverImageUrl"
+                      v-model="editedArtist.cmsThumbUrl"
                       :images="coverImages"
                       :show-remove-button="false"
                     />
@@ -192,7 +192,7 @@ export default {
     },
     coverImages() {
       return this.filteredArtworks.map((artwork) => {
-        return { title: artwork.title, imageUrl: artwork.coverImageUrl }
+        return { title: artwork.title, imageUrl: artwork.cmsThumbUrl }
       })
     },
   },
