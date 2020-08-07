@@ -17,16 +17,14 @@
         <div v-for="artist in artists" :key="artist.id" class="single-blog-post">
           <div class="row">
             <div class="col-md-4 artist-info">
-              <nuxt-link :to="`/artists/${artist.slug}`">
-                <h3 class="card-title">{{ artist.name }}</h3>
-              </nuxt-link>
-
+              <h3 class="card-title">
+                <nuxt-link :to="`/artists/${artist.slug}`"> {{ artist.name }} </nuxt-link>
+              </h3>
               <h6>
                 Total works:
                 <span>
                   <b-badge pill variant="warning"> {{ artist.totalArtworksCount }} </b-badge>
                 </span>
-                View all
               </h6>
               <!-- <h6>Total works: {{ artist.totalArtworksCount }}</h6> -->
               <div class="card-text">
@@ -77,13 +75,42 @@ export default {
   padding-bottom: 10px;
   margin-bottom: 50px;
 }
-.card-title {
-  color: #df8023;
-}
+
 .artist-info {
   padding-left: 30px;
 }
 .card-text {
   padding-top: 60px;
+}
+h3 > a {
+  text-transform: none;
+  font-style: normal;
+  position: relative;
+  color: #222222;
+  text-decoration: none;
+}
+
+h3 > a:hover {
+  position: relative;
+  color: #df8023;
+  text-decoration: none;
+}
+
+h3 > a::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #df8023;
+  visibility: hidden;
+  transform: scaleX(0);
+  transition: all 0.3s ease-in-out 0s;
+}
+
+h3 > a:hover::before {
+  visibility: visible;
+  transform: scaleX(1);
 }
 </style>
