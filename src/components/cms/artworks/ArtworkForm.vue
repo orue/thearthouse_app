@@ -32,6 +32,16 @@
                     </div>
                     <div class="col-sm-4">
                       <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
+                      <div v-show="editedArtwork.salesFlag == 'For Sale'">
+                        <DropDown v-model="editedArtwork.buyNowOptions" :options="buyNowOptions" title="Buy Now Option" />
+                      </div>
+                      <div v-show="editedArtwork.buyNowOptions == 'Buy Now'">
+                        <DropDown v-model="editedArtwork.shippingType" :options="shippingTypes" title="Shipping Type" />
+                      </div>
+                      <div v-show="editedArtwork.shippingType == 'Flat Rate'">
+                        <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
+                        <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
+                      </div>
                     </div>
                   </div>
                   <hr />
@@ -229,6 +239,14 @@ export default {
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
+    ...mapGetters("resources", [
+      "classification",
+      "medium",
+      "artworkCategories",
+      "salesFlagOptions",
+      "buyNowOptions",
+      "shippingTypes",
+    ]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
@@ -253,6 +271,15 @@ export default {
         return artist.name === this.artistName
       })
       if (artist) this.artistSlug = artist.slug
+    },
+    editedArtwork() {
+      if (this.editedArtwork.salesFlag !== "For Sale") {
+        debugger
+        this.editedArtwork.buyNowOptions = ""
+        this.editedArtwork.shippingType = ""
+        this.editedArtwork.domesticShipping = ""
+        this.editedArtwork.internationalShipping = ""
+      }
     },
   },
   created() {

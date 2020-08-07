@@ -40,6 +40,12 @@ export const getters = {
   salesFlagOptions(state) {
     return state.artworks.salesFlagOptions || []
   },
+  buyNowOptions(state) {
+    return state.artworks.buyNowOptions || []
+  },
+  shippingTypes(state) {
+    return state.artworks.shippingTypes || []
+  },
   artworkCategories(state) {
     const categoryKeys = Object.keys(state.artworks.categories)
     let categories = []
