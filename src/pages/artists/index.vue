@@ -18,7 +18,15 @@
           <div class="row">
             <div class="col-md-4 artist-info">
               <h3 class="card-title">{{ artist.name }}</h3>
-              <h6>Total works: {{ artist.totalArtworksCount }}</h6>
+
+              <h6>
+                Total works:
+                <span>
+                  <b-badge pill variant="warning"> {{ artist.totalArtworksCount }} </b-badge>
+                </span>
+                View all
+              </h6>
+              <!-- <h6>Total works: {{ artist.totalArtworksCount }}</h6> -->
               <div class="card-text">
                 <h6>Related Categories:</h6>
                 <p>
@@ -66,6 +74,9 @@ export default {
 .single-blog-post {
   padding-bottom: 10px;
   margin-bottom: 50px;
+}
+.card-title {
+  color: #df8023;
 }
 .artist-info {
   padding-left: 30px;
