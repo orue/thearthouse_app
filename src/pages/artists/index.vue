@@ -17,7 +17,9 @@
         <div v-for="artist in artists" :key="artist.id" class="single-blog-post">
           <div class="row">
             <div class="col-md-4 artist-info">
-              <h3 class="card-title">{{ artist.name }}</h3>
+              <nuxt-link :to="`/artists/${artist.slug}`">
+                <h3 class="card-title">{{ artist.name }}</h3>
+              </nuxt-link>
 
               <h6>
                 Total works:
