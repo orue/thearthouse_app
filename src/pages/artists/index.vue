@@ -30,7 +30,7 @@ import ArtistCard from "@/components/frontEnd/artists/ArtistCard"
 export default {
   components: { ArtistCard },
   async fetch({ store }) {
-    await store.dispatch("artists/fetchArtists")
+    await store.dispatch("frontEnd/artists/fetchArtists")
   },
 
   computed: {

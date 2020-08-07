@@ -59,12 +59,12 @@ export default {
     if (pageNum && pageSize) {
       filter.pageNum = parseInt(pageNum, 10)
       filter.pageSize = parseInt(pageSize, 10)
-      store.commit("press/setPage", filter.pageNum)
+      store.commit("frontEnd/press/setPage", filter.pageNum)
     } else {
       filter.pageNum = store.state.press.pagination.pageNum
       filter.pageSize = store.state.press.pagination.pageSize
     }
-    await store.dispatch("press/fetchPress", filter)
+    await store.dispatch("frontEnd/press/fetchPress", filter)
   },
 
   computed: {
@@ -78,7 +78,7 @@ export default {
         return pageNum
       },
       set(value) {
-        this.$store.commit("press/setPage", value)
+        this.$store.commit("frontEnd/press/setPage", value)
       },
     },
   },
@@ -92,7 +92,7 @@ export default {
       filter.pageSize = this.pagination.pageSize
       filter.pageNum = this.pagination.pageNum
       this.$refs.top.scrollIntoView()
-      this.$store.dispatch("press/fetchPress", filter).then((_) => this.setPaginationParams())
+      this.$store.dispatch("frontEnd/press/fetchPress", filter).then((_) => this.setPaginationParams())
     },
   },
   head: {
