@@ -44,6 +44,6 @@ export default {
 <style lang="scss" scoped>
 .single-blog-post {
   padding-bottom: 10px;
-  margin-bottom: 50px;
+  margin-bottom: 90px;
 }
 </style>

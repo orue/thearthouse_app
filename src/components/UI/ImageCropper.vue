@@ -27,7 +27,7 @@
           <b-input-group-append>
             <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
               <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-              <span>Save</span>
+              <span>Update</span>
             </b-button>
           </b-input-group-append>
         </b-input-group>
