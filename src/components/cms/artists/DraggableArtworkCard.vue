@@ -5,7 +5,7 @@
         <i class="fa fa-align-justify handle" />
       </b-col>
       <b-col class="col-2">
-        <b-img :src="coverImageUrl" thumbnail fload rounded="0" />
+        <b-img :src="cmsThumbUrl" thumbnail fload rounded="0" />
       </b-col>
       <b-col class="col-8">
         <span class="title">
@@ -29,8 +29,8 @@ export default {
     return { selected: false }
   },
   computed: {
-    coverImageUrl() {
-      return this.artwork.coverImageUrl
+    cmsThumbUrl() {
+      return this.artwork.cmsThumbUrl
     },
     title() {
       return this.artwork.title

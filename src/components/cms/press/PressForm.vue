@@ -12,7 +12,7 @@
                 <b-img thumbnail rounded="0" :src="editedPress.thumbUrl" class="press-img-profile" />
               </div>
               <div class="press-title">
-                <p class="mt-3 mt-lg-0">Event Date: {{ editedPress.eventDate }}</p>
+                <p class="mt-3 mt-lg-0">Event Date: {{ editedPress.eventDate | formatDate }}</p>
                 <div class="d-flex align-items-center">
                   <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedPress.title }}</h3>
                 </div>
@@ -65,7 +65,7 @@
                   </div>
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   <span>Save</span>
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -124,6 +124,7 @@ export default {
             body: "",
           },
       aspectRatio: 8 / 6,
+      saving: false,
     }
   },
   computed: {
@@ -134,6 +135,7 @@ export default {
   },
   methods: {
     onSave() {
+      this.saving = true
       this.$emit("submit", this.editedPress)
     },
     onCancel() {

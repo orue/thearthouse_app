@@ -4,7 +4,6 @@
       <h4>{{ selectedImageTitle }}</h4>
       <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
         <img ref="selectedImage" :src="img.imageUrl" :class="img.class" />
-        <span v-show="showRemoveButton" class="close" @click="removeImage(img)">&times;</span>
       </div>
     </div>
   </b-form-group>
@@ -21,13 +20,6 @@ export default {
       },
     },
     images: { type: Array, required: true },
-    showRemoveButton: {
-      type: Boolean,
-      required: false,
-      default() {
-        return true
-      },
-    },
     value: {
       type: String,
       required: false,
@@ -46,6 +38,7 @@ export default {
     extendedImages() {
       return this.images.map((image) => {
         return {
+          artworkId: image.artworkId,
           imageUrl: image.imageUrl,
           title: image.title,
           selected: image.imageUrl === this.selectedImageUrl,
@@ -64,11 +57,7 @@ export default {
     selectImage(img) {
       this.selectedImageUrl = img.imageUrl
       this.selectedImageTitle = img.title
-      this.$emit("input", img.imageUrl)
-    },
-    removeImage(img) {
-      this.$emit("removeImage", img.imageUrl)
-      this.selectImage({})
+      this.$emit("input", img)
     },
   },
 }

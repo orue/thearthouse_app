@@ -27,7 +27,7 @@
           <b-input-group-append>
             <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
               <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-              <span>Save</span>
+              <span>Update</span>
             </b-button>
           </b-input-group-append>
         </b-input-group>
@@ -185,15 +185,16 @@ export default {
 
               self.$store
                 .dispatch(self.coverImageAction, {
+                  fileName: self.fileName,
                   imageUrl: fullImageUrl,
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
-                .then((imageUrls) => {
+                .then((image) => {
                   if (self.serverImageUrl !== fullImageUrl) {
                     self.serverImageUrl = fullImageUrl
                     self.localFileUrl = ""
                   }
-                  self.$emit("fileUploaded", imageUrls)
+                  self.$emit("fileUploaded", image)
                   self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,

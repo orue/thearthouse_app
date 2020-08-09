@@ -51,7 +51,7 @@
 </template>
 
 <script>
-import PressCard from "~/components/press/PressCard"
+import PressCard from "~/components/frontEnd/press/PressCard"
 import { mapState } from "vuex"
 
 export default {
@@ -64,27 +64,27 @@ export default {
     if (pageNum && pageSize) {
       filter.pageNum = parseInt(pageNum, 10)
       filter.pageSize = parseInt(pageSize, 10)
-      store.commit("press/setPage", filter.pageNum)
+      store.commit("frontEnd/press/setPage", filter.pageNum)
     } else {
-      filter.pageNum = store.state.press.pagination.pageNum
-      filter.pageSize = store.state.press.pagination.pageSize
+      filter.pageNum = store.state.frontEnd.press.pagination.pageNum
+      filter.pageSize = store.state.frontEnd.press.pagination.pageSize
     }
     filter.archive = true
-    await store.dispatch("press/fetchPress", filter)
+    await store.dispatch("frontEnd/press/fetchPress", filter)
   },
 
   computed: {
     ...mapState({
-      publishedPress: (state) => state.press.items,
-      pagination: (state) => state.press.pagination,
+      publishedPress: (state) => state.frontEnd.press.items,
+      pagination: (state) => state.frontEnd.press.pagination,
     }),
     currentPage: {
       get() {
-        let pageNum = this.$store.state.press.pagination.pageNum
+        let pageNum = this.$store.state.frontEnd.press.pagination.pageNum
         return pageNum
       },
       set(value) {
-        this.$store.commit("press/setPage", value)
+        this.$store.commit("frontEnd/press/setPage", value)
       },
     },
   },
@@ -98,7 +98,7 @@ export default {
       filter.pageSize = this.pagination.pageSize
       filter.pageNum = this.pagination.pageNum
       this.$refs.top.scrollIntoView()
-      this.$store.dispatch("press/fetchPress", filter).then((_) => this.setPaginationParams())
+      this.$store.dispatch("frontEnd/press/fetchPress", filter).then((_) => this.setPaginationParams())
     },
   },
   head: {
