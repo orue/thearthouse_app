@@ -38,7 +38,7 @@
                   <p class="text-justify" v-html="artist.bio" />
                 </div>
                 <hr />
-                <h6>Overview:</h6>
+                <h6>Related Categories:</h6>
                 <div class="scoll-text overflow-auto">
                   <p class="text-justify" v-html="artist.overview" />
                 </div>
@@ -56,7 +56,7 @@
                     <p>{{ artist.cv }}</p>
                   </b-tab>
                   <b-tab>
-                    <template slot="title">Exhibition</template>
+                    <template slot="title">Exhibitions</template>
                     <p>{{ artist.artistStatement }}</p>
                   </b-tab>
                 </b-tabs>
@@ -65,7 +65,7 @@
             <hr />
             <div class="row">
               <div v-for="artwork in artist.artworks" :key="artwork.id" class="col-lg-12 col-md-12">
-                <b-img :src="artwork.ImageUrl" :alt="artwork.title" fluid />
+                <b-img :src="artwork.coverImageUrl" :alt="artwork.title" fluid />
               </div>
             </div>
           </b-tab>

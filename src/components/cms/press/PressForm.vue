@@ -12,7 +12,7 @@
                 <b-img thumbnail rounded="0" :src="editedPress.thumbUrl" class="press-img-profile" />
               </div>
               <div class="press-title">
-                <p class="mt-3 mt-lg-0">Event Date: {{ editedPress.eventDate }}</p>
+                <p class="mt-3 mt-lg-0">Event Date: {{ editedPress.eventDate | formatDate }}</p>
                 <div class="d-flex align-items-center">
                   <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedPress.title }}</h3>
                 </div>

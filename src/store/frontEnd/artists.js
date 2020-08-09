@@ -31,7 +31,7 @@ export const actions = {
 
   async fetchArtistBySlug({ commit }, slug) {
     await this.$axios
-      .get(`/artists/${slug}/with/artworks`)
+      .get(`/artists/${slug}`)
       .then((res) => {
         const artist = res.data
         commit("setArtist", artist)
