@@ -33,21 +33,30 @@
                 </div>
               </div>
               <div class="col-md-8">
+                <h5>Bio:</h5>
+                <div class="scoll-text overflow-auto">
+                  <p class="text-justify" v-html="artist.bio" />
+                </div>
+                <hr />
+                <h6>Overview:</h6>
+                <div class="scoll-text overflow-auto">
+                  <p class="text-justify" v-html="artist.overview" />
+                </div>
+              </div>
+            </div>
+            <hr />
+            <div class="row">
+              <div class="col-md-12">
                 <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" fill>
                   <b-tab active>
-                    <template slot="title">General</template>
-                    <h5>Bio</h5>
-                    <p>{{ artist.bio }}</p>
-                    <hr />
-                    <h6>Overview</h6>
-                    <p>{{ artist.overview }}</p>
+                    <template slot="title">Artist Statement</template>
                   </b-tab>
                   <b-tab>
                     <template slot="title">CV</template>
                     <p>{{ artist.cv }}</p>
                   </b-tab>
                   <b-tab>
-                    <template slot="title">Artist Statement</template>
+                    <template slot="title">Exhibition</template>
                     <p>{{ artist.artistStatement }}</p>
                   </b-tab>
                 </b-tabs>
@@ -59,9 +68,6 @@
                 <b-img :src="artwork.ImageUrl" :alt="artwork.title" fluid />
               </div>
             </div>
-          </b-tab>
-          <b-tab>
-            <template slot="title">Exhibition</template>
           </b-tab>
           <b-tab>
             <template slot="title"> Go Behind the scenes </template>
@@ -95,4 +101,13 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+h3 {
+  color: #df8023;
+}
+
+.scoll-text {
+  padding: 5px;
+  max-height: 150px;
+}
+</style>
