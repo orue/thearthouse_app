@@ -33,9 +33,9 @@
                     <div class="col-sm-4">
                       <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
                       <div v-show="editedArtwork.salesFlag == 'For Sale'">
-                        <DropDown v-model="editedArtwork.buyNowOptions" :options="buyNowOptions" title="Buy Now Option" />
+                        <DropDown v-model="editedArtwork.buyNowFlag" :options="buyNowFlag" title="Buy Now Option" />
                       </div>
-                      <div v-show="editedArtwork.buyNowOptions == 'Buy Now'">
+                      <div v-show="editedArtwork.buyNowFlag == 'Buy Now'">
                         <DropDown v-model="editedArtwork.shippingType" :options="shippingTypes" title="Shipping Type" />
                       </div>
                       <div v-show="editedArtwork.shippingType == 'Flat Rate'">
@@ -244,7 +244,7 @@ export default {
       "medium",
       "artworkCategories",
       "salesFlagOptions",
-      "buyNowOptions",
+      "buyNowFlag",
       "shippingTypes",
     ]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
@@ -275,7 +275,7 @@ export default {
     editedArtwork() {
       if (this.editedArtwork.salesFlag !== "For Sale") {
         debugger
-        this.editedArtwork.buyNowOptions = ""
+        this.editedArtwork.buyNowFlag = ""
         this.editedArtwork.shippingType = ""
         this.editedArtwork.domesticShipping = ""
         this.editedArtwork.internationalShipping = ""
