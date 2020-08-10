@@ -3,16 +3,10 @@ import Vue from "vue"
 export const state = () => ({
   artist: {},
   artists: [],
-  pagination: {
-    count: 0,
-    pageCount: 0,
-    pageSize: 6,
-    pageNum: 1,
-  },
 })
 
 export const actions = {
-  async fetchArtists({ commit, state, rootState }, filter) {
+  async fetchArtists({ commit, state }, filter) {
     const params = {
       ...filter,
     }
@@ -20,10 +14,9 @@ export const actions = {
     await this.$axios
       .get("/artists", { params: params })
       .then((res) => {
-        const artists = res.data.artists
-        const { count, pageCount } = res.data
+        const artists = res.data
         commit("setArtists", artists)
-        commit("setPagination", { count, pageCount })
+
         return state.artists
       })
       .catch((error) => Promise.reject(error))
@@ -48,14 +41,5 @@ export const mutations = {
 
   setArtist(state, artist) {
     state.artist = artist
-  },
-
-  setPage(state, currentPage) {
-    Vue.set(state.pagination, "pageNum", currentPage)
-  },
-
-  setPagination(state, { count, pageCount }) {
-    Vue.set(state.pagination, "count", count)
-    Vue.set(state.pagination, "pageCount", pageCount)
   },
 }
