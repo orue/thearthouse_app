@@ -4,17 +4,17 @@
     <b-tabs :lazy="true">
       <b-tab active>
         <template slot="title">Contact Info</template>
-        <InputControl v-model="GalleryContactInfo.Name" :title="'Gallery Name'" />
-        <InputControl v-model="GalleryContactInfo.Owner" :title="'Gallery Owner'" />
-        <TextControl v-model="GalleryContactInfo.Address" :title="'Gallery Address'" />
-        <InputControl v-model="GalleryContactInfo.Email" :title="'Gallery Email Address'" />
-        <InputControl v-model="GalleryContactInfo.PhoneNumber" :title="'Gallery Phone Number'" />
+        <InputControl v-model="editedContactInfo.Name" :title="'Gallery Name'" />
+        <InputControl v-model="editedContactInfo.Owner" :title="'Gallery Owner'" />
+        <TextControl v-model="editedContactInfo.Address" :title="'Gallery Address'" />
+        <InputControl v-model="editedContactInfo.Email" :title="'Gallery Email Address'" />
+        <InputControl v-model="editedContactInfo.PhoneNumber" :title="'Gallery Phone Number'" />
       </b-tab>
 
       <b-tab>
         <template slot="title"> Front Page Images</template>
         <ArtworksImageUploader
-          v-model="frontPageImageUrls"
+          v-model="frontPageImages"
           :title="'Upload Additional Images'"
           :target-folder="resourceImageFolder"
         />
@@ -41,7 +41,7 @@ import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
 
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
-
+import { mapGetters } from "vuex"
 export default {
   layout: "dashboard",
   components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader },
@@ -49,15 +49,22 @@ export default {
     return {
       pressCategories: [],
       artworkMedium: [],
-      GalleryContactInfo: {},
+      editedContactInfo: {},
       aboutContent: "",
       resourceImageFolder: "/resources",
+      frontPageImages: [],
       frontPageImageUrls: [],
     }
   },
-  created() {
+  async created() {
+    await this.$store.dispatch("cms/settings/fetchAll")
     this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
+    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
+    this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"]
+    this.frontPageImageUrls = this.frontPageImages.map((i) => {
+      return i.imageUrl
+    })
   },
   methods: {
     createObjectArray(list) {
