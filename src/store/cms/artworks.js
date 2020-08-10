@@ -72,9 +72,10 @@ export const actions = {
       const fileName = imageUrl.split("/").pop()
       const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios, true)
       const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios, true)
-      commit("addImage", { imageUrl, fileName, thumbUrl_x180, thumbUrl_180x })
+      const thumbUrl_265x = await ResizeImage(imageUrl, 265, 0, this.$axios, true)
+      commit("addImage", { imageUrl, fileName, thumbUrl_x180, thumbUrl_180x, thumbUrl_265x })
 
-      return { thumbUrl_x180, thumbUrl_180x }
+      return { thumbUrl_x180, thumbUrl_180x, thumbUrl_265x }
     } catch (err) {
       console.log("editedArtwork.addImage failed")
       console.log(err)
@@ -86,11 +87,9 @@ export const actions = {
       const promises = []
       promises.push(ResizeImage(imageUrl, 270, 270, this.$axios, true, "coverImageUrl"))
       promises.push(ResizeImage(imageUrl, 120, 120, this.$axios, true, "cmsThumbUrl"))
-      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, false, "thumbUrl_x180"))
-      promises.push(ResizeImage(imageUrl, 180, 0, this.$axios, false, "thumbUrl_180x"))
 
       const results = await Promise.all(promises)
-      const coverImage = Object.assign({}, results[0], results[1], results[2], results[3])
+      const coverImage = Object.assign({}, results[0], results[1])
       coverImage.fileName = fileName
       coverImage.imageUrl = uncroppedImageUrl
 
