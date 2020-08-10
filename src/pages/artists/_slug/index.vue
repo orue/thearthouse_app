@@ -65,9 +65,11 @@
               </div>
             </div>
             <hr />
-            <div class="row">
-              <div v-for="artwork in artist.artworks" :key="artwork.id" class="col-lg-12 col-md-12">
-                <b-img :src="artwork.thumbUrl_265x" :alt="artwork.title" fluid />
+            <div class="container">
+              <div class="row">
+                <div v-for="artwork in artist.artworks" :key="artwork.id" class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                  <b-img :src="artwork.thumbUrl_265x" :alt="artwork.title" class="img-responsive artworks" />
+                </div>
               </div>
             </div>
           </b-tab>
@@ -115,5 +117,8 @@ h2 {
 .scoll-text {
   padding: 5px;
   max-height: 280px;
+}
+.artworks {
+  margin: 10px;
 }
 </style>
