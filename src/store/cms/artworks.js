@@ -123,6 +123,11 @@ export const mutations = {
 
   setArtwork(state, artwork) {
     if (artwork.price) artwork.price = artwork.price.toString()
+    if (artwork.height) artwork.height = artwork.height.toString()
+    if (artwork.width) artwork.width = artwork.width.toString()
+    if (artwork.depth) artwork.depth = artwork.depth.toString()
+    if (artwork.domesticShipping) artwork.domesticShipping = artwork.domesticShipping.toString()
+    if (artwork.internationalShipping) artwork.internationalShipping = artwork.internationalShipping.toString()
     if (!artwork.publishDate) artwork.publishDate = undefined
     state.artwork = artwork
   },
