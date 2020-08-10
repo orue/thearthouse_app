@@ -19,28 +19,30 @@
     </div>
     <section class="blog-details-area ptb-60">
       <div class="container">
-        <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
+        <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artist's Profile</template>
             <div class="row">
+              <div class="col-md-8">
+                <div class="col-lg-12 col-md-12">
+                  <h2>{{ artist.name }}</h2>
+                </div>
+              </div>
+            </div>
+            <div class="row">
               <div class="col-md-4">
                 <div class="col-lg-12 col-md-12">
-                  <h3>{{ artist.name }}</h3>
-                  <p>{{ artist.nationality }}, {{ artist.dateOfBirth | formatYear }}</p>
+                  <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}</p>
+                  <!-- <p>Base In: {{ artist.basedIn }}</p> -->
                 </div>
                 <div class="col-lg-12 col-md-12">
-                  <img :src="artist.coverImageUrl" :alt="artist.name" thumbnail />
+                  <img :src="artist.coverImageUrl" :alt="artist.name" class="img-fluid w-85 rounded cover-image" />
                 </div>
               </div>
               <div class="col-md-8">
                 <h5>Bio:</h5>
                 <div class="scoll-text overflow-auto">
                   <p class="text-justify" v-html="artist.bio" />
-                </div>
-                <hr />
-                <h6>Related Categories:</h6>
-                <div class="scoll-text overflow-auto">
-                  <p class="text-justify" v-html="artist.overview" />
                 </div>
               </div>
             </div>
@@ -63,9 +65,11 @@
               </div>
             </div>
             <hr />
-            <div class="row">
-              <div v-for="artwork in artist.artworks" :key="artwork.id" class="col-lg-12 col-md-12">
-                <b-img :src="artwork.coverImageUrl" :alt="artwork.title" fluid />
+            <div class="container">
+              <div class="row">
+                <div v-for="artwork in artist.artworks" :key="artwork.id" class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+                  <b-img :src="artwork.thumbUrl_265x" :alt="artwork.title" class="img-responsive artworks" />
+                </div>
               </div>
             </div>
           </b-tab>
@@ -102,12 +106,19 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-h3 {
+h2 {
   color: #df8023;
+  padding-bottom: 20px;
+}
+.cover-image {
+  padding-top: 20px;
 }
 
 .scoll-text {
   padding: 5px;
-  max-height: 150px;
+  max-height: 280px;
+}
+.artworks {
+  margin: 10px;
 }
 </style>
