@@ -88,9 +88,10 @@ export const actions = {
       promises.push(ResizeImage(imageUrl, 120, 120, this.$axios, true, "cmsThumbUrl"))
       promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, false, "thumbUrl_x180"))
       promises.push(ResizeImage(imageUrl, 180, 0, this.$axios, false, "thumbUrl_180x"))
+      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, false, "thumbUrl_265x"))
 
       const results = await Promise.all(promises)
-      const coverImage = Object.assign({}, results[0], results[1], results[2], results[3])
+      const coverImage = Object.assign({}, results[0], results[1], results[2], results[3], results[4])
       coverImage.fileName = fileName
       coverImage.imageUrl = uncroppedImageUrl
 
