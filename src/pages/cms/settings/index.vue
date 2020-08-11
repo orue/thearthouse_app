@@ -28,8 +28,16 @@
 
         <b-tab>
           <template slot="title">DropDowns</template>
-          <DraggableList v-model="pressCategories" :title="'Press Categories'" />
-          <DraggableList v-model="artworkMedium" :title="'Artwork Medium'" />
+          <b-tabs :lazy="true">
+            <b-tab>
+              <template slot="title">Press Categories</template>
+              <DraggableList v-model="pressCategories" :title="'Press Categories'" />
+            </b-tab>
+            <b-tab>
+              <template slot="title">Artwork Medium</template>
+              <DraggableList v-model="artworkMedium" :title="'Artwork Medium'" />
+            </b-tab>
+          </b-tabs>
         </b-tab>
       </b-tabs>
       <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
