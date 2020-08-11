@@ -1,36 +1,44 @@
 <template>
   <div>
     <h1>CMS - Settings</h1>
-    <b-tabs :lazy="true">
-      <b-tab active>
-        <template slot="title">Contact Info</template>
-        <InputControl v-model="editedContactInfo.Name" :title="'Gallery Name'" />
-        <InputControl v-model="editedContactInfo.Owner" :title="'Gallery Owner'" />
-        <TextControl v-model="editedContactInfo.Address" :title="'Gallery Address'" />
-        <InputControl v-model="editedContactInfo.Email" :title="'Gallery Email Address'" />
-        <InputControl v-model="editedContactInfo.PhoneNumber" :title="'Gallery Phone Number'" />
-      </b-tab>
+    <b-form @submit.prevent="onSave">
+      <b-tabs :lazy="true">
+        <b-tab active>
+          <template slot="title">Contact Info</template>
+          <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
+          <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
+          <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
+          <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
+          <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
+        </b-tab>
 
-      <b-tab>
-        <template slot="title"> Front Page Images</template>
-        <ArtworksImageUploader
-          v-model="frontPageImages"
-          :title="'Upload Additional Images'"
-          :target-folder="resourceImageFolder"
-        />
-      </b-tab>
+        <b-tab>
+          <template slot="title"> Front Page Images</template>
+          <ArtworksImageUploader
+            v-model="frontPageImages"
+            :title="'Upload Additional Images'"
+            :target-folder="resourceImageFolder"
+          />
+        </b-tab>
 
-      <b-tab>
-        <template slot="title"> <i class="ti-pencil-alt" />About</template>
-        <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
-      </b-tab>
+        <b-tab>
+          <template slot="title"> <i class="ti-pencil-alt" />About</template>
+          <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
+        </b-tab>
 
-      <b-tab>
-        <template slot="title">DropDowns</template>
-        <DraggableList v-model="pressCategories" :title="'Press Categories'" />
-        <DraggableList v-model="artworkMedium" :title="'Artwork Medium'" />
-      </b-tab>
-    </b-tabs>
+        <b-tab>
+          <template slot="title">DropDowns</template>
+          <DraggableList v-model="pressCategories" :title="'Press Categories'" />
+          <DraggableList v-model="artworkMedium" :title="'Artwork Medium'" />
+        </b-tab>
+      </b-tabs>
+      <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+        Save
+      </b-btn>
+      <b-btn variant="light" @click="onCancel">
+        Cancel
+      </b-btn>
+    </b-form>
   </div>
 </template>
 
@@ -53,20 +61,36 @@ export default {
       aboutContent: "",
       resourceImageFolder: "/resources",
       frontPageImages: [],
-      frontPageImageUrls: [],
+      saving: false,
     }
   },
   async created() {
     await this.$store.dispatch("cms/settings/fetchAll")
+    this.abountContent = this.$store.getters["cms/settings/about"]
     this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
     this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
     this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"]
-    this.frontPageImageUrls = this.frontPageImages.map((i) => {
-      return i.imageUrl
-    })
   },
   methods: {
+    onSave() {
+      this.saving = true
+      this.$store
+        .dispatch("cms/settings/updateAll", {
+          about: this.aboutContent,
+          frontPageImages: this.frontPageImages,
+          galleryContactInfo: this.galleryContactInfo,
+        })
+        .then(() => {
+          this.saving = false
+        })
+        .catch(() => {
+          this.saving = false
+        })
+    },
+    onCancel() {
+      this.$emit("canceled", this.editedArtist)
+    },
     createObjectArray(list) {
       const objectArray = []
       let i = 0
