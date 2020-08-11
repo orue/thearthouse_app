@@ -5,11 +5,11 @@
       <b-tabs :lazy="true">
         <b-tab active>
           <template slot="title">Contact Info</template>
-          <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
-          <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
-          <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
-          <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
-          <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
+          <InputControl v-model="galleryContactInfo.name" :title="'Gallery Name'" />
+          <InputControl v-model="galleryContactInfo.owner" :title="'Gallery Owner'" />
+          <TextControl v-model="galleryContactInfo.address" :title="'Gallery Address'" />
+          <InputControl v-model="galleryContactInfo.email" :title="'Gallery Email Address'" />
+          <InputControl v-model="galleryContactInfo.phone" :title="'Gallery Phone Number'" />
         </b-tab>
 
         <b-tab>
@@ -19,6 +19,7 @@
             :title="'Upload Additional Images'"
             :target-folder="resourceImageFolder"
           />
+          <DraggableArtworks v-model="frontPageImages" :title="'Front Page Image Order'" />
         </b-tab>
 
         <b-tab>
@@ -60,15 +61,18 @@ import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
 
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
+import DraggableArtworks from "@/components/cms/artists/DraggableArtworks"
+
 import { mapGetters } from "vuex"
+
 export default {
   layout: "dashboard",
-  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader },
+  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, DraggableArtworks },
   data() {
     return {
       pressCategories: [],
       artworkMedium: [],
-      editedContactInfo: {},
+      galleryContactInfo: {},
       aboutContent: "",
       resourceImageFolder: "/resources",
       frontPageImages: [],
@@ -80,8 +84,10 @@ export default {
     this.aboutContent = this.$store.getters["cms/settings/about"]
     this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
-    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
-    this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"]
+    this.galleryContactInfo = this.$store.getters["cms/settings/galleryContactInfo"]
+    this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"].map((i) => {
+      return { ...i, cmsThumbUrl: i.imageUrl }
+    })
   },
   methods: {
     onSave() {
@@ -90,7 +96,7 @@ export default {
         .dispatch("cms/settings/updateAll", {
           about: this.aboutContent,
           frontPageImages: this.frontPageImages,
-          galleryContactInfo: this.editedContactInfo,
+          galleryContactInfo: this.galleryContactInfo,
         })
         .then(() => {
           this.$snotify.success("Succesfully updated!", {
@@ -108,7 +114,7 @@ export default {
         })
     },
     onCancel() {
-      this.$emit("canceled", this.editedArtist)
+      this.$router.push("/cms")
     },
     createObjectArray(list) {
       const objectArray = []

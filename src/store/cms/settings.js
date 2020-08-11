@@ -37,7 +37,7 @@ export const actions = {
 
 export const mutations = {
   setAll(state, payload) {
-    state.frontPageImages = payload.frontEndImages
+    state.frontPageImages = payload.frontPageImages
     state.galleryContactInfo = payload.galleryContactInfo
     state.about = payload.about
   },
