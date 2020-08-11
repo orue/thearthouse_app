@@ -85,9 +85,7 @@ export default {
     this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
     this.galleryContactInfo = this.$store.getters["cms/settings/galleryContactInfo"]
-    this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"].map((i) => {
-      return { ...i, cmsThumbUrl: i.imageUrl }
-    })
+    this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"]
   },
   methods: {
     onSave() {

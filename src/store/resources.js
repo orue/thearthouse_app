@@ -2,6 +2,7 @@ export const state = () => ({
   artists: {},
   artworks: {},
   press: {},
+  settings: {},
 })
 
 export const actions = {
@@ -21,6 +22,7 @@ export const mutations = {
     state.press = resources.press
     state.artworks = resources.artworks
     state.artists = resources.artists
+    state.settings = resources.settings
   },
 }
 
@@ -54,5 +56,8 @@ export const getters = {
       categories = categories.concat(subList)
     })
     return categories
+  },
+  frontPageImageUrls(state) {
+    return state.settings.frontPageImages.map((i) => i.imageUrl)
   },
 }
