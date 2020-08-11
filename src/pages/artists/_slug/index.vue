@@ -79,11 +79,13 @@
               <div class="row">
                 <b-card-group columns>
                   <div v-for="artwork in artist.artworks" :key="artwork.id">
-                    <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" overlay>
-                      <template v-slot:footer>
-                        <h6 class="text-muted">{{ artwork.title }}</h6>
-                        <p class="text-muted">${{ artwork.price }}.00</p>
-                      </template>
+                    <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
+                      <b-card-text>
+                        <div>
+                          <p>{{ artwork.title }}</p>
+                          <p>${{ artwork.price }}.00</p>
+                        </div>
+                      </b-card-text>
                     </b-card>
                   </div>
                 </b-card-group>
@@ -135,6 +137,10 @@ export default {
 
 .artist-profile {
   padding-bottom: 45px;
+}
+
+.card {
+  border: none;
 }
 
 @media (min-width: 34em) {
