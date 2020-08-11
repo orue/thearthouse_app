@@ -15,14 +15,18 @@ export const actions = {
   },
   async updateAll({ commit, state }, { about, frontPageImages, galleryContactInfo }) {
     try {
+      const payload = {}
       if (about && about !== state.about) {
-        await this.$axios.patch("/cms/settings/about", { about })
+        payload.about = about
       }
       if (frontPageImages && frontPageImages !== state.frontPageImages) {
-        await this.$axios.patch("/cms/settings/frontPageImages", frontPageImages)
+        payload.frontPageImages = frontPageImages
       }
       if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
-        await this.$axios.patch("/cms/settings/galleryContactInfo", galleryContactInfo)
+        payload.galleryContactInfo = galleryContactInfo
+      }
+      if (Object.keys(payload).length > 0) {
+        await this.$axios.patch("/cms/settings", payload)
       }
       return true
     } catch (error) {

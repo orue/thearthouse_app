@@ -39,6 +39,9 @@
         Cancel
       </b-btn>
     </b-form>
+    <client-only>
+      <vue-snotify />
+    </client-only>
   </div>
 </template>
 
@@ -66,7 +69,7 @@ export default {
   },
   async created() {
     await this.$store.dispatch("cms/settings/fetchAll")
-    this.abountContent = this.$store.getters["cms/settings/about"]
+    this.aboutContent = this.$store.getters["cms/settings/about"]
     this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
     this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
@@ -79,12 +82,20 @@ export default {
         .dispatch("cms/settings/updateAll", {
           about: this.aboutContent,
           frontPageImages: this.frontPageImages,
-          galleryContactInfo: this.galleryContactInfo,
+          galleryContactInfo: this.editedContactInfo,
         })
         .then(() => {
-          this.saving = false
+          this.$snotify.success("Succesfully updated!", {
+            timeout: 2000,
+            showProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+          })
         })
-        .catch(() => {
+        .catch((error) => {
+          this.$snotify.error(error.message, { duration: 3000 })
+        })
+        .finally(() => {
           this.saving = false
         })
     },
