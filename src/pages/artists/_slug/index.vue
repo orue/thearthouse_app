@@ -19,37 +19,38 @@
     </div>
     <section class="blog-details-area ptb-60">
       <div class="container">
-        <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
+        <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artist's Profile</template>
             <div class="row">
-              <div class="col-md-4">
-                <div class="col-lg-12 col-md-12">
-                  <h3>{{ artist.name }}</h3>
-                  <p>{{ artist.nationality }}, {{ artist.dateOfBirth | formatYear }}</p>
-                </div>
-                <div class="col-lg-12 col-md-12">
-                  <img :src="artist.coverImageUrl" :alt="artist.name" thumbnail />
-                </div>
-              </div>
               <div class="col-md-8">
-                <h5>Bio:</h5>
-                <div class="scoll-text overflow-auto">
-                  <p class="text-justify" v-html="artist.bio" />
-                </div>
-                <hr />
-                <h6>Related Categories:</h6>
-                <div class="scoll-text overflow-auto">
-                  <p class="text-justify" v-html="artist.overview" />
+                <div class="col-lg-12 col-md-12 artist-name">
+                  <h2>{{ artist.name }}</h2>
+                  <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
+                  <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
                 </div>
               </div>
             </div>
-            <hr />
-            <div class="row">
-              <div class="col-md-12">
-                <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" fill>
+            <div class="row artist-profile">
+              <div class="col-md-4">
+                <div class="col-lg-12 col-md-12">
+                  <img :src="artist.coverImageUrl" :alt="artist.name" class="img-thumbnail" />
+                </div>
+                <div class="col-lg-12 col-md-12" />
+              </div>
+              <div class="col-md-8">
+                <b-tabs
+                  content-class="mt-1"
+                  class="tab-minimal tab-minimal-success"
+                  nav-wrapper-class="w-10"
+                  justified
+                  small
+                >
                   <b-tab active>
-                    <template slot="title">Artist Statement</template>
+                    <template slot="title">Bio</template>
+                    <div class="scoll-text overflow-auto">
+                      <p class="text-justify" v-html="artist.bio" />
+                    </div>
                   </b-tab>
                   <b-tab>
                     <template slot="title">CV</template>
@@ -59,16 +60,39 @@
                     <template slot="title">Exhibitions</template>
                     <p>{{ artist.artistStatement }}</p>
                   </b-tab>
+                  <b-tab>
+                    <template slot="title">Artist Statement</template>
+                  </b-tab>
                 </b-tabs>
               </div>
             </div>
             <hr />
-            <div class="row">
-              <div v-for="artwork in artist.artworks" :key="artwork.id" class="col-lg-12 col-md-12">
-                <b-img :src="artwork.coverImageUrl" :alt="artwork.title" fluid />
+            <div class="container-fluid">
+              <!-- <div class="row">
+                <div class="col-md-8">
+                  <div class="col-lg-12 col-md-12">
+                    <h4>All Artworks</h4>
+                  </div>
+                </div>
+              </div> -->
+
+              <div class="row">
+                <b-card-group columns>
+                  <div v-for="artwork in artist.artworks" :key="artwork.id">
+                    <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
+                      <b-card-text>
+                        <div>
+                          <p>{{ artwork.title }}</p>
+                          <p>${{ artwork.price }}.00</p>
+                        </div>
+                      </b-card-text>
+                    </b-card>
+                  </div>
+                </b-card-group>
               </div>
             </div>
           </b-tab>
+
           <b-tab>
             <template slot="title"> Go Behind the scenes </template>
             <p>{{ artist.btsArtistPhilosophy }}</p>
@@ -102,12 +126,28 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-h3 {
+.artist-name {
   color: #df8023;
+  padding-bottom: 35px;
 }
-
 .scoll-text {
   padding: 5px;
-  max-height: 150px;
+  max-height: 280px;
+}
+
+.artist-profile {
+  padding-bottom: 45px;
+}
+
+.card {
+  border: none;
+}
+
+@media (min-width: 34em) {
+  .card-columns {
+    -webkit-column-count: 3;
+    -moz-column-count: 3;
+    column-count: 4;
+  }
 }
 </style>

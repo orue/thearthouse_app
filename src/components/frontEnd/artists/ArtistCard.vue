@@ -10,7 +10,7 @@
           <b-badge pill variant="warning"> {{ artist.totalArtworksCount }} </b-badge>
         </span>
       </h6>
-      <!-- <h6>Total works: {{ artist.totalArtworksCount }}</h6> -->
+      <nuxt-link :to="`/artists/${artist.slug}`"> View Artist Profile </nuxt-link>
       <div class="card-text">
         <h6>Related Categories:</h6>
         <p>
@@ -20,9 +20,11 @@
     </div>
     <div class="col-md-8">
       <p>Notable Works</p>
-      <b-col v-for="artwork in artist.artworks" :key="artwork.id" class="img-column">
-        <b-img :src="artwork.coverImageUrl" :alt="artwork.title" fluid />
-      </b-col>
+      <nuxt-link :to="`/artists/${artist.slug}`">
+        <b-col v-for="artwork in artist.artworks" :key="artwork.id" class="img-column">
+          <b-img :src="artwork.coverImageUrl" :alt="artwork.title" class="img-fluid w-100" />
+        </b-col>
+      </nuxt-link>
       <br />
     </div>
   </div>
