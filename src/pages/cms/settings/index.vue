@@ -18,6 +18,7 @@
             v-model="frontPageImages"
             :title="'Front Page Images'"
             :target-folder="resourceImageFolder"
+            :dispatch-action="'resources/addFrontPageImage'"
           />
           <DraggableArtworks v-model="frontPageImages" :title="'Front Page Image Order'" />
         </b-tab>
@@ -74,7 +75,7 @@ export default {
       artworkMedium: [],
       editedContactInfo: {},
       aboutContent: "",
-      resourceImageFolder: "/resources",
+      resourceImageFolder: "resources",
       frontPageImages: [],
       saving: false,
     }

@@ -15,6 +15,26 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
+
+  async addFrontPageImage({ commit, state }, imageUrl) {
+    try {
+      debugger
+      const fileName = imageUrl.split("/").pop()
+      const cmsThumbResizeResponse = await this.$axios.post("/images/resize", {
+        imageUrl,
+        height: 120,
+        width: 120,
+        overwrite: true,
+      })
+      const cmsThumbUrl = cmsThumbResizeResponse.data.imageUrl
+      commit("addImage", { imageUrl, fileName, cmsThumbUrl })
+
+      return { cmsThumbUrl }
+    } catch (err) {
+      console.log("addFrontPageImage failed")
+      console.log(err)
+    }
+  },
 }
 
 export const mutations = {
@@ -23,6 +43,9 @@ export const mutations = {
     state.artworks = resources.artworks
     state.artists = resources.artists
     state.settings = resources.settings
+  },
+  addImage(state, image) {
+    state.settings.frontPageImages.push(image)
   },
 }
 
