@@ -5,18 +5,18 @@
       <b-tabs :lazy="true">
         <b-tab active>
           <template slot="title">Contact Info</template>
-          <InputControl v-model="galleryContactInfo.name" :title="'Gallery Name'" />
-          <InputControl v-model="galleryContactInfo.owner" :title="'Gallery Owner'" />
-          <TextControl v-model="galleryContactInfo.address" :title="'Gallery Address'" />
-          <InputControl v-model="galleryContactInfo.email" :title="'Gallery Email Address'" />
-          <InputControl v-model="galleryContactInfo.phone" :title="'Gallery Phone Number'" />
+          <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
+          <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
+          <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
+          <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
+          <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
         </b-tab>
 
         <b-tab>
           <template slot="title"> Front Page Images</template>
           <ArtworksImageUploader
             v-model="frontPageImages"
-            :title="'Upload Additional Images'"
+            :title="'Front Page Images'"
             :target-folder="resourceImageFolder"
           />
           <DraggableArtworks v-model="frontPageImages" :title="'Front Page Image Order'" />
@@ -72,7 +72,7 @@ export default {
     return {
       pressCategories: [],
       artworkMedium: [],
-      galleryContactInfo: {},
+      editedContactInfo: {},
       aboutContent: "",
       resourceImageFolder: "/resources",
       frontPageImages: [],
@@ -84,7 +84,7 @@ export default {
     this.aboutContent = this.$store.getters["cms/settings/about"]
     this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
-    this.galleryContactInfo = this.$store.getters["cms/settings/galleryContactInfo"]
+    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
     this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"]
   },
   methods: {
@@ -94,7 +94,7 @@ export default {
         .dispatch("cms/settings/updateAll", {
           about: this.aboutContent,
           frontPageImages: this.frontPageImages,
-          galleryContactInfo: this.galleryContactInfo,
+          galleryContactInfo: this.editedContactInfo,
         })
         .then(() => {
           this.$snotify.success("Succesfully updated!", {
