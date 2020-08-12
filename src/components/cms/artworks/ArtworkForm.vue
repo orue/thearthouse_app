@@ -299,10 +299,10 @@ export default {
     if (this.editedArtwork.publishDate)
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
     this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
-
-    const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
       return this.editedArtwork.images[imageName].imageUrl
     })
+
+    const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
     if (coverImageUrl) this.coverImageUrl = coverImageUrl
   },
   methods: {
