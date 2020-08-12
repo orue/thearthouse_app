@@ -10,7 +10,7 @@
 
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedArtist.coverImageUrl" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" :src="coverImage.imageUrl" class="cms-img-profile" />
               </div>
               <div class="cms-artits-title">
                 <h3 class="mt-3 mt-lg-0">{{ editedArtist.name }}</h3>
@@ -27,13 +27,9 @@
                     ok-only
                     class="modal-xl"
                     content-class="shadow"
-                    title="Artists Cover Images"
+                    title="Artist Cover Images"
                   >
-                    <ArtistsImageSelector
-                      v-model="editedArtist.coverImageUrl"
-                      :images="coverImages"
-                      :show-remove-button="false"
-                    />
+                    <ArtistsImageSelector v-model="coverImage" :images="coverImages" />
                   </b-modal>
                 </div>
               </div>
@@ -43,46 +39,28 @@
               <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
-                  <template slot="title"> <i class="ti-user" />General Info</template>
+                  <template slot="title"> <i class="ti-eye" />Overview</template>
                   <div class="form-group row">
+                    <div class="col-sm-3">
+                      <h6>General Info</h6>
+                    </div>
                     <div class="col-sm-6">
                       <InputControl v-model="editedArtist.name" :title="'Name'" />
-                    </div>
-                    <div class="col-sm-4">
                       <InputControl v-model="editedArtist.email" :title="'Email'" :prepend="'@'" />
-                    </div>
-                  </div>
-
-                  <div class="form-group row">
-                    <div class="col-sm-3">
+                      <hr />
                       <DatePicker v-model="editedArtist.dateOfBirth" :title="'Date of Birth'" />
-                    </div>
-                    <div class="col-sm-3">
                       <InputControl v-model="editedArtist.birthPlace" :title="'Place of Birth'" />
-                    </div>
-                  </div>
-                  <div class="form-group row">
-                    <div class="col-sm-3">
                       <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
-                    </div>
-                    <div class="col-sm-3">
                       <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
-                    </div>
-                  </div>
-                  <div class="form-group row">
-                    <div class="col-sm-3">
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
-                    </div>
-                    <div class="col-sm-3">
                       <SwitchControl v-model="editedArtist.represented" :title="'Represented'" />
                     </div>
                   </div>
-                  <div class="form-group row" />
                 </b-tab>
                 <!-- End Info Tab -->
 
                 <b-tab>
-                  <template slot="title"> <i class="ti-eye" /> Related Categories </template>
+                  <template slot="title"> <i class="ti-menu-alt" /> Related Categories </template>
                   <DraggableCategories v-model="editedArtist.artworkCategories" :title="'Related Categories'" />
                 </b-tab>
                 <b-tab>
@@ -130,7 +108,7 @@
                   <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
                 </b-tab>
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -194,8 +172,9 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      referrer: `/cms/artists/${this.artist.slug}/edit`,
       filteredArtworks: [],
+      saving: false,
+      coverImage: {},
     }
   },
   computed: {
@@ -210,18 +189,21 @@ export default {
     },
     coverImages() {
       return this.filteredArtworks.map((artwork) => {
-        return { title: artwork.title, imageUrl: artwork.coverImageUrl }
+        return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsThumbUrl }
       })
     },
   },
   created() {
     this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
+    this.coverImage = { imageUrl: this.artist.coverImageUrl }
     this.filteredArtworks = this.artworks.filter((artwork) => {
       return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
     })
   },
   methods: {
     onSave() {
+      this.saving = true
+      this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
       this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
       this.$emit("submitted", this.editedArtist)
     },

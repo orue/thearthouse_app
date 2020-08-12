@@ -11,54 +11,39 @@
           <li>Artists</li>
         </ul>
       </div>
-      <section class="news-area ptb-60">
-        <div class="container">
-          <div class="card">
-            <div class="row no-gutters">
-              <div class="col">
-                <div class="card-block px-2">
-                  <h1 class="card-title">Carlos Orue</h1>
-                  <p class="card-text">Overview</p>
-                  <p>Total works: 3</p>
-                </div>
-              </div>
-              <div class="col-auto">
-                <img src="//placehold.it/300" class="img-fluid" alt="" />
-              </div>
-              <div class="col-auto">
-                <img src="//placehold.it/300" class="img-fluid" alt="" />
-              </div>
-              <div class="col-auto">
-                <img src="//placehold.it/300" class="img-fluid" alt="" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="news-area ptb-60">
-        <div class="container">
-          <div class="card">
-            <div class="row no-gutters">
-              <div class="col">
-                <div class="card-block px-2">
-                  <h1 class="card-title">Carlos Orue</h1>
-                  <p class="card-text">Overview</p>
-                  <p>Total works: 3</p>
-                </div>
-              </div>
-              <div class="col-auto">
-                <img src="//placehold.it/300" class="img-fluid" alt="" />
-              </div>
-              <div class="col-auto">
-                <img src="//placehold.it/300" class="img-fluid" alt="" />
-              </div>
-              <div class="col-auto">
-                <img src="//placehold.it/300" class="img-fluid" alt="" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
+    <section class="news-area ptb-60">
+      <div class="container">
+        <div v-for="artist in artists" :key="artist.id" class="single-blog-post">
+          <ArtistCard :artist="artist" />
+        </div>
+      </div>
+    </section>
   </div>
 </template>
+
+script
+<script>
+import { mapState } from "vuex"
+import ArtistCard from "@/components/frontEnd/artists/ArtistCard"
+
+export default {
+  components: { ArtistCard },
+  async fetch({ store }) {
+    await store.dispatch("frontEnd/artists/fetchArtists")
+  },
+
+  computed: {
+    ...mapState({
+      artists: (state) => state.frontEnd.artists.artists,
+    }),
+  },
+}
+</script>
+
+<style lang="scss" scoped>
+.single-blog-post {
+  padding-bottom: 10px;
+  margin-bottom: 90px;
+}
+</style>

@@ -27,7 +27,7 @@
           <b-input-group-append>
             <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
               <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-              <span>Save</span>
+              <span>Update</span>
             </b-button>
           </b-input-group-append>
         </b-input-group>
@@ -41,6 +41,7 @@
 </template>
 
 <script>
+const moment = require("moment")
 import { Cropper } from "vue-advanced-cropper"
 
 export default {
@@ -134,14 +135,14 @@ export default {
     originalServerImageUrl() {
       this.serverImageUrl = this.originalServerImageUrl
       this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
+      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
     },
   },
   mounted() {
     if (this.originalServerImageUrl) {
       this.serverImageUrl = this.originalServerImageUrl
       this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".")
+      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
     }
   },
   methods: {
@@ -161,7 +162,9 @@ export default {
     },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
-      const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}.${this.fileExtension}`
+      const ts = moment(Date.now()).format("YYYYMMDDHHmmSS")
+
+      const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}_${ts}.${this.fileExtension}`
 
       const fireStorage = require("firebase/app").storage()
       const bucketName = fireStorage.ref().bucket
@@ -182,15 +185,16 @@ export default {
 
               self.$store
                 .dispatch(self.coverImageAction, {
+                  fileName: self.fileName,
                   imageUrl: fullImageUrl,
                   uncroppedImageUrl: self.originalServerImageUrl,
                 })
-                .then((coverImageUrl) => {
-                  if (self.serverImageUrl !== coverImageUrl) {
-                    self.serverImageUrl = coverImageUrl
+                .then((image) => {
+                  if (self.serverImageUrl !== fullImageUrl) {
+                    self.serverImageUrl = fullImageUrl
                     self.localFileUrl = ""
                   }
-                  self.$emit("fileUploaded", { coverImageUrl })
+                  self.$emit("fileUploaded", image)
                   self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,

@@ -24,12 +24,8 @@ export default {
       artwork: "cms/artworks/getArtwork",
     }),
     referrer() {
-      const query = this.$router.history.current.query
-      if (query.referrer) {
-        return query.referrer
-      } else {
-        return "/cms/artworks"
-      }
+      if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
+      else return "/cms/artworks"
     },
   },
   methods: {

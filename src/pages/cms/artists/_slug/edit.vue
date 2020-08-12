@@ -20,15 +20,19 @@ export default {
     ...mapGetters({
       artist: "cms/artists/getArtist",
     }),
+    referrer() {
+      if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
+      else return "/cms/artists"
+    },
   },
   methods: {
     onArtistSubmitted(editedArtist) {
       this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
-        this.$router.push("/cms/artists")
+        this.$router.push(this.referrer)
       })
     },
     onArtistCanceled() {
-      this.$router.push("/cms/artists")
+      this.$router.push(this.referrer)
     },
   },
 }

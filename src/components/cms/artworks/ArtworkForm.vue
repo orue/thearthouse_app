@@ -9,7 +9,7 @@
             </h2>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
               </div>
               <div class="artwork-title">
                 <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
@@ -32,6 +32,16 @@
                     </div>
                     <div class="col-sm-4">
                       <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
+                      <div v-show="editedArtwork.salesFlag == 'For Sale'">
+                        <DropDown v-model="editedArtwork.buyNowFlag" :options="buyNowOptions" title="Buy Now Option" />
+                      </div>
+                      <div v-show="editedArtwork.buyNowFlag == 'Buy Now'">
+                        <DropDown v-model="editedArtwork.shippingType" :options="shippingTypes" title="Shipping Type" />
+                      </div>
+                      <div v-show="editedArtwork.shippingType == 'Flat Rate'">
+                        <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
+                        <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
+                      </div>
                     </div>
                   </div>
                   <hr />
@@ -108,14 +118,13 @@
                   <hr />
                   <div class="form-group row">
                     <div class="col-sm-4">
-                      <h6>Condition and Authenticity</h6>
+                      <h6>Authenticity</h6>
                     </div>
                     <div class="col-sm-8">
                       <SwitchControl
-                        v-model="editedArtwork.certificateOfAuthenticity"
+                        v-model="editedArtwork.hasCertificateOfAuthenticity"
                         :title="'Does this artwork include a certificate of authenticity?'"
                       />
-                      <InputControl v-model="editedArtwork.condition" :title="'Condition'" />
                     </div>
                   </div>
                 </b-tab>
@@ -148,6 +157,7 @@
                         v-model="editedArtwork.images"
                         :title="'Upload Additional Images'"
                         :target-folder="imageFolder"
+                        :dispatch-action="'cms/artworks/addImage'"
                         @selectedImage="updateSelectedImage"
                       />
                     </div>
@@ -155,13 +165,13 @@
                       <b-form-group label="Cropper">
                         <ImageCropper
                           title="Cover Image"
-                          :original-server-image-url="coverImageUrl"
+                          :original-server-image-url="selectedImageUrl"
                           :target-folder="imageFolder"
                           :show-choose-image-button="false"
                           :aspect-ratio="1"
                           :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
                           :cropped-file-suffix="'_cropped'"
-                          @fileUploaded="updateCoverImageUrl"
+                          @fileUploaded="updateCoverImage"
                         />
                       </b-form-group>
                     </div>
@@ -169,7 +179,7 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn variant="light" @click="onCancel">
@@ -217,13 +227,6 @@ export default {
       type: String,
       required: true,
     },
-    referrer: {
-      type: String,
-      required: false,
-      default() {
-        return "/cms/artworks"
-      },
-    },
   },
   data() {
     return {
@@ -231,10 +234,21 @@ export default {
       artistName: "",
       artistSlug: "",
       coverImageUrl: "",
+      selectedImageUrl: "",
+      saving: false,
     }
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
+    ...mapGetters("resources", [
+      "classification",
+      "medium",
+      "artworkCategories",
+      "salesFlagOptions",
+      "buyNowOptions",
+      "shippingTypes",
+    ]),
+    ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
       return `artists/${this.artistSlug}`
@@ -264,6 +278,14 @@ export default {
       })
       if (artist) this.artistSlug = artist.slug
     },
+    editedArtwork() {
+      if (this.editedArtwork.salesFlag !== "For Sale") {
+        this.editedArtwork.buyNowFlag = ""
+        this.editedArtwork.shippingType = ""
+        this.editedArtwork.domesticShipping = ""
+        this.editedArtwork.internationalShipping = ""
+      }
+    },
   },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")
@@ -277,11 +299,22 @@ export default {
     if (this.editedArtwork.publishDate)
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
     this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
+
+    const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
       return this.editedArtwork.images[imageName].imageUrl
     })
+    if (coverImageUrl) this.coverImageUrl = coverImageUrl
   },
   methods: {
+    getCoverImage(coverImageUrl) {
+      const coverImage = this.editedArtwork.images.find((i) => {
+        return i.fileName === this.editedArtwork.coverImage
+      })
+      if (coverImage) return coverImage
+      else return { fileName: "", coverImageUrl: "" }
+    },
     onSave() {
+      this.saving = true
       if (this.artistName) {
         // sync up the artist id with the name
         const artist = this.artists.find((artist) => {
@@ -292,16 +325,18 @@ export default {
         }
       }
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
-      this.$emit("submitted", this.editedArtwork, this.referrer)
+      this.$emit("submitted", this.editedArtwork)
     },
     onCancel() {
-      this.$emit("canceled", this.editedArtwork, this.referrer)
+      this.$emit("canceled", this.editedArtwork)
     },
     updateSelectedImage: function (url) {
-      this.coverImageUrl = url
+      this.selectedImageUrl = url
     },
-    updateCoverImageUrl: function ({ coverImageUrl }) {
-      this.editedArtwork.coverImageUrl = coverImageUrl
+    updateCoverImage: function (image) {
+      this.coverImageUrl = image.coverImageUrl
+      this.editedArtwork.coverImage = image.fileName
+      this.editedArtwork.images = this.artworkImages
     },
   },
 }

@@ -51,12 +51,12 @@ import { mapState } from "vuex"
 export default {
   name: "ShowPressItem",
   async fetch({ store, params }) {
-    await store.dispatch("press/fetchPressItemBySlug", params.slug)
+    await store.dispatch("frontEnd/press/fetchPressItemBySlug", params.slug)
   },
   computed: {
     ...mapState({
       pressItem: (state) => {
-        return state.press.pressItem
+        return state.frontEnd.press.pressItem
       },
     }),
   },

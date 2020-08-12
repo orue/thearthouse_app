@@ -1,0 +1,45 @@
+import Vue from "vue"
+
+export const state = () => ({
+  artist: {},
+  artists: [],
+})
+
+export const actions = {
+  async fetchArtists({ commit, state }, filter) {
+    const params = {
+      ...filter,
+    }
+
+    await this.$axios
+      .get("/artists", { params: params })
+      .then((res) => {
+        const artists = res.data
+        commit("setArtists", artists)
+
+        return state.artists
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
+  async fetchArtistBySlug({ commit }, slug) {
+    await this.$axios
+      .get(`/artists/${slug}`)
+      .then((res) => {
+        const artist = res.data
+        commit("setArtist", artist)
+        return state.artist
+      })
+      .catch((error) => Promise.reject(error))
+  },
+}
+
+export const mutations = {
+  setArtists(state, artists) {
+    state.artists = artists
+  },
+
+  setArtist(state, artist) {
+    state.artist = artist
+  },
+}
