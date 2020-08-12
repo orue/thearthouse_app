@@ -94,7 +94,7 @@
           </b-tab>
 
           <b-tab>
-            <template slot="title"> Go Behind the scenes </template>
+            <template slot="title"> Go Behind the Scenes </template>
             <p>{{ artist.btsArtistPhilosophy }}</p>
           </b-tab>
         </b-tabs>
