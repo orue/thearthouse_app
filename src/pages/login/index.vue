@@ -119,13 +119,26 @@ export default {
     this.redirectUrl = this.$router.history.current.query.redirect
   },
   methods: {
+    redirectAfterLogin() {
+      const url = this.$route.query.redirect || "/"
+      const self = this
+      setTimeout(function () {
+        if (!document.cookie.toString().includes("__session")) {
+          self.redirectAfterLogin()
+        } else {
+          self.$router.push(url)
+        }
+      }, 1000)
+
+      this.$router.push(url)
+    },
     loginWithEmail() {
       this.$v.form.$touch()
 
       if (this.isFormValid) {
         this.$store
           .dispatch("auth/loginWithEmail", this.form)
-          .then(() => this.$router.push("/"))
+          .then(() => this.redirectAfterLogin())
           .catch((error) => {
             this.$snotify.error("Wrong email or password", { duration: 3000 })
           })
@@ -135,7 +148,7 @@ export default {
     loginWithCredential(actionName) {
       this.$store
         .dispatch(actionName)
-        .then(() => this.$router.push("/"))
+        .then(() => this.redirectAfterLogin())
         .catch((error) => {
           this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
         })
