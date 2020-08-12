@@ -7,7 +7,7 @@ export default {
         .getIdTokenResult(true)
         .then((idTokenResult) => {
           const token = idTokenResult.token
-          document.cookie = `__session=${token};path=/;max-age=86400`
+          document.cookie = `__session=${token}; path=/; max-age=86400; Secure`
           let claims = idTokenResult.claims
           const contentModerator = claims.contentModerator ? true : false
           let user = {

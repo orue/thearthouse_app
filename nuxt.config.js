@@ -79,7 +79,7 @@ module.exports = {
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
   ],
   router: {
-    middleware: ["fire-auth", "routing"],
+    middleware: ["fire-auth"],
   },
   /*
    ** Nuxt.js dev-modules
