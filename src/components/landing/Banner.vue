@@ -15,23 +15,8 @@
           [1200, 1],
         ]"
       >
-        <slide>
-          <div class="banner-section item-bg1" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg2" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg3" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg4" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg5" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg6" />
+        <slide v-for="bgImage in bgImages" :key="bgImage">
+          <div class="banner-section" :style="{ backgroundImage: 'url(' + bgImage + ')' }" />
         </slide>
       </carousel>
     </div>
@@ -42,5 +27,20 @@
 <script>
 export default {
   name: "Banner",
+  props: {
+    bgImages: { type: Array, required: true },
+  },
+  // data() {
+  //   return {
+  //     bgImages: [
+  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner1.jpg",
+  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner2.jpg",
+  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner3.jpg",
+  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner4.jpg",
+  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner5.jpg",
+  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner6.jpg",
+  //     ],
+  //   }
+  // },
 }
 </script>

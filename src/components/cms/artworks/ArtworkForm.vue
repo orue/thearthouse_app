@@ -157,6 +157,7 @@
                         v-model="editedArtwork.images"
                         :title="'Upload Additional Images'"
                         :target-folder="imageFolder"
+                        :dispatch-action="'cms/artworks/addImage'"
                         @selectedImage="updateSelectedImage"
                       />
                     </div>
