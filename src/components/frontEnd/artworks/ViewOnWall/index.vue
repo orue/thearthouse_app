@@ -3,7 +3,12 @@
     <b-row>
       <div class="col-1 d-flex align-items-stretch" />
       <div class="col-2 d-flex align-items-stretch">
-        <ImageSelector :image-urls="artworkUrls" :title="'Artwork Images'" />
+        <ImageSelector
+          v-model="selectedArtworkImage"
+          :images="artworkImages"
+          :title="'Artwork Images'"
+          :show-remove-button="false"
+        />
       </div>
       <div class="col-6">
         <b-form-group label="View Artwork on Wall" label-align="center">
@@ -22,7 +27,7 @@
         </b-form-group>
       </div>
       <div class="col-2 d-flex align-items-stretch">
-        <ImageSelector :image-urls="wallUrls" :title="'Wall Images'" />
+        <ImageSelector v-model="selectedWallImage" :images="wallImages" :title="'Wall Images'" :show-remove-button="false" />
       </div>
       <div class="col-1 d-flex align-items-stretch" />
     </b-row>
@@ -49,17 +54,26 @@ export default {
         return "default"
       },
     },
-    walls: {
+    wallImages: {
       type: Array,
       required: true,
     },
-    artworks: {
+    artworkImages: {
       type: Array,
       required: true,
     },
   },
   data() {
-    return { relativeImageHeight: 0, relativeImageWidth: 0, x: 0, y: 0 }
+    return {
+      relativeImageHeight: 0,
+      relativeImageWidth: 0,
+      x: 0,
+      y: 0,
+      selectedArtworkImage: {},
+      selectedWallImage: this.walls.find((wall) => {
+        return wall.name == this.currentWallName
+      }),
+    }
   },
   computed: {
     artworkImageUrl() {
@@ -76,12 +90,6 @@ export default {
       return this.walls.find((wall) => {
         return wall.name == this.currentWallName
       })
-    },
-    wallUrls() {
-      return this.walls.map((wall) => wall.imageUrl)
-    },
-    artworkUrls() {
-      return this.artworks.map((artwork) => artwork.cmsThumbUrl)
     },
   },
   mounted() {
