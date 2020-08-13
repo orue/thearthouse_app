@@ -79,7 +79,7 @@ export default {
       return this.walls.map((wall) => wall.imageUrl)
     },
     artworkUrls() {
-      return this.artworks.map((artwork) => artwork.coverImageUrl)
+      return this.artworks.map((artwork) => artwork.cmsThumbUrl)
     },
   },
   mounted() {

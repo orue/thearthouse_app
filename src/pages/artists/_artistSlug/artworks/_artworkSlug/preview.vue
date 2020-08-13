@@ -47,10 +47,10 @@ import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
 export default {
   name: "ArtworkPreview",
   components: { ViewOnWall },
-  middleware({ store, params }) {
-    store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
-    store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
-    store.dispatch("frontEnd/artworks/fetchWalls")
+  async middleware({ store, params }) {
+    await store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
+    await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
+    await store.dispatch("frontEnd/artworks/fetchWalls")
   },
   computed: {
     ...mapState({
@@ -74,13 +74,9 @@ export default {
       return this.artwork.imageUrls[0]
     },
     wall() {
-      if (this.walls.length > 0) {
-        return this.walls.find((wall) => {
-          return wall.name == "615wall"
-        })
-      } else {
-        return {}
-      }
+      return this.walls.find((wall) => {
+        return wall.name == "default"
+      })
     },
   },
   head() {
