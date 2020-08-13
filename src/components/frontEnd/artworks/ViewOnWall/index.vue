@@ -46,7 +46,7 @@ export default {
       type: String,
       required: false,
       default() {
-        return "615wall"
+        return "default"
       },
     },
     walls: {

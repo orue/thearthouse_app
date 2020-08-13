@@ -75,7 +75,7 @@ export default {
     },
     wall() {
       return this.walls.find((wall) => {
-        return wall.name == "615wall"
+        return wall.name == "default"
       })
     },
   },
