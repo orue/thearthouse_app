@@ -30,17 +30,17 @@ export default {
   props: {
     bgImages: { type: Array, required: true },
   },
-  // data() {
-  //   return {
-  //     bgImages: [
-  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner1.jpg",
-  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner2.jpg",
-  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner3.jpg",
-  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner4.jpg",
-  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner5.jpg",
-  //       "https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/frontPage/banner6.jpg",
-  //     ],
-  //   }
-  // },
 }
 </script>
+<style lang="scss" scoped>
+.banner-section {
+  height: 650px;
+  position: relative;
+  z-index: 1;
+  background: {
+    position: center center;
+    size: cover;
+    repeat: no-repeat;
+  }
+}
+</style>
