@@ -79,14 +79,16 @@
               <div class="row">
                 <b-card-group columns>
                   <div v-for="artwork in artist.artworks" :key="artwork.id">
-                    <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
-                      <b-card-text>
-                        <div>
-                          <p>{{ artwork.title }}</p>
-                          <p>${{ artwork.price }}.00</p>
-                        </div>
-                      </b-card-text>
-                    </b-card>
+                    <nuxt-link :to="artwork.url">
+                      <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
+                        <b-card-text>
+                          <div>
+                            <p>{{ artwork.title }}</p>
+                            <p>${{ artwork.price }}.00</p>
+                          </div>
+                        </b-card-text>
+                      </b-card>
+                    </nuxt-link>
                   </div>
                 </b-card-group>
               </div>
@@ -109,7 +111,7 @@ import { mapState } from "vuex"
 export default {
   name: "Artist",
   async fetch({ store, params }) {
-    await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.slug)
+    await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
   },
   computed: {
     ...mapState({

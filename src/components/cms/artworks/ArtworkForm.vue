@@ -265,6 +265,11 @@ export default {
       if (this.editedArtwork.publishDate) return moment(this.editedArtwork.publishDate, "MM-DD-YYYY").format("YYYY")
       else return ""
     },
+    images() {
+      return Object.values(this.editedArtwork.images).map((image) => {
+        return { title: image.fileName, imageUrl: image.coverImageUrl }
+      })
+    },
   },
   watch: {
     artistName() {
@@ -293,6 +298,9 @@ export default {
     }
     if (this.editedArtwork.publishDate)
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+    this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
+      return this.editedArtwork.images[imageName].imageUrl
+    })
 
     const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
     if (coverImageUrl) this.coverImageUrl = coverImageUrl
