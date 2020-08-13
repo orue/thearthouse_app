@@ -9,35 +9,49 @@
             </nuxt-link>
           </li>
           <li>
-            <nuxt-link to="/artworks">
-              Artworks
+            <nuxt-link to="/artists">
+              Artists
             </nuxt-link>
           </li>
-          <li>{{ artwork.title }}</li>
-          <li>View Artwork on Wall</li>
+          <li>
+            <nuxt-link :to="artist.url">
+              {{ artist.url }}
+            </nuxt-link>
+          </li>
+          <li>
+            Artworks
+          </li>
+          <li>
+            <nuxt-link :to="artworkUrl">
+              {{ artwork.title }}
+            </nuxt-link>
+          </li>
+          <li>
+            Preview
+          </li>
         </ul>
       </div>
     </div>
-    <section class="ptb-60">
+    <!-- <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
         <ViewOnWall :artwork="artwork" :walls="walls" :artworks="artworks" />
       </div>
-    </section>
+    </section> -->
   </div>
 </template>
 
 <script>
 import { mapState } from "vuex"
-import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
+// import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
 
 export default {
   name: "ShowArtwork",
-  components: { ViewOnWall },
-  middleware({ store, params }) {
-    store.dispatch("artworks/fetchArtworksByArtistId", "stasi-bobo-ligon")
-    store.dispatch("artworks/fetchArtworkBySlug", params.slug)
-    store.dispatch("artworks/fetchWalls")
-  },
+  // components: { ViewOnWall },
+  // middleware({ store, params }) {
+  //   store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
+  //   store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
+  //   store.dispatch("frontEnd/artworks/fetchWalls")
+  // },
   computed: {
     ...mapState({
       artwork: (state) => {
@@ -50,6 +64,12 @@ export default {
         return state.artworks.artworks
       },
     }),
+    artist() {
+      return { name: this.artwork.artist.name, slug: this.artwork.artist.slug, url: `/artists/${this.artwork.artist.slug}` }
+    },
+    artworkUrl() {
+      return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}`
+    },
     imageUrl() {
       return this.artwork.imageUrls[0]
     },
