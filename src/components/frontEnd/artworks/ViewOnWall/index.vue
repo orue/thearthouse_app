@@ -8,15 +8,16 @@
       <div class="col-6">
         <b-form-group label="View Artwork on Wall" label-align="center">
           <div id="WallImageDiv" ref="WallImageDiv">
-            <!-- <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }"> -->
-            <!-- <DraggableImage
-              :src="artworkImageUrl"
-              :alt="artwork.title"
-              :height="relativeImageHeight"
-              :width="relativeImageWidth"
-              :x="x"
-              :y="y"
-            /> -->
+            <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
+              <DraggableImage
+                :src="artworkImageUrl"
+                :alt="artwork.title"
+                :height="relativeImageHeight"
+                :width="relativeImageWidth"
+                :x="x"
+                :y="y"
+              />
+            </div>
           </div>
         </b-form-group>
       </div>
@@ -45,7 +46,7 @@ export default {
       type: String,
       required: false,
       default() {
-        return "default"
+        return "615wall"
       },
     },
     walls: {
@@ -68,7 +69,8 @@ export default {
       return this.artwork.width / this.artwork.height
     },
     pixelsPerInch() {
-      return this.wall.imageDimensions.width / this.wall.wallDimensions.width
+      // return this.wall.imageDimensions.width / this.wall.wallDimensions.width
+      return 800 / this.wall.wallDimensions.width
     },
     wall() {
       return this.walls.find((wall) => {

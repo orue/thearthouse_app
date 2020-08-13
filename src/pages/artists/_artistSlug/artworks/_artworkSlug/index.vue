@@ -32,7 +32,7 @@
         <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artwork: {{ artwork.title }}</template>
-            <nuxt-link :to="previewUrl"> Preview </nuxt-link>
+            <nuxt-link :to="previewUrl">View Artwork on Wall</nuxt-link>
           </b-tab>
         </b-tabs>
       </div>
