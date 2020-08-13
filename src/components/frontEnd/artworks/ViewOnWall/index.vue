@@ -83,8 +83,6 @@ export default {
     },
   },
   mounted() {
-    debugger
-
     const wallImageHeight = this.wall.imageDimensions.height
     const wallImageWidth = this.wall.imageDimensions.width
     const wallAspectRatio = wallImageWidth / wallImageHeight

@@ -32,7 +32,7 @@
         <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artwork: {{ artwork.title }}</template>
-            <!-- <nuxt-link to="preview"> Preview </nuxt-link> -->
+            <nuxt-link :to="previewUrl"> Preview </nuxt-link>
           </b-tab>
         </b-tabs>
       </div>
@@ -56,6 +56,9 @@ export default {
     }),
     artist() {
       return { name: this.artwork.artist.name, slug: this.artwork.artist.slug, url: `/artists/${this.artwork.artist.slug}` }
+    },
+    previewUrl() {
+      return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
     },
   },
   head() {

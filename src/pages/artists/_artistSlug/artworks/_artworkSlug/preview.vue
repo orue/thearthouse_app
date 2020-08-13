@@ -32,36 +32,36 @@
         </ul>
       </div>
     </div>
-    <!-- <section class="ptb-60">
+    <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
         <ViewOnWall :artwork="artwork" :walls="walls" :artworks="artworks" />
       </div>
-    </section> -->
+    </section>
   </div>
 </template>
 
 <script>
 import { mapState } from "vuex"
-// import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
+import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
 
 export default {
-  name: "ShowArtwork",
-  // components: { ViewOnWall },
-  // middleware({ store, params }) {
-  //   store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
-  //   store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
-  //   store.dispatch("frontEnd/artworks/fetchWalls")
-  // },
+  name: "ArtworkPreview",
+  components: { ViewOnWall },
+  middleware({ store, params }) {
+    store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
+    store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
+    store.dispatch("frontEnd/artworks/fetchWalls")
+  },
   computed: {
     ...mapState({
       artwork: (state) => {
-        return state.artworks.artwork
+        return state.frontEnd.artworks.artwork
       },
       walls: (state) => {
-        return state.artworks.walls
+        return state.frontEnd.artworks.walls
       },
       artworks: (state) => {
-        return state.artworks.artworks
+        return state.frontEnd.artworks.artworks
       },
     }),
     artist() {
@@ -74,9 +74,13 @@ export default {
       return this.artwork.imageUrls[0]
     },
     wall() {
-      return this.walls.find((wall) => {
-        return wall.name == "615wall"
-      })
+      if (this.walls.length > 0) {
+        return this.walls.find((wall) => {
+          return wall.name == "615wall"
+        })
+      } else {
+        return {}
+      }
     },
   },
   head() {
