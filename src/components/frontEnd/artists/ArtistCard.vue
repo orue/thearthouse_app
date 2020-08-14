@@ -10,7 +10,11 @@
           <b-badge pill variant="warning"> {{ artist.totalArtworksCount }} </b-badge>
         </span>
       </h6>
-      <nuxt-link :to="`/artists/${artist.slug}`"> View Artist Profile </nuxt-link>
+      <nuxt-link :to="`/artists/${artist.slug}`">
+        <b-btn class="btn-sm">
+          View Artist Profile
+        </b-btn>
+      </nuxt-link>
       <div class="card-text">
         <h6>Related Categories:</h6>
         <p>
