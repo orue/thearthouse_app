@@ -69,9 +69,7 @@ export const actions = {
   async createProfileImage({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
       const btsProfileImage = { imageUrl, fileName }
-
-      debugger
-      await this.$axios.$patch(`/artists/${state.artist.id}`, { btsProfileImage })
+      await this.$axios.$patch(`/artists/${state.artist.id}/profileImage`, btsProfileImage)
       commit("setProfileImage", btsProfileImage)
       return btsProfileImage
     } catch (err) {
