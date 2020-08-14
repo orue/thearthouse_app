@@ -89,34 +89,37 @@
 
                 <b-tab>
                   <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
-                  <b-form-group horizontal label="Artist Philosophy">
-                    <CKEditor
-                      v-model="editedArtist.artistPhilosophy"
-                      :body="editedArtist.artistPhilosophy"
-                      :image-folder="targetFolder"
-                      :title="'Artist\'s Philosophy:'"
-                    />
-                  </b-form-group>
-                  <BTSImageUploader
-                    v-model="editedArtist.btsImages"
-                    :title="'Upload Behind-the-Scenes Images'"
-                    :target-folder="targetFolder"
-                    @selectedImage="updateSelectedImage"
-                  />
-                  <div class="col-sm-4">
-                    <b-form-group label="Cropper">
-                      <ImageCropper
-                        title="Cover Image"
-                        :original-server-image-url="selectedImageUrl"
-                        :target-folder="btsImageFolder"
-                        :show-choose-image-button="false"
-                        :aspect-ratio="1"
-                        :cover-image-action="'cms/artists/createProfileImage'"
-                        :cropped-file-suffix="'_cropped'"
-                        @fileUploaded="updateCoverImage"
+                  <b-tabs lazy>
+                    <b-tab active>
+                      <template slot="title"> <i class="ti-pencil-alt" /> Artist Philosophy </template>
+                      <CKEditor
+                        v-model="editedArtist.artistPhilosophy"
+                        :body="editedArtist.artistPhilosophy"
+                        :image-folder="targetFolder"
                       />
-                    </b-form-group>
-                  </div>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" /> Images </template>
+                      <BTSImageUploader
+                        v-model="editedArtist.btsImages"
+                        :title="'Upload Behind-the-Scenes Images'"
+                        :target-folder="targetFolder"
+                        @selectedImage="updateSelectedImage"
+                      />
+                      <div class="col-sm-4">
+                        <ImageCropper
+                          :title="'Cover Image'"
+                          :original-server-image-url="selectedImageUrl"
+                          :target-folder="btsImageFolder"
+                          :show-choose-image-button="false"
+                          :aspect-ratio="1"
+                          :cover-image-action="'cms/artists/createProfileImage'"
+                          :cropped-file-suffix="'_cropped'"
+                          @fileUploaded="updateCoverImage"
+                        />
+                      </div>
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
