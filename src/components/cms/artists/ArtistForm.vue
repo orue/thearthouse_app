@@ -93,8 +93,8 @@
                     <b-tab active>
                       <template slot="title"> <i class="ti-pencil-alt" /> Artist Philosophy </template>
                       <CKEditor
-                        v-model="editedArtist.artistPhilosophy"
-                        :body="editedArtist.artistPhilosophy"
+                        v-model="editedArtist.btsArtistPhilosophy"
+                        :body="editedArtist.btsArtistPhilosophy"
                         :image-folder="targetFolder"
                       />
                     </b-tab>
@@ -115,6 +115,7 @@
                           :aspect-ratio="1"
                           :cover-image-action="'cms/artists/createProfileImage'"
                           :cropped-file-suffix="'_cropped'"
+                          :stencil-type="'circle-stencil'"
                           @fileUploaded="updateProfileImage"
                         />
                       </div>
