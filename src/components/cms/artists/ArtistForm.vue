@@ -102,6 +102,20 @@
                     :target-folder="targetFolder"
                     @selectedImage="updateSelectedImage"
                   />
+                  <div class="col-sm-4">
+                    <b-form-group label="Cropper">
+                      <ImageCropper
+                        title="Cover Image"
+                        :original-server-image-url="selectedImageUrl"
+                        :target-folder="btsImageFolder"
+                        :show-choose-image-button="false"
+                        :aspect-ratio="1"
+                        :cover-image-action="'cms/artists/createProfileImage'"
+                        :cropped-file-suffix="'_cropped'"
+                        @fileUploaded="updateCoverImage"
+                      />
+                    </b-form-group>
+                  </div>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
@@ -134,6 +148,7 @@ import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageUploader from "./BTSImageUploader"
 import DraggableArtworks from "./DraggableArtworks"
 import DraggableCategories from "./DraggableCategories"
+import ImageCropper from "@/components/UI/ImageCropper"
 
 import { mapGetters, mapState } from "vuex"
 
@@ -151,6 +166,7 @@ export default {
     BTSImageUploader,
     DraggableArtworks,
     DraggableCategories,
+    ImageCropper,
   },
 
   props: {
@@ -175,6 +191,7 @@ export default {
       filteredArtworks: [],
       saving: false,
       coverImage: {},
+      selectedImageUrl: "",
     }
   },
   computed: {
@@ -191,6 +208,9 @@ export default {
       return this.filteredArtworks.map((artwork) => {
         return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsThumbUrl }
       })
+    },
+    btsImageFolder() {
+      return `${this.targetFolder}/behindTheScenes`
     },
   },
   created() {
@@ -214,7 +234,10 @@ export default {
       this.editedArtist.coverImageUrl = url
     },
     updateSelectedImage: function (url) {
-      console.log("selected " + url)
+      this.selectedImageUrl = url
+    },
+    updateCoverImage(image) {
+      console.log(image)
     },
   },
 }
