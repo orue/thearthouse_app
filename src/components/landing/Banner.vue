@@ -4,10 +4,14 @@
     <div class="home-slides-two">
       <carousel
         :autoplay="true"
-        :autoplay-timeout="3000"
+        :center-mode="true"
+        :autoplay-timeout="2000"
+        :autoplay-hover-pause="true"
         :navigation-enabled="true"
-        :pagination-enabled="false"
+        :pagination-enabled="true"
+        :pagination-position="'bottom-overlay'"
         :scroll-per-page="true"
+        :touch-drag="true"
         :per-page-custom="[
           [0, 1],
           [768, 1],
