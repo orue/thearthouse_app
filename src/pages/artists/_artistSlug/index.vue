@@ -57,7 +57,7 @@
                       <p class="text-justify" v-html="artist.bio" />
                     </div>
                   </b-tab>
-                  <b-tab>
+                  <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-check-box" />CV</span>
                     </template>
@@ -65,7 +65,7 @@
                       <p class="text-justify" v-html="artist.cv" />
                     </div>
                   </b-tab>
-                  <b-tab>
+                  <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-brush" />Artist Statement</span>
                     </template>
@@ -73,7 +73,7 @@
                       <p class="text-justify" v-html="artist.artistStatement" />
                     </div>
                   </b-tab>
-                  <b-tab>
+                  <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
                     </template>
@@ -124,7 +124,7 @@
             </div>
           </b-tab>
 
-          <b-tab>
+          <b-tab lazy>
             <template slot="title"> Go Behind the Scenes </template>
             <div class="row">
               <div class="col-md-8">
@@ -146,22 +146,29 @@
                   <h5 class="artist-details">Artist Philosophy</h5>
                   <p class="text-justify" v-html="artist.btsArtistPhilosophy" />
                   <hr />
-                  <div class="scoll-text overflow-auto">
-                    <p>temp</p>
+
+                  <div class="col-lg-12 col-md-12">
+                    <b-button v-b-modal.contact-artist class="btn btn-warning rounded-0 text-white">
+                      <span>Contact this Artist</span>
+                    </b-button>
+                    <b-modal
+                      id="contact-artist"
+                      title="Contact this Artist"
+                      button-size="sm"
+                      centered
+                      hide-header-close
+                      hide-backdrop
+                      class="modal-xl"
+                      content-class="shadow"
+                    >
+                      <p>Form Here</p>
+                    </b-modal>
                   </div>
                 </div>
               </div>
             </div>
             <hr />
             <div class="container-fluid">
-              <!-- <div class="row">
-                <div class="col-md-8">
-                  <div class="col-lg-12 col-md-12">
-                    <h4>All Artworks</h4>
-                  </div>
-                </div>
-              </div> -->
-
               <div class="row artwork-list">
                 <b-card-group columns>
                   <div v-for="btsImage in artist.btsImages" :key="btsImage.fileName">
