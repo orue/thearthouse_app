@@ -115,7 +115,7 @@
                           :aspect-ratio="1"
                           :cover-image-action="'cms/artists/createProfileImage'"
                           :cropped-file-suffix="'_cropped'"
-                          @fileUploaded="updateCoverImage"
+                          @fileUploaded="updateProfileImage"
                         />
                       </div>
                     </b-tab>
@@ -195,6 +195,7 @@ export default {
       filteredArtworks: [],
       saving: false,
       coverImage: {},
+      profileImage: {},
       selectedImageUrl: "",
     }
   },
@@ -223,6 +224,9 @@ export default {
     this.filteredArtworks = this.artworks.filter((artwork) => {
       return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
     })
+    if (this.editedArtist.btsProfileImage && this.editedArtist.btsProfileImage.imageUrl) {
+      this.selectedImageUrl = this.editedArtist.btsProfileImage.imageUrl
+    }
   },
   methods: {
     onSave() {
@@ -240,8 +244,8 @@ export default {
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
     },
-    updateCoverImage(image) {
-      console.log(image)
+    updateProfileImage(image) {
+      this.profileImage = image
     },
   },
 }

@@ -90,7 +90,8 @@ export default {
     },
 
     removeAt(objectToRemove) {
-      console.log(objectToRemove)
+      // console.log(objectToRemove)
+      // this.$delete(this.editedObjectArray, objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a.coverImageUrl !== objectToRemove.coverImageUrl
       })
