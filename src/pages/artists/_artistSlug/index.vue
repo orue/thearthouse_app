@@ -115,7 +115,7 @@
                           <div class="artwork-info">
                             <h5>{{ artwork.title }}</h5>
                             <h6>${{ artwork.price }}.00</h6>
-                            <h6>For Sale</h6>
+                            <h6>{{ artwork.salesFlag }}</h6>
                           </div>
                         </b-card-text>
                       </b-card>
