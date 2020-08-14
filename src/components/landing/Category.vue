@@ -1,7 +1,7 @@
 <template>
   <!-- Start Category Boxes Area -->
   <section class="category-boxes-area pt-60">
-    <div class="container-fluid">
+    <div class="container">
       <div class="row">
         <div class="col-lg-3 col-sm-6 col-md-6">
           <div class="single-category-boxes">
@@ -9,7 +9,7 @@
 
             <h3>CURRENT EXHIBITIONS</h3>
 
-            <nuxt-link to="/products" class="link-btn" />
+            <nuxt-link to="/exhibitions" class="link-btn" />
           </div>
         </div>
 
@@ -19,7 +19,7 @@
 
             <h3>ARTISTS</h3>
 
-            <nuxt-link to="/products" class="link-btn" />
+            <nuxt-link to="/artists" class="link-btn" />
           </div>
         </div>
 
@@ -29,7 +29,7 @@
 
             <h3>RECENT PRESS</h3>
 
-            <nuxt-link to="/products" class="link-btn" />
+            <nuxt-link to="/press" class="link-btn" />
           </div>
         </div>
 
@@ -39,7 +39,7 @@
 
             <h3>AUCTIONS</h3>
 
-            <nuxt-link to="/products" class="link-btn" />
+            <nuxt-link to="/auctions" class="link-btn" />
           </div>
         </div>
       </div>
@@ -47,3 +47,9 @@
   </section>
   <!-- End Category Boxes Area -->
 </template>
+
+<style lang="scss" scoped>
+.container {
+  padding: 35px 0 35px 0;
+}
+</style>
