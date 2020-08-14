@@ -47,23 +47,53 @@
                   small
                 >
                   <b-tab active>
-                    <template slot="title">Bio</template>
+                    <template slot="title">
+                      <span class="artist-details">
+                        <i class="ti-user" />
+                        Bio
+                      </span>
+                    </template>
                     <div class="scoll-text overflow-auto">
                       <p class="text-justify" v-html="artist.bio" />
                     </div>
                   </b-tab>
-                  <b-tab>
-                    <template slot="title">CV</template>
-                    <p>{{ artist.cv }}</p>
+                  <b-tab lazy>
+                    <template slot="title">
+                      <span class="artist-details"> <i class="ti-check-box" />CV</span>
+                    </template>
+                    <div class="scoll-text overflow-auto">
+                      <p class="text-justify" v-html="artist.cv" />
+                    </div>
                   </b-tab>
-                  <b-tab>
-                    <template slot="title">Exhibitions</template>
-                    <p>{{ artist.artistStatement }}</p>
+                  <b-tab lazy>
+                    <template slot="title">
+                      <span class="artist-details"> <i class="ti-brush" />Artist Statement</span>
+                    </template>
+                    <div class="scoll-text overflow-auto">
+                      <p class="text-justify" v-html="artist.artistStatement" />
+                    </div>
                   </b-tab>
-                  <b-tab>
-                    <template slot="title">Artist Statement</template>
+                  <b-tab lazy>
+                    <template slot="title">
+                      <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
+                    </template>
+                    <div class="scoll-text overflow-auto">
+                      <p class="text-justify" v-html="artist.artistStatement" />
+                    </div>
                   </b-tab>
                 </b-tabs>
+              </div>
+              <div class="col-md-4">
+                <div>
+                  <p>sharing</p>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="col-lg-12 col-md-12">
+                  <b-btn type="submit" class="btn btn-warning rounded-0 text-white">
+                    <span>Follow</span>
+                  </b-btn>
+                </div>
               </div>
             </div>
             <hr />
@@ -76,15 +106,16 @@
                 </div>
               </div> -->
 
-              <div class="row">
+              <div class="row artwork-list">
                 <b-card-group columns>
                   <div v-for="artwork in artist.artworks" :key="artwork.id">
                     <nuxt-link :to="artwork.url">
                       <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
                         <b-card-text>
-                          <div>
-                            <p>{{ artwork.title }}</p>
-                            <p>${{ artwork.price }}.00</p>
+                          <div class="artwork-info">
+                            <h5>{{ artwork.title }}</h5>
+                            <h6>${{ artwork.price }}.00</h6>
+                            <h6>{{ artwork.salesFlag }}</h6>
                           </div>
                         </b-card-text>
                       </b-card>
@@ -95,9 +126,59 @@
             </div>
           </b-tab>
 
-          <b-tab>
+          <b-tab lazy>
             <template slot="title"> Go Behind the Scenes </template>
-            <p>{{ artist.btsArtistPhilosophy }}</p>
+            <div class="row">
+              <div class="col-md-8">
+                <div class="col-lg-12 col-md-12 artist-name">
+                  <h2>{{ artist.name }}</h2>
+                  <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
+                  <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="row artist-profile">
+              <div class="col-md-4">
+                <div class="col-lg-12 col-md-12">
+                  <b-img :src="artist.btsProfileImage.imageUrl" rounded="circle" :alt="artist.name" class="img-thumbnail" />
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="scoll-text overflow-auto">
+                  <h5 class="artist-details">Artist Philosophy</h5>
+                  <p class="text-justify" v-html="artist.btsArtistPhilosophy" />
+                  <hr />
+
+                  <div class="col-lg-12 col-md-12">
+                    <b-button v-b-modal.contact-artist class="btn btn-warning rounded-0 text-white">
+                      <span>Contact this Artist</span>
+                    </b-button>
+                    <b-modal
+                      id="contact-artist"
+                      title="Contact this Artist"
+                      button-size="sm"
+                      centered
+                      hide-header-close
+                      hide-backdrop
+                      class="modal-xl"
+                      content-class="shadow"
+                    >
+                      <p>Form Go Here</p>
+                    </b-modal>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <hr />
+            <div class="container-fluid">
+              <div class="row artwork-list">
+                <b-card-group columns>
+                  <div v-for="btsImage in artist.btsImages" :key="btsImage.fileName">
+                    <b-card :img-src="btsImage.imageUrl" alt="Behind the Scenes" img-top />
+                  </div>
+                </b-card-group>
+              </div>
+            </div>
           </b-tab>
         </b-tabs>
       </div>
@@ -134,7 +215,13 @@ export default {
 }
 .scoll-text {
   padding: 5px;
-  max-height: 280px;
+  max-height: 320px;
+}
+.artist-details {
+  color: #df8023;
+}
+.artwork-list {
+  padding-top: 60px;
 }
 
 .artist-profile {
