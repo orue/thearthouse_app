@@ -85,12 +85,14 @@
               </div>
               <div class="col-md-4">
                 <div>
-                  <p>Social sharing</p>
+                  <p>sharing</p>
                 </div>
               </div>
               <div class="col-md-8">
-                <div>
-                  <p>Follow</p>
+                <div class="col-lg-12 col-md-12">
+                  <b-btn type="submit" class="btn btn-warning rounded-0 text-white">
+                    <span>Follow</span>
+                  </b-btn>
                 </div>
               </div>
             </div>
@@ -161,7 +163,7 @@
                       class="modal-xl"
                       content-class="shadow"
                     >
-                      <p>Form Here</p>
+                      <p>Form Go Here</p>
                     </b-modal>
                   </div>
                 </div>
