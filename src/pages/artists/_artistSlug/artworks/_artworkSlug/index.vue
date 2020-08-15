@@ -27,6 +27,8 @@
         </ul>
       </div>
     </div>
+
+
     <section class="blog-details-area ptb-60">
       <div class="container">
         <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
@@ -37,6 +39,7 @@
         </b-tabs>
       </div>
     </section>
+  </div>
   </div>
 </template>
 

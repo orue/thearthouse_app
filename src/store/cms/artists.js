@@ -61,8 +61,20 @@ export const actions = {
 
       return frontEndThumbUrl
     } catch (err) {
-      console.log("editedArtist.addBTSImage failed")
-      console.log(err)
+      console.error("addBTSImage failed")
+      console.error(err)
+    }
+  },
+
+  async createProfileImage({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
+    try {
+      const btsProfileImage = { imageUrl, fileName }
+      await this.$axios.$patch(`/artists/${state.artist.id}/profileImage`, btsProfileImage)
+      commit("setProfileImage", btsProfileImage)
+      return btsProfileImage
+    } catch (err) {
+      console.error("createProfileImage failed")
+      console.error(err)
     }
   },
 
@@ -88,6 +100,10 @@ export const mutations = {
 
   setEmails(state, emails) {
     state.emails = emails
+  },
+
+  setProfileImage(state, btsProfileImage) {
+    state.artist.btsProfileImage = btsProfileImage
   },
 
   addArtist(state, artist) {

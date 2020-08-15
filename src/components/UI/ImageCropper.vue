@@ -10,6 +10,7 @@
           :check-cross-origin="checkCrossOrigin"
           :check-orientation="checkOrientation"
           :cross-origin="crossOrigin"
+          :stencil-component="stencilType"
           @change="onChange"
         />
       </client-only>
@@ -42,7 +43,7 @@
 
 <script>
 const moment = require("moment")
-import { Cropper } from "vue-advanced-cropper"
+import { Cropper, CircleStencil } from "vue-advanced-cropper"
 
 export default {
   components: { Cropper },
@@ -81,6 +82,13 @@ export default {
       required: false,
       default() {
         return ""
+      },
+    },
+    stencilType: {
+      type: String,
+      required: false,
+      default() {
+        return "rectangle-stencil"
       },
     },
   },

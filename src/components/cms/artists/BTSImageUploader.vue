@@ -7,6 +7,7 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
+    Choose an Artist's Profile Image:
     <BTSImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
   </b-form-group>
 </template>
