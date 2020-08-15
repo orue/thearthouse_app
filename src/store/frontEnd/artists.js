@@ -43,3 +43,16 @@ export const mutations = {
     state.artist = artist
   },
 }
+
+export const getters = {
+  forSaleArtworks(state) {
+    return state.artist.artworks.filter((a) => {
+      return a.salesFlag === "For Sale"
+    })
+  },
+  notForSaleArtworks(state) {
+    return state.artist.artworks.filter((a) => {
+      return a.salesFlag !== "For Sale"
+    })
+  },
+}
