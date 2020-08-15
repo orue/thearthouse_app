@@ -89,20 +89,38 @@
 
                 <b-tab>
                   <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
-                  <b-form-group horizontal label="Artist Philosophy">
-                    <CKEditor
-                      v-model="editedArtist.artistPhilosophy"
-                      :body="editedArtist.artistPhilosophy"
-                      :image-folder="targetFolder"
-                      :title="'Artist\'s Philosophy:'"
-                    />
-                  </b-form-group>
-                  <BTSImageUploader
-                    v-model="editedArtist.btsImages"
-                    :title="'Upload Behind-the-Scenes Images'"
-                    :target-folder="targetFolder"
-                    @selectedImage="updateSelectedImage"
-                  />
+                  <b-tabs lazy>
+                    <b-tab active>
+                      <template slot="title"> <i class="ti-pencil-alt" /> Artist Philosophy </template>
+                      <CKEditor
+                        v-model="editedArtist.btsArtistPhilosophy"
+                        :body="editedArtist.btsArtistPhilosophy"
+                        :image-folder="targetFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" /> Images </template>
+                      <BTSImageUploader
+                        v-model="editedArtist.btsImages"
+                        :title="'Upload Behind-the-Scenes Images'"
+                        :target-folder="targetFolder"
+                        @selectedImage="updateSelectedImage"
+                      />
+                      <div class="col-sm-4">
+                        <ImageCropper
+                          :title="'Cover Image'"
+                          :original-server-image-url="selectedImageUrl"
+                          :target-folder="btsImageFolder"
+                          :show-choose-image-button="false"
+                          :aspect-ratio="1"
+                          :cover-image-action="'cms/artists/createProfileImage'"
+                          :cropped-file-suffix="'_cropped'"
+                          :stencil-type="'circle-stencil'"
+                          @fileUploaded="updateProfileImage"
+                        />
+                      </div>
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
@@ -135,6 +153,7 @@ import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageUploader from "./BTSImageUploader"
 import DraggableArtworks from "./DraggableArtworks"
 import DraggableCategories from "./DraggableCategories"
+import ImageCropper from "@/components/UI/ImageCropper"
 
 import { mapGetters, mapState } from "vuex"
 
@@ -152,6 +171,7 @@ export default {
     BTSImageUploader,
     DraggableArtworks,
     DraggableCategories,
+    ImageCropper,
   },
 
   props: {
@@ -176,6 +196,8 @@ export default {
       filteredArtworks: [],
       saving: false,
       coverImage: {},
+      profileImage: {},
+      selectedImageUrl: "",
     }
   },
   computed: {
@@ -193,6 +215,9 @@ export default {
         return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsThumbUrl }
       })
     },
+    btsImageFolder() {
+      return `${this.targetFolder}/behindTheScenes`
+    },
   },
   created() {
     this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
@@ -200,6 +225,9 @@ export default {
     this.filteredArtworks = this.artworks.filter((artwork) => {
       return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
     })
+    if (this.editedArtist.btsProfileImage && this.editedArtist.btsProfileImage.imageUrl) {
+      this.selectedImageUrl = this.editedArtist.btsProfileImage.imageUrl
+    }
   },
   methods: {
     onSave() {
@@ -215,7 +243,10 @@ export default {
       this.editedArtist.coverImageUrl = url
     },
     updateSelectedImage: function (url) {
-      console.log("selected " + url)
+      this.selectedImageUrl = url
+    },
+    updateProfileImage(image) {
+      this.profileImage = image
     },
   },
 }
