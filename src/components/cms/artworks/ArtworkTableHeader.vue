@@ -29,6 +29,7 @@
           class="modal-xl"
           content-class="shadow"
           title="Select an Artist"
+          :ok-disabled="artistName === ''"
           @ok="handleOk"
         >
           <form ref="form" @submit.stop.prevent="handleNext">
