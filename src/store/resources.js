@@ -31,8 +31,7 @@ export const actions = {
 
       return { cmsThumbUrl }
     } catch (err) {
-      console.log("addFrontPageImage failed")
-      console.log(err)
+      return Promise.reject(err)
     }
   },
 }

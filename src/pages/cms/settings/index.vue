@@ -124,9 +124,6 @@ export default {
       })
       return objectArray
     },
-    removeAt(idx) {
-      console.log(`removeAt ${idx}`)
-    },
   },
 }
 </script>

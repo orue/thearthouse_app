@@ -58,7 +58,9 @@ export const actions = {
       .then((res) => {
         commit("addExhibition", { ...createdExhibition, id: res.data.id })
       })
-      .catch((e) => console.log(e))
+      .catch((error) => {
+        throw error
+      })
   },
 
   editExhibition({ commit, state }, editedExhibition) {
@@ -67,8 +69,8 @@ export const actions = {
       .then((res) => {
         commit("setExhibition", editedExhibition)
       })
-      .catch((err) => {
-        console.error(err)
+      .catch((error) => {
+        throw error
       })
   },
   deleteExhibition({ commit }, deleteExhibition) {
@@ -96,9 +98,8 @@ export const actions = {
       commit("setImageUrls", editPayload)
 
       return editPayload
-    } catch (err) {
-      console.log("editedExhibition.createThumbnail failed")
-      console.log(err)
+    } catch (error) {
+      return Promise.reject(error)
     }
   },
 }

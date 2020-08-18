@@ -35,8 +35,7 @@ export const actions = {
         return state.walls
       })
       .catch((error) => {
-        console.log(error)
-        Promise.reject(error)
+        return Promise.reject(error)
       })
   },
 }

@@ -29,7 +29,7 @@ export const actions = {
     })
   },
 
-  addArtist({ commit }, artist) {
+  async addArtist({ commit }, artist) {
     return this.$axios
       .post("/artists", artist)
       .then((res) => {
@@ -37,7 +37,9 @@ export const actions = {
         commit("addArtist", newArtist)
         commit("setArtist", newArtist)
       })
-      .catch((e) => console.log(e))
+      .catch((error) => {
+        return Promise.reject(error)
+      })
   },
 
   editArtist({ commit, state }, artist) {
@@ -61,7 +63,6 @@ export const actions = {
 
       return frontEndThumbUrl
     } catch (err) {
-      console.error("addBTSImage failed")
       console.error(err)
     }
   },
@@ -72,15 +73,14 @@ export const actions = {
       await this.$axios.$patch(`/artists/${state.artist.id}/profileImage`, btsProfileImage)
       commit("setProfileImage", btsProfileImage)
       return btsProfileImage
-    } catch (err) {
-      console.error("createProfileImage failed")
-      console.error(err)
+    } catch (error) {
+      console.error(error)
     }
   },
 
   deleteArtist({ commit }, artist) {
-    return this.$axios.delete(`/artists/${artist.id}`).catch((err) => {
-      console.log(err)
+    return this.$axios.delete(`/artists/${artist.id}`).catch((error) => {
+      console.error(error)
     })
   },
 }

@@ -32,7 +32,7 @@ export const actions = {
     })
   },
 
-  addArtwork({ commit, state }, artwork) {
+  async addArtwork({ commit, state }, artwork) {
     const url = state.artistSlug ? `/artists/${state.artistSlug}/artworks` : `/artworks`
     return this.$axios
       .post(url, artwork)
@@ -41,8 +41,8 @@ export const actions = {
         commit("addArtwork", artworkData)
         commit("setArtwork", artworkData)
       })
-      .catch((e) => {
-        console.log(e)
+      .catch((error) => {
+        return Promise.reject(error)
       })
   },
 
@@ -63,7 +63,7 @@ export const actions = {
   deleteArtwork({ commit }, artwork) {
     const artistSlug = artwork.artist.slug || "no-artist"
     return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`).catch((err) => {
-      console.log(err)
+      throw err
     })
   },
 
@@ -76,9 +76,8 @@ export const actions = {
       commit("addImage", { imageUrl, fileName, thumbUrl_x180, thumbUrl_180x, thumbUrl_265x })
 
       return { thumbUrl_x180, thumbUrl_180x, thumbUrl_265x }
-    } catch (err) {
-      console.log("editedArtwork.addImage failed")
-      console.log(err)
+    } catch (error) {
+      return Promise.reject(error)
     }
   },
 
@@ -96,9 +95,8 @@ export const actions = {
       await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`, coverImage)
       commit("setCoverImage", coverImage)
       return coverImage
-    } catch (err) {
-      console.log("editedArtwork.createCoverImageThumbnails failed")
-      console.log(err)
+    } catch (error) {
+      return Promise.reject(error)
     }
   },
 
