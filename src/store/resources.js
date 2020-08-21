@@ -18,7 +18,6 @@ export const actions = {
 
   async addFrontPageImage({ commit, state }, imageUrl) {
     try {
-      debugger
       const fileName = imageUrl.split("/").pop()
       const cmsThumbResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,

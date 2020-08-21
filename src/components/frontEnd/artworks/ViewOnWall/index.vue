@@ -27,7 +27,12 @@
         </b-form-group>
       </div>
       <div class="col-2 d-flex align-items-stretch">
-        <ImageSelector v-model="selectedWallImage" :images="wallImages" :title="'Wall Images'" :show-remove-button="false" />
+        <ImageSelector
+          v-model="selectedWallImage"
+          :images="wallImageUrls"
+          :title="'Wall Images'"
+          :show-remove-button="false"
+        />
       </div>
       <div class="col-1 d-flex align-items-stretch" />
     </b-row>
@@ -41,7 +46,7 @@ import ImageSelector from "./ImageSelector"
 
 export default {
   name: "ViewArtworkOnWall",
-  components: { DraggableImage, ImageSelector },
+  components: { ImageSelector, DraggableImage },
   props: {
     artwork: {
       type: Object,
@@ -54,7 +59,7 @@ export default {
         return "default"
       },
     },
-    wallImages: {
+    walls: {
       type: Array,
       required: true,
     },
@@ -69,6 +74,8 @@ export default {
       relativeImageWidth: 0,
       x: 0,
       y: 0,
+      wallImageDivHeight: 600,
+      wallImageDivWidth: 800,
       selectedArtworkImage: {},
       selectedWallImage: this.walls.find((wall) => {
         return wall.name == this.currentWallName
@@ -83,13 +90,15 @@ export default {
       return this.artwork.width / this.artwork.height
     },
     pixelsPerInch() {
-      // return this.wall.imageDimensions.width / this.wall.wallDimensions.width
-      return 800 / this.wall.wallDimensions.width
+      return this.wallImageDivWidth / this.wall.wallDimensions.width
     },
     wall() {
       return this.walls.find((wall) => {
         return wall.name == this.currentWallName
       })
+    },
+    wallImageUrls() {
+      return this.walls.map((w) => w.imageUrl)
     },
   },
   mounted() {
@@ -97,21 +106,20 @@ export default {
     const wallImageWidth = this.wall.imageDimensions.width
     const wallAspectRatio = wallImageWidth / wallImageHeight
 
-    const wallImageDivHeight = 600
-    const wallImageDivWidth = 800
-    this.$refs.WallImageDiv.height = wallImageDivHeight
-    this.$refs.WallImageDiv.width = wallImageDivHeight * this.artworkAspectRatio
+    this.$refs.WallImageDiv.height = this.wallImageDivHeight
+    this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
 
     // set the size relative to the background wall
     this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
     this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
 
     // center the image
-    this.x = (wallImageDivWidth - this.relativeImageWidth) / 2
-    this.y = (wallImageDivHeight - this.relativeImageHeight) / 2
+    this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
+    this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
   },
 }
 </script>
+//
 <style lang="scss" scoped>
 #WallImageDiv {
   background-repeat: no-repeat;

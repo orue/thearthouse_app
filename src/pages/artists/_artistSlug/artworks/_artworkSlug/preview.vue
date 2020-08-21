@@ -34,7 +34,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewOnWall :artwork="artwork" :wall-images="walls" :artwork-images="artworkImages" />
+        <ViewOnWall :artwork="artwork" :walls="walls" :artwork-images="artworkImages" />
       </div>
     </section>
   </div>
@@ -57,7 +57,7 @@ export default {
       artwork: (state) => {
         return state.frontEnd.artworks.artwork
       },
-      wallImages: (state) => {
+      walls: (state) => {
         return state.frontEnd.artworks.walls
       },
       artworks: (state) => {
@@ -72,8 +72,7 @@ export default {
     },
     artworkImages() {
       return this.artworks.map((a) => {
-        const coverImage = a.images[a.coverImage]
-        return { thumbUrl_265x: coverImage.thumbUrl_265x, imageUrl: coverImage.imageUrl, height: a.height, width: a.width }
+        return a.coverImage
       })
     },
     wall() {
