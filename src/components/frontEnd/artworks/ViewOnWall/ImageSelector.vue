@@ -28,7 +28,7 @@ export default {
       },
     },
     value: {
-      type: String,
+      type: Object,
       required: true,
     },
   },
@@ -42,9 +42,7 @@ export default {
     extendedImages() {
       return this.images.map((image) => {
         return {
-          imageUrl: image.imageUrl,
-          thumbUrl_265x: image.thumbUrl_265x,
-          title: image.title,
+          ...image,
           selected: image.imageUrl === this.selectedImageUrl,
           class: image.imageUrl === this.selectedImageUrl ? "SelectorImage SelectedImage" : "SelectorImage",
         }
@@ -52,7 +50,6 @@ export default {
     },
   },
   created() {
-    debugger
     const selectedImage = this.extendedImages.find((img) => {
       return img.imageUrl === this.value
     })
@@ -62,7 +59,7 @@ export default {
     selectImage(img) {
       this.selectedImageUrl = img.imageUrl
       this.selectedImageTitle = img.title
-      this.$emit("input", img.imageUrl)
+      this.$emit("input", img)
     },
     removeImage(img) {
       this.$emit("removeImage", img.imageUrl)
@@ -102,20 +99,13 @@ export default {
 }
 
 #SelectorContainer {
-  height: 204px;
-  overflow-x: auto;
-  white-space: nowrap;
-  display: inline-block;
+  height: 600px;
+  overflow-y: auto;
   border: 2px solid #f5a623;
 }
 .SelectorImage {
   height: 180px;
-  padding: 10px;
-  margin: auto;
-}
-.SquareSelectorImage {
-  height: 120px;
-  width: 120px;
+  width: 240px;
   padding: 10px;
   margin: auto;
 }
