@@ -16,7 +16,7 @@ async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName)
 export const actions = {
   async fetchArtworks({ commit, state }) {
     await this.$axios
-      .get("/artworks")
+      .get("/cms/artworks")
       .then((res) => {
         const artworks = res.data
         commit("setArtworks", artworks)

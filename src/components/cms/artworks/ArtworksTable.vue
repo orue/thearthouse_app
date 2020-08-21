@@ -35,9 +35,9 @@
               </span>
             </template>
 
-            <template v-slot:cell(publishDate)="data">
+            <template v-slot:cell(isPublished)="data">
               <span class="title">
-                {{ data.item.publishDate | formatDate }}
+                {{ data.item.isPublished ? "yes" : `no (missing data for ${data.item.missingFields})` }}
               </span>
             </template>
 
@@ -103,7 +103,7 @@ export default {
       fields: [
         { key: "cmsThumbUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
-        { key: "publishDate", sortable: true },
+        { key: "isPublished", label: "Published", sortable: true },
         { key: "action", sortable: false },
       ],
     }
