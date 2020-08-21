@@ -21,7 +21,7 @@ export default {
     },
     images: { type: Array, required: true },
     value: {
-      type: String,
+      type: Object,
       required: false,
       default() {
         return ""
