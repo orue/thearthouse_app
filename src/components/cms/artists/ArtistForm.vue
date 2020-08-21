@@ -197,6 +197,7 @@ export default {
     return {
       editedArtist: {},
       filteredArtworks: [],
+      publishedArtworks: [],
       saving: false,
       coverImage: {},
       profileImage: {},
@@ -221,9 +222,6 @@ export default {
     btsImageFolder() {
       return `${this.targetFolder}/behindTheScenes`
     },
-    publishedArtworks() {
-      return this.filteredArtworks.filter((a) => a.isPublished)
-    },
   },
   created() {
     this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
@@ -234,6 +232,7 @@ export default {
     if (this.editedArtist.btsProfileImage && this.editedArtist.btsProfileImage.imageUrl) {
       this.selectedImageUrl = this.editedArtist.btsProfileImage.imageUrl
     }
+    this.publishedArtworks = this.filteredArtworks.filter((a) => a.isPublished)
   },
   methods: {
     onSave() {
