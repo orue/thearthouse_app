@@ -28,18 +28,16 @@
       </div>
     </div>
 
-
     <section class="blog-details-area ptb-60">
       <div class="container">
         <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artwork: {{ artwork.title }}</template>
-            <nuxt-link :to="previewUrl">View Artwork on Wall</nuxt-link>
+            <nuxt-link v-show="hasDimensions" :to="previewUrl">View Artwork on Wall</nuxt-link>
           </b-tab>
         </b-tabs>
       </div>
     </section>
-  </div>
   </div>
 </template>
 
@@ -62,6 +60,9 @@ export default {
     },
     previewUrl() {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
+    },
+    hasDimensions() {
+      return this.artwork.height > 0 && this.artwork.width > 0
     },
   },
   head() {
