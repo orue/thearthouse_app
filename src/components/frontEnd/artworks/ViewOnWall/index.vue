@@ -27,12 +27,7 @@
         </b-form-group>
       </div>
       <div class="col-2 d-flex align-items-stretch">
-        <ImageSelector
-          v-model="selectedWallImage"
-          :images="wallImageUrls"
-          :title="'Wall Images'"
-          :show-remove-button="false"
-        />
+        <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Wall Images'" :show-remove-button="false" />
       </div>
       <div class="col-1 d-flex align-items-stretch" />
     </b-row>
@@ -59,10 +54,6 @@ export default {
         return "default"
       },
     },
-    walls: {
-      type: Array,
-      required: true,
-    },
     artworkImages: {
       type: Array,
       required: true,
@@ -77,12 +68,18 @@ export default {
       wallImageDivHeight: 600,
       wallImageDivWidth: 800,
       selectedArtworkImage: {},
-      selectedWallImage: this.walls.find((wall) => {
-        return wall.name == this.currentWallName
-      }),
+      selectedWallImage: {},
     }
   },
   computed: {
+    ...mapState({
+      walls: (state) => {
+        return state.frontEnd.artworks.walls || []
+      },
+      wall: (state) => {
+        return state.frontEnd.artworks.wall
+      },
+    }),
     artworkImageUrl() {
       if (this.artwork.coverImage) {
         return this.artwork.coverImage.imageUrl
@@ -97,40 +94,40 @@ export default {
     pixelsPerInch() {
       return this.wallImageDivWidth / this.wall.wallDimensions.width
     },
-    wall() {
-      return this.walls.find((wall) => {
-        return wall.name == this.currentWallName
-      })
-    },
-    wallImageUrls() {
-      return this.walls.map((w) => w.imageUrl)
-    },
   },
   watch: {
     selectedArtworkImage() {
       this.$emit("artworkChanged", this.selectedArtworkImage)
-      this.refreshRelativeDimensions()
+      this.$nextTick().then(() => {
+        this.refreshRelativeDimensions()
+      })
+    },
+    selectedWallImage() {
+      this.$emit("wallChanged", this.selectedWallImage)
     },
   },
   mounted() {
-    const wallImageHeight = this.wall.imageDimensions.height
-    const wallImageWidth = this.wall.imageDimensions.width
-    const wallAspectRatio = wallImageWidth / wallImageHeight
-
-    if (this.$refs.WallImageDiv) {
-      this.$refs.WallImageDiv.height = this.wallImageDivHeight
-      this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
-    }
-    // set the size relative to the background wall
-    this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
-    this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
-
-    // center the image
-    this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
-    this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+    this.selectedWallImage = this.walls[0]
+    this.refreshRelativeDimensions()
   },
   methods: {
-    refreshRelativeDimensions() {},
+    refreshRelativeDimensions() {
+      const wallImageHeight = this.wall.imageDimensions.height
+      const wallImageWidth = this.wall.imageDimensions.width
+      const wallAspectRatio = wallImageWidth / wallImageHeight
+
+      if (this.$refs.WallImageDiv) {
+        this.$refs.WallImageDiv.height = this.wallImageDivHeight
+        this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
+      }
+      // set the size relative to the background wall
+      this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
+      this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
+
+      // center the image
+      this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
+      this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+    },
   },
 }
 </script>
