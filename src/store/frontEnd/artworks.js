@@ -1,6 +1,7 @@
 export const state = () => ({
   artwork: {},
   artworks: [],
+  artist: {},
 })
 
 export const actions = {
@@ -22,6 +23,7 @@ export const actions = {
       .then((res) => {
         const artwork = res.data
         commit("setArtwork", artwork)
+        commit("setArtist", artwork.artist)
         return state.artwork
       })
       .catch((error) => Promise.reject(error))
@@ -43,11 +45,16 @@ export const actions = {
 
 export const mutations = {
   setArtworks(state, artworks) {
-    state.artworks = artworks
+    state.artworks = artworks.slice(0, 5)
   },
 
   setArtwork(state, artwork) {
-    state.artwork = artwork
+    debugger
+    state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+  },
+
+  setArtist(state, artist) {
+    state.artist = { ...artist, url: `/artists/${artist.slug}` }
   },
 
   setWalls(state, walls) {

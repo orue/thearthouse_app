@@ -84,7 +84,12 @@ export default {
   },
   computed: {
     artworkImageUrl() {
-      return this.artwork.images[0].imageUrl
+      if (this.artwork.coverImage && this.artwork.images) {
+        return this.artwork.images.find((i) => i.fileName === this.artwork.coverImage).imageUrl
+      } else {
+        debugger
+        return ""
+      }
     },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
@@ -101,21 +106,32 @@ export default {
       return this.walls.map((w) => w.imageUrl)
     },
   },
+  watch: {
+    selectedArtworkImage() {
+      this.$emit("artworkChanged", this.selectedArtworkImage)
+      this.refreshRelativeDimensions()
+    },
+  },
   mounted() {
-    const wallImageHeight = this.wall.imageDimensions.height
-    const wallImageWidth = this.wall.imageDimensions.width
-    const wallAspectRatio = wallImageWidth / wallImageHeight
+    this.refreshRelativeDimensions()
+  },
+  methods: {
+    refreshRelativeDimensions() {
+      const wallImageHeight = this.wall.imageDimensions.height
+      const wallImageWidth = this.wall.imageDimensions.width
+      const wallAspectRatio = wallImageWidth / wallImageHeight
 
-    this.$refs.WallImageDiv.height = this.wallImageDivHeight
-    this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
+      this.$refs.WallImageDiv.height = this.wallImageDivHeight
+      this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
 
-    // set the size relative to the background wall
-    this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
-    this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
+      // set the size relative to the background wall
+      this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
+      this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
 
-    // center the image
-    this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
-    this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+      // center the image
+      this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
+      this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+    },
   },
 }
 </script>

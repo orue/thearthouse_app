@@ -34,7 +34,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewOnWall :artwork="artwork" :walls="walls" :artwork-images="artworkImages" />
+        <ViewOnWall :artwork="artwork" :walls="walls" :artwork-images="artworkImages" @artworkChanged="artworkChanged" />
       </div>
     </section>
   </div>
@@ -63,22 +63,27 @@ export default {
       artworks: (state) => {
         return state.frontEnd.artworks.artworks
       },
+      artist: (state) => {
+        return state.frontEnd.artworks.artist
+      },
+      artworkUrl: (state) => {
+        return state.frontEnd.artworks.artwork.url
+      },
     }),
-    artist() {
-      return { name: this.artwork.artist.name, slug: this.artwork.artist.slug, url: `/artists/${this.artwork.artist.slug}` }
-    },
-    artworkUrl() {
-      return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}`
-    },
     artworkImages() {
       return this.artworks.map((a) => {
-        return a.coverImage
+        return { ...a.coverImage, id: a.id }
       })
     },
     wall() {
       return this.walls.find((wall) => {
         return wall.name == "default"
       })
+    },
+  },
+  methods: {
+    artworkChanged(newArtwork) {
+      this.$store.commit("frontEnd/artworks/setArtwork", newArtwork)
     },
   },
   head() {
