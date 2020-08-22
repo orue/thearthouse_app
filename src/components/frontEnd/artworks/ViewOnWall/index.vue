@@ -84,10 +84,10 @@ export default {
   },
   computed: {
     artworkImageUrl() {
-      if (this.artwork.coverImage && this.artwork.images) {
-        return this.artwork.images.find((i) => i.fileName === this.artwork.coverImage).imageUrl
+      if (this.artwork.coverImage) {
+        return this.artwork.coverImage.imageUrl
       } else {
-        debugger
+        // return this.artwork.images.find((i) => i.fileName === this.artwork.coverImage).imageUrl
         return ""
       }
     },
@@ -113,25 +113,24 @@ export default {
     },
   },
   mounted() {
-    this.refreshRelativeDimensions()
-  },
-  methods: {
-    refreshRelativeDimensions() {
-      const wallImageHeight = this.wall.imageDimensions.height
-      const wallImageWidth = this.wall.imageDimensions.width
-      const wallAspectRatio = wallImageWidth / wallImageHeight
+    const wallImageHeight = this.wall.imageDimensions.height
+    const wallImageWidth = this.wall.imageDimensions.width
+    const wallAspectRatio = wallImageWidth / wallImageHeight
 
+    if (this.$refs.WallImageDiv) {
       this.$refs.WallImageDiv.height = this.wallImageDivHeight
       this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
+    }
+    // set the size relative to the background wall
+    this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
+    this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
 
-      // set the size relative to the background wall
-      this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
-      this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
-
-      // center the image
-      this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
-      this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
-    },
+    // center the image
+    this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
+    this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+  },
+  methods: {
+    refreshRelativeDimensions() {},
   },
 }
 </script>

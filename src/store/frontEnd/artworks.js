@@ -45,12 +45,17 @@ export const actions = {
 
 export const mutations = {
   setArtworks(state, artworks) {
-    state.artworks = artworks.slice(0, 5)
+    state.artworks = artworks
   },
 
   setArtwork(state, artwork) {
-    debugger
-    state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+    const newArtwork = state.artworks.find((a) => a.id === artwork.id)
+    if (newArtwork) {
+      state.artwork = { ...newArtwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+    } else {
+      debugger
+      state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+    }
   },
 
   setArtist(state, artist) {
