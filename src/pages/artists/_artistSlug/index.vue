@@ -174,7 +174,7 @@
               <div class="row artwork-list">
                 <b-card-group columns>
                   <div v-for="btsImage in artist.btsImages" :key="btsImage.fileName">
-                    <b-card :img-src="btsImage.imageUrl" alt="Behind the Scenes" img-top />
+                    <b-card-img-lazy :src="btsImage.imageUrl" alt="Behind the Scenes" top />
                   </div>
                 </b-card-group>
               </div>
