@@ -52,7 +52,8 @@
               </nuxt-link>
               <br />
               <p>
-                <span>{{ artwork.title }}</span>,
+                <span>{{ artwork.title }}</span
+                >,
                 <span class=""> 2018</span>
               </p>
               <div class="price">
@@ -60,9 +61,13 @@
               </div>
 
               <ul class="product-info">
-                <li><span>{{ artwork.medium }}</span></li>
+                <li>
+                  <span>{{ artwork.medium }}</span>
+                </li>
 
-                <li><span>{{ artwork.classification }}</span></li>
+                <li>
+                  <span>{{ artwork.classification }}</span>
+                </li>
               </ul>
             </div>
           </div>
@@ -73,7 +78,8 @@
                   <ul class="tabs">
                     <li>
                       <a href="#">
-                        <div class="dot" /> Description
+                        <div class="dot" />
+                        Description
                       </a>
                     </li>
                   </ul>
@@ -94,8 +100,6 @@
         </div>
       </div>
     </section>
-  </div>
-  </section>
   </div>
 </template>
 
