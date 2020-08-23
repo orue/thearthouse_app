@@ -37,7 +37,7 @@
 
             <template v-slot:cell(isPublished)="data">
               <span class="title">
-                {{ data.item.isPublished ? "yes" : `no (missing data for ${data.item.missingFields})` }}
+                {{ data.item.isPublished ? "yes" : `no (missing ${data.item.missingFields})` }}
               </span>
             </template>
 
