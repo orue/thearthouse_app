@@ -37,7 +37,6 @@ export const actions = {
       .then((res) => {
         const walls = res.data
         commit("setWalls", walls)
-        debugger
         const defaultWall = walls.find((w) => w.name === "default")
         commit("setWall", defaultWall)
         return state.walls
@@ -58,7 +57,6 @@ export const mutations = {
     if (newArtwork) {
       state.artwork = { ...newArtwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
     } else {
-      debugger
       state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
     }
   },
