@@ -1,5 +1,6 @@
 <template>
   <div>
+    <!-- Start Page Title Area -->
     <div class="page-title-area">
       <div class="container">
         <ul>
@@ -27,19 +28,78 @@
         </ul>
       </div>
     </div>
+    <!-- End Page Title Area -->
 
-
-    <section class="blog-details-area ptb-60">
+    <!-- Start Artwork Details Area -->
+    <section class="products-details-area ptb-60">
       <div class="container">
-        <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
-          <b-tab active>
-            <template slot="title">Artwork: {{ artwork.title }}</template>
-            <nuxt-link :to="previewUrl">View Artwork on Wall</nuxt-link>
-          </b-tab>
-        </b-tabs>
+        <div class="row">
+          <client-only>
+            <div class="col-lg-6 col-md-6">
+              <div class="products-page-gallery">
+                <div class="product-page-gallery-main">
+                  <vueper-slides :bullets="false">
+                    <vueper-slide v-for="img in artwork.images" :key="img.fileNme" :image="img.imageUrl" />
+                  </vueper-slides>
+                </div>
+              </div>
+            </div>
+          </client-only>
+          <div class="col-lg-6 col-md-6">
+            <div class="product-details-content">
+              <nuxt-link :to="artist.url">
+                {{ artist.name }}
+              </nuxt-link>
+              <br />
+              <p>
+                <span>{{ artwork.title }}</span
+                >,
+                <span class=""> 2018</span>
+              </p>
+              <div class="price">
+                <span class="new-price">${{ artwork.price }}</span>
+              </div>
+
+              <ul class="product-info">
+                <li>
+                  <span>{{ artwork.medium }}</span>
+                </li>
+
+                <li>
+                  <span>{{ artwork.classification }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12">
+            <div class="tab products-details-tab">
+              <div class="row">
+                <div class="col-lg-12 col-md-12">
+                  <ul class="tabs">
+                    <li>
+                      <a href="#">
+                        <div class="dot" />
+                        Description
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="col-lg-12 col-md-12">
+                  <div class="tab_content">
+                    <div class="tabs_item">
+                      <div class="products-details-tab-content">
+                        <p>{{ artwork.description }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-  </div>
   </div>
 </template>
 
