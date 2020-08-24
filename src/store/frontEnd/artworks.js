@@ -1,6 +1,9 @@
 export const state = () => ({
-  artwork: {},
   artworks: [],
+  artwork: {},
+  artist: {},
+  walls: [],
+  wall: {},
 })
 
 export const actions = {
@@ -22,6 +25,7 @@ export const actions = {
       .then((res) => {
         const artwork = res.data
         commit("setArtwork", artwork)
+        commit("setArtist", artwork.artist)
         return state.artwork
       })
       .catch((error) => Promise.reject(error))
@@ -31,12 +35,15 @@ export const actions = {
     await this.$axios
       .get("/resources/artworks/walls")
       .then((res) => {
-        commit("setWalls", res.data)
+        const walls = res.data
+        commit("setWalls", walls)
+        debugger
+        const defaultWall = walls.find((w) => w.name === "default")
+        commit("setWall", defaultWall)
         return state.walls
       })
       .catch((error) => {
-        console.log(error)
-        Promise.reject(error)
+        return Promise.reject(error)
       })
   },
 }
@@ -47,10 +54,24 @@ export const mutations = {
   },
 
   setArtwork(state, artwork) {
-    state.artwork = artwork
+    const newArtwork = state.artworks.find((a) => a.id === artwork.id)
+    if (newArtwork) {
+      state.artwork = { ...newArtwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+    } else {
+      debugger
+      state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+    }
+  },
+
+  setArtist(state, artist) {
+    state.artist = { ...artist, url: `/artists/${artist.slug}` }
   },
 
   setWalls(state, walls) {
     state.walls = walls
+  },
+
+  setWall(state, wall) {
+    state.wall = wall
   },
 }

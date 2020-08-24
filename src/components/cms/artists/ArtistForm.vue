@@ -124,7 +124,10 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
-                  <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
+                  <DraggableArtworks
+                    v-model="publishedArtworks"
+                    :title="'Choose the order in which this artist\'s published artworks will appear on the front end.'"
+                  />
                 </b-tab>
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
@@ -194,6 +197,7 @@ export default {
     return {
       editedArtist: {},
       filteredArtworks: [],
+      publishedArtworks: [],
       saving: false,
       coverImage: {},
       profileImage: {},
@@ -228,6 +232,7 @@ export default {
     if (this.editedArtist.btsProfileImage && this.editedArtist.btsProfileImage.imageUrl) {
       this.selectedImageUrl = this.editedArtist.btsProfileImage.imageUrl
     }
+    this.publishedArtworks = this.filteredArtworks.filter((a) => a.isPublished)
   },
   methods: {
     onSave() {

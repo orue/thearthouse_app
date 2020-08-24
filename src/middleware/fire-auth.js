@@ -1,6 +1,5 @@
 export default function ({ store, req, redirect, route, isDev }) {
   if (isDev === true) {
-    console.log("isDev === true")
     return
   }
 
