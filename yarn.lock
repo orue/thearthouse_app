@@ -12085,10 +12085,10 @@ vuelidate@^0.7.5:
   resolved "https://registry.yarnpkg.com/vuelidate/-/vuelidate-0.7.5.tgz#ff48c75ae9d24ea24c24e9ea08065eda0a0cba0a"
   integrity sha512-GAAG8QAFVp7BFeQlNaThpTbimq3+HypBPNwdkCkHZZeVaD5zmXXfhp357dcUJXHXTZjSln0PvP6wiwLZXkFTwg==
 
-vueperslides@^2.8.3:
-  version "2.10.2"
-  resolved "https://registry.yarnpkg.com/vueperslides/-/vueperslides-2.10.2.tgz#683ebc232951ef95263fa2a26f7ebfd425d59987"
-  integrity sha512-EdAC6RQIHzZs5ZrFTy2CZ6GYGApAM77gd04+jDZqEzKf8nlClTpjzZh1N9J8psAMtfBjx3q4CitIfWdyWmgFnQ==
+vueperslides@^2.10.3:
+  version "2.10.3"
+  resolved "https://registry.yarnpkg.com/vueperslides/-/vueperslides-2.10.3.tgz#f53b52aeeaacf83dde26493297b8197e04169ce6"
+  integrity sha512-+hGExCq8AeFO4m6nBIU43gUA/IBP4SJqVec/6mMFgHIs/0o3SZ1h5r2v/svxAyHLC5IALdPOklp2DEb07Ye+eA==
 
 vuetable-2@^1.7.5:
   version "1.7.5"

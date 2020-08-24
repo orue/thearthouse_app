@@ -77,6 +77,7 @@ module.exports = {
     { src: "~/plugins/vue-datepicker", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
+    { src: "~/plugins/vueperslides", ssr: false },
   ],
   router: {
     middleware: ["fire-auth"],

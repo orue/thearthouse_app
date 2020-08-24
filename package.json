@@ -77,7 +77,7 @@
     "vuedraggable": "^2.23.2",
     "vuejs-paginate": "^2.1.0",
     "vuelidate": "^0.7.5",
-    "vueperslides": "^2.8.3"
+    "vueperslides": "^2.10.3"
   },
   "devDependencies": {
     "babel-eslint": "^10.1.0",
