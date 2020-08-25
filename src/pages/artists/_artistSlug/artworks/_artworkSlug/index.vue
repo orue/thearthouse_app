@@ -41,7 +41,6 @@
               :effect="'fade'"
               :use-zoom-bar="true"
               :full-screen="true"
-              :close-on-click-outside-mobile="true"
               @close="index = null"
             />
             <div class="col-lg-6 col-md-6">
@@ -56,6 +55,9 @@
                     />
                   </vueper-slides>
                 </div>
+              </div>
+              <div v-show="hasDimensions" class="artwork-wall">
+                <nuxt-link :to="previewUrl"><i class="fas fa-eye" /> See this artwork on my wall</nuxt-link>
               </div>
             </div>
           </client-only>
@@ -82,9 +84,6 @@
                   <span>{{ artwork.classification }}</span>
                 </li>
               </ul>
-              <div v-show="hasDimensions">
-                <nuxt-link :to="previewUrl">View Artwork on Wall</nuxt-link>
-              </div>
             </div>
           </div>
           <div class="col-lg-12 col-md-12">
@@ -196,5 +195,15 @@ export default {
 }
 .artwork-title h4 {
   display: inline;
+}
+.artwork-wall {
+  padding-top: 0.78rem;
+  padding-left: 0.5rem;
+}
+
+a {
+  color: #df8023;
+  text-decoration: none;
+  background: transparent;
 }
 </style>
