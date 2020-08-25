@@ -82,7 +82,9 @@
                   <span>{{ artwork.classification }}</span>
                 </li>
               </ul>
-              <a href="#">View Artwork on Wall</a>
+              <div v-show="hasDimensions">
+                <nuxt-link :to="previewUrl">View Artwork on Wall</nuxt-link>
+              </div>
             </div>
           </div>
           <div class="col-lg-12 col-md-12">
@@ -144,6 +146,9 @@ export default {
     },
     imageUrls() {
       return this.artwork.images.map((a) => a.imageUrl)
+    },
+    hasDimensions() {
+      return this.artwork.height > 0 && this.artwork.width > 0
     },
   },
   methods: {
