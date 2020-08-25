@@ -35,12 +35,25 @@
       <div class="container">
         <div class="row">
           <client-only>
-            <CoolLightBox :items="artwork.images" :index="index" :effect="'fade'" @close="index = null" />
+            <CoolLightBox
+              :items="imageUrls"
+              :index="index"
+              :effect="'fade'"
+              :use-zoom-bar="true"
+              :full-screen="true"
+              :close-on-click-outside-mobile="true"
+              @close="index = null"
+            />
             <div class="col-lg-6 col-md-6">
               <div class="products-page-gallery">
-                <div class="product-page-gallery-main" @click="onImgClick">
+                <div class="product-page-gallery-main">
                   <vueper-slides :bullets="false">
-                    <vueper-slide v-for="(img, imgIndex) in artwork.images" :key="imgIndex" :image="img.imageUrl" />
+                    <vueper-slide
+                      v-for="(img, imgIndex) in artwork.images"
+                      :key="imgIndex"
+                      :image="img.imageUrl"
+                      @click.native="onImgClick(imgIndex)"
+                    />
                   </vueper-slides>
                 </div>
               </div>
@@ -128,11 +141,13 @@ export default {
     previewUrl() {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
     },
+    imageUrls() {
+      return this.artwork.images.map((a) => a.imageUrl)
+    },
   },
   methods: {
-    onImgClick(ref) {
-      debugger
-      alert("Click")
+    onImgClick(index) {
+      this.index = index
     },
   },
   head() {
