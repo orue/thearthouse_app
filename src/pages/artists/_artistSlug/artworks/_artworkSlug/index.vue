@@ -144,7 +144,11 @@ export default {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
     },
     imageUrls() {
-      return this.artwork.images.map((a) => a.imageUrl)
+      if (this.artwork.images) {
+        return this.artwork.images.map((a) => a.imageUrl)
+      } else {
+        return []
+      }
     },
     hasDimensions() {
       return this.artwork.height > 0 && this.artwork.width > 0

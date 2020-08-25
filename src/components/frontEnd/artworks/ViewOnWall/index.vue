@@ -15,7 +15,7 @@
           <div id="WallImageDiv" ref="WallImageDiv">
             <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
               <DraggableImage
-                :src="artworkImageUrl"
+                :src="artwork.imageUrl || ''"
                 :alt="artwork.title"
                 :height="relativeImageHeight"
                 :width="relativeImageWidth"
@@ -54,7 +54,7 @@ export default {
         return "default"
       },
     },
-    artworkImages: {
+    artworks: {
       type: Array,
       required: true,
     },
@@ -80,38 +80,41 @@ export default {
         return state.frontEnd.artworks.wall
       },
     }),
-    artworkImageUrl() {
-      if (this.artwork.coverImage) {
-        return this.artwork.coverImage.imageUrl
-      } else {
-        // return this.artwork.images.find((i) => i.fileName === this.artwork.coverImage).imageUrl
-        return ""
-      }
-    },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
     },
     pixelsPerInch() {
       return this.wallImageDivWidth / this.wall.wallDimensions.width
     },
+    artworkImages() {
+      return this.artworks.map((a) => {
+        return { imageUrl: a.thumbUrl, id: a.id }
+      })
+    },
   },
   watch: {
     selectedArtworkImage() {
       this.$emit("artworkChanged", this.selectedArtworkImage)
       this.$nextTick().then(() => {
-        this.refreshRelativeDimensions()
+        this.refreshRelativeDimensions(true)
       })
     },
     selectedWallImage() {
       this.$emit("wallChanged", this.selectedWallImage)
+      this.$nextTick().then(() => {
+        this.refreshRelativeDimensions(false)
+      })
     },
   },
   mounted() {
     this.selectedWallImage = this.walls[0]
-    this.refreshRelativeDimensions()
+
+    const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
+    this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    this.refreshRelativeDimensions(true)
   },
   methods: {
-    refreshRelativeDimensions() {
+    refreshRelativeDimensions(reCenterImage) {
       const wallImageHeight = this.wall.imageDimensions.height
       const wallImageWidth = this.wall.imageDimensions.width
       const wallAspectRatio = wallImageWidth / wallImageHeight
@@ -124,9 +127,10 @@ export default {
       this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
       this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
 
-      // center the image
-      this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
-      this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+      if (reCenterImage) {
+        this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
+        this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+      }
     },
   },
 }
