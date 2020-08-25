@@ -82,6 +82,7 @@
                   <span>{{ artwork.classification }}</span>
                 </li>
               </ul>
+              <a href="#">View Artwork on Wall</a>
             </div>
           </div>
           <div class="col-lg-12 col-md-12">
