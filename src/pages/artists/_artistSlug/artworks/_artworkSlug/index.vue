@@ -35,11 +35,25 @@
       <div class="container">
         <div class="row">
           <client-only>
+            <CoolLightBox
+              :items="imageUrls"
+              :index="index"
+              :effect="'fade'"
+              :use-zoom-bar="true"
+              :full-screen="true"
+              :close-on-click-outside-mobile="true"
+              @close="index = null"
+            />
             <div class="col-lg-6 col-md-6">
               <div class="products-page-gallery">
                 <div class="product-page-gallery-main">
                   <vueper-slides :bullets="false">
-                    <vueper-slide v-for="img in artwork.images" :key="img.fileNme" :image="img.imageUrl" />
+                    <vueper-slide
+                      v-for="(img, imgIndex) in artwork.images"
+                      :key="imgIndex"
+                      :image="img.imageUrl"
+                      @click.native="onImgClick(imgIndex)"
+                    />
                   </vueper-slides>
                 </div>
               </div>
@@ -51,11 +65,10 @@
                 {{ artist.name }}
               </nuxt-link>
               <br />
-              <p>
-                <span>{{ artwork.title }}</span
-                >,
-                <span class=""> 2018</span>
-              </p>
+              <div class="artwork-title">
+                <h2>{{ artwork.title }}</h2>
+                <h4>, {{ artwork.publishYear }}</h4>
+              </div>
               <div class="price">
                 <span class="new-price">${{ artwork.price }}</span>
               </div>
@@ -111,6 +124,11 @@ export default {
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
+  data: function () {
+    return {
+      index: null,
+    }
+  },
   computed: {
     ...mapState({
       artwork: (state) => {
@@ -123,6 +141,14 @@ export default {
     previewUrl() {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
     },
+    imageUrls() {
+      return this.artwork.images.map((a) => a.imageUrl)
+    },
+  },
+  methods: {
+    onImgClick(index) {
+      this.index = index
+    },
   },
   head() {
     return {
@@ -132,7 +158,7 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.artist-name {
+.artist-name a {
   color: #df8023;
   padding-bottom: 35px;
 }
@@ -155,5 +181,14 @@ export default {
     -moz-column-count: 3;
     column-count: 4;
   }
+}
+.artwork-title {
+  padding-bottom: 1em;
+}
+.artwork-title h2 {
+  display: inline;
+}
+.artwork-title h4 {
+  display: inline;
 }
 </style>
