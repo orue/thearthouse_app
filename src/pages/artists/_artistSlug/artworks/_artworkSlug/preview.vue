@@ -34,12 +34,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewOnWall
-          :artwork="artwork"
-          :artwork-images="artworkImages"
-          @artworkChanged="artworkChanged"
-          @wallChanged="wallChanged"
-        />
+        <ViewOnWall :artwork="artwork" :artworks="artworks" @artworkChanged="artworkChanged" @wallChanged="wallChanged" />
       </div>
     </section>
   </div>
@@ -52,8 +47,8 @@ import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
 export default {
   name: "ArtworkPreview",
   components: { ViewOnWall },
-  async middleware({ store, params }) {
-    await store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
+  async fetch({ store, params }) {
+    await store.dispatch("frontEnd/artworks/fetchArtworkPreviewData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
     await store.dispatch("frontEnd/artworks/fetchWalls")
   },
@@ -63,7 +58,7 @@ export default {
         return state.frontEnd.artworks.artwork
       },
       artworks: (state) => {
-        return state.frontEnd.artworks.artworks
+        return state.frontEnd.artworks.artworkPreviewData
       },
       artist: (state) => {
         return state.frontEnd.artworks.artist
@@ -78,14 +73,10 @@ export default {
         return state.frontEnd.artworks.walls || []
       },
     }),
-    artworkImages() {
-      return this.artworks.map((a) => {
-        return { ...a.coverImage, id: a.id }
-      })
-    },
   },
   methods: {
-    artworkChanged(newArtwork) {
+    artworkChanged({ id }) {
+      const newArtwork = this.artworks.find((a) => a.id === id)
       this.$store.commit("frontEnd/artworks/setArtwork", newArtwork)
     },
     wallChanged(newWall) {
