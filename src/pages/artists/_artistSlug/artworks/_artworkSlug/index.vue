@@ -51,6 +51,7 @@
                       v-for="(img, imgIndex) in artwork.images"
                       :key="imgIndex"
                       :image="img.imageUrl"
+                      class="img-over"
                       @click.native="onImgClick(imgIndex)"
                     />
                   </vueper-slides>
@@ -219,5 +220,8 @@ a {
   color: #df8023;
   text-decoration: none;
   background: transparent;
+}
+.img-over {
+  cursor: pointer;
 }
 </style>
