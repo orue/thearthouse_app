@@ -19,10 +19,15 @@
     </div>
     <section class="blog-details-area ptb-60">
       <div class="container">
+        <div class="col-lg-12 col-md-12 artist-name">
+          <h2>{{ artist.name }}</h2>
+          <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
+          <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
+        </div>
         <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artist's Profile</template>
-            <div class="row">
+            <!-- <div class="row">
               <div class="col-md-8">
                 <div class="col-lg-12 col-md-12 artist-name">
                   <h2>{{ artist.name }}</h2>
@@ -30,15 +35,31 @@
                   <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
                 </div>
               </div>
-            </div>
+            </div> -->
             <div class="row artist-profile">
               <div class="col-md-4">
                 <div class="col-lg-12 col-md-12">
                   <img :src="artist.coverImageUrl" :alt="artist.name" class="img-thumbnail" />
                 </div>
-                <div class="col-lg-12 col-md-12" />
               </div>
+
               <div class="col-md-8">
+                <div class="scoll-text overflow-auto">
+                  <h5 class="artist-details">Bio</h5>
+                  <p class="text-justify" v-html="artist.bio" />
+                  <hr />
+
+                  <div class="col-lg-12 col-md-12">
+                    <b-button class="btn btn-warning rounded-0 text-white">
+                      <span>Follow</span>
+                    </b-button>
+                    <b-button class="btn btn-warning rounded-0 text-white">
+                      <span>Share</span>
+                    </b-button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-12 artist-info">
                 <b-tabs
                   content-class="mt-1"
                   class="tab-minimal tab-minimal-success"
@@ -47,17 +68,6 @@
                   small
                 >
                   <b-tab active>
-                    <template slot="title">
-                      <span class="artist-details">
-                        <i class="ti-user" />
-                        Bio
-                      </span>
-                    </template>
-                    <div class="scoll-text overflow-auto">
-                      <p class="text-justify" v-html="artist.bio" />
-                    </div>
-                  </b-tab>
-                  <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-check-box" />CV</span>
                     </template>
@@ -83,20 +93,8 @@
                   </b-tab>
                 </b-tabs>
               </div>
-              <div class="col-md-4">
-                <div>
-                  <p>sharing</p>
-                </div>
-              </div>
-              <div class="col-md-8">
-                <div class="col-lg-12 col-md-12">
-                  <b-btn type="submit" class="btn btn-warning rounded-0 text-white">
-                    <span>Follow</span>
-                  </b-btn>
-                </div>
-              </div>
             </div>
-            <hr />
+
             <div class="container-fluid">
               <!-- <div class="row">
                 <div class="col-md-8">
@@ -105,8 +103,13 @@
                   </div>
                 </div>
               </div> -->
-
               <div class="row artwork-list">
+                <div class="col-md-8">
+                  <div class="col-lg-12 col-md-12">
+                    <h5>All Artworks</h5>
+                  </div>
+                </div>
+                <hr />
                 <b-card-group columns>
                   <div v-for="artwork in artist.artworks" :key="artwork.id">
                     <nuxt-link :to="artwork.url">
@@ -114,8 +117,8 @@
                         <b-card-text>
                           <div class="artwork-info">
                             <h5>{{ artwork.title }}</h5>
-                            <h6>${{ artwork.price }}.00</h6>
-                            <h6>{{ artwork.salesFlag }}</h6>
+                            <p v-if="artwork.price">${{ artwork.price }}</p>
+                            <p v-else>{{ artwork.salesFlag }}</p>
                           </div>
                         </b-card-text>
                       </b-card>
@@ -129,13 +132,13 @@
           <b-tab lazy>
             <template slot="title"> Go Behind the Scenes </template>
             <div class="row">
-              <div class="col-md-8">
+              <!-- <div class="col-md-8">
                 <div class="col-lg-12 col-md-12 artist-name">
                   <h2>{{ artist.name }}</h2>
                   <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
                   <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
                 </div>
-              </div>
+              </div> -->
             </div>
             <div class="row artist-profile">
               <div class="col-md-4">
@@ -174,7 +177,7 @@
               <div class="row artwork-list">
                 <b-card-group columns>
                   <div v-for="btsImage in artist.btsImages" :key="btsImage.fileName">
-                    <b-card :img-src="btsImage.imageUrl" alt="Behind the Scenes" img-top />
+                    <b-card-img-lazy :src="btsImage.imageUrl" alt="Behind the Scenes" top />
                   </div>
                 </b-card-group>
               </div>
@@ -220,16 +223,25 @@ export default {
 .artist-details {
   color: #df8023;
 }
+
+.artist-info {
+  padding-top: 50px;
+}
 .artwork-list {
-  padding-top: 60px;
+  padding-top: 50px;
 }
 
 .artist-profile {
-  padding-bottom: 45px;
+  padding-top: 25px;
 }
 
 .card {
   border: none;
+}
+
+.card .card-body {
+  padding-top: 0.5rem;
+  padding-left: 0.5rem;
 }
 
 @media (min-width: 34em) {

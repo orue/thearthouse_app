@@ -1,6 +1,10 @@
 export const state = () => ({
-  artwork: {},
   artworks: [],
+  artwork: {},
+  artist: {},
+  artworkPreviewData: [],
+  walls: [],
+  wall: {},
 })
 
 export const actions = {
@@ -16,12 +20,25 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
+  async fetchArtworkPreviewData({ commit, state }, artistSlug) {
+    const url = `/artists/${artistSlug}/artworks/previewData`
+    await this.$axios
+      .get(url)
+      .then((res) => {
+        const artworks = res.data
+        commit("setArtworkPreviewData", artworks)
+        return state.artworks
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
   async fetchArtworkBySlug({ commit }, { artistSlug, artworkSlug }) {
     await this.$axios
       .get(`/artists/${artistSlug}/artworks/${artworkSlug}`)
       .then((res) => {
         const artwork = res.data
         commit("setArtwork", artwork)
+        commit("setArtist", artwork.artist)
         return state.artwork
       })
       .catch((error) => Promise.reject(error))
@@ -31,7 +48,10 @@ export const actions = {
     await this.$axios
       .get("/resources/artworks/walls")
       .then((res) => {
-        commit("setWalls", res.data)
+        const walls = res.data
+        commit("setWalls", walls)
+        const defaultWall = walls.find((w) => w.name === "default")
+        commit("setWall", defaultWall)
         return state.walls
       })
       .catch((error) => {
@@ -45,11 +65,23 @@ export const mutations = {
     state.artworks = artworks
   },
 
+  setArtworkPreviewData(state, artworkPreviewData) {
+    state.artworkPreviewData = artworkPreviewData
+  },
+
   setArtwork(state, artwork) {
-    state.artwork = artwork
+    state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+  },
+
+  setArtist(state, artist) {
+    state.artist = { ...artist, url: `/artists/${artist.slug}` }
   },
 
   setWalls(state, walls) {
     state.walls = walls
+  },
+
+  setWall(state, wall) {
+    state.wall = wall
   },
 }

@@ -100,9 +100,25 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" /> Images </template>
-                      <BTSImageUploader
+                      <BTSImageCaptions
                         v-model="editedArtist.btsImages"
                         :title="'Upload Behind-the-Scenes Images'"
+                        :target-folder="targetFolder"
+                        @selectedImage="updateSelectedImage"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" /> Image Order </template>
+                      <DraggableBTSImages
+                        v-model="editedArtist.btsImages"
+                        :title="'Choose the order in which the images will be shown on the front end.'"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" /> Profile Image </template>
+                      <BTSProfileImage
+                        v-model="editedArtist.btsImages"
+                        :title="'Choose a Profile Image'"
                         :target-folder="targetFolder"
                         @selectedImage="updateSelectedImage"
                       />
@@ -124,7 +140,10 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
-                  <DraggableArtworks v-model="filteredArtworks" :title="'Choose Artwork Order'" />
+                  <DraggableArtworks
+                    v-model="publishedArtworks"
+                    :title="'Choose the order in which this artist\'s published artworks will appear on the front end.'"
+                  />
                 </b-tab>
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
@@ -150,8 +169,10 @@ import DropDown from "@/components/UI/DropDown"
 import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
-import BTSImageUploader from "./BTSImageUploader"
+import BTSProfileImage from "./BTSProfileImage"
+import BTSImageCaptions from "./BTSImageCaptions"
 import DraggableArtworks from "./DraggableArtworks"
+import DraggableBTSImages from "./DraggableBTSImages"
 import DraggableCategories from "./DraggableCategories"
 import ImageCropper from "@/components/UI/ImageCropper"
 
@@ -168,8 +189,10 @@ export default {
     DropDown,
     DatePicker,
     ArtistsImageSelector,
-    BTSImageUploader,
+    BTSProfileImage,
+    BTSImageCaptions,
     DraggableArtworks,
+    DraggableBTSImages,
     DraggableCategories,
     ImageCropper,
   },
@@ -194,6 +217,7 @@ export default {
     return {
       editedArtist: {},
       filteredArtworks: [],
+      publishedArtworks: [],
       saving: false,
       coverImage: {},
       profileImage: {},
@@ -228,6 +252,7 @@ export default {
     if (this.editedArtist.btsProfileImage && this.editedArtist.btsProfileImage.imageUrl) {
       this.selectedImageUrl = this.editedArtist.btsProfileImage.imageUrl
     }
+    this.publishedArtworks = this.filteredArtworks.filter((a) => a.isPublished)
   },
   methods: {
     onSave() {

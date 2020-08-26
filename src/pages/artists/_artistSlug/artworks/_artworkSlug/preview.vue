@@ -15,7 +15,7 @@
           </li>
           <li>
             <nuxt-link :to="artist.url">
-              {{ artist.url }}
+              {{ artist.name }}
             </nuxt-link>
           </li>
           <li>
@@ -34,7 +34,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewOnWall :artwork="artwork" :walls="walls" :artworks="artworks" />
+        <ViewOnWall :artwork="artwork" :artworks="artworks" @artworkChanged="artworkChanged" @wallChanged="wallChanged" />
       </div>
     </section>
   </div>
@@ -47,8 +47,8 @@ import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
 export default {
   name: "ArtworkPreview",
   components: { ViewOnWall },
-  async middleware({ store, params }) {
-    await store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
+  async fetch({ store, params }) {
+    await store.dispatch("frontEnd/artworks/fetchArtworkPreviewData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
     await store.dispatch("frontEnd/artworks/fetchWalls")
   },
@@ -57,26 +57,30 @@ export default {
       artwork: (state) => {
         return state.frontEnd.artworks.artwork
       },
-      walls: (state) => {
-        return state.frontEnd.artworks.walls
-      },
       artworks: (state) => {
-        return state.frontEnd.artworks.artworks
+        return state.frontEnd.artworks.artworkPreviewData
+      },
+      artist: (state) => {
+        return state.frontEnd.artworks.artist
+      },
+      artworkUrl: (state) => {
+        return state.frontEnd.artworks.artwork.url
+      },
+      wall: (state) => {
+        return state.frontEnd.artworks.wall
+      },
+      walls: (state) => {
+        return state.frontEnd.artworks.walls || []
       },
     }),
-    artist() {
-      return { name: this.artwork.artist.name, slug: this.artwork.artist.slug, url: `/artists/${this.artwork.artist.slug}` }
+  },
+  methods: {
+    artworkChanged({ id }) {
+      const newArtwork = this.artworks.find((a) => a.id === id)
+      this.$store.commit("frontEnd/artworks/setArtwork", newArtwork)
     },
-    artworkUrl() {
-      return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}`
-    },
-    imageUrl() {
-      return this.artwork.imageUrls[0]
-    },
-    wall() {
-      return this.walls.find((wall) => {
-        return wall.name == "default"
-      })
+    wallChanged(newWall) {
+      this.$store.commit("frontEnd/artworks/setWall", newWall)
     },
   },
   head() {
