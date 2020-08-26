@@ -39,8 +39,8 @@ export default {
       const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
       const user = userCredential.user
       const displayName = `${form.fname} ${form.lname}`
+      await user.sendEmailVerification()
 
-      await user.updateProfile({ displayName })
       dispatch("setUserName", displayName)
       return true
     } catch (error) {

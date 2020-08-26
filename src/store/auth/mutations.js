@@ -6,7 +6,10 @@ export default {
   setUSER(state, user) {
     state.user = user
   },
+
   setUserName(state, displayName) {
-    state.user.name = displayName
+    if (state.user) {
+      state.user.name = displayName
+    }
   },
 }
