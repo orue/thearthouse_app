@@ -118,7 +118,7 @@
                       <template slot="title"> <i class="ti-gallery" /> Profile Image </template>
                       <BTSProfileImage
                         v-model="editedArtist.btsImages"
-                        :title="'Upload Behind-the-Scenes Images'"
+                        :title="'Choose a Profile Image'"
                         :target-folder="targetFolder"
                         @selectedImage="updateSelectedImage"
                       />
