@@ -27,15 +27,6 @@
         <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artist's Profile</template>
-            <!-- <div class="row">
-              <div class="col-md-8">
-                <div class="col-lg-12 col-md-12 artist-name">
-                  <h2>{{ artist.name }}</h2>
-                  <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
-                  <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
-                </div>
-              </div>
-            </div> -->
             <div class="row artist-profile">
               <div class="col-md-4">
                 <div class="col-lg-12 col-md-12">
@@ -114,83 +105,14 @@
                   </div>
                 </div>
                 <hr />
-                <b-card-group columns>
-                  <div v-for="artwork in artist.artworks" :key="artwork.id">
-                    <nuxt-link :to="artwork.url">
-                      <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
-                        <b-card-text>
-                          <div class="artwork-info">
-                            <h5>{{ artwork.title }}</h5>
-                            <p v-if="artwork.price">${{ artwork.price }}</p>
-                            <p v-else>{{ artwork.salesFlag }}</p>
-                          </div>
-                        </b-card-text>
-                      </b-card>
-                    </nuxt-link>
-                  </div>
-                </b-card-group>
+                <ArtistArtworks :artworks="artist.artworks" />
               </div>
             </div>
           </b-tab>
 
           <b-tab lazy>
             <template slot="title"> Go Behind the Scenes </template>
-            <div class="row">
-              <!-- <div class="col-md-8">
-                <div class="col-lg-12 col-md-12 artist-name">
-                  <h2>{{ artist.name }}</h2>
-                  <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
-                  <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
-                </div>
-              </div> -->
-            </div>
-            <div class="row artist-profile">
-              <div class="col-md-4">
-                <div class="col-lg-12 col-md-12">
-                  <b-img :src="artist.btsProfileImage.imageUrl" rounded="circle" :alt="artist.name" class="img-thumbnail" />
-                </div>
-              </div>
-              <div class="col-md-8">
-                <div class="scoll-text overflow-auto">
-                  <h5 class="artist-details">Artist Philosophy</h5>
-                  <p class="text-justify" v-html="artist.btsArtistPhilosophy" />
-                  <hr />
-
-                  <div class="col-lg-12 col-md-12">
-                    <b-button v-b-modal.contact-artist class="btn btn-warning rounded-0 text-white">
-                      <span>Contact this Artist</span>
-                    </b-button>
-                    <b-modal
-                      id="contact-artist"
-                      title="Contact this Artist"
-                      button-size="sm"
-                      centered
-                      hide-header-close
-                      hide-backdrop
-                      class="modal-xl"
-                      content-class="shadow"
-                    >
-                      <p>Form Go Here</p>
-                    </b-modal>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <hr />
-            <div class="container-fluid">
-              <div class="row artwork-list">
-                <b-card-group columns>
-                  <div v-for="btsImage in artist.btsImages" :key="btsImage.fileName">
-                    <b-card-img-lazy :src="btsImage.imageUrl" alt="Behind the Scenes" top />
-                    <b-card-text>
-                      <div class="artwork-info">
-                        <p>{{ btsImage.caption }}</p>
-                      </div>
-                    </b-card-text>
-                  </div>
-                </b-card-group>
-              </div>
-            </div>
+            <BehindTheScenes :artist="artist" />
           </b-tab>
         </b-tabs>
       </div>
@@ -200,9 +122,12 @@
 
 <script>
 import { mapState } from "vuex"
+import ArtistArtworks from "@/components/frontEnd/artists/ArtistArtworks.vue"
+import BehindTheScenes from "@/components/frontEnd/artists/BehindTheScenes.vue"
 
 export default {
   name: "Artist",
+  components: { ArtistArtworks, BehindTheScenes },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
   },
@@ -242,15 +167,6 @@ export default {
 
 .artist-profile {
   padding-top: 25px;
-}
-
-.card {
-  border: none;
-}
-
-.card .card-body {
-  padding-top: 0.5rem;
-  padding-left: 0.5rem;
 }
 
 @media (min-width: 34em) {
