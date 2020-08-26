@@ -104,7 +104,13 @@ export default {
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const frontEndThumbUrl = await this.$store.dispatch("cms/artworks/addImage", absoluteImagePath)
 
-          const newImage = { fileName: fileName, imageUrl: absoluteImagePath, frontEndThumbUrl }
+          const newImage = {
+            fileName: fileName,
+            imageUrl: absoluteImagePath,
+            frontEndThumbUrl,
+            caption: "",
+            orderId: this.editedImages.length + 1,
+          }
           this.editedImages.push(newImage)
         } catch (error) {
           console.error(error)
