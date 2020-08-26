@@ -15,6 +15,7 @@ export default {
             token: token,
             name: authUser.displayName,
             email: authUser.email,
+            emailVerified: authUser.emailVerified,
             contentModerator: contentModerator,
           }
           commit("setUSER", user)
@@ -41,15 +42,24 @@ export default {
       const displayName = `${form.fname} ${form.lname}`
 
       await user.updateProfile({ displayName })
-      await user.sendEmailVerification()
+      await dispatch("verifyEmail")
 
-      dispatch("setUserName", displayName)
       return true
     } catch (error) {
       return Promise.reject(error)
     }
   },
 
+  async verifyEmail() {
+    const url = `${process.env.rootUrl}/profile?emailVerified=true`
+    var actionCodeSettings = {
+      url,
+      handleCodeInApp: false,
+    }
+
+    const user = this.$fireAuth.currentUser
+    await user.sendEmailVerification(actionCodeSettings)
+  },
   loginWithEmail({ commit }, form) {
     return this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
   },
@@ -85,9 +95,5 @@ export default {
 
   setUSER({ commit }, user) {
     commit("setUSER", user)
-  },
-
-  setUserName({ commit }, displayName) {
-    commit("setUserName", displayName)
   },
 }

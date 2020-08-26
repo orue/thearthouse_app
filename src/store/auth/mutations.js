@@ -1,6 +1,8 @@
 export default {
   RESET_STORE: (state) => {
-    Object.assign(state, { user: null })
+    Object.assign(state, {
+      user: { uid: null, token: null, name: null, email: null, emailVerified: false, contentModerator: false },
+    })
   },
 
   setUSER(state, user) {
@@ -9,11 +11,5 @@ export default {
 
   deleteUser(state) {
     state.userDeleted = true
-  },
-
-  setUserName(state, displayName) {
-    if (state.user) {
-      state.user.name = displayName
-    }
   },
 }

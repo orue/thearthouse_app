@@ -24,9 +24,23 @@
               <input id="displayName" v-model="editedUser.name" class="form-control" name="displayName" />
             </b-form-group>
 
-            <b-button class="btn btn-error rounded-0 text-white" @click.prevent="deleteAccount">
-              <span>Delete Account</span>
-            </b-button>
+            <b-form-group label="Email Address">
+              <input id="displayName" v-model="editedUser.email" class="form-control" name="displayName" />
+            </b-form-group>
+
+            <b-form-group label="Email Verified?">
+              <span v-show="user && user.emailVerified"> Email has been verified. </span>
+              <span v-show="user && !user.emailVerified" @click="verifyEmail"> No -- verify your email </span>
+            </b-form-group>
+
+            <div class="mb-2 d-flex">
+              <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
+                Update Preferences
+              </button>
+              <b-button class="btn btn-error" @click.prevent="deleteAccount">
+                <span>Delete Account</span>
+              </b-button>
+            </div>
           </b-form>
           <client-only>
             <vue-snotify />
@@ -54,10 +68,25 @@ export default {
       },
     }),
   },
+  watch: {
+    user() {
+      this.editedUser = { ...this.user }
+    },
+  },
   created() {
     this.editedUser = { ...this.user }
   },
   methods: {
+    async updatePreferences() {
+      this.$snotify.success("Preferences saved!", { duration: 3000 })
+    },
+    async verifyEmail() {
+      this.$store.dispatch("auth/verifyEmail").then(() => {
+        this.$snotify.success("Please check your email for a link to verify your account.", {
+          duration: 3000,
+        })
+      })
+    },
     async deleteAccount() {
       try {
         const value = await this.$bvModal.msgBoxConfirm(
