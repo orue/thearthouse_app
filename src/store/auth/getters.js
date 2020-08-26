@@ -15,7 +15,9 @@ export default {
   },
   welcomeMessage: (state) => {
     try {
-      return "Welcome, " + state.user.name
+      if (state.user && state.user.name) return "Welcome, " + state.user.name
+      else if (state.user) return "Welcome"
+      else return "Login"
     } catch {
       return "Login"
     }
