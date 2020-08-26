@@ -68,8 +68,8 @@
               </nuxt-link>
               <br />
               <div class="artwork-title">
-                <h2>{{ artwork.title }}</h2>
-                <h4>, {{ artwork.publishYear }}</h4>
+                <h3>{{ artwork.title }}</h3>
+                <h5>, {{ artwork.publishYear }}</h5>
               </div>
               <div class="price">
                 <span class="new-price">${{ artwork.price }}</span>
@@ -84,6 +84,16 @@
                   <span>{{ artwork.classification }}</span>
                 </li>
               </ul>
+              <div class="buy-checkbox-btn">
+                <div class="item">
+                  <div v-if="artwork.buyNowFlag === 'Buy Now'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
+                  </div>
+                  <div v-else>
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="col-lg-12 col-md-12">
@@ -194,10 +204,10 @@ export default {
 .artwork-title {
   padding-bottom: 1em;
 }
-.artwork-title h2 {
+.artwork-title h3 {
   display: inline;
 }
-.artwork-title h4 {
+.artwork-title h5 {
   display: inline;
 }
 .artwork-wall {
