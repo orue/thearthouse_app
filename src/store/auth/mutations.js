@@ -7,6 +7,10 @@ export default {
     state.user = user
   },
 
+  deleteUser(state) {
+    state.userDeleted = true
+  },
+
   setUserName(state, displayName) {
     if (state.user) {
       state.user.name = displayName

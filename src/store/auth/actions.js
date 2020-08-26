@@ -39,6 +39,8 @@ export default {
       const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
       const user = userCredential.user
       const displayName = `${form.fname} ${form.lname}`
+
+      await user.updateProfile({ displayName })
       await user.sendEmailVerification()
 
       dispatch("setUserName", displayName)
@@ -66,6 +68,19 @@ export default {
     const firebase = this.$fireAuth.app.firebase_
     var facebookProvider = new firebase.auth.FacebookAuthProvider()
     return this.dispatch("auth/loginWithCredentials", facebookProvider)
+  },
+
+  deleteUser({ commit }) {
+    const user = this.$fireAuth.currentUser
+    user
+      .delete()
+      .then(function () {
+        commit("deleteUser")
+        return true
+      })
+      .catch(function (error) {
+        return Promise.reject(error)
+      })
   },
 
   setUSER({ commit }, user) {
