@@ -220,8 +220,6 @@ export default {
             }
           })
           .catch((err) => {
-            console.log("storageRef.put catch")
-            console.log(err)
             return Promise.reject(err.message)
           })
       }, this.mimeType)

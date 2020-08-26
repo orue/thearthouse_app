@@ -20,8 +20,7 @@ export default {
           commit("setUSER", user)
         })
         .catch((error) => {
-          console.log(error)
-          commit("setUSER"), { authUser }
+          return Promise.reject(error)
         })
     }
   },
@@ -45,9 +44,7 @@ export default {
       dispatch("setUserName", displayName)
       return true
     } catch (error) {
-      console.log("createUser error: ")
-      console.log(error)
-      return false
+      return Promise.reject(error)
     }
   },
 

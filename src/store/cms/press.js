@@ -27,7 +27,7 @@ export const actions = {
     })
   },
 
-  addPressItem({ commit }, pressItem) {
+  async addPressItem({ commit }, pressItem) {
     const createdPressItem = {
       ...pressItem,
       eventDate: new Date(),
@@ -39,7 +39,9 @@ export const actions = {
         commit("addPressItem", newPressItem)
         commit("setPressItem", newPressItem)
       })
-      .catch((e) => console.log(e))
+      .catch((error) => {
+        return Promise.reject(error)
+      })
   },
 
   editPressItem({ commit, state }, editedPressItem) {
@@ -73,9 +75,8 @@ export const actions = {
       await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
       commit("setImageUrls", editPayload)
       return editPayload
-    } catch (err) {
-      console.log("editedPressItem.createThumbnails failed")
-      console.log(err)
+    } catch (error) {
+      return Promise.reject(error)
     }
   },
 }

@@ -84,7 +84,6 @@ export default {
     },
 
     removeAt(objectToRemove) {
-      console.log(objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a.label !== objectToRemove.label
       })
