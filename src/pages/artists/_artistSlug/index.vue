@@ -88,7 +88,11 @@
                       <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
                     </template>
                     <div class="scoll-text overflow-auto">
-                      <p class="text-justify" v-html="artist.artistStatement" />
+                      <ul v-for="exhibition in artist.exhibitions" :key="exhibition.title">
+                        <li>
+                          <nuxt-link :to="exhibition.url"> {{ exhibition.title }} </nuxt-link>
+                        </li>
+                      </ul>
                     </div>
                   </b-tab>
                 </b-tabs>
@@ -178,6 +182,11 @@
                 <b-card-group columns>
                   <div v-for="btsImage in artist.btsImages" :key="btsImage.fileName">
                     <b-card-img-lazy :src="btsImage.imageUrl" alt="Behind the Scenes" top />
+                    <b-card-text>
+                      <div class="artwork-info">
+                        <p>{{ btsImage.caption }}</p>
+                      </div>
+                    </b-card-text>
                   </div>
                 </b-card-group>
               </div>
