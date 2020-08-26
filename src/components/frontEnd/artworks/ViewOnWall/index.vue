@@ -1,0 +1,150 @@
+<template>
+  <section>
+    <b-row>
+      <div class="col-1 d-flex align-items-stretch" />
+      <div class="col-2 d-flex align-items-stretch">
+        <ImageSelector
+          v-model="selectedArtworkImage"
+          :images="artworkImages"
+          :title="'Artwork Images'"
+          :show-remove-button="false"
+        />
+      </div>
+      <div class="col-6">
+        <b-form-group label="View Artwork on Wall" label-align="center">
+          <div id="WallImageDiv" ref="WallImageDiv">
+            <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
+              <DraggableImage
+                :src="artwork.imageUrl || ''"
+                :alt="artwork.title"
+                :height="relativeImageHeight"
+                :width="relativeImageWidth"
+                :x="x"
+                :y="y"
+              />
+            </div>
+          </div>
+        </b-form-group>
+      </div>
+      <div class="col-2 d-flex align-items-stretch">
+        <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Wall Images'" :show-remove-button="false" />
+      </div>
+      <div class="col-1 d-flex align-items-stretch" />
+    </b-row>
+  </section>
+</template>
+
+<script>
+import { mapState } from "vuex"
+import DraggableImage from "./DraggableImage"
+import ImageSelector from "./ImageSelector"
+
+export default {
+  name: "ViewArtworkOnWall",
+  components: { ImageSelector, DraggableImage },
+  props: {
+    artwork: {
+      type: Object,
+      required: true,
+    },
+    currentWallName: {
+      type: String,
+      required: false,
+      default() {
+        return "default"
+      },
+    },
+    artworks: {
+      type: Array,
+      required: true,
+    },
+  },
+  data() {
+    return {
+      relativeImageHeight: 0,
+      relativeImageWidth: 0,
+      x: 0,
+      y: 0,
+      wallImageDivHeight: 600,
+      wallImageDivWidth: 800,
+      selectedArtworkImage: {},
+      selectedWallImage: {},
+    }
+  },
+  computed: {
+    ...mapState({
+      walls: (state) => {
+        return state.frontEnd.artworks.walls || []
+      },
+      wall: (state) => {
+        return state.frontEnd.artworks.wall
+      },
+    }),
+    artworkAspectRatio() {
+      return this.artwork.width / this.artwork.height
+    },
+    pixelsPerInch() {
+      return this.wallImageDivWidth / this.wall.wallDimensions.width
+    },
+    artworkImages() {
+      return this.artworks.map((a) => {
+        return { imageUrl: a.thumbUrl, id: a.id }
+      })
+    },
+  },
+  watch: {
+    selectedArtworkImage() {
+      this.$emit("artworkChanged", this.selectedArtworkImage)
+      this.$nextTick().then(() => {
+        this.refreshRelativeDimensions(true)
+      })
+    },
+    selectedWallImage() {
+      this.$emit("wallChanged", this.selectedWallImage)
+      this.$nextTick().then(() => {
+        this.refreshRelativeDimensions(false)
+      })
+    },
+  },
+  mounted() {
+    this.selectedWallImage = this.walls[0]
+
+    const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
+    this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    this.refreshRelativeDimensions(true)
+  },
+  methods: {
+    refreshRelativeDimensions(reCenterImage) {
+      const wallImageHeight = this.wall.imageDimensions.height
+      const wallImageWidth = this.wall.imageDimensions.width
+      const wallAspectRatio = wallImageWidth / wallImageHeight
+
+      if (this.$refs.WallImageDiv) {
+        this.$refs.WallImageDiv.height = this.wallImageDivHeight
+        this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
+      }
+      // set the size relative to the background wall
+      this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
+      this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
+
+      if (reCenterImage) {
+        this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
+        this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+      }
+    },
+  },
+}
+</script>
+//
+<style lang="scss" scoped>
+#WallImageDiv {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 800px 600px;
+  height: 600px;
+  width: 800px;
+  position: relative;
+  margin: auto;
+  border: 2px solid #f5a623;
+}
+</style>

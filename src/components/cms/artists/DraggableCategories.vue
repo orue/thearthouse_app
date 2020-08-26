@@ -1,6 +1,6 @@
 <template>
   <b-form-group horizontal :label="title">
-    <div class="row">
+    <div v-show="value.length > 0" class="row">
       <div class="col-5">
         <h4>Include</h4>
         <draggable
@@ -43,6 +43,7 @@
         </draggable>
       </div>
     </div>
+    <div v-show="value.length === 0" class="row">No artworks for this artist have categories selected</div>
   </b-form-group>
 </template>
 

@@ -7,7 +7,9 @@
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
     />
+    Select an image to add a caption:
     <BTSImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
+    <InputControl v-model="selectedImage.caption" :title="'caption'" />
   </b-form-group>
 </template>
 
@@ -15,12 +17,14 @@
 import Dropzone from "nuxt-dropzone"
 import "nuxt-dropzone/dropzone.css"
 import BTSImageSelector from "./BTSImageSelector.vue"
+import InputControl from "@/components/UI/InputControl"
 
 export default {
-  name: "BTSImageUploader",
+  name: "BTSImageCaptions",
   components: {
     Dropzone,
     BTSImageSelector,
+    InputControl,
   },
   props: {
     value: { type: Array, required: true },
@@ -58,6 +62,7 @@ export default {
       },
       editedImages: [],
       selectedImageUrl: "",
+      selectedImage: {},
     }
   },
   computed: {
@@ -70,13 +75,13 @@ export default {
       this.$emit("input", this.editedImages)
     },
     selectedImageUrl() {
-      this.$emit("selectedImage", this.selectedImageUrl)
+      this.selectedImage = this.editedImages.find((i) => i.imageUrl === this.selectedImageUrl)
     },
   },
   mounted() {
     const dropZone = this.$refs.dropzone.dropzone
     this.value.forEach((image) => {
-      this.editedImages.push(image)
+      this.editedImages.push({ ...image })
 
       if (this.showExisting) {
         const imageName = image.imageName

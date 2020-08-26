@@ -17,7 +17,7 @@
                   <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 artist-name">{{ editedArtwork.title }}</h3>
                 </div>
                 <div class="d-flex align-items-center">
-                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pub-year">{{ publishYear }}</h4>
+                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pub-year">{{ editedArtwork.publishYear }}</h4>
                 </div>
               </div>
             </div>
@@ -52,17 +52,7 @@
                     <div class="col-sm-8">
                       <DropDown v-model="artistName" title="Artist" :options="artistNames" />
                       <InputControl v-model="editedArtwork.title" :title="'Title'" />
-                      <b-form-group horizontal label="Date Published">
-                        <client-only>
-                          <date-picker
-                            v-model="editedArtwork.publishDate"
-                            value-type="format"
-                            placeholder="Select Date"
-                            class="from-control"
-                            format="MM-DD-YYYY"
-                          />
-                        </client-only>
-                      </b-form-group>
+                      <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" />
                       <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
                       <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
                       <InputControl v-model="editedArtwork.series" :title="'Series'" />
@@ -157,6 +147,7 @@
                         v-model="editedArtwork.images"
                         :title="'Upload Additional Images'"
                         :target-folder="imageFolder"
+                        :dispatch-action="'cms/artworks/addImage'"
                         @selectedImage="updateSelectedImage"
                       />
                     </div>
@@ -198,6 +189,7 @@ import ArtworksImageUploader from "./ArtworksImageUploader"
 import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
 import SwitchControl from "@/components/UI/SwitchControl"
+import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
@@ -211,6 +203,7 @@ export default {
     InputControl,
     ImageCropper,
     SwitchControl,
+    YearPicker,
     CKEditor,
     DropDown,
     CheckBoxList,
@@ -260,9 +253,10 @@ export default {
         return artist.name
       })
     },
-    publishYear() {
-      if (this.editedArtwork.publishDate) return moment(this.editedArtwork.publishDate, "MM-DD-YYYY").format("YYYY")
-      else return ""
+    images() {
+      return Object.values(this.editedArtwork.images).map((image) => {
+        return { title: image.fileName, imageUrl: image.coverImageUrl }
+      })
     },
   },
   watch: {
@@ -292,6 +286,9 @@ export default {
     }
     if (this.editedArtwork.publishDate)
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+    this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
+      return this.editedArtwork.images[imageName].imageUrl
+    })
 
     const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
     if (coverImageUrl) this.coverImageUrl = coverImageUrl

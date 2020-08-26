@@ -77,9 +77,11 @@ module.exports = {
     { src: "~/plugins/vue-datepicker", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
+    { src: "~/plugins/vueperslides", ssr: false },
+    { src: "~/plugins/vue-cool-lightbox", ssr: false },
   ],
   router: {
-    middleware: ["fire-auth", "routing"],
+    middleware: ["fire-auth"],
   },
   /*
    ** Nuxt.js dev-modules

@@ -4,10 +4,14 @@
     <div class="home-slides-two">
       <carousel
         :autoplay="true"
-        :autoplay-timeout="3000"
+        :center-mode="true"
+        :autoplay-timeout="2000"
+        :autoplay-hover-pause="true"
         :navigation-enabled="true"
-        :pagination-enabled="false"
+        :pagination-enabled="true"
+        :pagination-position="'bottom-overlay'"
         :scroll-per-page="true"
+        :touch-drag="true"
         :per-page-custom="[
           [0, 1],
           [768, 1],
@@ -15,23 +19,8 @@
           [1200, 1],
         ]"
       >
-        <slide>
-          <div class="banner-section item-bg1" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg2" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg3" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg4" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg5" />
-        </slide>
-        <slide>
-          <div class="banner-section item-bg6" />
+        <slide v-for="bgImage in bgImages" :key="bgImage">
+          <div class="banner-section" :style="{ backgroundImage: 'url(' + bgImage + ')' }" />
         </slide>
       </carousel>
     </div>
@@ -42,5 +31,20 @@
 <script>
 export default {
   name: "Banner",
+  props: {
+    bgImages: { type: Array, required: true },
+  },
 }
 </script>
+<style lang="scss" scoped>
+.banner-section {
+  height: 650px;
+  position: relative;
+  z-index: 1;
+  background: {
+    position: center center;
+    size: cover;
+    repeat: no-repeat;
+  }
+}
+</style>
