@@ -108,6 +108,13 @@
                       />
                     </b-tab>
                     <b-tab>
+                      <template slot="title"> <i class="ti-gallery" /> Image Order </template>
+                      <DraggableBTSImages
+                        v-model="editedArtist.btsImages"
+                        :title="'Choose the order in which the images will be shown on the front end.'"
+                      />
+                    </b-tab>
+                    <b-tab>
                       <template slot="title"> <i class="ti-gallery" /> Profile Image </template>
                       <BTSProfileImage
                         v-model="editedArtist.btsImages"
@@ -165,6 +172,7 @@ import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSProfileImage from "./BTSProfileImage"
 import BTSImageCaptions from "./BTSImageCaptions"
 import DraggableArtworks from "./DraggableArtworks"
+import DraggableBTSImages from "./DraggableBTSImages"
 import DraggableCategories from "./DraggableCategories"
 import ImageCropper from "@/components/UI/ImageCropper"
 
@@ -184,6 +192,7 @@ export default {
     BTSProfileImage,
     BTSImageCaptions,
     DraggableArtworks,
+    DraggableBTSImages,
     DraggableCategories,
     ImageCropper,
   },
