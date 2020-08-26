@@ -41,7 +41,6 @@
               :effect="'fade'"
               :use-zoom-bar="true"
               :full-screen="true"
-              :close-on-click-outside-mobile="true"
               @close="index = null"
             />
             <div class="col-lg-6 col-md-6">
@@ -52,10 +51,14 @@
                       v-for="(img, imgIndex) in artwork.images"
                       :key="imgIndex"
                       :image="img.imageUrl"
+                      class="img-over"
                       @click.native="onImgClick(imgIndex)"
                     />
                   </vueper-slides>
                 </div>
+              </div>
+              <div v-show="hasDimensions" class="artwork-wall">
+                <nuxt-link :to="previewUrl"><i class="fas fa-eye" /> See this artwork on my wall</nuxt-link>
               </div>
             </div>
           </client-only>
@@ -66,8 +69,8 @@
               </nuxt-link>
               <br />
               <div class="artwork-title">
-                <h2>{{ artwork.title }}</h2>
-                <h4>, {{ artwork.publishYear }}</h4>
+                <h3>{{ artwork.title }}</h3>
+                <h5>, {{ artwork.publishYear }}</h5>
               </div>
               <div class="price">
                 <span class="new-price">${{ artwork.price }}</span>
@@ -82,8 +85,15 @@
                   <span>{{ artwork.classification }}</span>
                 </li>
               </ul>
-              <div v-show="hasDimensions">
-                <nuxt-link :to="previewUrl">View Artwork on Wall</nuxt-link>
+              <div class="buy-checkbox-btn">
+                <div class="item">
+                  <div v-if="artwork.buyNowFlag === 'Buy Now'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
+                  </div>
+                  <div v-else>
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -195,10 +205,23 @@ export default {
 .artwork-title {
   padding-bottom: 1em;
 }
-.artwork-title h2 {
+.artwork-title h3 {
   display: inline;
 }
-.artwork-title h4 {
+.artwork-title h5 {
   display: inline;
+}
+.artwork-wall {
+  padding-top: 0.78rem;
+  padding-left: 0.5rem;
+}
+
+a {
+  color: #df8023;
+  text-decoration: none;
+  background: transparent;
+}
+.img-over {
+  cursor: pointer;
 }
 </style>
