@@ -15,7 +15,7 @@
           </li>
           <li>
             <nuxt-link :to="artist.url">
-              {{ artist.url }}
+              {{ artist.name }}
             </nuxt-link>
           </li>
           <li>
