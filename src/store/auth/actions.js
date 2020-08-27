@@ -1,5 +1,5 @@
 export default {
-  onAuthStateChanged({ commit }, { authUser }) {
+  onAuthStateChanged({ commit, dispatch }, { authUser }) {
     if (!authUser) {
       commit("RESET_STORE")
     } else {
@@ -19,6 +19,7 @@ export default {
             contentModerator: contentModerator,
           }
           commit("setUSER", user)
+          this.dispatch("user/fetchUser", authUser.uid)
         })
         .catch((error) => {
           return Promise.reject(error)
@@ -60,24 +61,26 @@ export default {
     const user = this.$fireAuth.currentUser
     await user.sendEmailVerification(actionCodeSettings)
   },
-  loginWithEmail({ commit }, form) {
-    return this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
+  async loginWithEmail({ dispatch }, form) {
+    const fireUser = await this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
+    const userId = fireUser.uid
+    return fireUser
   },
 
-  loginWithCredentials({ commit }, provider) {
-    return this.$fireAuth.signInWithPopup(provider)
+  async loginWithCredentials({ commit }, provider) {
+    await this.$fireAuth.signInWithPopup(provider)
   },
 
-  loginWithGoogle() {
+  async loginWithGoogle() {
     const firebase = this.$fireAuth.app.firebase_
     var googleProvider = new firebase.auth.GoogleAuthProvider()
-    return this.dispatch("auth/loginWithCredentials", googleProvider)
+    await this.dispatch("auth/loginWithCredentials", googleProvider)
   },
 
-  loginWithFacebook() {
+  async loginWithFacebook() {
     const firebase = this.$fireAuth.app.firebase_
     var facebookProvider = new firebase.auth.FacebookAuthProvider()
-    return this.dispatch("auth/loginWithCredentials", facebookProvider)
+    await this.dispatch("auth/loginWithCredentials", facebookProvider)
   },
 
   deleteUser({ commit }) {

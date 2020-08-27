@@ -41,7 +41,7 @@
                 </div>
                 <div class="social-btn">
                   <b-button class="btn btn-warning rounded-0 text-white" @click="followArtist">
-                    <span>Follow this Artist</span>
+                    <span>{{ followArtistMessage }}</span>
                   </b-button>
                   <b-button class="btn btn-warning rounded-0 text-white">
                     <span><i class="fas fa-share-alt" /> Share</span>
@@ -135,11 +135,24 @@ export default {
       artist: (state) => {
         return state.frontEnd.artists.artist
       },
+      user: (state) => {
+        return state.user.user
+      },
     }),
+    userIsFollowing() {
+      return this.user.followingArtists && this.user.followingArtists.includes(this.artist.slug)
+    },
+    followArtistMessage() {
+      if (this.userIsFollowing) {
+        return "Unfollow this Artist"
+      } else {
+        return "Follow this Artist"
+      }
+    },
   },
   methods: {
     followArtist() {
-      this.$store.dispatch("user/followArtist", this.artist.slug)
+      this.$store.dispatch("user/followArtist", { artistSlug: this.artist.slug, follow: !this.userIsFollowing })
     },
   },
   head() {

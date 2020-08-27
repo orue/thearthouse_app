@@ -1,0 +1,49 @@
+export const state = () => ({
+  user: {},
+})
+
+export const actions = {
+  async fetchUser({ commit, state }, userId) {
+    try {
+      const response = await this.$axios.get(`/users/${userId}`)
+      commit("setUser", response.data)
+    } catch (error) {
+      Promise.reject(error)
+    }
+  },
+  async followArtist({ commit, state }, { artistSlug, follow }) {
+    try {
+      const payload = {}
+      payload[artistSlug] = follow
+      console.log(payload)
+      await this.$axios.patch(`/users/${state.user.id}/artists/follow`, payload)
+      if (follow) commit("followArtist", artistSlug)
+      else commit("unfollowArtist", artistSlug)
+    } catch (error) {
+      Promise.reject(error)
+    }
+  },
+}
+
+export const mutations = {
+  setUser(state, user) {
+    state.user = user
+  },
+  followArtist(state, artistSlug) {
+    if (!state.user.followingArtists) state.user.followingArtists = []
+    state.user.followingArtists.push(artistSlug)
+  },
+  unfollowArtist(state, artistSlug) {
+    if (!state.user.followingArtists) state.user.followingArtists = []
+    state.user.followingArtists = state.user.followingArtists.filter((a) => a !== artistSlug)
+  },
+}
+
+export const getters = {
+  favoriteArtworks(state) {
+    return state.user.favoriteArtworks
+  },
+  followingArtists(state) {
+    return state.user.followingArtists
+  },
+}
