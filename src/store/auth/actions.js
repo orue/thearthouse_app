@@ -61,6 +61,13 @@ export default {
     const user = this.$fireAuth.currentUser
     await user.sendEmailVerification(actionCodeSettings)
   },
+
+  async updateEmail({ dispatch }, newEmail) {
+    const user = this.$fireAuth.currentUser
+    await user.updateEmail(newEmail)
+    dispatch("updateEmail", newEmail)
+  },
+
   async loginWithEmail({ dispatch }, form) {
     const fireUser = await this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
     const userId = fireUser.uid

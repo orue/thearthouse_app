@@ -9,6 +9,10 @@ export default {
     state.user = user
   },
 
+  updateEmail(state, email) {
+    state.user.email = email
+  },
+
   deleteUser(state) {
     state.userDeleted = true
   },

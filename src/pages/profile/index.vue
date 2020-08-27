@@ -20,32 +20,39 @@
           </div>
 
           <b-form class="login-form">
-            <b-form-group label="Display Name">
-              <input id="displayName" v-model="editedUser.name" class="form-control" name="displayName" />
+            <b-form-group label="First Name">
+              <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
+            </b-form-group>
+            <b-form-group label="Last Name">
+              <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
             </b-form-group>
 
-            <b-form-group label="Email Address">
-              <input id="displayName" v-model="editedUser.email" class="form-control" name="displayName" />
-            </b-form-group>
+            <span>
+              {{ `Email address: ${email}` }}
+              <b-button v-b-modal.modal-prevent-closing>Change Email</b-button>
+            </span>
+            <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
 
-            <b-form-group label="Email Verified?">
-              <span v-show="user && user.emailVerified"> Email has been verified. </span>
-              <span v-show="user && !user.emailVerified" @click="verifyEmail"> No -- verify your email </span>
-            </b-form-group>
+            <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
+            <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
 
             <b-form-group label="Following Artists">
-              <ul v-for="artist in editedUser.followingArtists" :key="artist">
-                {{
-                  artist
-                }}
+              <ul>
+                <li v-for="artist in editedUser.followingArtists" :key="artist">
+                  {{ artist }}
+                </li>
               </ul>
             </b-form-group>
 
             <b-form-group label="Favorite Artworks">
-              <ul v-for="artwork in editedUser.favoriteArtworks" :key="artwork">
-                {{
-                  artwork
-                }}
+              <ul v-show="editedUser.favoriteArtworks">
+                <li v-for="artwork in editedUser.favoriteArtworks" :key="artwork">
+                  {{ artwork }}
+                </li>
+                <ul />
+              </ul>
+              <ul v-show="!editedUser.favoriteArtworks">
+                <li>All artworks that you favorite will appear here.</li>
               </ul>
             </b-form-group>
 
@@ -67,9 +74,11 @@
 
 <script>
 import { mapGetters, mapState } from "vuex"
+import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
 
 export default {
   name: "Profile",
+  components: { ChangeEmailModal },
   data() {
     return {
       editedUser: { followingArtists: [], favoriteArtworks: [] },
@@ -78,9 +87,14 @@ export default {
   computed: {
     ...mapState({
       user: (state) => {
-        return state.auth.user
+        return { ...state.user.user, emailVerified: state.auth.user && state.auth.user.emailVerified }
       },
     }),
+    email() {
+      if (this.user && this.user.email) {
+        return this.user.email
+      } else return ""
+    },
   },
   watch: {
     user() {
@@ -92,6 +106,7 @@ export default {
   },
   methods: {
     async updatePreferences() {
+      await this.$store.dispatch("user/updateUser", this.editedUser)
       this.$snotify.success("Preferences saved!", { duration: 3000 })
     },
     async verifyEmail() {
@@ -100,6 +115,11 @@ export default {
           duration: 3000,
         })
       })
+    },
+    async updateEmail(newEmail) {
+      this.editedUser.email = newEmail
+      await this.$store.dispatch("auth/updateEmail", newEmail)
+      await this.verifyEmail()
     },
     async deleteAccount() {
       try {

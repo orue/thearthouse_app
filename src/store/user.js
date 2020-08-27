@@ -23,6 +23,31 @@ export const actions = {
       Promise.reject(error)
     }
   },
+  async favoriteArtwork({ commit, state }, { artistSlug: artworkUrl, follow: favorite }) {
+    try {
+      const payload = {}
+      payload[artworkUrl] = favorite
+      console.log(payload)
+      await this.$axios.patch(`/users/${state.user.id}/artworks/favorite`, payload)
+      if (favorite) commit("saveArtwork", artworkUrl)
+      else commit("unsaveArtwork", artworkUrl)
+    } catch (error) {
+      Promise.reject(error)
+    }
+  },
+  async updateUser({ commit, rootState }, user) {
+    try {
+      const attributesToWrite = ["firstName", "lastName"]
+      const authUser = rootState["auth/user"]
+      if (user.email !== authUser.email) {
+        // todo: send an email verification link
+      }
+      const filteredUser = { firstName: user.firstName, lastName: user.lastName }
+      await this.$axios.patch(`/users/${state.user.id}`, filteredUser)
+    } catch (error) {
+      Promise.reject(error)
+    }
+  },
 }
 
 export const mutations = {
@@ -36,6 +61,14 @@ export const mutations = {
   unfollowArtist(state, artistSlug) {
     if (!state.user.followingArtists) state.user.followingArtists = []
     state.user.followingArtists = state.user.followingArtists.filter((a) => a !== artistSlug)
+  },
+  saveArtwork(state, artworkUrl) {
+    if (!state.user.favoriteArtworks) state.user.favoriteArtworks = []
+    state.user.favoriteArtworks.push(artworkUrl)
+  },
+  unsaveArtwork(state, artworkUrl) {
+    if (!state.user.favoriteArtworks) state.user.favoriteArtworks = []
+    state.user.favoriteArtworks = state.user.favoriteArtworks.filter((a) => a != artworkUrl)
   },
 }
 
