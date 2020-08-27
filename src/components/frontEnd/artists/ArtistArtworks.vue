@@ -3,13 +3,13 @@
     <div v-for="artwork in artworks" :key="artwork.id">
       <nuxt-link :to="artwork.url">
         <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
-          <b-card-text>
-            <div class="artwork-info">
-              <h5>{{ artwork.title }}</h5>
-              <p v-if="artwork.price">${{ artwork.price }}</p>
-              <p v-else>{{ artwork.salesFlag }}</p>
-            </div>
-          </b-card-text>
+          <b-card-body>
+            <b-card-title>{{ artwork.title }}</b-card-title>
+            <b-card-sub-title class="mb-2">
+              <span v-if="artwork.price">${{ artwork.price }}</span>
+              <span v-else>{{ artwork.salesFlag }}</span>
+            </b-card-sub-title>
+          </b-card-body>
         </b-card>
       </nuxt-link>
     </div>
