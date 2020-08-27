@@ -1,12 +1,13 @@
 <template>
   <b-card-group columns>
     <div v-for="btsImage in btsImages" :key="btsImage.fileName">
-      <b-card-img-lazy :src="btsImage.imageUrl" alt="Behind the Scenes" top />
-      <b-card-text>
-        <div class="artwork-info">
-          <p>{{ btsImage.caption }}</p>
-        </div>
-      </b-card-text>
+      <b-card :img-src="btsImage.imageUrl" alt="Behind the Scenes" top>
+        <b-card-text>
+          <div class="artwork-info">
+            <p>{{ btsImage.caption }}</p>
+          </div>
+        </b-card-text>
+      </b-card>
     </div>
   </b-card-group>
 </template>

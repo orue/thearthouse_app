@@ -21,13 +21,13 @@
       <div class="container">
         <div class="col-lg-12 col-md-12 artist-name">
           <h2>{{ artist.name }}</h2>
-          <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
-          <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
+          <p>{{ artist.nationality }}, {{ artist.birthPlace }}, {{ artist.dateOfBirth | formatYear }}</p>
+          <!-- <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p> -->
         </div>
-        <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
+        <b-tabs content-class="mt-2" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artist's Profile</template>
-            <div class="row artist-profile">
+            <div class="row">
               <div class="col-md-4">
                 <div class="col-lg-12 col-md-12">
                   <img :src="artist.coverImageUrl" :alt="artist.name" class="img-thumbnail" />
@@ -35,19 +35,17 @@
               </div>
 
               <div class="col-md-8">
-                <div class="scoll-text overflow-auto">
-                  <h5 class="artist-details">Bio</h5>
+                <h5 class="artist-details">Bio</h5>
+                <div class="text-overflow-bio overflow-auto">
                   <p class="text-justify" v-html="artist.bio" />
-                  <hr />
-
-                  <div class="col-lg-12 col-md-12">
-                    <b-button class="btn btn-warning rounded-0 text-white">
-                      <span>Follow</span>
-                    </b-button>
-                    <b-button class="btn btn-warning rounded-0 text-white">
-                      <span>Share</span>
-                    </b-button>
-                  </div>
+                </div>
+                <div class="social-btn">
+                  <b-button class="btn btn-warning rounded-0 text-white">
+                    <span>Follow this Artist</span>
+                  </b-button>
+                  <b-button class="btn btn-warning rounded-0 text-white">
+                    <span><i class="fas fa-share-alt" /> Share</span>
+                  </b-button>
                 </div>
               </div>
               <div class="col-md-12 artist-info">
@@ -60,25 +58,33 @@
                 >
                   <b-tab active>
                     <template slot="title">
-                      <span class="artist-details"> <i class="ti-check-box" />CV</span>
+                      <span class="artist-details"> <i class="ti-tag" />Related Categories</span>
                     </template>
-                    <div class="scoll-text overflow-auto">
-                      <p class="text-justify" v-html="artist.cv" />
+                    <div class="text-overflow overflow-auto">
+                      <p class="text-justify" v-html="artist.overview" />
                     </div>
                   </b-tab>
                   <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-brush" />Artist Statement</span>
                     </template>
-                    <div class="scoll-text overflow-auto">
+                    <div class="text-overflow overflow-auto">
                       <p class="text-justify" v-html="artist.artistStatement" />
+                    </div>
+                  </b-tab>
+                  <b-tab lazy>
+                    <template slot="title">
+                      <span class="artist-details"> <i class="ti-check-box" />CV</span>
+                    </template>
+                    <div class="text-overflow overflow-auto">
+                      <p class="text-justify" v-html="artist.cv" />
                     </div>
                   </b-tab>
                   <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
                     </template>
-                    <div class="scoll-text overflow-auto">
+                    <div class="text-overflow overflow-auto">
                       <ul v-for="exhibition in artist.exhibitions" :key="exhibition.title">
                         <li>
                           <nuxt-link :to="exhibition.url"> {{ exhibition.title }} </nuxt-link>
@@ -89,19 +95,12 @@
                 </b-tabs>
               </div>
             </div>
-
+            <hr />
             <div class="container-fluid">
-              <!-- <div class="row">
-                <div class="col-md-8">
-                  <div class="col-lg-12 col-md-12">
-                    <h4>All Artworks</h4>
-                  </div>
-                </div>
-              </div> -->
               <div class="row artwork-list">
                 <div class="col-md-8">
                   <div class="col-lg-12 col-md-12">
-                    <h5>All Artworks</h5>
+                    <h5>Artworks</h5>
                   </div>
                 </div>
                 <hr />
@@ -150,23 +149,31 @@ export default {
   color: #df8023;
   padding-bottom: 35px;
 }
-.scoll-text {
-  padding: 5px;
-  max-height: 320px;
+.social-btn {
+  padding-top: 2rem;
+  float: left;
 }
+
+h5,
 .artist-details {
   color: #df8023;
 }
+.text-overflow-bio {
+  padding: 5px;
+  height: 165px;
+  min-height: 175px;
+}
+.text-overflow {
+  padding: 5px;
+  height: 100px;
+  min-height: 130px;
+}
 
 .artist-info {
-  padding-top: 50px;
+  padding-top: 30px;
 }
 .artwork-list {
-  padding-top: 50px;
-}
-
-.artist-profile {
-  padding-top: 25px;
+  padding-top: 5px;
 }
 
 @media (min-width: 34em) {
