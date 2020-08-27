@@ -40,7 +40,7 @@
                   <p class="text-justify" v-html="artist.bio" />
                 </div>
                 <div class="social-btn">
-                  <b-button class="btn btn-warning rounded-0 text-white">
+                  <b-button class="btn btn-warning rounded-0 text-white" @click="followArtist">
                     <span>Follow this Artist</span>
                   </b-button>
                   <b-button class="btn btn-warning rounded-0 text-white">
@@ -136,6 +136,11 @@ export default {
         return state.frontEnd.artists.artist
       },
     }),
+  },
+  methods: {
+    followArtist() {
+      this.$store.dispatch("user/followArtist", this.artist.slug)
+    },
   },
   head() {
     return {

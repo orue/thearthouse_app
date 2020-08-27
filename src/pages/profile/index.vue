@@ -33,14 +33,28 @@
               <span v-show="user && !user.emailVerified" @click="verifyEmail"> No -- verify your email </span>
             </b-form-group>
 
-            <div class="mb-2 d-flex">
-              <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
-                Update Preferences
-              </button>
-              <b-button class="btn btn-error" @click.prevent="deleteAccount">
-                <span>Delete Account</span>
-              </b-button>
-            </div>
+            <b-form-group label="Following Artists">
+              <ul v-for="artist in editedUser.followingArtists" :key="artist">
+                {{
+                  artist
+                }}
+              </ul>
+            </b-form-group>
+
+            <b-form-group label="Favorite Artworks">
+              <ul v-for="artwork in editedUser.favoriteArtworks" :key="artwork">
+                {{
+                  artwork
+                }}
+              </ul>
+            </b-form-group>
+
+            <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
+              Update Preferences
+            </button>
+            <b-button class="btn btn-error" @click.prevent="deleteAccount">
+              <span>Delete Account</span>
+            </b-button>
           </b-form>
           <client-only>
             <vue-snotify />
@@ -58,7 +72,7 @@ export default {
   name: "Profile",
   data() {
     return {
-      editedUser: {},
+      editedUser: { followingArtists: [], favoriteArtworks: [] },
     }
   },
   computed: {
