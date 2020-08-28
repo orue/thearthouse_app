@@ -49,7 +49,7 @@
                 <div class="option-item">
                   <nuxt-link to="#" @click.prevent="toggle">
                     <i class="fas" style="font-size: 20px;">&#xf07a;</i>
-                    <span id="lblCartCount" class="badge badge-warning"> 5 </span>
+                    <span id="lblCartCount" class="badge badge-warning"> 0 </span>
                   </nuxt-link>
                 </div>
               </div>
