@@ -3,7 +3,7 @@
     <div class="row artist-profile">
       <div class="col-md-4">
         <div class="col-lg-12 col-md-12">
-          <b-img :src="artist.btsProfileImage.imageUrl" rounded="circle" :alt="artist.name" class="img-thumbnail" />
+          <b-img :src="artist.btsProfileImage.imageUrl" :alt="artist.name" class="img-thumbnail" />
         </div>
       </div>
       <div class="col-md-8">
