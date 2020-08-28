@@ -22,7 +22,7 @@
         <div class="col-lg-12 col-md-12 artist-name">
           <h2>{{ artist.name }}</h2>
           <p>{{ artist.nationality }}, {{ artist.birthPlace }}, {{ artist.dateOfBirth | formatYear }}</p>
-          <!-- <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p> -->
+          <p>Works out of: {{ artist.basedIn }}</p>
         </div>
         <b-tabs content-class="mt-2" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
@@ -104,7 +104,7 @@
                   </div>
                 </div>
                 <hr />
-                <ArtistArtworks :artworks="artist.artworks" />
+                <ArtistArtworks :artworks="artist.artworks" :artist="artist.name" />
               </div>
             </div>
           </b-tab>
