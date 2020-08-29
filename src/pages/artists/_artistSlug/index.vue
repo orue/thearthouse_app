@@ -164,7 +164,7 @@ export default {
 </script>
 <style lang="scss" scoped>
 .artist-name {
-  color: #df8023;
+  color: var(--primary);
   padding-bottom: 35px;
 }
 .social-btn {
@@ -174,7 +174,7 @@ export default {
 
 h5,
 .artist-details {
-  color: #df8023;
+  color: var(--primary);
 }
 .text-overflow-bio {
   padding: 5px;
