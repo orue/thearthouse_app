@@ -57,7 +57,7 @@
               <!-- <div v-show="hasDimensions" class="artwork-wall product-info">
                 <nuxt-link :to="previewUrl"><i class="ti-eye" /><span> Enter the Viewing Room</span></nuxt-link>
               </div> -->
-              <div v-show="artwork.price" class="wishlist-compare-btn artwork-links">
+              <div class="wishlist-compare-btn artwork-links">
                 <nuxt-link :to="previewUrl" class="btn btn-light"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
                 <a href="#" class="btn btn-light"><i class="ti-heart" /> Save</a>
                 <a href="#" class="btn btn-light"><i class="ti-share" /> Share</a>
