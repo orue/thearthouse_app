@@ -54,8 +54,13 @@
                   </vueper-slides>
                 </div>
               </div>
-              <div v-show="hasDimensions" class="artwork-wall">
-                <nuxt-link :to="previewUrl"><i class="fas fa-eye" /><span> Enter the Viewing Room</span></nuxt-link>
+              <!-- <div v-show="hasDimensions" class="artwork-wall product-info">
+                <nuxt-link :to="previewUrl"><i class="ti-eye" /><span> Enter the Viewing Room</span></nuxt-link>
+              </div> -->
+              <div v-show="artwork.price" class="wishlist-compare-btn artwork-links">
+                <nuxt-link :to="previewUrl" class="btn btn-light"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
+                <a href="#" class="btn btn-light"><i class="ti-heart" /> Save</a>
+                <a href="#" class="btn btn-light"><i class="ti-share" /> Share</a>
               </div>
             </div>
           </client-only>
@@ -72,14 +77,9 @@
                 <h3>{{ artwork.title }}, {{ artwork.publishYear }}</h3>
               </div>
               <div class="price">
-                <span v-if="artwork.price" class="new-price">${{ artwork.price }}</span>
-                <span v-else class="new-price">{{ artwork.salesFlag }}</span>
+                <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
               </div>
-              <div class="product-info">
-                <li v-show="artwork.price">
-                  <span>Ships from {{ artwork.location }}</span>
-                </li>
-              </div>
+
               <hr />
               <ul class="product-info">
                 <li>
@@ -88,59 +88,66 @@
                 <li>
                   <span>{{ dimensions }}</span>
                 </li>
-                <li v-show="artwork.hasCertificateOfAuthenticity">
-                  <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
-                </li>
                 <li>
                   <span>{{ artwork.classification }}</span>
                 </li>
+                <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
+                  <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
+                </li>
               </ul>
               <hr />
-              <div v-show="artwork.price" class="wishlist-compare-btn">
-                <a href="#" class="btn btn-light"><i class="far fa-heart" /> Save</a>
-                <a href="#" class="btn btn-light"><i class="fas fa-share" /> Share</a>
+
+              <div class="product-info">
+                <li v-show="artwork.price">
+                  <span>Ships from {{ artwork.location }}</span>
+                </li>
               </div>
+
               <div class="buy-checkbox-btn">
                 <div class="item">
                   <div v-if="artwork.buyNowFlag === 'Buy Now'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
                   </div>
-                  <div v-else>
+                  <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else>
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white"><span>Sold</span></b-button>
                   </div>
                 </div>
 
                 <div class="item">
-                  <span>Have a question? Read our auction FAQs or ask a specialist.</span>
+                  <span>Have a question? Read our auction FAQs or contact us.</span>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-lg-12 col-md-12">
-            <div class="tab products-details-tab">
-              <div class="row">
-                <div class="col-lg-12 col-md-12">
-                  <ul class="tabs">
-                    <li>
-                      <a href="#">
-                        <div class="dot" />
-                        Description
-                      </a>
-                    </li>
-                  </ul>
+          <div class="col-lg-12 col-md-12 artwork-info">
+            <b-tabs content-class="mt-1" class="tab-minimal tab-minimal-success" nav-wrapper-class="w-10" justified small>
+              <b-tab active>
+                <template slot="title">
+                  <span class="artwork-details"><i class="ti-brush" />About the Work</span>
+                </template>
+                <div class="text-overflow overflow-auto">
+                  <p class="text-justify" v-html="artwork.description" />
                 </div>
-
-                <div class="col-lg-12 col-md-12">
-                  <div class="tab_content">
+              </b-tab>
+              <b-tab>
+                <template slot="title">
+                  <span class="artwork-details"><i class="ti-palette" />Additional Information</span>
+                </template>
+                <div class="text-overflow overflow-auto">
+                  <p class="text-justify" v-html="artwork.material" />
+                </div>
+              </b-tab>
+            </b-tabs>
+            <!-- <div class="tab_content">
                     <div class="tabs_item">
                       <div class="products-details-tab-content">
                         <p>{{ artwork.description }}</p>
                       </div>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  </div> -->
           </div>
         </div>
       </div>
@@ -202,6 +209,16 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.artwork-links {
+  padding-top: 10px;
+  text-align: center;
+}
+.artwork-links .btn {
+  font-size: 0.75rem;
+}
+.artwork-links .btn i {
+  font-size: 0.85rem;
+}
 .artist-name a {
   color: var(--primary);
   padding-bottom: 35px;
@@ -221,9 +238,9 @@ export default {
 .card {
   border: none;
 }
-// .product-details-content .buy-checkbox-btn {
-//   margin-top: 85px;
-// }
+.buy-checkbox-btn {
+  margin-top: 155px;
+}
 
 @media (min-width: 34em) {
   .card-columns {
@@ -254,5 +271,17 @@ a {
 
 .img-over {
   cursor: pointer;
+}
+
+.artwork-info {
+  padding-top: 40px;
+}
+.artwork-details {
+  color: var(--primary);
+}
+.text-overflow {
+  padding: 5px;
+  height: 100px;
+  min-height: 130px;
 }
 </style>
