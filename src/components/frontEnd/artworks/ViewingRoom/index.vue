@@ -135,7 +135,10 @@ export default {
 
       if (reCenterImage) {
         this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
-        this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+
+        const midpointY = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+        const diff = this.wallImageDivHeight - midpointY
+        this.y = midpointY - diff / 3
       }
     },
   },
