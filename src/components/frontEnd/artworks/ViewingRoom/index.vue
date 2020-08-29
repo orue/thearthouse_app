@@ -101,15 +101,11 @@ export default {
   watch: {
     selectedArtworkImage() {
       this.$emit("artworkChanged", this.selectedArtworkImage)
-      this.$nextTick().then(() => {
-        this.refreshRelativeDimensions(true)
-      })
+      this.refreshRelativeDimensions(true)
     },
     selectedWallImage() {
       this.$emit("wallChanged", this.selectedWallImage)
-      this.$nextTick().then(() => {
-        this.refreshRelativeDimensions(false)
-      })
+      this.refreshRelativeDimensions(false)
     },
   },
   mounted() {
