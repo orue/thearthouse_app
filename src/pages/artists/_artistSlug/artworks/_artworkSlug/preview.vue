@@ -34,7 +34,7 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewOnWall
+        <ViewingRoom
           :artwork="artwork"
           :artworks="artworks"
           :artist-name="artistName"
@@ -48,11 +48,11 @@
 
 <script>
 import { mapState } from "vuex"
-import ViewOnWall from "@/components/frontEnd/artworks/ViewOnWall"
+import ViewingRoom from "@/components/frontEnd/artworks/ViewingRoom"
 
 export default {
   name: "ArtworkPreview",
-  components: { ViewOnWall },
+  components: { ViewingRoom },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkPreviewData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)

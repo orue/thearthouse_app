@@ -41,7 +41,7 @@ import DraggableImage from "./DraggableImage"
 import ImageSelector from "./ImageSelector"
 
 export default {
-  name: "ViewArtworkOnWall",
+  name: "ViewingRoom",
   components: { ImageSelector, DraggableImage },
   props: {
     artwork: {
