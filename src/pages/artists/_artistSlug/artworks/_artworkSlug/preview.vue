@@ -54,7 +54,7 @@ export default {
   name: "ArtworkPreview",
   components: { ViewingRoom },
   async fetch({ store, params }) {
-    await store.dispatch("frontEnd/artworks/fetchArtworkPreviewData", params.artistSlug)
+    await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
     await store.dispatch("frontEnd/artworks/fetchWalls")
   },

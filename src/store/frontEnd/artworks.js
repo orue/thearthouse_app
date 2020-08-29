@@ -20,8 +20,8 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchArtworkPreviewData({ commit, state }, artistSlug) {
-    const url = `/artists/${artistSlug}/artworks/previewData`
+  async fetchViewingRoomData({ commit, state }, artistSlug) {
+    const url = `/artists/${artistSlug}/artworks/viewingRoom`
     await this.$axios
       .get(url)
       .then((res) => {

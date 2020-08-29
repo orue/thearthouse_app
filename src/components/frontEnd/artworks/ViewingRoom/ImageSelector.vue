@@ -113,8 +113,7 @@ export default {
   border: 2px solid #f5a623;
 }
 .SelectorImage {
-  height: 180px;
-  width: 240px;
+  width: 220px;
   padding: 10px;
   margin: auto;
 }
