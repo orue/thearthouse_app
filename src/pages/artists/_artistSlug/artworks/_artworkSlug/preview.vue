@@ -34,7 +34,13 @@
     </div>
     <section class="ptb-60">
       <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewOnWall :artwork="artwork" :artworks="artworks" @artworkChanged="artworkChanged" @wallChanged="wallChanged" />
+        <ViewOnWall
+          :artwork="artwork"
+          :artworks="artworks"
+          :artist-name="artistName"
+          @artworkChanged="artworkChanged"
+          @wallChanged="wallChanged"
+        />
       </div>
     </section>
   </div>
@@ -73,6 +79,9 @@ export default {
         return state.frontEnd.artworks.walls || []
       },
     }),
+    artistName() {
+      return this.artist ? this.artist.name || "" : ""
+    },
   },
   methods: {
     artworkChanged({ id }) {

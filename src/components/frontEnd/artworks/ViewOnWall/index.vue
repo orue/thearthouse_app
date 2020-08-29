@@ -6,12 +6,13 @@
         <ImageSelector
           v-model="selectedArtworkImage"
           :images="artworkImages"
-          :title="'Artwork Images'"
+          :title="artworkImageSelectorTitle"
+          :sub-title="'Click on an image to view'"
           :show-remove-button="false"
         />
       </div>
       <div class="col-6">
-        <b-form-group label="View Artwork on Wall" label-align="center">
+        <b-form-group label="Viewing Room" label-align="center">
           <div id="WallImageDiv" ref="WallImageDiv">
             <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
               <DraggableImage
@@ -27,7 +28,7 @@
         </b-form-group>
       </div>
       <div class="col-2 d-flex align-items-stretch">
-        <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Wall Images'" :show-remove-button="false" />
+        <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
       </div>
       <div class="col-1 d-flex align-items-stretch" />
     </b-row>
@@ -58,6 +59,7 @@ export default {
       type: Array,
       required: true,
     },
+    artistName: { type: String, required: true },
   },
   data() {
     return {
@@ -90,6 +92,10 @@ export default {
       return this.artworks.map((a) => {
         return { imageUrl: a.thumbUrl, id: a.id }
       })
+    },
+    artworkImageSelectorTitle() {
+      const artistName = this.artistName ? ` by ${this.artistName}` : ""
+      return `Artwork${artistName}`
     },
   },
   watch: {
