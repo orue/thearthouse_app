@@ -5229,7 +5229,7 @@ Page Title Area CSS
       font-size: 13px;
 
       a {
-        color: $paragraph-color;
+        color: var(--primary);
         font-size: 13px;
 
         &:hover,

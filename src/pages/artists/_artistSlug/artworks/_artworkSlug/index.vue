@@ -20,9 +20,6 @@
             </nuxt-link>
           </li>
           <li>
-            Artworks
-          </li>
-          <li>
             {{ artwork.title }}
           </li>
         </ul>
@@ -58,33 +55,51 @@
                 </div>
               </div>
               <div v-show="hasDimensions" class="artwork-wall">
-                <nuxt-link :to="previewUrl"><i class="fas fa-eye" /> See this artwork on my wall</nuxt-link>
+                <nuxt-link :to="previewUrl"><i class="fas fa-eye" /><span> Enter the Viewing Room</span></nuxt-link>
               </div>
             </div>
           </client-only>
+
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content">
               <nuxt-link :to="artist.url">
-                {{ artist.name }}
+                <h4>
+                  {{ artist.name }}
+                </h4>
               </nuxt-link>
               <br />
               <div class="artwork-title">
-                <h3>{{ artwork.title }}</h3>
-                <h5>, {{ artwork.publishYear }}</h5>
+                <h3>{{ artwork.title }}, {{ artwork.publishYear }}</h3>
               </div>
               <div class="price">
-                <span class="new-price">${{ artwork.price }}</span>
+                <span v-if="artwork.price" class="new-price">${{ artwork.price }}</span>
+                <span v-else class="new-price">{{ artwork.salesFlag }}</span>
               </div>
-
+              <div class="product-info">
+                <li v-show="artwork.price">
+                  <span>Ships from {{ artwork.location }}</span>
+                </li>
+              </div>
+              <hr />
               <ul class="product-info">
                 <li>
                   <span>{{ artwork.medium }}</span>
                 </li>
-
+                <li>
+                  <span>{{ dimensions }}</span>
+                </li>
+                <li v-show="artwork.hasCertificateOfAuthenticity">
+                  <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
+                </li>
                 <li>
                   <span>{{ artwork.classification }}</span>
                 </li>
               </ul>
+              <hr />
+              <div v-show="artwork.price" class="wishlist-compare-btn">
+                <a href="#" class="btn btn-light"><i class="far fa-heart" /> Save</a>
+                <a href="#" class="btn btn-light"><i class="fas fa-share" /> Share</a>
+              </div>
               <div class="buy-checkbox-btn">
                 <div class="item">
                   <div v-if="artwork.buyNowFlag === 'Buy Now'">
@@ -93,6 +108,10 @@
                   <div v-else>
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
+                </div>
+
+                <div class="item">
+                  <span>Have a question? Read our auction FAQs or ask a specialist.</span>
                 </div>
               </div>
             </div>
@@ -164,6 +183,11 @@ export default {
     hasDimensions() {
       return this.artwork.height > 0 && this.artwork.width > 0
     },
+    dimensions() {
+      return `${this.artwork.width} x ${this.artwork.height} in. (${this.artwork.width * 2.54} x ${
+        this.artwork.height * 2.54
+      } cm)`
+    },
   },
   methods: {
     onImgClick(index) {
@@ -179,8 +203,11 @@ export default {
 </script>
 <style lang="scss" scoped>
 .artist-name a {
-  color: #df8023;
+  color: var(--primary);
   padding-bottom: 35px;
+}
+.price span {
+  color: var(--primary);
 }
 .scoll-text {
   padding: 5px;
@@ -194,6 +221,9 @@ export default {
 .card {
   border: none;
 }
+// .product-details-content .buy-checkbox-btn {
+//   margin-top: 85px;
+// }
 
 @media (min-width: 34em) {
   .card-columns {
@@ -217,10 +247,11 @@ export default {
 }
 
 a {
-  color: #df8023;
+  color: var(--primary);
   text-decoration: none;
   background: transparent;
 }
+
 .img-over {
   cursor: pointer;
 }
