@@ -3,42 +3,26 @@
   <section class="category-boxes-area pt-60">
     <div class="container">
       <b-card-group deck>
-        <b-card
-          overlay
-          img-src="../../assets/images/home1.jpg"
-          alt="image"
-          height="278px"
-          img-alt="exhibitions"
-          text-variant="white"
-          title="CURRENT EXHIBITIONS"
-        />
-        <b-card
-          overlay
-          img-src="../../assets/images/home2.jpg"
-          alt="image"
-          height="278px"
-          img-alt="exhibitions"
-          text-variant="white"
-          title="ARTISTS"
-        />
-        <b-card
-          overlay
-          img-src="../../assets/images/home3.jpg"
-          alt="image"
-          height="278px"
-          img-alt="exhibitions"
-          text-variant="white"
-          title="RECENT PRESS"
-        />
-        <b-card
-          overlay
-          img-src="../../assets/images/home3.jpg"
-          alt="image"
-          height="278px"
-          img-alt="exhibitions"
-          text-variant="white"
-          title="AUCTIONS"
-        />
+        <b-card overlay img-src="../../assets/images/home1.jpg" alt="image" height="278px" img-alt="exhibitions">
+          <nuxt-link to="/exhibitions">
+            <b-card-title>CURRENT EXHIBITIONS</b-card-title>
+          </nuxt-link>
+        </b-card>
+        <b-card overlay img-src="../../assets/images/home2.jpg" alt="image" height="278px" img-alt="exhibitions">
+          <nuxt-link to="/artists">
+            <b-card-title>ARTISTS</b-card-title>
+          </nuxt-link>
+        </b-card>
+        <b-card overlay img-src="../../assets/images/home3.jpg" alt="image" height="278px" img-alt="exhibitions">
+          <nuxt-link to="/press">
+            <b-card-title>RECENT PRESS</b-card-title>
+          </nuxt-link>
+        </b-card>
+        <b-card overlay img-src="../../assets/images/home3.jpg" alt="image" height="278px" img-alt="exhibitions">
+          <nuxt-link to="/auctions">
+            <b-card-title>AUCTIONS</b-card-title>
+          </nuxt-link>
+        </b-card>
       </b-card-group>
     </div>
   </section>
