@@ -23,7 +23,7 @@ export const actions = {
       Promise.reject(error)
     }
   },
-  async favoriteArtwork({ commit, state }, { artistSlug: artworkUrl, follow: favorite }) {
+  async favoriteArtwork({ commit, state }, { artworkUrl, favorite }) {
     try {
       const payload = {}
       payload[artworkUrl] = favorite
@@ -55,28 +55,31 @@ export const mutations = {
     state.user = user
   },
   followArtist(state, artistSlug) {
-    if (!state.user.followingArtists) state.user.followingArtists = []
-    state.user.followingArtists.push(artistSlug)
+    if (!state.user.savedArtistSlugs) state.user.savedArtistSlugs = []
+    state.user.savedArtistSlugs.push(artistSlug)
   },
   unfollowArtist(state, artistSlug) {
-    if (!state.user.followingArtists) state.user.followingArtists = []
-    state.user.followingArtists = state.user.followingArtists.filter((a) => a !== artistSlug)
+    if (!state.user.savedArtistSlugs) state.user.savedArtistSlugs = []
+    state.user.savedArtistSlugs = state.user.savedArtistSlugs.filter((a) => a !== artistSlug)
   },
   saveArtwork(state, artworkUrl) {
-    if (!state.user.favoriteArtworks) state.user.favoriteArtworks = []
-    state.user.favoriteArtworks.push(artworkUrl)
+    if (!state.user.savedArtworks) state.user.savedArtworks = []
+    state.user.savedArtworks.push(artworkUrl)
   },
   unsaveArtwork(state, artworkUrl) {
-    if (!state.user.favoriteArtworks) state.user.favoriteArtworks = []
-    state.user.favoriteArtworks = state.user.favoriteArtworks.filter((a) => a != artworkUrl)
+    if (!state.user.savedArtworks) state.user.savedArtworks = []
+    state.user.savedArtworks = state.user.savedArtworks.filter((a) => a != artworkUrl)
   },
 }
 
 export const getters = {
-  favoriteArtworks(state) {
-    return state.user.favoriteArtworks
+  savedArtworks(state) {
+    return state.user.savedArtworks
   },
-  followingArtists(state) {
-    return state.user.followingArtists
+  savedArtists(state) {
+    return state.user.savedArtists
+  },
+  savedArtistSlugs(state) {
+    return state.user.savedArtistSlugs
   },
 }

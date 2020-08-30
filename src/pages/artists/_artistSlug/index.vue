@@ -140,7 +140,7 @@ export default {
       },
     }),
     userIsFollowing() {
-      return this.user.followingArtists && this.user.followingArtists.includes(this.artist.slug)
+      return this.user.savedArtistSlugs && this.user.savedArtistSlugs.includes(this.artist.slug)
     },
     followArtistMessage() {
       if (this.userIsFollowing) {

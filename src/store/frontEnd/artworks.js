@@ -33,8 +33,9 @@ export const actions = {
   },
 
   async fetchArtworkBySlug({ commit }, { artistSlug, artworkSlug }) {
+    const url = `/artists/${artistSlug}/artworks/${artworkSlug}`
     await this.$axios
-      .get(`/artists/${artistSlug}/artworks/${artworkSlug}`)
+      .get(url)
       .then((res) => {
         const artwork = res.data
         commit("setArtwork", artwork)
@@ -70,7 +71,7 @@ export const mutations = {
   },
 
   setArtwork(state, artwork) {
-    state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+    state.artwork = { ...artwork }
   },
 
   setArtist(state, artist) {

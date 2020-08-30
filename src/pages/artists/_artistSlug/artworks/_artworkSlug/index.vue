@@ -59,7 +59,7 @@
               </div> -->
               <div class="wishlist-compare-btn artwork-links">
                 <nuxt-link :to="previewUrl" class="btn btn-light"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
-                <a href="#" class="btn btn-light"><i class="ti-heart" /> Save</a>
+                <a href="#" class="btn btn-light" @click="favoriteArtwork"><i class="ti-heart" /> Save</a>
                 <a href="#" class="btn btn-light"><i class="ti-share" /> Share</a>
               </div>
             </div>
@@ -171,9 +171,16 @@ export default {
   computed: {
     ...mapState({
       artwork: (state) => {
-        return state.frontEnd.artworks.artwork
+        const artwork = state.frontEnd.artworks.artwork
+        return { ...artwork }
+      },
+      isFavorite: (state) => {
+        return state.user.savedArtworks.includes(this.artworkUrl)
       },
     }),
+    artworkUrl() {
+      return `/artists/${this.artist.slug}/artworks/${this.artwork.slug}`
+    },
     artist() {
       return { name: this.artwork.artist.name, slug: this.artwork.artist.slug, url: `/artists/${this.artwork.artist.slug}` }
     },
@@ -199,6 +206,9 @@ export default {
   methods: {
     onImgClick(index) {
       this.index = index
+    },
+    favoriteArtwork() {
+      this.$store.dispatch("user/favoriteArtwork", this.artwork)
     },
   },
   head() {
