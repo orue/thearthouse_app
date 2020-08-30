@@ -48,9 +48,34 @@
             <h5>Artist Studio</h5>
           </div>
         </div>
-        <hr />
+
         <BTSImages :bts-images="artist.btsImages" />
       </div>
+    </div>
+    <hr />
+    <div class="row">
+      <div class="col-md-6">
+        <div class="embed-responsive embed-responsive-16by9">
+          <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/LtHHYYBlGQ4" allowfullscreen />
+        </div>
+      </div>
+      <!-- <div class="col-md-6">
+        <b-button v-b-modal.contact-artist class="btn btn-warning rounded-0 text-white">
+          <span>Contact this Artist</span>
+        </b-button>
+        <b-modal
+          id="contact-artist"
+          title="Contact this Artist"
+          button-size="sm"
+          centered
+          hide-header-close
+          hide-backdrop
+          class="modal-xl"
+          content-class="shadow"
+        >
+          <p>Form Go Here</p>
+        </b-modal>
+      </div> -->
     </div>
   </div>
 </template>
