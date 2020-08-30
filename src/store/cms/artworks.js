@@ -47,7 +47,6 @@ export const actions = {
   },
 
   editArtwork({ commit, state }, editedArtwork) {
-    //!+0:  all this no-artist stuff can be removed after we have a "choose artist" modal before getting to the ArtistForm
     let originalArtist
     if (state.artwork.artist) originalArtist = state.artwork.artist.slug || "no-artist"
     else originalArtist = "no-artist"
@@ -99,6 +98,7 @@ export const actions = {
       let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
       coverImage.coverImageUrl = coverImageUrls.coverImageUrl
       coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
+      coverImage.uncroppedImageUrl = uncroppedImageUrl
 
       await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`, coverImage)
       commit("setCoverImage", coverImage)

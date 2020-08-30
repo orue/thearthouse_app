@@ -15,7 +15,6 @@ export const actions = {
     try {
       const payload = {}
       payload[artistSlug] = follow
-      console.log(payload)
       await this.$axios.patch(`/users/${state.user.id}/artists/follow`, payload)
       if (follow) commit("followArtist", artistSlug)
       else commit("unfollowArtist", artistSlug)
@@ -27,7 +26,6 @@ export const actions = {
     try {
       const payload = {}
       payload[artworkUrl] = favorite
-      console.log(payload)
       await this.$axios.patch(`/users/${state.user.id}/artworks/favorite`, payload)
       if (favorite) commit("saveArtwork", artworkUrl)
       else commit("unsaveArtwork", artworkUrl)
@@ -63,12 +61,12 @@ export const mutations = {
     state.user.savedArtistSlugs = state.user.savedArtistSlugs.filter((a) => a !== artistSlug)
   },
   saveArtwork(state, artworkUrl) {
-    if (!state.user.savedArtworks) state.user.savedArtworks = []
-    state.user.savedArtworks.push(artworkUrl)
+    if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
+    state.user.savedArtworkUrls.push(artworkUrl)
   },
   unsaveArtwork(state, artworkUrl) {
-    if (!state.user.savedArtworks) state.user.savedArtworks = []
-    state.user.savedArtworks = state.user.savedArtworks.filter((a) => a != artworkUrl)
+    if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
+    state.user.savedArtworkUrls = state.user.savedArtworkUrls.filter((a) => a != artworkUrl)
   },
 }
 
@@ -81,5 +79,8 @@ export const getters = {
   },
   savedArtistSlugs(state) {
     return state.user.savedArtistSlugs
+  },
+  savedArtworkUrls(state) {
+    return state.user.savedArtworkUrls
   },
 }

@@ -59,7 +59,9 @@
               </div> -->
               <div class="wishlist-compare-btn artwork-links">
                 <nuxt-link :to="previewUrl" class="btn btn-light"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
-                <a href="#" class="btn btn-light" @click="favoriteArtwork"><i class="ti-heart" /> Save</a>
+                <a href="#" class="btn btn-light" @click="favoriteArtwork"
+                  ><i class="ti-heart" /> {{ favoriteArtworkMessage }}
+                </a>
                 <a href="#" class="btn btn-light"><i class="ti-share" /> Share</a>
               </div>
             </div>
@@ -174,10 +176,20 @@ export default {
         const artwork = state.frontEnd.artworks.artwork
         return { ...artwork }
       },
-      isFavorite: (state) => {
-        return state.user.savedArtworks.includes(this.artworkUrl)
+      user: (state) => {
+        return state.user.user
       },
     }),
+    isUserFavorite() {
+      return this.user.savedArtworkUrls && this.user.savedArtworkUrls.includes(this.artworkUrl)
+    },
+    favoriteArtworkMessage() {
+      if (this.isUserFavorite) {
+        return "Saved!"
+      } else {
+        return "Save"
+      }
+    },
     artworkUrl() {
       return `/artists/${this.artist.slug}/artworks/${this.artwork.slug}`
     },
@@ -208,7 +220,7 @@ export default {
       this.index = index
     },
     favoriteArtwork() {
-      this.$store.dispatch("user/favoriteArtwork", this.artwork)
+      this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
     },
   },
   head() {
