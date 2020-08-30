@@ -64,7 +64,7 @@ export default {
         return state.frontEnd.artworks.artwork
       },
       artworks: (state) => {
-        return state.frontEnd.artworks.artworkPreviewData
+        return state.frontEnd.artworks.artworkPreviewData || []
       },
       artist: (state) => {
         return state.frontEnd.artworks.artist
