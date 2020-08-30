@@ -22,6 +22,7 @@
                 :width="relativeImageWidth"
                 :x="x"
                 :y="y"
+                @imageMoved="imageMoved"
               />
             </div>
           </div>
@@ -72,6 +73,7 @@ export default {
       wallImageDivWidth: 800,
       selectedArtworkImage: {},
       selectedWallImage: {},
+      currentPosition: {},
     }
   },
   computed: {
@@ -142,16 +144,9 @@ export default {
       }
     },
     async saveImageOnWall() {
+      console.log(this.currentPosition)
+
       const artworkImageUrl = this.artwork.imageUrl
-      const artworkImage = {
-        imageUrl: this.artwork.imageUrl,
-        relativeWidth: this.relativeImageWidth,
-        relativeHeight: this.relativeImageHeight,
-        absoluteWidth: Math.floor(this.artwork.width * this.pixelsPerInch),
-        absoluteHeight: Math.floor(this.artwork.height * this.pixelsPerInch),
-        x: Math.floor(this.x * this.pixelsPerInch),
-        y: Math.floor(this.y * this.pixelsPerInch),
-      }
       const wallImage = {
         imageUrl: this.wall.imageUrl,
         relativeWidth: this.wallImageDivWidth,
@@ -159,7 +154,17 @@ export default {
         absoluteWidth: this.wall.imageDimensions.width,
         absoluteHeight: this.wall.imageDimensions.height,
       }
+      const artworkImage = {
+        imageUrl: this.artwork.imageUrl,
+        relativeWidth: this.relativeImageWidth,
+        relativeHeight: this.relativeImageHeight,
+        relativeX: this.currentPosition.left,
+        relativeY: this.currentPosition.top,
+      }
       await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", { artworkImage, wallImage })
+    },
+    imageMoved(position) {
+      this.currentPosition = position
     },
   },
 }

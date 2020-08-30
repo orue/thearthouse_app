@@ -65,16 +65,23 @@ export const actions = {
       console.log({ artworkImage, wallImage })
       const targetImageUrl = "users/test.jpg"
 
-      const imageMultiplier = wallImage.absoluteHeight / wallImage.relativeHeight
-      artworkImage.absoluteWidth = artworkImage.relativeWidth * imageMultiplier
-      artworkImage.absoluteHeight = artworkImage.relativeHeight * imageMultiplier
+      // note: these multipliers should be the same, otherwise the aspect ratio would be messed up
+      const widthMultiplier = wallImage.absoluteWidth / wallImage.relativeWidth
+      const heightMultiplier = wallImage.absoluteHeight / wallImage.relativeHeight
+      // console.log({ widthMultiplier, heightMultiplier })
+
+      artworkImage.absoluteWidth = Math.floor(artworkImage.relativeWidth * heightMultiplier)
+      artworkImage.absoluteHeight = Math.floor(artworkImage.relativeHeight * heightMultiplier)
+
+      const absoluteX = Math.floor(artworkImage.relativeX * heightMultiplier)
+      const absoluteY = Math.floor(artworkImage.relativeY * heightMultiplier)
 
       const payload = {
         bottomImageUrl: wallImage.imageUrl,
         topImageUrl: artworkImage.imageUrl,
         targetImageUrl,
-        topImageX: artworkImage.x,
-        topImageY: artworkImage.y,
+        topImageX: absoluteX,
+        topImageY: absoluteY,
         topImageWidth: artworkImage.absoluteWidth,
         topImageHeight: artworkImage.absoluteHeight,
       }
