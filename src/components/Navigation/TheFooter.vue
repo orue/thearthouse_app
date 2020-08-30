@@ -4,6 +4,20 @@
       <div class="row">
         <div class="col-lg-3 col-md-6 col-sm-6">
           <div class="single-footer-widget">
+            <h3>The Art House Gallery</h3>
+            <ul class="quick-links">
+              <li>Rebecca Gray, Gallery Owner</li>
+              <li>
+                <i class="fas fa-phone" /><a href="#"><span>(312)914-1596</span></a>
+              </li>
+              <li>
+                <i class="far fa-envelope" /><a href="#"><span>Rebecca@thearthouse.us</span></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="single-footer-widget">
             <h3>Quick Links</h3>
 
             <ul class="quick-links">
@@ -17,6 +31,26 @@
 
         <div class="col-lg-3 col-md-6 col-sm-6">
           <div class="single-footer-widget">
+            <h3>Connect</h3>
+          </div>
+          <ul class="quick-links">
+            <li>
+              <a href="https://www.instagram.com/thearthousegallery" target="_blank">
+                <i class="ti-instagram" />
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/thearthousechicago" target="_blank">
+                <i class="ti-facebook" />
+                <span>Facebook</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="single-footer-widget">
             <h3>Information</h3>
 
             <ul class="quick-links">
@@ -24,32 +58,6 @@
               <li><nuxt-link to="/signup">Signup</nuxt-link></li>
               <li><nuxt-link to="/faq">FAQ's</nuxt-link></li>
               <li><nuxt-link to="/contact">Contact Us</nuxt-link></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-lg-3 col-md-6 col-sm-6">
-          <div class="single-footer-widget">
-            <h3>Connect</h3>
-          </div>
-          <ul class="quick-links">
-            <li>
-              <a href="https://www.instagram.com/thearthousegallery" target="_blank"><i class="ti-instagram" /> Instagram</a>
-            </li>
-            <li>
-              <a href="https://www.facebook.com/thearthousechicago" target="_blank"><i class="ti-facebook" /> Facebook</a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="col-lg-3 col-md-6 col-sm-6">
-          <div class="single-footer-widget">
-            <h3>Contact Us</h3>
-            <ul class="quick-links">
-              <li>Rebecca Gray, Gallery Owner</li>
-              <li>The Art House Gallery</li>
-              <li><i class="fas fa-phone" /> Call Us: <a href="#">(312)914-1596</a></li>
-              <li><i class="far fa-envelope" /> Email Us: <a href="#">Rebecca@thearthouse.us</a></li>
             </ul>
           </div>
         </div>
@@ -73,6 +81,9 @@
 }
 .single-footer-widget .quick-links li {
   color: #ffffff;
+}
+.single-footer-widget .quick-links span {
+  padding-left: 5px;
 }
 
 .single-footer-widget .quick-links li a {
