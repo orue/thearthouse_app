@@ -112,8 +112,10 @@ export default {
   mounted() {
     this.selectedWallImage = this.walls[0]
 
-    const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
-    this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    if (this.artwork.images) {
+      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
+      this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    }
     this.refreshRelativeDimensions(true)
   },
   methods: {
@@ -143,15 +145,19 @@ export default {
       const artworkImageUrl = this.artwork.imageUrl
       const artworkImage = {
         imageUrl: this.artwork.imageUrl,
-        width: this.relativeImageWidth,
-        height: this.relativeImageHeight,
-        x: this.x,
-        y: this.y,
+        relativeWidth: this.relativeImageWidth,
+        relativeHeight: this.relativeImageHeight,
+        absoluteWidth: Math.floor(this.artwork.width * this.pixelsPerInch),
+        absoluteHeight: Math.floor(this.artwork.height * this.pixelsPerInch),
+        x: Math.floor(this.x * this.pixelsPerInch),
+        y: Math.floor(this.y * this.pixelsPerInch),
       }
       const wallImage = {
         imageUrl: this.wall.imageUrl,
-        width: this.wallImageDivWidth,
-        height: this.wallImageDivHeight,
+        relativeWidth: this.wallImageDivWidth,
+        relativeHeight: this.wallImageDivHeight,
+        absoluteWidth: this.wall.imageDimensions.width,
+        absoluteHeight: this.wall.imageDimensions.height,
       }
       await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", { artworkImage, wallImage })
     },

@@ -61,7 +61,29 @@ export const actions = {
   },
 
   async saveImageOnWall(ctx, { artworkImage, wallImage }) {
-    console.log({ artworkImage, wallImage })
+    try {
+      console.log({ artworkImage, wallImage })
+      const targetImageUrl = "users/test.jpg"
+
+      const imageMultiplier = wallImage.absoluteHeight / wallImage.relativeHeight
+      artworkImage.absoluteWidth = artworkImage.relativeWidth * imageMultiplier
+      artworkImage.absoluteHeight = artworkImage.relativeHeight * imageMultiplier
+
+      const payload = {
+        bottomImageUrl: wallImage.imageUrl,
+        topImageUrl: artworkImage.imageUrl,
+        targetImageUrl,
+        topImageX: artworkImage.x,
+        topImageY: artworkImage.y,
+        topImageWidth: artworkImage.absoluteWidth,
+        topImageHeight: artworkImage.absoluteHeight,
+      }
+      const response = await this.$axios.post("/images/overlay", payload)
+      console.log(response.data)
+    } catch (error) {
+      console.error(error)
+      Promise.reject(error)
+    }
   },
 }
 
