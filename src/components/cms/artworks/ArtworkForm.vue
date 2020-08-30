@@ -54,6 +54,7 @@
                       <InputControl v-model="editedArtwork.title" :title="'Title'" />
                       <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" />
                       <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
+                      <InputControl v-model="editedArtwork.materials" :title="'Materials'" />
                       <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
                       <InputControl v-model="editedArtwork.series" :title="'Series'" />
                       <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork already framed?'" />
