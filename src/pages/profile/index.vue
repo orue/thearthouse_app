@@ -38,15 +38,15 @@
 
             <b-form-group label="Following Artists">
               <ul>
-                <li v-for="artist in editedUser.followingArtists" :key="artist">
+                <li v-for="artist in editedUser.savedArtists" :key="artist">
                   {{ artist }}
                 </li>
               </ul>
             </b-form-group>
 
             <b-form-group label="Favorite Artworks">
-              <ul v-show="editedUser.favoriteArtworks">
-                <li v-for="artwork in editedUser.favoriteArtworks" :key="artwork">
+              <ul v-show="editedUser.savedArtworks">
+                <li v-for="artwork in editedUser.savedArtworks" :key="artwork">
                   {{ artwork }}
                 </li>
                 <ul />
@@ -81,7 +81,7 @@ export default {
   components: { ChangeEmailModal },
   data() {
     return {
-      editedUser: { followingArtists: [], favoriteArtworks: [] },
+      editedUser: { savedArtists: [], savedArtworks: [] },
     }
   },
   computed: {
