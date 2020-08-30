@@ -26,7 +26,7 @@
             </div>
           </div>
         </b-form-group>
-        <b-button class="btn btn-warn"> Save </b-button>
+        <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button>
       </div>
       <div class="col-2 d-flex align-items-stretch">
         <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
@@ -138,6 +138,22 @@ export default {
         const halfDistanceFromTop = distanceFromTop / 2
         this.y = centerY - halfDistanceFromTop
       }
+    },
+    async saveImageOnWall() {
+      const artworkImageUrl = this.artwork.imageUrl
+      const artworkImage = {
+        imageUrl: this.artwork.imageUrl,
+        width: this.relativeImageWidth,
+        height: this.relativeImageHeight,
+        x: this.x,
+        y: this.y,
+      }
+      const wallImage = {
+        imageUrl: this.wall.imageUrl,
+        width: this.wallImageDivWidth,
+        height: this.wallImageDivHeight,
+      }
+      await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", { artworkImage, wallImage })
     },
   },
 }

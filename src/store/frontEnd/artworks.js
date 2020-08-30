@@ -59,6 +59,10 @@ export const actions = {
         return Promise.reject(error)
       })
   },
+
+  async saveImageOnWall(ctx, { artworkImage, wallImage }) {
+    console.log({ artworkImage, wallImage })
+  },
 }
 
 export const mutations = {
