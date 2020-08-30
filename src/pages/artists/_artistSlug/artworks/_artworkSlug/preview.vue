@@ -69,9 +69,6 @@ export default {
       artist: (state) => {
         return state.frontEnd.artworks.artist
       },
-      artworkUrl: (state) => {
-        return state.frontEnd.artworks.artwork.url
-      },
       wall: (state) => {
         return state.frontEnd.artworks.wall
       },
@@ -79,6 +76,9 @@ export default {
         return state.frontEnd.artworks.walls || []
       },
     }),
+    artworkUrl() {
+      return `${this.artist.url}/artworks/${this.artwork.slug}`
+    },
     artistName() {
       return this.artist ? this.artist.name || "" : ""
     },

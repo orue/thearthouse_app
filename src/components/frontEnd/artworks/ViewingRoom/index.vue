@@ -26,6 +26,7 @@
             </div>
           </div>
         </b-form-group>
+        <b-button class="btn btn-warn"> Save </b-button>
       </div>
       <div class="col-2 d-flex align-items-stretch">
         <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
@@ -132,9 +133,10 @@ export default {
       if (reCenterImage) {
         this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
 
-        const midpointY = (this.wallImageDivHeight - this.relativeImageHeight) / 2
-        const diff = this.wallImageDivHeight - midpointY
-        this.y = midpointY - diff / 3
+        const centerY = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+        const distanceFromTop = this.wallImageDivHeight / 2 - this.relativeImageHeight / 2
+        const halfDistanceFromTop = distanceFromTop / 2
+        this.y = centerY - halfDistanceFromTop
       }
     },
   },
