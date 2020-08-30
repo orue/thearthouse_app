@@ -26,16 +26,16 @@
       <!-- <client-only>
         <vueper-slides
           class="no-shadow img-column"
-          :visible-slides="3"
+          :visible-slides="4"
           :bullets="false"
           slide-multiple
-          :gap="4"
+          :gap="2"
           :slide-ratio="1 / 4"
           :arrows-outside="false"
           :dragging-distance="50"
           :breakpoints="{ 800: { visibleSlides: 2, slideMultiple: 2 } }"
         >
-          <vueper-slide v-for="artwork in artist.artworks" :key="artwork.id" :image="artwork.coverImageUrl" />
+          <vueper-slide v-for="artwork in artist.artworks" :key="artwork.id" :image="artwork.thumbUrl_x180" />
         </vueper-slides>
       </client-only> -->
     </div>

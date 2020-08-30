@@ -4,30 +4,61 @@
       <div class="row">
         <div class="col-lg-3 col-md-6 col-sm-6">
           <div class="single-footer-widget">
-            <ul class="footer-contact-info">
+            <h3>The Art House Gallery</h3>
+            <ul class="quick-links">
               <li>Rebecca Gray, Gallery Owner</li>
-              <li>The Art House Gallery</li>
               <li>
-                <a href="#">312/914-1596</a>
+                <i class="fas fa-phone" /><a href="#"><span>(312)914-1596</span></a>
               </li>
               <li>
-                <a href="#">Rebecca@thearthouse.us</a>
+                <i class="far fa-envelope" /><a href="#"><span>Rebecca@thearthouse.us</span></a>
               </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 col-sm-6">
+          <div class="single-footer-widget">
+            <h3>Quick Links</h3>
+
+            <ul class="quick-links">
+              <li><nuxt-link to="/exhibitions">Exhibitions</nuxt-link></li>
+              <li><nuxt-link to="/artists">Artists</nuxt-link></li>
+              <li><nuxt-link to="/press">Press</nuxt-link></li>
+              <li><nuxt-link to="/auctions">Auctions</nuxt-link></li>
             </ul>
           </div>
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-6">
-          <div class="single-footer-widget" />
-        </div>
-
-        <div class="col-lg-3 col-md-6 col-sm-6">
-          <div class="single-footer-widget" />
+          <div class="single-footer-widget">
+            <h3>Connect</h3>
+          </div>
+          <ul class="quick-links">
+            <li>
+              <a href="https://www.instagram.com/thearthousegallery" target="_blank">
+                <i class="ti-instagram" />
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/thearthousechicago" target="_blank">
+                <i class="ti-facebook" />
+                <span>Facebook</span>
+              </a>
+            </li>
+          </ul>
         </div>
 
         <div class="col-lg-3 col-md-6 col-sm-6">
           <div class="single-footer-widget">
-            <h3>Join Mailing List</h3>
+            <h3>Information</h3>
+
+            <ul class="quick-links">
+              <li><nuxt-link to="/login">Login</nuxt-link></li>
+              <li><nuxt-link to="/signup">Signup</nuxt-link></li>
+              <li><nuxt-link to="/faq">FAQ's</nuxt-link></li>
+              <li><nuxt-link to="/contact">Contact Us</nuxt-link></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -44,3 +75,28 @@
     </div>
   </footer>
 </template>
+<style lang="scss" scoped>
+.single-footer-widget h3 {
+  color: #ffffff;
+}
+.single-footer-widget .quick-links li {
+  color: #ffffff;
+}
+.single-footer-widget .quick-links span {
+  padding-left: 5px;
+}
+
+.single-footer-widget .quick-links li a {
+  color: #ffffff;
+  display: inline-block;
+}
+ul {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+}
+a {
+  color: #ffffff;
+  display: inline-block;
+}
+</style>
