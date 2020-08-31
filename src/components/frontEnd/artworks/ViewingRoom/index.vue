@@ -70,7 +70,7 @@ export default {
       x: 0,
       y: 0,
       wallImageDivHeight: 600,
-      wallImageDivWidth: 800,
+      wallImageDivWidth: 900,
       selectedArtworkImage: {},
       selectedWallImage: {},
       currentPosition: {},
@@ -174,9 +174,9 @@ export default {
 #WallImageDiv {
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 800px 600px;
+  background-size: 900px 600px;
   height: 600px;
-  width: 800px;
+  width: 900px;
   position: relative;
   margin: auto;
   border: 2px solid #f5a623;

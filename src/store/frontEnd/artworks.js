@@ -73,19 +73,20 @@ export const actions = {
       artworkImage.absoluteWidth = Math.floor(artworkImage.relativeWidth * heightMultiplier)
       artworkImage.absoluteHeight = Math.floor(artworkImage.relativeHeight * heightMultiplier)
 
-      const absoluteX = Math.floor(artworkImage.relativeX * heightMultiplier)
-      const absoluteY = Math.floor(artworkImage.relativeY * heightMultiplier)
+      artworkImage.absoluteX = Math.floor(artworkImage.relativeX * heightMultiplier)
+      artworkImage.absoluteY = Math.floor(artworkImage.relativeY * heightMultiplier)
 
       const payload = {
         bottomImageUrl: wallImage.imageUrl,
         topImageUrl: artworkImage.imageUrl,
         targetImageUrl,
-        topImageX: absoluteX,
-        topImageY: absoluteY,
+        topImageX: artworkImage.absoluteX,
+        topImageY: artworkImage.absoluteY,
         topImageWidth: artworkImage.absoluteWidth,
         topImageHeight: artworkImage.absoluteHeight,
       }
       const response = await this.$axios.post("/images/overlay", payload)
+      // const response = await this.$axios.post("/images/viewingRoom", { artworkImage, wallImage, targetImageUrl })
       console.log(response.data)
     } catch (error) {
       console.error(error)
