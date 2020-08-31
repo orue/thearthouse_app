@@ -20,8 +20,8 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchArtworkPreviewData({ commit, state }, artistSlug) {
-    const url = `/artists/${artistSlug}/artworks/previewData`
+  async fetchViewingRoomData({ commit, state }, artistSlug) {
+    const url = `/artists/${artistSlug}/artworks/viewingRoom`
     await this.$axios
       .get(url)
       .then((res) => {
@@ -33,8 +33,9 @@ export const actions = {
   },
 
   async fetchArtworkBySlug({ commit }, { artistSlug, artworkSlug }) {
+    const url = `/artists/${artistSlug}/artworks/${artworkSlug}`
     await this.$axios
-      .get(`/artists/${artistSlug}/artworks/${artworkSlug}`)
+      .get(url)
       .then((res) => {
         const artwork = res.data
         commit("setArtwork", artwork)
@@ -58,6 +59,40 @@ export const actions = {
         return Promise.reject(error)
       })
   },
+
+  async saveImageOnWall(ctx, { artworkImage, wallImage, targetImageUrl }) {
+    try {
+      console.log({ artworkImage, wallImage })
+
+      // note: these multipliers should be the same, otherwise the aspect ratio would be messed up
+      const widthMultiplier = wallImage.absoluteWidth / wallImage.relativeWidth
+      const heightMultiplier = wallImage.absoluteHeight / wallImage.relativeHeight
+      // console.log({ widthMultiplier, heightMultiplier })
+
+      artworkImage.absoluteWidth = Math.floor(artworkImage.relativeWidth * heightMultiplier)
+      artworkImage.absoluteHeight = Math.floor(artworkImage.relativeHeight * heightMultiplier)
+
+      artworkImage.absoluteX = Math.floor(artworkImage.relativeX * heightMultiplier)
+      artworkImage.absoluteY = Math.floor(artworkImage.relativeY * heightMultiplier)
+
+      const payload = {
+        bottomImageUrl: wallImage.imageUrl,
+        topImageUrl: artworkImage.imageUrl,
+        targetImageUrl,
+        topImageX: artworkImage.absoluteX,
+        topImageY: artworkImage.absoluteY,
+        topImageWidth: artworkImage.absoluteWidth,
+        topImageHeight: artworkImage.absoluteHeight,
+      }
+      const response = await this.$axios.post("/images/overlay", payload)
+      // const response = await this.$axios.post("/images/viewingRoom", { artworkImage, wallImage, targetImageUrl })
+      const imageUrl = response.data
+      return imageUrl
+    } catch (error) {
+      console.error(error)
+      Promise.reject(error)
+    }
+  },
 }
 
 export const mutations = {
@@ -70,7 +105,7 @@ export const mutations = {
   },
 
   setArtwork(state, artwork) {
-    state.artwork = { ...artwork, url: `/artists/${state.artist.slug}/artworks/${state.artwork.slug}` }
+    state.artwork = { ...artwork }
   },
 
   setArtist(state, artist) {

@@ -1,7 +1,8 @@
 <template>
   <b-form-group :label="title" label-align="center">
+    <span v-show="subTitle"> {{ subTitle }} </span>
     <div id="SelectorContainer" class="col-12">
-      <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
+      <div v-for="img in extendedImages" :key="img.idx" class="img-wrap" @click="selectImage(img)">
         <img ref="selectedImage" :src="img.imageUrl" :class="img.class" />
         <span v-show="showRemoveButton" class="close" @click="removeImage(img)">&times;</span>
       </div>
@@ -13,6 +14,13 @@ export default {
   name: "ImageSelector",
   props: {
     title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
+    subTitle: {
       type: String,
       required: false,
       default() {
@@ -40,8 +48,9 @@ export default {
   },
   computed: {
     extendedImages() {
-      return this.images.map((image) => {
+      return this.images.map((image, idx) => {
         return {
+          idx: idx,
           ...image,
           selected: image.imageUrl === this.selectedImageUrl,
           class: image.imageUrl === this.selectedImageUrl ? "SelectorImage SelectedImage" : "SelectorImage",
@@ -104,8 +113,7 @@ export default {
   border: 2px solid #f5a623;
 }
 .SelectorImage {
-  height: 180px;
-  width: 240px;
+  width: 220px;
   padding: 10px;
   margin: auto;
 }

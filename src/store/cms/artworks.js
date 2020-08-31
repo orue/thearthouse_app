@@ -32,7 +32,7 @@ export const actions = {
     })
   },
 
-  addArtwork({ commit, state }, artwork) {
+  async addArtwork({ commit, state }, artwork) {
     const url = state.artistSlug ? `/artists/${state.artistSlug}/artworks` : `/artworks`
     return this.$axios
       .post(url, artwork)
@@ -41,13 +41,12 @@ export const actions = {
         commit("addArtwork", artworkData)
         commit("setArtwork", artworkData)
       })
-      .catch((e) => {
-        console.log(e)
+      .catch((error) => {
+        return Promise.reject(error)
       })
   },
 
   editArtwork({ commit, state }, editedArtwork) {
-    //!+0:  all this no-artist stuff can be removed after we have a "choose artist" modal before getting to the ArtistForm
     let originalArtist
     if (state.artwork.artist) originalArtist = state.artwork.artist.slug || "no-artist"
     else originalArtist = "no-artist"
@@ -63,22 +62,27 @@ export const actions = {
   deleteArtwork({ commit }, artwork) {
     const artistSlug = artwork.artist.slug || "no-artist"
     return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`).catch((err) => {
-      console.log(err)
+      throw err
     })
   },
 
   async addImage({ commit, state }, imageUrl) {
     try {
       const fileName = imageUrl.split("/").pop()
-      const thumbUrl_x180 = await ResizeImage(imageUrl, 0, 180, this.$axios, true)
-      const thumbUrl_180x = await ResizeImage(imageUrl, 180, 0, this.$axios, true)
-      const thumbUrl_265x = await ResizeImage(imageUrl, 265, 0, this.$axios, true)
-      commit("addImage", { imageUrl, fileName, thumbUrl_x180, thumbUrl_180x, thumbUrl_265x })
+      const promises = []
 
-      return { thumbUrl_x180, thumbUrl_180x, thumbUrl_265x }
-    } catch (err) {
-      console.log("editedArtwork.addImage failed")
-      console.log(err)
+      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, "thumbUrl_x180"))
+      promises.push(ResizeImage(imageUrl, 180, 0, this.$axios, true, "thumbUrl_180x"))
+      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, "thumbUrl_265x"))
+      const results = await Promise.all(promises)
+      const newImage = Object.assign({}, results[0], results[1], results[2])
+      newImage.imageUrl = imageUrl
+      newImage.fileName = fileName
+      commit("addImage", newImage)
+
+      return newImage
+    } catch (error) {
+      return Promise.reject(error)
     }
   },
 
@@ -89,16 +93,18 @@ export const actions = {
       promises.push(ResizeImage(imageUrl, 120, 120, this.$axios, true, "cmsThumbUrl"))
 
       const results = await Promise.all(promises)
-      const coverImage = Object.assign({}, results[0], results[1])
-      coverImage.fileName = fileName
-      coverImage.imageUrl = uncroppedImageUrl
+      const coverImageUrls = Object.assign({}, results[0], results[1])
+
+      let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
+      coverImage.coverImageUrl = coverImageUrls.coverImageUrl
+      coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
+      coverImage.uncroppedImageUrl = uncroppedImageUrl
 
       await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`, coverImage)
       commit("setCoverImage", coverImage)
       return coverImage
-    } catch (err) {
-      console.log("editedArtwork.createCoverImageThumbnails failed")
-      console.log(err)
+    } catch (error) {
+      return Promise.reject(error)
     }
   },
 

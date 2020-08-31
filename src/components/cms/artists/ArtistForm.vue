@@ -116,22 +116,15 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" /> Profile Image </template>
-                      <BTSProfileImage
-                        v-model="editedArtist.btsImages"
-                        :title="'Choose a Profile Image'"
-                        :target-folder="targetFolder"
-                        @selectedImage="updateSelectedImage"
-                      />
                       <div class="col-sm-4">
                         <ImageCropper
                           :title="'Cover Image'"
-                          :original-server-image-url="selectedImageUrl"
+                          :original-server-image-url="editedArtist.btsProfileImage.imageUrl"
                           :target-folder="btsImageFolder"
-                          :show-choose-image-button="false"
+                          :show-choose-image-button="true"
                           :aspect-ratio="1"
                           :cover-image-action="'cms/artists/createProfileImage'"
                           :cropped-file-suffix="'_cropped'"
-                          :stencil-type="'circle-stencil'"
                           @fileUploaded="updateProfileImage"
                         />
                       </div>
@@ -169,7 +162,6 @@ import DropDown from "@/components/UI/DropDown"
 import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
-import BTSProfileImage from "./BTSProfileImage"
 import BTSImageCaptions from "./BTSImageCaptions"
 import DraggableArtworks from "./DraggableArtworks"
 import DraggableBTSImages from "./DraggableBTSImages"
@@ -189,7 +181,6 @@ export default {
     DropDown,
     DatePicker,
     ArtistsImageSelector,
-    BTSProfileImage,
     BTSImageCaptions,
     DraggableArtworks,
     DraggableBTSImages,
@@ -220,7 +211,6 @@ export default {
       publishedArtworks: [],
       saving: false,
       coverImage: {},
-      profileImage: {},
       selectedImageUrl: "",
     }
   },
@@ -271,7 +261,7 @@ export default {
       this.selectedImageUrl = url
     },
     updateProfileImage(image) {
-      this.profileImage = image
+      this.editedArtist.btsProfileImage = image
     },
   },
 }

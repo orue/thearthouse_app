@@ -75,7 +75,7 @@ export default {
       this.$emit("input", this.editedImages)
     },
     selectedImageUrl() {
-      this.selectedImage = this.editedImages.find((i) => i.imageUrl === this.selectedImageUrl)
+      this.selectedImage = this.editedImages.find((i) => i.imageUrl === this.selectedImageUrl) || {}
     },
   },
   mounted() {

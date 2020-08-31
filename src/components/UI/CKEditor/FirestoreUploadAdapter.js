@@ -25,32 +25,19 @@ export default class FirestoreUploadAdapter {
                 default: fullImageUrl,
               }
             } else {
-              console.log("not success")
-              console.log(result)
               return Promise.reject(result)
             }
           })
           .catch((err) => {
-            console.log("storageRef.put catch")
-            console.log(err)
             return Promise.reject(err.message)
           })
       })
       .catch((err) => {
-        console.log("loader.file catch")
-        console.log(err)
         return Promise.reject(err.message)
       })
   }
 
   _sendRequest() {
     this.storageRef.put(this.loader.file)
-  }
-
-  // Aborts the upload process.
-  abort() {
-    if (this.storageRef) {
-      console.log("abort")
-    }
   }
 }

@@ -4,17 +4,14 @@
       <h3 class="card-title">
         <nuxt-link :to="`/artists/${artist.slug}`"> {{ artist.name }} </nuxt-link>
       </h3>
+      <h5 class="artist-nationality">{{ artist.nationality }}, {{ artist.dateOfBirth | formatYear }}</h5>
       <h6>
         Total works:
         <span>
-          <b-badge pill variant="warning"> {{ artist.totalArtworksCount }} </b-badge>
+          {{ artist.totalArtworksCount }}
         </span>
       </h6>
-      <nuxt-link :to="`/artists/${artist.slug}`">
-        <b-btn class="btn-sm">
-          View Artist Profile
-        </b-btn>
-      </nuxt-link>
+
       <div class="card-text">
         <h6>Related Categories:</h6>
         <p>
@@ -23,13 +20,24 @@
       </div>
     </div>
     <div class="col-md-8">
-      <p>Notable Works</p>
-      <nuxt-link :to="`/artists/${artist.slug}`">
-        <b-col v-for="artwork in artist.artworks" :key="artwork.id" class="img-column">
-          <b-img :src="artwork.coverImageUrl" :alt="artwork.title" class="img-fluid w-100" />
-        </b-col>
-      </nuxt-link>
-      <br />
+      <b-col v-for="artwork in artist.artworks" :key="artwork.id" class="img-column">
+        <b-img :src="artwork.coverImageUrl" :alt="artwork.title" class="img-fluid w-100" />
+      </b-col>
+      <!-- <client-only>
+        <vueper-slides
+          class="no-shadow img-column"
+          :visible-slides="4"
+          :bullets="false"
+          slide-multiple
+          :gap="2"
+          :slide-ratio="1 / 4"
+          :arrows-outside="false"
+          :dragging-distance="50"
+          :breakpoints="{ 800: { visibleSlides: 2, slideMultiple: 2 } }"
+        >
+          <vueper-slide v-for="artwork in artist.artworks" :key="artwork.id" :image="artwork.thumbUrl_x180" />
+        </vueper-slides>
+      </client-only> -->
     </div>
   </div>
 </template>
@@ -47,6 +55,12 @@ export default {
 .artist-info {
   padding-left: 30px;
 }
+.card-title {
+  margin-bottom: 0.25rem;
+}
+.artist-nationality {
+  padding-bottom: 10px;
+}
 .card-text {
   padding-top: 60px;
 }
@@ -60,7 +74,7 @@ h3 > a {
 
 h3 > a:hover {
   position: relative;
-  color: #df8023;
+  color: var(--primary);
   text-decoration: none;
 }
 
@@ -71,7 +85,7 @@ h3 > a::before {
   height: 2px;
   bottom: 0;
   left: 0;
-  background-color: #df8023;
+  background-color: var(--primary);
   visibility: hidden;
   transform: scaleX(0);
   transition: all 0.3s ease-in-out 0s;

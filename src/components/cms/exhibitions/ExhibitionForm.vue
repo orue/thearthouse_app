@@ -30,6 +30,7 @@
                     <div class="col-sm-6">
                       <InputControl v-model="editedExhibition.title" :title="'Title'" />
                       <InputControl v-model="editedExhibition.subtitle" :title="'Subtitle'" />
+                      <InputControl v-model="editedExhibition.venue" :title="'Venue'" />
                       <hr />
                       <b-form-group horizontal label="Event Dates">
                         <client-only>

@@ -21,22 +21,13 @@
       <div class="container">
         <div class="col-lg-12 col-md-12 artist-name">
           <h2>{{ artist.name }}</h2>
-          <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
-          <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
+          <p>{{ artist.nationality }}, {{ artist.birthPlace }}, {{ artist.dateOfBirth | formatYear }}</p>
+          <p>Works out of: {{ artist.basedIn }}</p>
         </div>
-        <b-tabs content-class="mt-3" class="tab-minimal tab-minimal-success" justified>
+        <b-tabs content-class="mt-2" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">Artist's Profile</template>
-            <!-- <div class="row">
-              <div class="col-md-8">
-                <div class="col-lg-12 col-md-12 artist-name">
-                  <h2>{{ artist.name }}</h2>
-                  <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
-                  <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
-                </div>
-              </div>
-            </div> -->
-            <div class="row artist-profile">
+            <div class="row">
               <div class="col-md-4">
                 <div class="col-lg-12 col-md-12">
                   <img :src="artist.coverImageUrl" :alt="artist.name" class="img-thumbnail" />
@@ -44,19 +35,17 @@
               </div>
 
               <div class="col-md-8">
-                <div class="scoll-text overflow-auto">
-                  <h5 class="artist-details">Bio</h5>
+                <h5 class="artist-details">Bio</h5>
+                <div class="text-overflow-bio overflow-auto">
                   <p class="text-justify" v-html="artist.bio" />
-                  <hr />
-
-                  <div class="col-lg-12 col-md-12">
-                    <b-button class="btn btn-warning rounded-0 text-white">
-                      <span>Follow</span>
-                    </b-button>
-                    <b-button class="btn btn-warning rounded-0 text-white">
-                      <span>Share</span>
-                    </b-button>
-                  </div>
+                </div>
+                <div class="social-btn">
+                  <b-button class="btn btn-warning rounded-0 text-white" @click="followArtist">
+                    <span>{{ followArtistMessage }}</span>
+                  </b-button>
+                  <b-button class="btn btn-warning rounded-0 text-white">
+                    <span><i class="fas fa-share-alt" /> Share</span>
+                  </b-button>
                 </div>
               </div>
               <div class="col-md-12 artist-info">
@@ -69,25 +58,33 @@
                 >
                   <b-tab active>
                     <template slot="title">
-                      <span class="artist-details"> <i class="ti-check-box" />CV</span>
+                      <span class="artist-details"> <i class="ti-tag" />Related Categories</span>
                     </template>
-                    <div class="scoll-text overflow-auto">
-                      <p class="text-justify" v-html="artist.cv" />
+                    <div class="text-overflow overflow-auto">
+                      <p class="text-justify" v-html="artist.overview" />
                     </div>
                   </b-tab>
                   <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-brush" />Artist Statement</span>
                     </template>
-                    <div class="scoll-text overflow-auto">
+                    <div class="text-overflow overflow-auto">
                       <p class="text-justify" v-html="artist.artistStatement" />
+                    </div>
+                  </b-tab>
+                  <b-tab lazy>
+                    <template slot="title">
+                      <span class="artist-details"> <i class="ti-check-box" />CV</span>
+                    </template>
+                    <div class="text-overflow overflow-auto">
+                      <p class="text-justify" v-html="artist.cv" />
                     </div>
                   </b-tab>
                   <b-tab lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
                     </template>
-                    <div class="scoll-text overflow-auto">
+                    <div class="text-overflow overflow-auto">
                       <ul v-for="exhibition in artist.exhibitions" :key="exhibition.title">
                         <li>
                           <nuxt-link :to="exhibition.url"> {{ exhibition.title }} </nuxt-link>
@@ -98,99 +95,23 @@
                 </b-tabs>
               </div>
             </div>
-
+            <hr />
             <div class="container-fluid">
-              <!-- <div class="row">
-                <div class="col-md-8">
-                  <div class="col-lg-12 col-md-12">
-                    <h4>All Artworks</h4>
-                  </div>
-                </div>
-              </div> -->
               <div class="row artwork-list">
                 <div class="col-md-8">
                   <div class="col-lg-12 col-md-12">
-                    <h5>All Artworks</h5>
+                    <h5>Artworks</h5>
                   </div>
                 </div>
                 <hr />
-                <b-card-group columns>
-                  <div v-for="artwork in artist.artworks" :key="artwork.id">
-                    <nuxt-link :to="artwork.url">
-                      <b-card :img-src="artwork.thumbUrl_265x" :alt="artwork.title" img-top>
-                        <b-card-text>
-                          <div class="artwork-info">
-                            <h5>{{ artwork.title }}</h5>
-                            <p v-if="artwork.price">${{ artwork.price }}</p>
-                            <p v-else>{{ artwork.salesFlag }}</p>
-                          </div>
-                        </b-card-text>
-                      </b-card>
-                    </nuxt-link>
-                  </div>
-                </b-card-group>
+                <ArtistArtworks :artworks="artist.artworks" :artist="artist.name" />
               </div>
             </div>
           </b-tab>
 
           <b-tab lazy>
             <template slot="title"> Go Behind the Scenes </template>
-            <div class="row">
-              <!-- <div class="col-md-8">
-                <div class="col-lg-12 col-md-12 artist-name">
-                  <h2>{{ artist.name }}</h2>
-                  <p>{{ artist.nationality }}, b.{{ artist.dateOfBirth | formatYear }}, {{ artist.birthPlace }}</p>
-                  <p><i class="fas fa-map-marker-alt" /> {{ artist.basedIn }}</p>
-                </div>
-              </div> -->
-            </div>
-            <div class="row artist-profile">
-              <div class="col-md-4">
-                <div class="col-lg-12 col-md-12">
-                  <b-img :src="artist.btsProfileImage.imageUrl" rounded="circle" :alt="artist.name" class="img-thumbnail" />
-                </div>
-              </div>
-              <div class="col-md-8">
-                <div class="scoll-text overflow-auto">
-                  <h5 class="artist-details">Artist Philosophy</h5>
-                  <p class="text-justify" v-html="artist.btsArtistPhilosophy" />
-                  <hr />
-
-                  <div class="col-lg-12 col-md-12">
-                    <b-button v-b-modal.contact-artist class="btn btn-warning rounded-0 text-white">
-                      <span>Contact this Artist</span>
-                    </b-button>
-                    <b-modal
-                      id="contact-artist"
-                      title="Contact this Artist"
-                      button-size="sm"
-                      centered
-                      hide-header-close
-                      hide-backdrop
-                      class="modal-xl"
-                      content-class="shadow"
-                    >
-                      <p>Form Go Here</p>
-                    </b-modal>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <hr />
-            <div class="container-fluid">
-              <div class="row artwork-list">
-                <b-card-group columns>
-                  <div v-for="btsImage in artist.btsImages" :key="btsImage.fileName">
-                    <b-card-img-lazy :src="btsImage.imageUrl" alt="Behind the Scenes" top />
-                    <b-card-text>
-                      <div class="artwork-info">
-                        <p>{{ btsImage.caption }}</p>
-                      </div>
-                    </b-card-text>
-                  </div>
-                </b-card-group>
-              </div>
-            </div>
+            <BehindTheScenes :artist="artist" />
           </b-tab>
         </b-tabs>
       </div>
@@ -200,9 +121,12 @@
 
 <script>
 import { mapState } from "vuex"
+import ArtistArtworks from "@/components/frontEnd/artists/ArtistArtworks.vue"
+import BehindTheScenes from "@/components/frontEnd/artists/BehindTheScenes.vue"
 
 export default {
   name: "Artist",
+  components: { ArtistArtworks, BehindTheScenes },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
   },
@@ -211,7 +135,25 @@ export default {
       artist: (state) => {
         return state.frontEnd.artists.artist
       },
+      user: (state) => {
+        return state.user.user
+      },
     }),
+    userIsFollowing() {
+      return this.user.savedArtistSlugs && this.user.savedArtistSlugs.includes(this.artist.slug)
+    },
+    followArtistMessage() {
+      if (this.userIsFollowing) {
+        return "Unfollow this Artist"
+      } else {
+        return "Follow this Artist"
+      }
+    },
+  },
+  methods: {
+    followArtist() {
+      this.$store.dispatch("user/followArtist", { artistSlug: this.artist.slug, follow: !this.userIsFollowing })
+    },
   },
   head() {
     return {
@@ -222,35 +164,34 @@ export default {
 </script>
 <style lang="scss" scoped>
 .artist-name {
-  color: #df8023;
+  color: var(--primary);
   padding-bottom: 35px;
 }
-.scoll-text {
-  padding: 5px;
-  max-height: 320px;
+.social-btn {
+  padding-top: 2rem;
+  float: left;
 }
+
+h5,
 .artist-details {
-  color: #df8023;
+  color: var(--primary);
+}
+.text-overflow-bio {
+  padding: 5px;
+  height: 165px;
+  min-height: 175px;
+}
+.text-overflow {
+  padding: 5px;
+  height: 100px;
+  min-height: 130px;
 }
 
 .artist-info {
-  padding-top: 50px;
+  padding-top: 30px;
 }
 .artwork-list {
-  padding-top: 50px;
-}
-
-.artist-profile {
-  padding-top: 25px;
-}
-
-.card {
-  border: none;
-}
-
-.card .card-body {
-  padding-top: 0.5rem;
-  padding-left: 0.5rem;
+  padding-top: 5px;
 }
 
 @media (min-width: 34em) {
