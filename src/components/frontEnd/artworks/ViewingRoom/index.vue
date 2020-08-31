@@ -33,6 +33,7 @@
         <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
       </div>
       <div class="col-1 d-flex align-items-stretch" />
+      <a id="downloadImage" download hidden />
     </b-row>
   </section>
 </template>
@@ -161,7 +162,35 @@ export default {
         relativeX: this.currentPosition.left,
         relativeY: this.currentPosition.top,
       }
-      await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", { artworkImage, wallImage })
+      const targetImageUrl = "users/test.jpg"
+
+      const absoluteImageUrl = await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
+        artworkImage,
+        wallImage,
+        targetImageUrl,
+      })
+      const rootUrl = "https://storage.googleapis.com"
+      const fireStorage = require("firebase/app").storage()
+      const fileRef = fireStorage.ref().child(targetImageUrl)
+      fileRef
+        .getDownloadURL()
+        .then(function (url) {
+          var xhr = new XMLHttpRequest()
+          xhr.responseType = "blob"
+          xhr.onload = function (event) {
+            var blob = xhr.response
+          }
+          xhr.open("GET", url)
+          xhr.send()
+
+          const link = document.getElementById("downloadImage")
+          link.href = url
+          link.setAttribute("download", "test.jpg")
+          link.click()
+        })
+        .catch(function (error) {
+          console.error(error)
+        })
     },
     imageMoved(position) {
       this.currentPosition = position

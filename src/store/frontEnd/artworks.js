@@ -60,10 +60,9 @@ export const actions = {
       })
   },
 
-  async saveImageOnWall(ctx, { artworkImage, wallImage }) {
+  async saveImageOnWall(ctx, { artworkImage, wallImage, targetImageUrl }) {
     try {
       console.log({ artworkImage, wallImage })
-      const targetImageUrl = "users/test.jpg"
 
       // note: these multipliers should be the same, otherwise the aspect ratio would be messed up
       const widthMultiplier = wallImage.absoluteWidth / wallImage.relativeWidth
@@ -87,7 +86,8 @@ export const actions = {
       }
       const response = await this.$axios.post("/images/overlay", payload)
       // const response = await this.$axios.post("/images/viewingRoom", { artworkImage, wallImage, targetImageUrl })
-      console.log(response.data)
+      const imageUrl = response.data
+      return imageUrl
     } catch (error) {
       console.error(error)
       Promise.reject(error)
