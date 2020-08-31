@@ -162,14 +162,16 @@ export default {
         relativeX: this.currentPosition.left,
         relativeY: this.currentPosition.top,
       }
-      const targetImageUrl = "users/test.jpg"
-
-      const absoluteImageUrl = await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
+      const targetImageName = `${this.artwork.slug}-${this.wall.name}.jpg`
+      const targetImageUrl = `viewingRoom/${targetImageName}`
+      await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
         artworkImage,
         wallImage,
         targetImageUrl,
       })
-      const rootUrl = "https://storage.googleapis.com"
+      await this.downloadImage(targetImageUrl, targetImageName)
+    },
+    async downloadImage(targetImageUrl, targetImageName) {
       const fireStorage = require("firebase/app").storage()
       const fileRef = fireStorage.ref().child(targetImageUrl)
       fileRef
@@ -185,7 +187,7 @@ export default {
 
           const link = document.getElementById("downloadImage")
           link.href = url
-          link.setAttribute("download", "test.jpg")
+          link.setAttribute("download", targetImageName)
           link.click()
         })
         .catch(function (error) {
