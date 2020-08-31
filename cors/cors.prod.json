@@ -1,8 +1,8 @@
 [
-    {
-      "origin": ["https://thearthouse-us.web.app", "https://thearthouse-us.firebaseapp.com"],
-      "responseHeader": ["Content-Type", "Access-Control-Allow-Origin"],
-      "method": ["GET"],
-      "maxAgeSeconds": 0
-    }
+  {
+    "origin": ["https://thearthouse.us", "https://thearthouse-us.web.app", "https://thearthouse-us.firebaseapp.com"],
+    "responseHeader": ["Content-Type", "Access-Control-Allow-Origin"],
+    "method": ["GET"],
+    "maxAgeSeconds": 600
+  }
 ]
