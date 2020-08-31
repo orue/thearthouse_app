@@ -83,6 +83,15 @@ export default {
       return this.artist ? this.artist.name || "" : ""
     },
   },
+  mounted() {
+    window.addEventListener(
+      "contextmenu",
+      function (e) {
+        e.preventDefault()
+      },
+      false
+    )
+  },
   methods: {
     artworkChanged({ id }) {
       const newArtwork = this.artworks.find((a) => a.id === id)

@@ -215,6 +215,15 @@ export default {
       } cm)`
     },
   },
+  mounted() {
+    window.addEventListener(
+      "contextmenu",
+      function (e) {
+        e.preventDefault()
+      },
+      false
+    )
+  },
   methods: {
     onImgClick(index) {
       this.index = index
