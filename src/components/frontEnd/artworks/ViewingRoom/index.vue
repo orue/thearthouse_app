@@ -27,7 +27,7 @@
             </div>
           </div>
         </b-form-group>
-        <!-- <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button> -->
+        <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button>
       </div>
       <div class="col-2 d-flex align-items-stretch">
         <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
