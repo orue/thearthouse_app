@@ -74,6 +74,7 @@ export default {
       // set the element's new position:
       this.$refs.draggableContainer.style.top = this.top + "px"
       this.$refs.draggableContainer.style.left = this.left + "px"
+      this.$emit("imageMoved", { left: this.left, top: this.top })
     },
 
     closeDragElement() {

@@ -1,5 +1,5 @@
 export default {
-  onAuthStateChanged({ commit }, { authUser }) {
+  onAuthStateChanged({ commit, dispatch }, { authUser }) {
     if (!authUser) {
       commit("RESET_STORE")
     } else {
@@ -15,9 +15,11 @@ export default {
             token: token,
             name: authUser.displayName,
             email: authUser.email,
+            emailVerified: authUser.emailVerified,
             contentModerator: contentModerator,
           }
           commit("setUSER", user)
+          this.dispatch("user/fetchUser", authUser.uid)
         })
         .catch((error) => {
           return Promise.reject(error)
@@ -41,38 +43,67 @@ export default {
       const displayName = `${form.fname} ${form.lname}`
 
       await user.updateProfile({ displayName })
-      dispatch("setUserName", displayName)
+      await dispatch("verifyEmail")
+
       return true
     } catch (error) {
       return Promise.reject(error)
     }
   },
 
-  loginWithEmail({ commit }, form) {
-    return this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
+  async verifyEmail() {
+    const url = `${process.env.rootUrl}/profile?emailVerified=true`
+    var actionCodeSettings = {
+      url,
+      handleCodeInApp: false,
+    }
+
+    const user = this.$fireAuth.currentUser
+    await user.sendEmailVerification(actionCodeSettings)
   },
 
-  loginWithCredentials({ commit }, provider) {
-    return this.$fireAuth.signInWithPopup(provider)
+  async updateEmail({ dispatch }, newEmail) {
+    const user = this.$fireAuth.currentUser
+    await user.updateEmail(newEmail)
+    dispatch("updateEmail", newEmail)
   },
 
-  loginWithGoogle() {
+  async loginWithEmail({ dispatch }, form) {
+    const fireUser = await this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
+    const userId = fireUser.uid
+    return fireUser
+  },
+
+  async loginWithCredentials({ commit }, provider) {
+    await this.$fireAuth.signInWithPopup(provider)
+  },
+
+  async loginWithGoogle() {
     const firebase = this.$fireAuth.app.firebase_
     var googleProvider = new firebase.auth.GoogleAuthProvider()
-    return this.dispatch("auth/loginWithCredentials", googleProvider)
+    await this.dispatch("auth/loginWithCredentials", googleProvider)
   },
 
-  loginWithFacebook() {
+  async loginWithFacebook() {
     const firebase = this.$fireAuth.app.firebase_
     var facebookProvider = new firebase.auth.FacebookAuthProvider()
-    return this.dispatch("auth/loginWithCredentials", facebookProvider)
+    await this.dispatch("auth/loginWithCredentials", facebookProvider)
+  },
+
+  deleteUser({ commit }) {
+    const user = this.$fireAuth.currentUser
+    user
+      .delete()
+      .then(function () {
+        commit("deleteUser")
+        return true
+      })
+      .catch(function (error) {
+        return Promise.reject(error)
+      })
   },
 
   setUSER({ commit }, user) {
     commit("setUSER", user)
-  },
-
-  setUserName({ commit }, displayName) {
-    commit("setUserName", displayName)
   },
 }

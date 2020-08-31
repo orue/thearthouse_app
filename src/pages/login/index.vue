@@ -77,7 +77,7 @@
             </div>
             <div class="text-center mt-4 font-weight-light">
               Need an account?
-              <nuxt-link to="/" class="forgot-password">
+              <nuxt-link to="/signup" class="forgot-password">
                 Sign up now!
               </nuxt-link>
             </div>

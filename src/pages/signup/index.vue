@@ -80,6 +80,9 @@
         </div>
       </div>
     </section>
+    <client-only>
+      <vue-snotify />
+    </client-only>
   </div>
 </template>
 
@@ -97,8 +100,16 @@ export default {
     }
   },
   methods: {
-    signUp() {
-      this.$store.dispatch("auth/createUser", this.form)
+    async signUp() {
+      try {
+        await this.$store.dispatch("auth/createUser", this.form)
+        this.$snotify.success("Please check your email for a link to verify your account.", {
+          duration: 3000,
+        })
+      } catch (error) {
+        console.error(error)
+        this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+      }
     },
   },
 }

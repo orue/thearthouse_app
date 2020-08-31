@@ -6,12 +6,13 @@
         <ImageSelector
           v-model="selectedArtworkImage"
           :images="artworkImages"
-          :title="'Artwork Images'"
+          :title="artworkImageSelectorTitle"
+          :sub-title="'Click on an image to view'"
           :show-remove-button="false"
         />
       </div>
       <div class="col-6">
-        <b-form-group label="View Artwork on Wall" label-align="center">
+        <b-form-group label="Viewing Room" label-align="center">
           <div id="WallImageDiv" ref="WallImageDiv">
             <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
               <DraggableImage
@@ -21,15 +22,18 @@
                 :width="relativeImageWidth"
                 :x="x"
                 :y="y"
+                @imageMoved="imageMoved"
               />
             </div>
           </div>
         </b-form-group>
+        <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button>
       </div>
       <div class="col-2 d-flex align-items-stretch">
-        <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Wall Images'" :show-remove-button="false" />
+        <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
       </div>
       <div class="col-1 d-flex align-items-stretch" />
+      <a id="downloadImage" download hidden />
     </b-row>
   </section>
 </template>
@@ -40,7 +44,7 @@ import DraggableImage from "./DraggableImage"
 import ImageSelector from "./ImageSelector"
 
 export default {
-  name: "ViewArtworkOnWall",
+  name: "ViewingRoom",
   components: { ImageSelector, DraggableImage },
   props: {
     artwork: {
@@ -58,6 +62,7 @@ export default {
       type: Array,
       required: true,
     },
+    artistName: { type: String, required: true },
   },
   data() {
     return {
@@ -66,9 +71,10 @@ export default {
       x: 0,
       y: 0,
       wallImageDivHeight: 600,
-      wallImageDivWidth: 800,
+      wallImageDivWidth: 900,
       selectedArtworkImage: {},
       selectedWallImage: {},
+      currentPosition: {},
     }
   },
   computed: {
@@ -91,26 +97,28 @@ export default {
         return { imageUrl: a.thumbUrl, id: a.id }
       })
     },
+    artworkImageSelectorTitle() {
+      const artistName = this.artistName ? ` by ${this.artistName}` : ""
+      return `Artwork${artistName}`
+    },
   },
   watch: {
     selectedArtworkImage() {
       this.$emit("artworkChanged", this.selectedArtworkImage)
-      this.$nextTick().then(() => {
-        this.refreshRelativeDimensions(true)
-      })
+      this.refreshRelativeDimensions(true)
     },
     selectedWallImage() {
       this.$emit("wallChanged", this.selectedWallImage)
-      this.$nextTick().then(() => {
-        this.refreshRelativeDimensions(false)
-      })
+      this.refreshRelativeDimensions(false)
     },
   },
   mounted() {
     this.selectedWallImage = this.walls[0]
 
-    const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
-    this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    if (this.artwork.images) {
+      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
+      this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    }
     this.refreshRelativeDimensions(true)
   },
   methods: {
@@ -129,8 +137,65 @@ export default {
 
       if (reCenterImage) {
         this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
-        this.y = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+
+        const centerY = (this.wallImageDivHeight - this.relativeImageHeight) / 2
+        const distanceFromTop = this.wallImageDivHeight / 2 - this.relativeImageHeight / 2
+        const halfDistanceFromTop = distanceFromTop / 2
+        this.y = centerY - halfDistanceFromTop
       }
+    },
+    async saveImageOnWall() {
+      console.log(this.currentPosition)
+
+      const artworkImageUrl = this.artwork.imageUrl
+      const wallImage = {
+        imageUrl: this.wall.imageUrl,
+        relativeWidth: this.wallImageDivWidth,
+        relativeHeight: this.wallImageDivHeight,
+        absoluteWidth: this.wall.imageDimensions.width,
+        absoluteHeight: this.wall.imageDimensions.height,
+      }
+      const artworkImage = {
+        imageUrl: this.artwork.imageUrl,
+        relativeWidth: this.relativeImageWidth,
+        relativeHeight: this.relativeImageHeight,
+        relativeX: this.currentPosition.left,
+        relativeY: this.currentPosition.top,
+      }
+      const targetImageName = `${this.artwork.slug}-${this.wall.name}.jpg`
+      const targetImageUrl = `viewingRoom/${targetImageName}`
+      await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
+        artworkImage,
+        wallImage,
+        targetImageUrl,
+      })
+      await this.downloadImage(targetImageUrl, targetImageName)
+    },
+    async downloadImage(targetImageUrl, targetImageName) {
+      const fireStorage = require("firebase/app").storage()
+      const fileRef = fireStorage.ref().child(targetImageUrl)
+      fileRef
+        .getDownloadURL()
+        .then(function (url) {
+          var xhr = new XMLHttpRequest()
+          xhr.responseType = "blob"
+          xhr.onload = function (event) {
+            var blob = xhr.response
+          }
+          xhr.open("GET", url)
+          xhr.send()
+
+          const link = document.getElementById("downloadImage")
+          link.href = url
+          link.setAttribute("download", targetImageName)
+          link.click()
+        })
+        .catch(function (error) {
+          console.error(error)
+        })
+    },
+    imageMoved(position) {
+      this.currentPosition = position
     },
   },
 }
@@ -140,9 +205,9 @@ export default {
 #WallImageDiv {
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 800px 600px;
+  background-size: 900px 600px;
   height: 600px;
-  width: 800px;
+  width: 900px;
   position: relative;
   margin: auto;
   border: 2px solid #f5a623;
