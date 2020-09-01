@@ -54,9 +54,6 @@
                   </vueper-slides>
                 </div>
               </div>
-              <!-- <div v-show="hasDimensions" class="artwork-wall product-info">
-                <nuxt-link :to="previewUrl"><i class="ti-eye" /><span> Enter the Viewing Room</span></nuxt-link>
-              </div> -->
               <div class="wishlist-compare-btn artwork-links">
                 <nuxt-link :to="previewUrl" class="btn btn-light"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
                 <a href="#" class="btn btn-light" @click="favoriteArtwork"
