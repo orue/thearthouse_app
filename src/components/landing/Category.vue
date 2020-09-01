@@ -3,29 +3,58 @@
   <section class="category-boxes-area pt-60">
     <div class="container">
       <b-card-group deck>
-        <b-card overlay img-src="../../assets/images/home1.jpg" alt="image" height="278px" img-alt="exhibitions">
+        <b-card overlay img-src="../../assets/images/home1.jpg" alt="image" height="278px" img-alt="current-exhibitions">
           <nuxt-link to="/exhibitions">
             <b-card-title>CURRENT EXHIBITIONS</b-card-title>
           </nuxt-link>
         </b-card>
-        <b-card overlay img-src="../../assets/images/home2.jpg" alt="image" height="278px" img-alt="exhibitions">
+        <b-card overlay img-src="../../assets/images/artists.jpg" alt="image" height="278px" img-alt="artists">
           <nuxt-link to="/artists">
             <b-card-title>ARTISTS</b-card-title>
           </nuxt-link>
         </b-card>
-        <b-card overlay img-src="../../assets/images/home3.jpg" alt="image" height="278px" img-alt="exhibitions">
+        <b-card overlay img-src="../../assets/images/home3.jpg" alt="image" height="278px" img-alt="press">
           <nuxt-link to="/press">
             <b-card-title>RECENT PRESS</b-card-title>
           </nuxt-link>
         </b-card>
-        <b-card overlay img-src="../../assets/images/home3.jpg" alt="image" height="278px" img-alt="exhibitions">
+        <b-card overlay img-src="../../assets/images/auctions.jpg" alt="image" height="278px" img-alt="auctions">
           <nuxt-link to="/auctions">
             <b-card-title>AUCTIONS</b-card-title>
           </nuxt-link>
         </b-card>
       </b-card-group>
     </div>
-    <hr />
+    <div class="container">
+      <b-card-group deck>
+        <b-card
+          overlay
+          img-src="../../assets/images/callsForArtists.jpg"
+          alt="image"
+          height="278px"
+          img-alt="calls-for-artists"
+        >
+          <nuxt-link to="/submissions">
+            <b-card-title>Calls for Artists</b-card-title>
+          </nuxt-link>
+        </b-card>
+        <b-card overlay img-src="../../assets/images/whoWeAre.jpg" alt="image" height="278px" img-alt="who-we-are">
+          <nuxt-link to="/about">
+            <b-card-title>Who We Are</b-card-title>
+          </nuxt-link>
+        </b-card>
+        <b-card overlay img-src="../../assets/images/home3.jpg" alt="image" height="278px" img-alt="featured-artist">
+          <nuxt-link to="/artists/rebecca-george">
+            <b-card-title>Featured Artist</b-card-title>
+          </nuxt-link>
+        </b-card>
+        <b-card overlay img-src="../../assets/images/home1.jpg" alt="image" height="278px" img-alt="exhibitions-archive">
+          <nuxt-link to="/auctions">
+            <b-card-title>Exhibitions Archive</b-card-title>
+          </nuxt-link>
+        </b-card>
+      </b-card-group>
+    </div>
   </section>
   <!-- End Category Boxes Area -->
 </template>

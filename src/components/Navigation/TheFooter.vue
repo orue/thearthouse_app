@@ -53,6 +53,10 @@
           <div class="single-footer-widget">
             <h3>Join Mailing List</h3>
           </div>
+          <!-- <form class="newsletter-form">
+            <input id="email" type="email" class="form-control" placeholder="Enter your email address" autocomplete="off" />
+            <button type="submit">Subscribe</button>
+          </form> -->
         </div>
       </div>
     </div>
