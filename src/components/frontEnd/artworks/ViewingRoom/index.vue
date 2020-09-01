@@ -22,6 +22,8 @@
                 :width="relativeImageWidth"
                 :x="x"
                 :y="y"
+                :boundary-x="wallImageDivWidth"
+                :boundary-y="wallImageDivHeight"
                 @imageMoved="imageMoved"
               />
             </div>
