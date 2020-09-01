@@ -25,6 +25,7 @@
         </b-card>
       </b-card-group>
     </div>
+    <hr />
   </section>
   <!-- End Category Boxes Area -->
 </template>
@@ -32,7 +33,9 @@
 <style lang="scss" scoped>
 .container {
   padding: 35px 0 55px 0;
+  margin-bottom: 20px;
 }
+
 .card .card-title {
   color: var(--primary);
   background: #222;
@@ -46,6 +49,6 @@
   padding-left: 20px;
   position: absolute;
   left: 0;
-  top: 120px;
+  top: 140px;
 }
 </style>
