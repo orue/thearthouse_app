@@ -27,7 +27,7 @@
             </div>
           </div>
         </b-form-group>
-        <!-- <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button> -->
+        <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button>
       </div>
       <div class="col-2 d-flex align-items-stretch">
         <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
@@ -84,6 +84,9 @@ export default {
       },
       wall: (state) => {
         return state.frontEnd.artworks.wall
+      },
+      userId: (state) => {
+        return state.user.user.id || ""
       },
     }),
     artworkAspectRatio() {
@@ -162,8 +165,8 @@ export default {
         relativeX: this.currentPosition.left,
         relativeY: this.currentPosition.top,
       }
-      const targetImageName = `${this.artwork.slug}-${this.wall.name}.jpg`
-      const targetImageUrl = `viewingRoom/${targetImageName}`
+      const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.wall.name}.jpg`
+      const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
       await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
         artworkImage,
         wallImage,
