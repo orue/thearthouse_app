@@ -72,18 +72,19 @@ export default {
       this.positions.clientY = event.clientY
       this.top = this.$refs.draggableContainer.offsetTop - this.positions.movementY
       this.left = this.$refs.draggableContainer.offsetLeft - this.positions.movementX
+      console.log(this.positions)
 
       // set the element's new position:
       this.$refs.draggableContainer.style.top = this.top + "px"
       this.$refs.draggableContainer.style.left = this.left + "px"
 
-      let leftOverflow = this.boundaryX - this.left
-      if (leftOverflow < 0) leftOverflow = this.width
+      let rightOverflow = this.boundaryX - this.left
+      if (rightOverflow < 0) rightOverflow = this.width
 
-      let topOverflow = this.boundaryY - this.top
-      if (topOverflow < 0) topOverflow = this.height
+      let bottomOverflow = this.boundaryY - this.top
+      if (bottomOverflow < 0) bottomOverflow = this.height
 
-      this.$refs.draggableContainer.style.clip = "rect(0, " + leftOverflow + "px, " + topOverflow + "px, 0)"
+      this.$refs.draggableContainer.style.clip = "rect(0, " + rightOverflow + "px, " + bottomOverflow + "px, 0)"
 
       this.$emit("imageMoved", { left: this.left, top: this.top })
     },
