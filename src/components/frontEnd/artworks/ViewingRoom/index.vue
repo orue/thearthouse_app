@@ -85,6 +85,9 @@ export default {
       wall: (state) => {
         return state.frontEnd.artworks.wall
       },
+      userId: (state) => {
+        return state.user.user.id || ""
+      },
     }),
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
@@ -162,8 +165,8 @@ export default {
         relativeX: this.currentPosition.left,
         relativeY: this.currentPosition.top,
       }
-      const targetImageName = `${this.artwork.slug}-${this.wall.name}.jpg`
-      const targetImageUrl = `viewingRoom/${targetImageName}`
+      const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.wall.name}.jpg`
+      const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
       await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
         artworkImage,
         wallImage,
