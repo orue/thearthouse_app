@@ -78,13 +78,11 @@ export default {
       this.$refs.draggableContainer.style.top = this.top + "px"
       this.$refs.draggableContainer.style.left = this.left + "px"
 
-      let rightOverflow = this.boundaryX - this.left
-      if (rightOverflow < 0) rightOverflow = this.width
-
-      let bottomOverflow = this.boundaryY - this.top
-      if (bottomOverflow < 0) bottomOverflow = this.height
-
-      this.$refs.draggableContainer.style.clip = "rect(0, " + rightOverflow + "px, " + bottomOverflow + "px, 0)"
+      const topOverflow = this.top < 0 ? 0 - this.top : 0
+      const leftOverflow = this.left < 0 ? 0 - this.left : 0
+      const rightOverflow = this.boundaryX - this.left
+      const bottomOverflow = this.boundaryY - this.top
+      this.$refs.draggableContainer.style.clip = `rect(${topOverflow}px, ${rightOverflow}px, ${bottomOverflow}px, ${leftOverflow}px)`
 
       this.$emit("imageMoved", { left: this.left, top: this.top })
     },
