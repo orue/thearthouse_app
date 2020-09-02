@@ -1,5 +1,5 @@
 export const state = () => ({
-  frontPageImages: [],
+  homePage: [],
   galleryContactInfo: {},
   about: "",
 })
@@ -13,14 +13,14 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
-  async updateAll({ commit, state }, { about, frontPageImages, galleryContactInfo }) {
+  async updateAll({ commit, state }, { about, homePage, galleryContactInfo }) {
     try {
       const payload = {}
       if (about && about !== state.about) {
         payload.about = about
       }
-      if (frontPageImages && frontPageImages !== state.frontPageImages) {
-        payload.frontPageImages = frontPageImages
+      if (homePage && homePage !== state.homePage) {
+        payload.homePage = homePage
       }
       if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
         payload.galleryContactInfo = galleryContactInfo
@@ -37,7 +37,7 @@ export const actions = {
 
 export const mutations = {
   setAll(state, payload) {
-    state.frontPageImages = payload.frontPageImages
+    state.homePage = payload.homePage
     state.galleryContactInfo = payload.galleryContactInfo
     state.about = payload.about
   },
@@ -50,8 +50,14 @@ export const getters = {
   galleryContactInfo(state) {
     return state.galleryContactInfo
   },
-  frontPageImages(state) {
-    return state.frontPageImages
+  homePage(state) {
+    return state.homePage
+  },
+  bannerImages(state) {
+    return state.homePage.bannerImages
+  },
+  tiles(state) {
+    return state.homePage.tiles
   },
   about(state) {
     return state.about

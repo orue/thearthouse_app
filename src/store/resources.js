@@ -16,7 +16,7 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async addFrontPageImage({ commit, state }, imageUrl) {
+  async addHomePageImage({ commit, state }, imageUrl) {
     try {
       const fileName = imageUrl.split("/").pop()
       const cmsThumbResizeResponse = await this.$axios.post("/images/resize", {
@@ -26,7 +26,7 @@ export const actions = {
         overwrite: true,
       })
       const cmsThumbUrl = cmsThumbResizeResponse.data.imageUrl
-      commit("addImage", { imageUrl, fileName, cmsThumbUrl })
+      commit("addBannerImage", { imageUrl, fileName, cmsThumbUrl })
 
       return { cmsThumbUrl }
     } catch (err) {
@@ -42,8 +42,8 @@ export const mutations = {
     state.artists = resources.artists
     state.settings = resources.settings
   },
-  addImage(state, image) {
-    state.settings.frontPageImages.push(image)
+  addBannerImage(state, image) {
+    state.settings.homePage.bannerImages.push(image)
   },
 }
 
@@ -78,7 +78,10 @@ export const getters = {
     })
     return categories
   },
-  frontPageImageUrls(state) {
-    return state.settings.frontPageImages.map((i) => i.imageUrl)
+  homePageBannerImageUrls(state) {
+    return state.settings.homePage.bannerImages.map((i) => i.imageUrl)
+  },
+  homePageTiles(state) {
+    return state.settings.homePage.tiles
   },
 }
