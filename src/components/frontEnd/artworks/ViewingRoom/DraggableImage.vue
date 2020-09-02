@@ -72,7 +72,6 @@ export default {
       this.positions.clientY = event.clientY
       this.top = this.$refs.draggableContainer.offsetTop - this.positions.movementY
       this.left = this.$refs.draggableContainer.offsetLeft - this.positions.movementX
-      console.log(this.positions)
 
       // set the element's new position:
       this.$refs.draggableContainer.style.top = this.top + "px"
