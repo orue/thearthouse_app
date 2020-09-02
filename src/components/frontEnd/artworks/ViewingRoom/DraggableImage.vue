@@ -33,6 +33,8 @@ export default {
     },
     height: { type: Number, required: true },
     width: { type: Number, required: true },
+    boundaryX: { type: Number, required: true },
+    boundaryY: { type: Number, required: true },
   },
 
   data: function () {
@@ -74,6 +76,13 @@ export default {
       // set the element's new position:
       this.$refs.draggableContainer.style.top = this.top + "px"
       this.$refs.draggableContainer.style.left = this.left + "px"
+
+      const topOverflow = this.top < 0 ? 0 - this.top : 0
+      const leftOverflow = this.left < 0 ? 0 - this.left : 0
+      const rightOverflow = this.boundaryX - this.left
+      const bottomOverflow = this.boundaryY - this.top
+      this.$refs.draggableContainer.style.clip = `rect(${topOverflow}px, ${rightOverflow}px, ${bottomOverflow}px, ${leftOverflow}px)`
+
       this.$emit("imageMoved", { left: this.left, top: this.top })
     },
 

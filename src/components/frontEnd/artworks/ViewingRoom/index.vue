@@ -7,12 +7,13 @@
           v-model="selectedArtworkImage"
           :images="artworkImages"
           :title="artworkImageSelectorTitle"
-          :sub-title="'Click on an image to view'"
           :show-remove-button="false"
         />
       </div>
       <div class="col-6">
-        <b-form-group label="Viewing Room" label-align="center">
+        <div v-show="loadingImage" class="circle-loader" />
+
+        <b-form-group v-show="!loadingImage" label="Viewing Room" label-align="center">
           <div id="WallImageDiv" ref="WallImageDiv">
             <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
               <DraggableImage
@@ -22,6 +23,8 @@
                 :width="relativeImageWidth"
                 :x="x"
                 :y="y"
+                :boundary-x="wallImageDivWidth - 4"
+                :boundary-y="wallImageDivHeight - 4"
                 @imageMoved="imageMoved"
               />
             </div>
@@ -75,6 +78,7 @@ export default {
       selectedArtworkImage: {},
       selectedWallImage: {},
       currentPosition: {},
+      loadingImage: false,
     }
   },
   computed: {
@@ -107,12 +111,37 @@ export default {
   },
   watch: {
     selectedArtworkImage() {
-      this.$emit("artworkChanged", this.selectedArtworkImage)
-      this.refreshRelativeDimensions(true)
+      this.loadingImage = true
+      this.$nextTick().then(() => {
+        this.$emit("artworkChanged", this.selectedArtworkImage)
+        this.$nextTick().then(() => {
+          this.refreshRelativeDimensions(true)
+          setTimeout(
+            function () {
+              this.loadingImage = false
+            }.bind(this),
+            1000
+          )
+        })
+      })
     },
     selectedWallImage() {
-      this.$emit("wallChanged", this.selectedWallImage)
-      this.refreshRelativeDimensions(false)
+      this.loadingImage = true
+      this.$nextTick().then(() => {
+        this.$emit("wallChanged", this.selectedWallImage)
+        this.$nextTick().then(() => {
+          this.refreshRelativeDimensions(false)
+          setTimeout(
+            function () {
+              this.loadingImage = false
+            }.bind(this),
+            1000
+          )
+        })
+      })
+    },
+    loadingImage() {
+      console.log({ loadingImage: this.loadingImage })
     },
   },
   mounted() {
@@ -121,6 +150,8 @@ export default {
     if (this.artwork.images) {
       const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
       this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    } else {
+      console.error(`artwork image not found for ${this.artwork.title}`)
     }
     this.refreshRelativeDimensions(true)
   },
@@ -148,8 +179,6 @@ export default {
       }
     },
     async saveImageOnWall() {
-      console.log(this.currentPosition)
-
       const artworkImageUrl = this.artwork.imageUrl
       const wallImage = {
         imageUrl: this.wall.imageUrl,
@@ -214,5 +243,26 @@ export default {
   position: relative;
   margin: auto;
   border: 2px solid #f5a623;
+}
+
+.circle-loader {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 900px 600px;
+  height: 150px;
+  width: 150px;
+  // border-radius: 100%;
+  position: relative;
+  margin: 0 auto;
+  border: 2px solid #f5a623;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 </style>
