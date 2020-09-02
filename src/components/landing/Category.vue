@@ -4,47 +4,16 @@
     <div class="container">
       <b-card-group deck>
         <b-card
+          v-for="tile in row1Tiles"
+          :key="tile.columnId"
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Exhibitions_Image_Card.jpg"
+          :img-src="tile.imageUrl"
           alt="image"
           height="278px"
-          img-alt="current-exhibitions"
+          :image-alt="tile.title"
         >
-          <nuxt-link to="/exhibitions">
-            <b-card-title>CURRENT EXHIBITIONS</b-card-title>
-          </nuxt-link>
-        </b-card>
-        <b-card
-          overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Artists_Image_Card.jpg"
-          alt="image"
-          height="278px"
-          img-alt="artists"
-        >
-          <nuxt-link to="/artists">
-            <b-card-title>ARTISTS</b-card-title>
-          </nuxt-link>
-        </b-card>
-        <b-card
-          overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Recent_Press_Image_Card.jpg"
-          alt="image"
-          height="278px"
-          img-alt="press"
-        >
-          <nuxt-link to="/press">
-            <b-card-title>RECENT PRESS</b-card-title>
-          </nuxt-link>
-        </b-card>
-        <b-card
-          overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Auctions_Image_Card.jpg"
-          alt="image"
-          height="278px"
-          img-alt="auctions"
-        >
-          <nuxt-link to="/auctions">
-            <b-card-title>AUCTIONS</b-card-title>
+          <nuxt-link :to="tile.url">
+            <b-card-title>{{ tile.title }} </b-card-title>
           </nuxt-link>
         </b-card>
       </b-card-group>
@@ -52,47 +21,16 @@
     <div class="container">
       <b-card-group deck>
         <b-card
+          v-for="tile in row2Tiles"
+          :key="tile.columnId"
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Calls_for_artists_Image_Card.jpg"
+          :img-src="tile.imageUrl"
           alt="image"
           height="278px"
-          img-alt="calls-for-artists"
+          :image-alt="tile.title"
         >
-          <nuxt-link to="/submissions">
-            <b-card-title>CALL FOR ARTISTS</b-card-title>
-          </nuxt-link>
-        </b-card>
-        <b-card
-          overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Who_we_are_Image_Card.jpg"
-          alt="image"
-          height="278px"
-          img-alt="who-we-are"
-        >
-          <nuxt-link to="/about">
-            <b-card-title>WHO WE ARE</b-card-title>
-          </nuxt-link>
-        </b-card>
-        <b-card
-          overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Featured_Artist_Image_Card.jpg"
-          alt="image"
-          height="278px"
-          img-alt="featured-artist"
-        >
-          <nuxt-link to="/artists/rebecca-george">
-            <b-card-title>FEATURED ARTIST</b-card-title>
-          </nuxt-link>
-        </b-card>
-        <b-card
-          overlay
-          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Exhibitions_archive_image_card.jpg"
-          alt="image"
-          height="278px"
-          img-alt="exhibitions-archive"
-        >
-          <nuxt-link to="/auctions">
-            <b-card-title>EXHIBITIONS ARCHIVE</b-card-title>
+          <nuxt-link :to="tile.url">
+            <b-card-title>{{ tile.title }} </b-card-title>
           </nuxt-link>
         </b-card>
       </b-card-group>
@@ -106,6 +44,14 @@ export default {
   name: "Category",
   props: {
     homePageTiles: { type: Array, required: true },
+  },
+  computed: {
+    row1Tiles() {
+      return this.homePageTiles.filter((t) => t.rowId === 1).sort((a, b) => a.columnId - b.columnId)
+    },
+    row2Tiles() {
+      return this.homePageTiles.filter((t) => t.rowId === 2).sort((a, b) => a.columnId - b.columnId)
+    },
   },
 }
 </script>
