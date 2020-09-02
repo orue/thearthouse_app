@@ -101,6 +101,15 @@
   <!-- End Category Boxes Area -->
 </template>
 
+<script>
+export default {
+  name: "Category",
+  props: {
+    homePageTiles: { type: Array, required: true },
+  },
+}
+</script>
+
 <style lang="scss" scoped>
 .container {
   padding: 35px 0 55px 0;

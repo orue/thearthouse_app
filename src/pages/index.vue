@@ -1,7 +1,7 @@
 <template>
   <div>
-    <Banner :bg-images="frontPageImageUrls" />
-    <Category />
+    <Banner :bg-images="homePageBannerImageUrls" />
+    <Category :home-page-tiles="homePageTiles" />
   </div>
 </template>
 
@@ -16,7 +16,8 @@ export default {
     Category,
   },
   computed: {
-    ...mapGetters("resources", ["frontPageImageUrls"]),
+    ...mapGetters("resources", ["homePageBannerImageUrls"]),
+    ...mapGetters("resources", ["homePageTiles"]),
   },
 }
 </script>
