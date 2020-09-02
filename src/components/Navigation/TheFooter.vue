@@ -18,13 +18,13 @@
         </div>
         <div class="col-lg-3 col-md-6 col-sm-6">
           <div class="single-footer-widget">
-            <h3>Quick Links</h3>
+            <h3>Information</h3>
 
             <ul class="quick-links">
-              <li><nuxt-link to="/exhibitions">Exhibitions</nuxt-link></li>
-              <li><nuxt-link to="/artists">Artists</nuxt-link></li>
-              <li><nuxt-link to="/press">Press</nuxt-link></li>
-              <li><nuxt-link to="/auctions">Auctions</nuxt-link></li>
+              <li><nuxt-link to="/login">Login</nuxt-link></li>
+              <li><nuxt-link to="/signup">Signup</nuxt-link></li>
+              <li><nuxt-link to="/faq">FAQ's</nuxt-link></li>
+              <li><nuxt-link to="/contact">Contact Us</nuxt-link></li>
             </ul>
           </div>
         </div>
@@ -51,15 +51,22 @@
 
         <div class="col-lg-3 col-md-6 col-sm-6">
           <div class="single-footer-widget">
-            <h3>Information</h3>
-
-            <ul class="quick-links">
-              <li><nuxt-link to="/login">Login</nuxt-link></li>
-              <li><nuxt-link to="/signup">Signup</nuxt-link></li>
-              <li><nuxt-link to="/faq">FAQ's</nuxt-link></li>
-              <li><nuxt-link to="/contact">Contact Us</nuxt-link></li>
-            </ul>
+            <h3>Join Mailing List</h3>
           </div>
+          <ul class="quick-links">
+            <li>
+              <b-form>
+                <b-input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter your email address"
+                  autocomplete="off"
+                />
+                <b-button variant="primary" type="submit">Subscribe</b-button>
+              </b-form>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -68,13 +75,24 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 col-md-6">
-            <p>Copyright &copy; 2020 The Art House Gallery. All Rights Reserved</p>
+            <p>Copyright &copy; {{ currentYear }} The Art House Gallery. All Rights Reserved</p>
           </div>
         </div>
       </div>
     </div>
   </footer>
 </template>
+
+<script>
+export default {
+  computed: {
+    currentYear: function () {
+      return new Date().getFullYear()
+    },
+  },
+}
+</script>
+
 <style lang="scss" scoped>
 .single-footer-widget h3 {
   color: #ffffff;
@@ -90,6 +108,7 @@
   color: #ffffff;
   display: inline-block;
 }
+
 ul {
   padding: 0;
   margin: 0;
@@ -98,5 +117,9 @@ ul {
 a {
   color: #ffffff;
   display: inline-block;
+}
+
+input {
+  margin-bottom: 10px;
 }
 </style>
