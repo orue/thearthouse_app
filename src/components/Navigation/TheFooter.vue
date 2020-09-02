@@ -53,10 +53,20 @@
           <div class="single-footer-widget">
             <h3>Join Mailing List</h3>
           </div>
-          <!-- <form class="newsletter-form">
-            <input id="email" type="email" class="form-control" placeholder="Enter your email address" autocomplete="off" />
-            <button type="submit">Subscribe</button>
-          </form> -->
+          <ul class="quick-links">
+            <li>
+              <b-form>
+                <b-input
+                  id="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter your email address"
+                  autocomplete="off"
+                />
+                <b-button variant="primary" type="submit">Subscribe</b-button>
+              </b-form>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -87,6 +97,7 @@
   color: #ffffff;
   display: inline-block;
 }
+
 ul {
   padding: 0;
   margin: 0;
@@ -95,5 +106,9 @@ ul {
 a {
   color: #ffffff;
   display: inline-block;
+}
+
+input {
+  margin-bottom: 10px;
 }
 </style>
