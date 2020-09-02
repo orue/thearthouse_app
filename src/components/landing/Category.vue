@@ -5,7 +5,7 @@
       <b-card-group deck>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Exhibitions_Image_Card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Exhibitions_Image_Card.jpg"
           alt="image"
           height="278px"
           img-alt="current-exhibitions"
@@ -16,7 +16,7 @@
         </b-card>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Artists_Image_Card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Artists_Image_Card.jpg"
           alt="image"
           height="278px"
           img-alt="artists"
@@ -27,7 +27,7 @@
         </b-card>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Recent_Press_Image_Card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Recent_Press_Image_Card.jpg"
           alt="image"
           height="278px"
           img-alt="press"
@@ -38,7 +38,7 @@
         </b-card>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Auctions_Image_Card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Auctions_Image_Card.jpg"
           alt="image"
           height="278px"
           img-alt="auctions"
@@ -53,7 +53,7 @@
       <b-card-group deck>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Calls_for_artists_Image_Card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Calls_for_artists_Image_Card.jpg"
           alt="image"
           height="278px"
           img-alt="calls-for-artists"
@@ -64,7 +64,7 @@
         </b-card>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Who_we_are_Image_Card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Who_we_are_Image_Card.jpg"
           alt="image"
           height="278px"
           img-alt="who-we-are"
@@ -75,7 +75,7 @@
         </b-card>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Featured_Artist_Image_Card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Featured_Artist_Image_Card.jpg"
           alt="image"
           height="278px"
           img-alt="featured-artist"
@@ -86,7 +86,7 @@
         </b-card>
         <b-card
           overlay
-          img-src="https://storage.googleapis.com/thearthouse-webapp.appspot.com/resources/homePage/tiles/Exhibitions_archive_image_card.jpg"
+          img-src="https://storage.googleapis.com/thearthouse-us.appspot.com/resources/homePage/tiles/Exhibitions_archive_image_card.jpg"
           alt="image"
           height="278px"
           img-alt="exhibitions-archive"
