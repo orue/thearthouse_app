@@ -7,7 +7,6 @@
           v-model="selectedArtworkImage"
           :images="artworkImages"
           :title="artworkImageSelectorTitle"
-          :sub-title="'Click on an image to view'"
           :show-remove-button="false"
         />
       </div>
@@ -247,11 +246,15 @@ export default {
 }
 
 .circle-loader {
-  width: 120px;
-  height: 120px;
-  border-radius: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 900px 600px;
+  height: 150px;
+  width: 150px;
+  // border-radius: 100%;
   position: relative;
   margin: 0 auto;
+  border: 2px solid #f5a623;
 }
 
 @keyframes spin {
