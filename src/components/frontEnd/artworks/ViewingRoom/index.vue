@@ -176,6 +176,9 @@ export default {
         const distanceFromTop = this.wallImageDivHeight / 2 - this.relativeImageHeight / 2
         const halfDistanceFromTop = distanceFromTop / 2
         this.y = centerY - halfDistanceFromTop
+
+        this.currentPosition.left = this.x
+        this.currentPosition.top = this.y
       }
     },
     async saveImageOnWall() {
