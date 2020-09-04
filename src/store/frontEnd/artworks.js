@@ -69,11 +69,21 @@ export const actions = {
       const heightMultiplier = wallImage.absoluteHeight / wallImage.relativeHeight
       // console.log({ widthMultiplier, heightMultiplier })
 
+      artworkImage.relativeWidth = artworkImage.relativeClip.right - artworkImage.relativeClip.left
+      artworkImage.relativeHeight = artworkImage.relativeClip.bottom - artworkImage.relativeClip.top
+
       artworkImage.absoluteWidth = Math.floor(artworkImage.relativeWidth * heightMultiplier)
       artworkImage.absoluteHeight = Math.floor(artworkImage.relativeHeight * heightMultiplier)
 
       artworkImage.absoluteX = Math.floor(artworkImage.relativeX * heightMultiplier)
       artworkImage.absoluteY = Math.floor(artworkImage.relativeY * heightMultiplier)
+
+      artworkImage.absoluteClip = {
+        left: Math.floor(artworkImage.relativeClip.left * heightMultiplier),
+        top: Math.floor(artworkImage.relativeClip.top * heightMultiplier),
+        right: Math.floor(artworkImage.relativeClip.right * heightMultiplier),
+        bottom: Math.floor(artworkImage.relativeClip.bottom * heightMultiplier),
+      }
 
       const response = await this.$axios.post("/images/viewingRoom", { artworkImage, wallImage, targetImageUrl })
       const imageUrl = response.data
