@@ -176,6 +176,9 @@ export default {
         const distanceFromTop = this.wallImageDivHeight / 2 - this.relativeImageHeight / 2
         const halfDistanceFromTop = distanceFromTop / 2
         this.y = centerY - halfDistanceFromTop
+
+        this.currentPosition.left = this.x
+        this.currentPosition.top = this.y
       }
     },
     async saveImageOnWall() {
@@ -191,8 +194,9 @@ export default {
         imageUrl: this.artwork.imageUrl,
         relativeWidth: this.relativeImageWidth,
         relativeHeight: this.relativeImageHeight,
-        relativeX: this.currentPosition.left,
-        relativeY: this.currentPosition.top,
+        relativeX: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
+        relativeY: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
+        relativeClip: this.currentPosition.clip,
       }
       const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.wall.name}.jpg`
       const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
