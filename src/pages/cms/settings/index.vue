@@ -15,12 +15,12 @@
         <b-tab>
           <template slot="title"> Front Page Images</template>
           <ArtworksImageUploader
-            v-model="frontPageImages"
+            v-model="bannerImages"
             :title="'Front Page Images'"
             :target-folder="resourceImageFolder"
-            :dispatch-action="'resources/addFrontPageImage'"
+            :dispatch-action="'resources/addHomePageImage'"
           />
-          <DraggableArtworks v-model="frontPageImages" :title="'Front Page Image Order'" />
+          <DraggableArtworks v-model="bannerImages" :title="'Home Page Banner Image Order'" />
         </b-tab>
 
         <b-tab>
@@ -76,7 +76,7 @@ export default {
       editedContactInfo: {},
       aboutContent: "",
       resourceImageFolder: "resources",
-      frontPageImages: [],
+      bannerImages: [],
       saving: false,
     }
   },
@@ -86,7 +86,7 @@ export default {
     this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
     this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
-    this.frontPageImages = this.$store.getters["cms/settings/frontPageImages"]
+    this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
   },
   methods: {
     onSave() {
@@ -94,7 +94,7 @@ export default {
       this.$store
         .dispatch("cms/settings/updateAll", {
           about: this.aboutContent,
-          frontPageImages: this.frontPageImages,
+          bannerImages: this.bannerImages,
           galleryContactInfo: this.editedContactInfo,
         })
         .then(() => {
