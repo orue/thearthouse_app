@@ -13,14 +13,25 @@
         </b-tab>
 
         <b-tab>
-          <template slot="title"> Front Page Images</template>
-          <ArtworksImageUploader
-            v-model="bannerImages"
-            :title="'Front Page Images'"
-            :target-folder="resourceImageFolder"
-            :dispatch-action="'resources/addHomePageImage'"
-          />
-          <DraggableArtworks v-model="bannerImages" :title="'Home Page Banner Image Order'" />
+          <template slot="title"> Home Page Images</template>
+          <b-tabs :lazy="true">
+            <b-tab>
+              <template slot="title"> Banner</template>
+
+              <ArtworksImageUploader
+                v-model="bannerImages"
+                :title="'Banner Image'"
+                :target-folder="resourceImageFolder"
+                :dispatch-action="'resources/addHomePageImage'"
+              />
+              <DraggableArtworks v-model="bannerImages" :title="'Home Page Banner Image Order'" />
+            </b-tab>
+            <b-tab>
+              <template slot="title"> Tiles</template>
+
+              <DraggableArtworks v-model="homePageTiles" :title="'Home Page Tile Order'" />
+            </b-tab>
+          </b-tabs>
         </b-tab>
 
         <b-tab>
@@ -77,6 +88,7 @@ export default {
       aboutContent: "",
       resourceImageFolder: "resources",
       bannerImages: [],
+      homePageTiles: [],
       saving: false,
     }
   },
@@ -87,14 +99,16 @@ export default {
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
     this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
     this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
+    this.homePageTiles = this.$store.getters["cms/settings/homePageTiles"]
   },
   methods: {
     onSave() {
       this.saving = true
       this.$store
         .dispatch("cms/settings/updateAll", {
-          about: this.aboutContent,
           bannerImages: this.bannerImages,
+          homePageTiles: this.homePageTiles,
+          about: this.aboutContent,
           galleryContactInfo: this.editedContactInfo,
         })
         .then(() => {

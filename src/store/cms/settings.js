@@ -1,5 +1,5 @@
 export const state = () => ({
-  homePage: [],
+  homePage: {},
   galleryContactInfo: {},
   about: "",
 })
@@ -13,18 +13,34 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
-  async updateAll({ commit, state }, { about, homePage, galleryContactInfo }) {
+  async updateAll({ commit, state }, { about, bannerImages, galleryContactInfo, homePageTiles }) {
     try {
       const payload = {}
       if (about && about !== state.about) {
         payload.about = about
       }
-      if (homePage && homePage !== state.homePage) {
-        payload.homePage = homePage
+
+      if (bannerImages || homePageTiles) {
+        payload.homePage = { bannerImages: state.homePage.bannerImages, tiles: state.homePage.tiles }
+        if (bannerImages && bannerImages !== state.homePage.bannerImages) {
+          payload.homePage.bannerImages = bannerImages
+        }
+        if (homePageTiles && homePageTiles !== state.homePage.tiles) {
+          payload.homePage.tiles = homePageTiles.map((t) => {
+            return {
+              title: t.title,
+              rowId: Math.ceil(t.orderId / 4),
+              columnId: t.orderId % 4 || 4,
+              imageUrl: t.imageUrl,
+              url: t.url,
+            }
+          })
+        }
       }
       if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
         payload.galleryContactInfo = galleryContactInfo
       }
+      console.log({ payload })
       if (Object.keys(payload).length > 0) {
         await this.$axios.patch("/cms/settings", payload)
       }
@@ -56,8 +72,14 @@ export const getters = {
   bannerImages(state) {
     return state.homePage.bannerImages
   },
-  tiles(state) {
-    return state.homePage.tiles
+  homePageTiles(state) {
+    return state.homePage.tiles.map((t) => {
+      return {
+        ...t,
+        orderId: (t.rowId - 1) * 4 + t.columnId,
+        cmsThumbUrl: t.imageUrl,
+      }
+    })
   },
   about(state) {
     return state.about
