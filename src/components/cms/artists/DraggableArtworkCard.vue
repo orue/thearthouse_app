@@ -35,9 +35,6 @@ export default {
     title() {
       return this.artwork.title
     },
-    artistName() {
-      return this.artwork.artistName
-    },
     orderId() {
       return this.artwork.orderId || 0
     },
