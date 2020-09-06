@@ -61,7 +61,7 @@ export default {
   methods: {
     logout() {
       this.$fireAuth.signOut()
-      document.cookie = "__session=; path=/; Secure"
+      document.cookie = "__session=; path=/;"
       window.location.replace("/")
     },
   },
