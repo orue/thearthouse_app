@@ -59,6 +59,7 @@
                   <template slot="title">Categories</template>
                   <OrderedList
                     v-model="press.categories"
+                    card-height="40"
                     image-field-name=""
                     label-field-name="text"
                     :title="'Categories'"
@@ -68,11 +69,33 @@
             </b-tab>
             <b-tab>
               <template slot="title">Artworks</template>
-              <DraggableList v-model="artworks.medium" :title="'Medium'" />
+              <b-tabs lazy>
+                <b-tab>
+                  <template slot="title">Medium</template>
+                  <OrderedList
+                    v-model="artworks.medium"
+                    card-height="40"
+                    image-field-name=""
+                    label-field-name="text"
+                    :title="'Medium'"
+                  />
+                </b-tab>
+              </b-tabs>
             </b-tab>
             <b-tab>
               <template slot="title">Artists</template>
-              <DraggableList v-model="artists.gender" :title="'Gender'" />
+              <b-tabs lazy>
+                <b-tab>
+                  <template slot="title">Gender</template>
+                  <OrderedList
+                    v-model="artists.gender"
+                    card-height="40"
+                    image-field-name=""
+                    label-field-name="text"
+                    :title="'Gender'"
+                  />
+                </b-tab>
+              </b-tabs>
             </b-tab>
           </b-tabs>
         </b-tab>
@@ -119,13 +142,16 @@ export default {
   },
   async created() {
     await this.$store.dispatch("cms/settings/fetchAll")
-    this.aboutContent = this.$store.getters["cms/settings/about"]
-    this.press = this.cloneLists(this.$store.getters["resources/press"])
-    // this.artworks = this.cloneLists(this.$store.state.resources.artworks)
-    this.artists = this.cloneLists(this.$store.state.resources.artists)
-    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
+    // home page banner and tiles
     this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
     this.homePageTiles = this.$store.getters["cms/settings/homePageTiles"]
+
+    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
+    this.aboutContent = this.$store.getters["cms/settings/about"]
+
+    this.press = this.cloneLists(this.$store.getters["resources/press"])
+    this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
+    this.artists = this.cloneLists(this.$store.getters["resources/artists"])
   },
   methods: {
     async onSave() {
