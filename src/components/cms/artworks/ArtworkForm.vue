@@ -173,8 +173,10 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" />Image Order</template>
-                      <DraggableArtworks
+                      <OrderedList
                         v-model="images"
+                        :image-field-name="'thumbUrl_x180'"
+                        :label-field-name="'title'"
                         :title="'Choose the order in which the images will appear on the front end.'"
                       />
 
@@ -208,7 +210,7 @@ import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
-import DraggableArtworks from "@/components/cms/artists/DraggableArtworks"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
 
 import { mapGetters } from "vuex"
 import moment from "moment"
@@ -225,7 +227,7 @@ export default {
     DropDown,
     CheckBoxList,
     ArtworksImageUploader,
-    DraggableArtworks,
+    OrderedList,
   },
 
   props: {
