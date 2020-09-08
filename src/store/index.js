@@ -1,13 +1,5 @@
 import { getUserFromCookie, getUserFromSession } from "@/helpers"
 
-function refreshCookie(user) {
-  console.log("refreshCookie")
-  user.getIdTokenResult().then((idTokenResult) => {
-    const token = idTokenResult.token
-    document.cookie = `__session=${token}; path=/; max-age=60;`
-  })
-}
-
 export const actions = {
   async nuxtServerInit({ dispatch }, { req }) {
     await dispatch("resources/fetchAll")
@@ -30,10 +22,8 @@ export const actions = {
     // monitor token expiration
     const auth = require("firebase/app").auth()
     auth.onIdTokenChanged(function (user) {
-      if (user) {
-        console.log("onIdTokenChanged")
-        console.log({ user })
-      }
+      console.log("onIdTokenChanged")
+      dispatch("auth/refreshToken")
     })
   },
 }
