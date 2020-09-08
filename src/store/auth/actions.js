@@ -35,15 +35,14 @@ export default {
     const currentUser = this.$fireAuth.currentUser
     if (currentUser) {
       const currentToken = await currentUser.getIdToken(true)
-      console.log({ currentToken })
 
       if (state.user) {
-        console.log("refreshToken action - state.user found ")
         const storedToken = state.user.token
-        // const currentToken = await this.$fireAuth.currentUser.getIdToken(true)
         if (currentToken !== storedToken) {
           console.log("token expired - setting a new one")
           commit("refreshToken", currentToken)
+        } else {
+          console.log("refreshToken action - token is valid")
         }
       } else {
         console.log("refreshToken action - no state.user defined")
