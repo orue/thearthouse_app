@@ -33,6 +33,18 @@ export const actions = {
       return Promise.reject(err)
     }
   },
+
+  async patchList({ state }, { pageName, listName, list }) {
+    try {
+      if (state[pageName][listName] === list) return false
+
+      const url = `/resources/${pageName}/${listName}`
+      await this.$axios.patch(url, list)
+      return true
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
 }
 
 export const mutations = {
@@ -48,6 +60,16 @@ export const mutations = {
 }
 
 export const getters = {
+  press(state) {
+    return state.press
+  },
+  artworks(state) {
+    return state.artworks
+  },
+  artists(state) {
+    return state.artists
+  },
+
   pressCategories(state) {
     return state.press.categories || []
   },
