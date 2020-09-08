@@ -135,8 +135,10 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
-                  <DraggableArtworks
+                  <OrderedList
                     v-model="publishedArtworks"
+                    :image-field-name="'cmsThumbUrl'"
+                    :label-field-name="'title'"
                     :title="'Choose the order in which this artist\'s published artworks will appear on the front end.'"
                   />
                 </b-tab>
@@ -165,7 +167,6 @@ import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageCaptions from "./BTSImageCaptions"
-import DraggableArtworks from "./DraggableArtworks"
 import OrderedList from "@/components/UI/OrderedList/OrderedList"
 import DraggableCategories from "./DraggableCategories"
 import ImageCropper from "@/components/UI/ImageCropper"
@@ -184,7 +185,6 @@ export default {
     DatePicker,
     ArtistsImageSelector,
     BTSImageCaptions,
-    DraggableArtworks,
     OrderedList,
     DraggableCategories,
     ImageCropper,
