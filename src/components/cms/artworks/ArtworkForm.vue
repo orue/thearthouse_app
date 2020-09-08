@@ -143,7 +143,7 @@
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" />Images</template>
                   <b-tabs>
-                    <b-tab>
+                    <b-tab lazy>
                       <template slot="title"> <i class="ti-gallery" />Upload Images</template>
                       <div class="form-group row">
                         <div class="col-sm-8">
@@ -171,10 +171,10 @@
                         </div>
                       </div>
                     </b-tab>
-                    <b-tab>
+                    <b-tab lazy>
                       <template slot="title"> <i class="ti-gallery" />Image Order</template>
                       <OrderedList
-                        v-model="images"
+                        v-model="editedArtwork.images"
                         :image-field-name="'thumbUrl_x180'"
                         :label-field-name="'fileName'"
                         :title="'Choose the order in which the images will appear on the front end.'"
@@ -248,7 +248,6 @@ export default {
       coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
-      images: [],
     }
   },
   computed: {
@@ -308,12 +307,6 @@ export default {
 
     const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
     if (coverImageUrl) this.coverImageUrl = coverImageUrl
-
-    this.images = Object.values(this.editedArtwork.images).map((image, idx) => {
-      const tmpImage = { ...image }
-      tmpImage.orderId = tmpImage.orderId || idx
-      return tmpImage
-    })
   },
   methods: {
     getCoverImage(coverImageUrl) {
@@ -334,7 +327,6 @@ export default {
           this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
         }
       }
-      this.editedArtwork.images = this.images
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
       this.$emit("submitted", this.editedArtwork)
     },

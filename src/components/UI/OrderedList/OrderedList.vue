@@ -77,15 +77,18 @@ export default {
   },
 
   created() {
-    this.editedObjectArray = this.value.map((o) => ({ ...o }))
-    if (this.editedObjectArray && this.editedObjectArray[0]) {
-      if (!this.editedObjectArray[0].orderId) {
-        this.updateOrder()
-      }
-      this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
-    }
+    this.refreshObjectArray()
   },
   methods: {
+    refreshObjectArray() {
+      this.editedObjectArray = this.value.map((o) => ({ ...o }))
+      if (this.editedObjectArray && this.editedObjectArray[0]) {
+        if (!this.editedObjectArray[0].orderId) {
+          this.updateOrder()
+        }
+        this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
+      }
+    },
     updateOrder() {
       this.editedObjectArray.forEach((a, idx) => {
         a.orderId = idx + 1
