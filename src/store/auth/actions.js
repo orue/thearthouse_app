@@ -3,7 +3,7 @@ export default {
     if (!authUser) {
       commit("RESET_STORE")
     } else {
-      console.log({ authUser })
+      // console.log({ authUser })
       authUser
         .getIdTokenResult(true)
         .then((idTokenResult) => {
@@ -15,6 +15,7 @@ export default {
           let user = {
             uid: authUser.uid,
             token: token,
+            token_expires: idTokenResult.expirationTime,
             name: authUser.displayName,
             email: authUser.email,
             emailVerified: authUser.emailVerified,
@@ -31,11 +32,24 @@ export default {
   },
 
   async refreshToken({ commit, state }) {
-    const storedToken = state.auth.user.token
-    const currentToken = this.$fireAuth.currentUser.getIdToken(true)
-    if (currentToken !== storedToken) {
-      console.log("token expired - setting a new one")
-      commit("refreshToken", currentToken)
+    const currentUser = this.$fireAuth.currentUser
+    if (currentUser) {
+      const currentToken = await currentUser.getIdToken(true)
+      console.log({ currentToken })
+
+      if (state.user) {
+        console.log("refreshToken action - state.user found ")
+        const storedToken = state.user.token
+        // const currentToken = await this.$fireAuth.currentUser.getIdToken(true)
+        if (currentToken !== storedToken) {
+          console.log("token expired - setting a new one")
+          commit("refreshToken", currentToken)
+        }
+      } else {
+        console.log("refreshToken action - no state.user defined")
+      }
+    } else {
+      console.log("refreshToken action - no fireAuth.currentUser defined")
     }
   },
 

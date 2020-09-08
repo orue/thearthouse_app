@@ -14,16 +14,10 @@ export const actions = {
         name: user.name,
         email: user.email,
         uid: user.user_id,
+        token_expires: user.exp * 1000,
         contentModerator: contentModerator,
         token: token,
       })
     }
-
-    // monitor token expiration
-    const auth = require("firebase/app").auth()
-    auth.onIdTokenChanged(function (user) {
-      console.log("onIdTokenChanged")
-      dispatch("auth/refreshToken")
-    })
   },
 }

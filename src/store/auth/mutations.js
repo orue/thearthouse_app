@@ -1,12 +1,21 @@
 export default {
   RESET_STORE: (state) => {
     Object.assign(state, {
-      user: { uid: null, token: null, name: null, email: null, emailVerified: false, contentModerator: false },
+      user: {
+        uid: null,
+        token: null,
+        token_expires: null,
+        name: null,
+        email: null,
+        emailVerified: false,
+        contentModerator: false,
+      },
     })
   },
 
   setUSER(state, user) {
     state.user = user
+    state.user.token_expires = new Date(user.token_expires)
   },
 
   updateEmail(state, email) {

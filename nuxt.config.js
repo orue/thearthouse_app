@@ -106,7 +106,6 @@ module.exports = {
       auth: {
         initialize: {
           onAuthStateChangedAction: "auth/onAuthStateChanged",
-          onIdTokenChangedAction: "auth/onIdTokenChanged",
         },
         ssr: true,
       },
