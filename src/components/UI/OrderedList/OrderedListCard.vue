@@ -9,7 +9,7 @@
       </b-col>
       <b-col class="col-8">
         <span class="title">
-          <b-badge pill variant="warning">{{ orderId }}</b-badge> </b-badge>
+          <b-badge pill variant="warning">{{ orderId }}</b-badge>
           {{ label }}
         </span>
       </b-col>
@@ -22,8 +22,20 @@ export default {
   name: "OrderedListCard",
   props: {
     obj: { type: Object, required: true },
-    imageFieldName: {type: String, required: false, default() {return "cmsThumbUrl"}},
-    labelFieldName: {type: String, required: false, default() {return "title"}}
+    imageFieldName: {
+      type: String,
+      required: false,
+      default() {
+        return "cmsThumbUrl"
+      },
+    },
+    labelFieldName: {
+      type: String,
+      required: false,
+      default() {
+        return "title"
+      },
+    },
   },
   data() {
     return { selected: false }
@@ -44,7 +56,6 @@ export default {
 
 <style lang="scss" scoped>
 img {
-
   height: 80px;
   border-radius: 100%;
 }
