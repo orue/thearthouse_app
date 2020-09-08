@@ -109,8 +109,10 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" /> Image Order </template>
-                      <DraggableBTSImages
+                      <OrderedList
                         v-model="editedArtist.btsImages"
+                        :image-field-name="'frontEndThumbUrl'"
+                        :label-field-name="'caption'"
                         :title="'Choose the order in which the images will be shown on the front end.'"
                       />
                     </b-tab>
@@ -164,7 +166,7 @@ import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageCaptions from "./BTSImageCaptions"
 import DraggableArtworks from "./DraggableArtworks"
-import DraggableBTSImages from "./DraggableBTSImages"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
 import DraggableCategories from "./DraggableCategories"
 import ImageCropper from "@/components/UI/ImageCropper"
 
@@ -183,7 +185,7 @@ export default {
     ArtistsImageSelector,
     BTSImageCaptions,
     DraggableArtworks,
-    DraggableBTSImages,
+    OrderedList,
     DraggableCategories,
     ImageCropper,
   },

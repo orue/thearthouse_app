@@ -176,7 +176,7 @@
                       <OrderedList
                         v-model="images"
                         :image-field-name="'thumbUrl_x180'"
-                        :label-field-name="'title'"
+                        :label-field-name="'fileName'"
                         :title="'Choose the order in which the images will appear on the front end.'"
                       />
 
