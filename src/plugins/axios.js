@@ -1,4 +1,4 @@
-export default ({ $axios, store }) => {
+export default ({ $axios, store, dispatch }) => {
   if (process.server) {
     return
   }
@@ -12,4 +12,19 @@ export default ({ $axios, store }) => {
     }
     return request
   })
+
+  $axios.interceptors.response.use(
+    function (response) {
+      // Do something with response data
+      if (response.status === 403) {
+        console.error("response 403")
+        dispatch("auth/refreshToken")
+      }
+      return response
+    },
+    function (error) {
+      // Do something with response error
+      return Promise.reject(error)
+    }
+  )
 }
