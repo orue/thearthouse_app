@@ -24,12 +24,22 @@
                 :target-folder="resourceImageFolder"
                 :dispatch-action="'resources/addHomePageImage'"
               />
-              <DraggableArtworks v-model="bannerImages" :title="'Home Page Banner Image Order'" />
+              <OrderedList
+                v-model="bannerImages"
+                :image-field-name="'cmsThumbUrl'"
+                :label-field-name="'title'"
+                :title="'Home Page Banner Image Order'"
+              />
             </b-tab>
             <b-tab>
               <template slot="title"> Tiles</template>
 
-              <DraggableArtworks v-model="homePageTiles" :title="'Home Page Tile Order'" />
+              <OrderedList
+                v-model="homePageTiles"
+                :image-field-name="'imageUrl'"
+                :label-field-name="'title'"
+                :title="'Home Page Tile Order'"
+              />
             </b-tab>
           </b-tabs>
         </b-tab>
@@ -73,13 +83,13 @@ import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
 
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
-import DraggableArtworks from "@/components/cms/artists/DraggableArtworks"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
 
 import { mapGetters } from "vuex"
 
 export default {
   layout: "dashboard",
-  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, DraggableArtworks },
+  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, OrderedList },
   data() {
     return {
       pressCategories: [],

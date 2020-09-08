@@ -77,7 +77,6 @@ export const getters = {
       return {
         ...t,
         orderId: (t.rowId - 1) * 4 + t.columnId,
-        cmsThumbUrl: t.imageUrl,
       }
     })
   },
