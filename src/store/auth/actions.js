@@ -30,6 +30,15 @@ export default {
     }
   },
 
+  async refreshToken({ commit, state }) {
+    const storedToken = state.auth.user.token
+    const currentToken = this.$fireAuth.currentUser.getIdToken(true)
+    if (currentToken !== storedToken) {
+      console.log("token expired - setting a new one")
+      commit("refreshToken", currentToken)
+    }
+  },
+
   sendPasswordReset({ commit }, form) {
     const url = `${process.env.rootUrl}/login?email=${form.email}`
     const actionCodeSettings = {

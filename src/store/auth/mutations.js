@@ -16,4 +16,8 @@ export default {
   deleteUser(state) {
     state.userDeleted = true
   },
+  refreshToken(state, token) {
+    state.user.token = token
+    document.cookie = `__session=${token}; path=/; max-age=3600;` // todo: should also be Secure;
+  },
 }
