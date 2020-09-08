@@ -3,27 +3,52 @@ export default {
     if (!authUser) {
       commit("RESET_STORE")
     } else {
+      // console.log({ authUser })
       authUser
         .getIdTokenResult(true)
         .then((idTokenResult) => {
           const token = idTokenResult.token
-          document.cookie = `__session=${token}; path=/; max-age=86400; Secure`
+          document.cookie = `__session=${token}; path=/; max-age=3600;`
+
           let claims = idTokenResult.claims
           const contentModerator = claims.contentModerator ? true : false
           let user = {
             uid: authUser.uid,
             token: token,
+            token_expires: idTokenResult.expirationTime,
             name: authUser.displayName,
             email: authUser.email,
             emailVerified: authUser.emailVerified,
             contentModerator: contentModerator,
           }
+
           commit("setUSER", user)
           this.dispatch("user/fetchUser", authUser.uid)
         })
         .catch((error) => {
           return Promise.reject(error)
         })
+    }
+  },
+
+  async refreshToken({ commit, state }) {
+    const currentUser = this.$fireAuth.currentUser
+    if (currentUser) {
+      const currentToken = await currentUser.getIdToken(true)
+
+      if (state.user) {
+        const storedToken = state.user.token
+        if (currentToken !== storedToken) {
+          console.log("token expired - setting a new one")
+          commit("refreshToken", currentToken)
+        } else {
+          console.log("refreshToken action - token is valid")
+        }
+      } else {
+        console.log("refreshToken action - no state.user defined")
+      }
+    } else {
+      console.log("refreshToken action - no fireAuth.currentUser defined")
     }
   },
 
@@ -79,14 +104,14 @@ export default {
   },
 
   async loginWithGoogle() {
-    const firebase = this.$fireAuth.app.firebase_
-    var googleProvider = new firebase.auth.GoogleAuthProvider()
+    const authObj = this.$fireAuthObj
+    var googleProvider = new authObj.GoogleAuthProvider()
     await this.dispatch("auth/loginWithCredentials", googleProvider)
   },
 
   async loginWithFacebook() {
-    const firebase = this.$fireAuth.app.firebase_
-    var facebookProvider = new firebase.auth.FacebookAuthProvider()
+    const authObj = this.$fireAuthObj
+    var facebookProvider = new authObj.FacebookAuthProvider()
     await this.dispatch("auth/loginWithCredentials", facebookProvider)
   },
 

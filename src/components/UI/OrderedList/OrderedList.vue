@@ -8,32 +8,54 @@
       @start="dragging = true"
       @end="dragging = false"
     >
-      <DraggableBTSImageCard
+      <OrderedListCard
         v-for="(object, idx) in editedObjectArray"
-        :key="object.orderId"
-        :bts-image="object"
+        :key="idx"
+        :obj="object"
+        :image-field-name="imageFieldName"
+        :label-field-name="labelFieldName"
         :idx="idx"
         :draggable="true"
         class="list-group-item"
-        @removeAt="removeAt(object)"
       />
     </draggable>
   </b-form-group>
 </template>
 
 <script>
-import DraggableBTSImageCard from "./DraggableBTSImageCard.vue"
+import OrderedListCard from "./OrderedListCard.vue"
 
 export default {
-  name: "DraggableList",
-  components: { DraggableBTSImageCard },
+  name: "OrderedList",
+  components: { OrderedListCard },
   props: {
     value: { type: Array, required: true },
+    imageFieldName: {
+      type: String,
+      required: false,
+      default() {
+        return "cmsThumbUrl"
+      },
+    },
+    labelFieldName: {
+      type: String,
+      required: false,
+      default() {
+        return "title"
+      },
+    },
     title: {
       type: String,
       required: false,
       default() {
         return ""
+      },
+    },
+    trackingAction: {
+      type: String,
+      required: false,
+      default() {
+        return "cms/artworks/trackArtworkOrder"
       },
     },
   },
@@ -68,6 +90,9 @@ export default {
       this.editedObjectArray.forEach((a, idx) => {
         a.orderId = idx + 1
       })
+      if (this.trackingAction) {
+        this.$store.dispatch(this.trackingAction, this.editedObjectArray)
+      }
     },
   },
 }

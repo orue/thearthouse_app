@@ -142,31 +142,47 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" />Images</template>
-                  <div class="form-group row">
-                    <div class="col-sm-8">
-                      <ArtworksImageUploader
-                        v-model="editedArtwork.images"
-                        :title="'Upload Additional Images'"
-                        :target-folder="imageFolder"
-                        :dispatch-action="'cms/artworks/addImage'"
-                        @selectedImage="updateSelectedImage"
+                  <b-tabs>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Upload Images</template>
+                      <div class="form-group row">
+                        <div class="col-sm-8">
+                          <ArtworksImageUploader
+                            v-model="editedArtwork.images"
+                            :title="'Upload Additional Images'"
+                            :target-folder="imageFolder"
+                            :dispatch-action="'cms/artworks/addImage'"
+                            @selectedImage="updateSelectedImage"
+                          />
+                        </div>
+                        <div class="col-sm-4">
+                          <b-form-group label="Cropper">
+                            <ImageCropper
+                              title="Cover Image"
+                              :original-server-image-url="selectedImageUrl"
+                              :target-folder="imageFolder"
+                              :show-choose-image-button="false"
+                              :aspect-ratio="1"
+                              :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
+                              :cropped-file-suffix="'_cropped'"
+                              @fileUploaded="updateCoverImage"
+                            />
+                          </b-form-group>
+                        </div>
+                      </div>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Image Order</template>
+                      <OrderedList
+                        v-model="images"
+                        :image-field-name="'thumbUrl_x180'"
+                        :label-field-name="'fileName'"
+                        :title="'Choose the order in which the images will appear on the front end.'"
                       />
-                    </div>
-                    <div class="col-sm-4">
-                      <b-form-group label="Cropper">
-                        <ImageCropper
-                          title="Cover Image"
-                          :original-server-image-url="selectedImageUrl"
-                          :target-folder="imageFolder"
-                          :show-choose-image-button="false"
-                          :aspect-ratio="1"
-                          :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
-                          :cropped-file-suffix="'_cropped'"
-                          @fileUploaded="updateCoverImage"
-                        />
-                      </b-form-group>
-                    </div>
-                  </div>
+
+                      <div class="form-group row" />
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
 
                 <hr />
@@ -194,6 +210,8 @@ import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
+
 import { mapGetters } from "vuex"
 import moment from "moment"
 
@@ -209,6 +227,7 @@ export default {
     DropDown,
     CheckBoxList,
     ArtworksImageUploader,
+    OrderedList,
   },
 
   props: {
@@ -229,6 +248,7 @@ export default {
       coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
+      images: [],
     }
   },
   computed: {
@@ -252,11 +272,6 @@ export default {
     artistNames() {
       return this.artists.map((artist) => {
         return artist.name
-      })
-    },
-    images() {
-      return Object.values(this.editedArtwork.images).map((image) => {
-        return { title: image.fileName, imageUrl: image.coverImageUrl }
       })
     },
   },
@@ -293,6 +308,12 @@ export default {
 
     const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
     if (coverImageUrl) this.coverImageUrl = coverImageUrl
+
+    this.images = Object.values(this.editedArtwork.images).map((image, idx) => {
+      const tmpImage = { ...image }
+      tmpImage.orderId = tmpImage.orderId || idx
+      return tmpImage
+    })
   },
   methods: {
     getCoverImage(coverImageUrl) {
@@ -313,6 +334,7 @@ export default {
           this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
         }
       }
+      this.editedArtwork.images = this.images
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
       this.$emit("submitted", this.editedArtwork)
     },

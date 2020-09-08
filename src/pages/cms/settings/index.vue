@@ -13,14 +13,35 @@
         </b-tab>
 
         <b-tab>
-          <template slot="title"> Front Page Images</template>
-          <ArtworksImageUploader
-            v-model="bannerImages"
-            :title="'Front Page Images'"
-            :target-folder="resourceImageFolder"
-            :dispatch-action="'resources/addHomePageImage'"
-          />
-          <DraggableArtworks v-model="bannerImages" :title="'Home Page Banner Image Order'" />
+          <template slot="title"> Home Page Images</template>
+          <b-tabs :lazy="true">
+            <b-tab>
+              <template slot="title"> Banner</template>
+
+              <ArtworksImageUploader
+                v-model="bannerImages"
+                :title="'Banner Image'"
+                :target-folder="resourceImageFolder"
+                :dispatch-action="'resources/addHomePageImage'"
+              />
+              <OrderedList
+                v-model="bannerImages"
+                :image-field-name="'cmsThumbUrl'"
+                :label-field-name="'title'"
+                :title="'Home Page Banner Image Order'"
+              />
+            </b-tab>
+            <b-tab>
+              <template slot="title"> Tiles</template>
+
+              <OrderedList
+                v-model="homePageTiles"
+                :image-field-name="'imageUrl'"
+                :label-field-name="'title'"
+                :title="'Home Page Tile Order'"
+              />
+            </b-tab>
+          </b-tabs>
         </b-tab>
 
         <b-tab>
@@ -62,13 +83,13 @@ import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
 
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
-import DraggableArtworks from "@/components/cms/artists/DraggableArtworks"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
 
 import { mapGetters } from "vuex"
 
 export default {
   layout: "dashboard",
-  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, DraggableArtworks },
+  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, OrderedList },
   data() {
     return {
       pressCategories: [],
@@ -77,6 +98,7 @@ export default {
       aboutContent: "",
       resourceImageFolder: "resources",
       bannerImages: [],
+      homePageTiles: [],
       saving: false,
     }
   },
@@ -87,14 +109,16 @@ export default {
     this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
     this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
     this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
+    this.homePageTiles = this.$store.getters["cms/settings/homePageTiles"]
   },
   methods: {
     onSave() {
       this.saving = true
       this.$store
         .dispatch("cms/settings/updateAll", {
-          about: this.aboutContent,
           bannerImages: this.bannerImages,
+          homePageTiles: this.homePageTiles,
+          about: this.aboutContent,
           galleryContactInfo: this.editedContactInfo,
         })
         .then(() => {
