@@ -226,7 +226,11 @@ export default {
       this.index = index
     },
     favoriteArtwork() {
-      this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
+      if (!this.user.uid) {
+        this.$router.push("/login")
+      } else {
+        this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
+      }
     },
   },
   head() {
