@@ -1,7 +1,7 @@
 <template>
   <section class="form">
     <div class="row">
-      <div class="col-10 grid-margi">
+      <div class="col-10 grid-margin">
         <div class="card">
           <div class="card-body">
             <h2 class="card-title">
