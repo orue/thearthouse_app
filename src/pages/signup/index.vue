@@ -107,8 +107,8 @@ export default {
           duration: 3000,
         })
       } catch (error) {
-        console.error(error)
-        this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+        const errorJson = error.toJSON()
+        this.$snotify.error(errorJson.message, { duration: 3000 })
       }
     },
   },
