@@ -16,6 +16,7 @@
         :label-field-name="labelFieldName"
         :idx="idx"
         :draggable="true"
+        :card-height="cardHeight"
         class="list-group-item"
       />
     </draggable>
@@ -56,6 +57,13 @@ export default {
       required: false,
       default() {
         return "cms/artworks/trackArtworkOrder"
+      },
+    },
+    cardHeight: {
+      type: String,
+      required: false,
+      default() {
+        return "80"
       },
     },
   },

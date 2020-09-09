@@ -33,6 +33,18 @@ export const actions = {
       return Promise.reject(err)
     }
   },
+
+  async patchList({ state }, { pageName, listName, list }) {
+    try {
+      if (state[pageName][listName] === list) return false
+
+      const url = `/resources/${pageName}/${listName}`
+      await this.$axios.patch(url, list)
+      return true
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
 }
 
 export const mutations = {
@@ -45,9 +57,24 @@ export const mutations = {
   addBannerImage(state, image) {
     state.settings.homePage.bannerImages.push(image)
   },
+  editText(state, { pageName, listName, oldText, newText }) {
+    const list = state[pageName][listName]
+    const item = list.find((i) => i.text === oldText)
+    item.text = newText
+  },
 }
 
 export const getters = {
+  press(state) {
+    return state.press
+  },
+  artworks(state) {
+    return state.artworks
+  },
+  artists(state) {
+    return state.artists
+  },
+
   pressCategories(state) {
     return state.press.categories || []
   },

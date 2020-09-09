@@ -50,15 +50,62 @@
         </b-tab>
 
         <b-tab>
-          <template slot="title">DropDowns</template>
-          <b-tabs :lazy="true">
+          <template slot="title">Lists</template>
+          <b-tabs lazy>
             <b-tab>
-              <template slot="title">Press Categories</template>
-              <DraggableList v-model="pressCategories" :title="'Press Categories'" />
+              <template slot="title">Press</template>
+              <b-tabs lazy>
+                <b-tab>
+                  <template slot="title">Categories</template>
+                  <DraggableList
+                    v-model="press.categories"
+                    page-name="press"
+                    list-name="categories"
+                    :title="'Categories'"
+                    @editText="editText"
+                  />
+                </b-tab>
+              </b-tabs>
             </b-tab>
             <b-tab>
-              <template slot="title">Artwork Medium</template>
-              <DraggableList v-model="artworkMedium" :title="'Artwork Medium'" />
+              <template slot="title">Artworks</template>
+              <b-tabs lazy>
+                <b-tab>
+                  <template slot="title">Medium</template>
+                  <DraggableList
+                    v-model="artworks.medium"
+                    page-name="artworks"
+                    list-name="medium"
+                    :title="'Medium'"
+                    @editText="editText"
+                  />
+                </b-tab>
+                <b-tab>
+                  <template slot="title">Categories</template>
+                  <DraggableList
+                    v-model="artworks.categories"
+                    page-name="artworks"
+                    list-name="categories"
+                    :title="'Categories'"
+                    @editText="editText"
+                  />
+                </b-tab>
+              </b-tabs>
+            </b-tab>
+            <b-tab>
+              <template slot="title">Artists</template>
+              <b-tabs lazy>
+                <b-tab>
+                  <template slot="title">Gender</template>
+                  <DraggableList
+                    v-model="artists.gender"
+                    page-name="artists"
+                    list-name="gender"
+                    :title="'Gender'"
+                    @editText="editText"
+                  />
+                </b-tab>
+              </b-tabs>
             </b-tab>
           </b-tabs>
         </b-tab>
@@ -85,15 +132,16 @@ import CKEditor from "@/components/UI/CKEditor"
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
 import OrderedList from "@/components/UI/OrderedList/OrderedList"
 
-import { mapGetters } from "vuex"
+import { mapState } from "vuex"
 
 export default {
   layout: "dashboard",
   components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, OrderedList },
   data() {
     return {
-      pressCategories: [],
-      artworkMedium: [],
+      press: {},
+      artworks: {},
+      artists: {},
       editedContactInfo: {},
       aboutContent: "",
       resourceImageFolder: "resources",
@@ -104,49 +152,67 @@ export default {
   },
   async created() {
     await this.$store.dispatch("cms/settings/fetchAll")
-    this.aboutContent = this.$store.getters["cms/settings/about"]
-    this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
-    this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
-    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
+    // home page banner and tiles
     this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
     this.homePageTiles = this.$store.getters["cms/settings/homePageTiles"]
+
+    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
+    this.aboutContent = this.$store.getters["cms/settings/about"]
+
+    this.press = this.cloneLists(this.$store.getters["resources/press"])
+    this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
+    this.artists = this.cloneLists(this.$store.getters["resources/artists"])
   },
   methods: {
-    onSave() {
-      this.saving = true
-      this.$store
-        .dispatch("cms/settings/updateAll", {
+    async onSave() {
+      try {
+        this.saving = true
+        await this.$store.dispatch("cms/settings/updateAll", {
           bannerImages: this.bannerImages,
           homePageTiles: this.homePageTiles,
           about: this.aboutContent,
           galleryContactInfo: this.editedContactInfo,
         })
-        .then(() => {
-          this.$snotify.success("Succesfully updated!", {
-            timeout: 2000,
-            showProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-          })
+        await this.patchLists("press", this.press)
+        await this.patchLists("artworks", this.artworks)
+        await this.patchLists("artists", this.artists)
+
+        this.$snotify.success("Succesfully updated!", {
+          timeout: 2000,
+          showProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
         })
-        .catch((error) => {
-          this.$snotify.error(error.message, { duration: 3000 })
-        })
-        .finally(() => {
-          this.saving = false
-        })
+      } catch (error) {
+        this.$snotify.error(error.message, { duration: 3000 })
+      }
+
+      this.saving = false
     },
     onCancel() {
       this.$router.push("/cms")
     },
-    createObjectArray(list) {
-      const objectArray = []
-      let i = 0
-      list.forEach((listItem) => {
-        objectArray.push({ orderId: i, label: listItem })
-        i += 1
+    cloneLists(obj) {
+      const clone = { ...obj }
+      return clone
+    },
+    editText({ pageName, listName, oldText, newText }) {
+      const list = this[pageName][listName]
+      const item = list.find((i) => i.text === oldText)
+      item.text = newText
+
+      this.$store.commit("resources/editText", { pageName, listName, oldText, newText })
+    },
+    async patchLists(pageName, obj) {
+      const promises = []
+      Object.keys(obj).forEach((key) => {
+        promises.push(this.patchList(pageName, key, obj[key]))
       })
-      return objectArray
+      await Promise.all(promises)
+      return true
+    },
+    async patchList(pageName, listName, list) {
+      const result = await this.$store.dispatch("resources/patchList", { pageName, listName, list })
     },
   },
 }
