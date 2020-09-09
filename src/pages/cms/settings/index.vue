@@ -21,7 +21,7 @@
             <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3" :lazy="true">
                 <b-tab active>
-                  <template slot="title">General</template>
+                  <template slot="title"><i class="ti-eye" />General</template>
                   <div class="from-group row">
                     <div class="col-sm-3">
                       <h6>Gallery Contact</h6>
@@ -35,9 +35,13 @@
                     </div>
                   </div>
                 </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />About Us</template>
+                  <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
+                </b-tab>
 
                 <b-tab>
-                  <template slot="title"> Home Page Images</template>
+                  <template slot="title"><i class="ti-gallery" />Home Page Images</template>
                   <b-tabs :lazy="true">
                     <b-tab>
                       <template slot="title"> Banner</template>
@@ -69,12 +73,7 @@
                 </b-tab>
 
                 <b-tab>
-                  <template slot="title"> <i class="ti-pencil-alt" />About</template>
-                  <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
-                </b-tab>
-
-                <b-tab>
-                  <template slot="title">Lists</template>
+                  <template slot="title"><i class="ti-check-box" />Lists</template>
                   <b-tabs lazy>
                     <b-tab>
                       <template slot="title">Press</template>
