@@ -8,7 +8,7 @@ export default {
         .getIdTokenResult(true)
         .then((idTokenResult) => {
           const token = idTokenResult.token
-          document.cookie = `__session=${token}; path=/; max-age=3600;`
+          document.cookie = `__session=${token}; path=/; max-age=3600; Secure`
 
           let claims = idTokenResult.claims
           const contentModerator = claims.contentModerator ? true : false
@@ -39,10 +39,9 @@ export default {
       if (state.user) {
         const storedToken = state.user.token
         if (currentToken !== storedToken) {
-          console.log("token expired - setting a new one")
           commit("refreshToken", currentToken)
         } else {
-          console.log("refreshToken action - token is valid")
+          // console.log("refreshToken action - token is valid")
         }
       } else {
         console.log("refreshToken action - no state.user defined")
