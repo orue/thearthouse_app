@@ -33,6 +33,18 @@ export const actions = {
       return Promise.reject(err)
     }
   },
+
+  async patchList({ state }, { pageName, listName, list }) {
+    try {
+      if (state[pageName][listName] === list) return false
+
+      const url = `/resources/${pageName}/${listName}`
+      await this.$axios.patch(url, list)
+      return true
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
 }
 
 export const mutations = {
@@ -45,38 +57,47 @@ export const mutations = {
   addBannerImage(state, image) {
     state.settings.homePage.bannerImages.push(image)
   },
+  editText(state, { pageName, listName, oldText, newText }) {
+    const list = state[pageName][listName]
+    const item = list.find((i) => i.text === oldText)
+    item.text = newText
+  },
 }
 
 export const getters = {
+  press(state) {
+    return state.press
+  },
+  artworks(state) {
+    return state.artworks
+  },
+  artists(state) {
+    return state.artists
+  },
+
   pressCategories(state) {
-    return state.press.categories || []
+    return state.press.categories.map((c) => c.text) || []
   },
   gender(state) {
-    return state.artists.gender || []
+    return state.artists.gender.map((g) => g.text) || []
   },
   classification(state) {
-    return state.artworks.classification || []
+    return state.artworks.classification.map((c) => c.text) || []
   },
   medium(state) {
-    return state.artworks.medium || []
+    return state.artworks.medium.map((m) => m.text) || []
   },
   salesFlagOptions(state) {
-    return state.artworks.salesFlagOptions || []
+    return state.artworks.salesFlagOptions.map((o) => o.text) || []
   },
   buyNowOptions(state) {
-    return state.artworks.buyNowOptions || []
+    return state.artworks.buyNowOptions.map((o) => o.text) || []
   },
   shippingTypes(state) {
-    return state.artworks.shippingTypes || []
+    return state.artworks.shippingTypes.map((t) => t.text) || []
   },
   artworkCategories(state) {
-    const categoryKeys = Object.keys(state.artworks.categories)
-    let categories = []
-    categoryKeys.forEach((categoryKey) => {
-      const subList = state.artworks.categories[categoryKey]
-      categories = categories.concat(subList)
-    })
-    return categories
+    return state.artworks.categories.map((c) => c.text)
   },
   homePageBannerImageUrls(state) {
     return state.settings.homePage.bannerImages.map((i) => i.imageUrl)

@@ -4,15 +4,19 @@ export const actions = {
   async nuxtServerInit({ dispatch }, { req }) {
     await dispatch("resources/fetchAll")
 
-    const user = getUserFromCookie(req)
-    if (user) {
+    // user initialization
+    const results = getUserFromCookie(req)
+    if (results) {
+      const { user, token } = results
       const contentModerator = user.contentModerator ? true : false
 
       await dispatch("auth/setUSER", {
         name: user.name,
         email: user.email,
         uid: user.user_id,
+        token_expires: user.exp * 1000,
         contentModerator: contentModerator,
+        token: token,
       })
     }
   },

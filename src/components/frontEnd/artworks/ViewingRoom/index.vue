@@ -140,9 +140,6 @@ export default {
         })
       })
     },
-    loadingImage() {
-      console.log({ loadingImage: this.loadingImage })
-    },
   },
   mounted() {
     this.selectedWallImage = this.walls[0]

@@ -1,7 +1,7 @@
 <template>
   <section class="form">
     <div class="row">
-      <div class="col-10 grid-margi">
+      <div class="col-10 grid-margin">
         <div class="card">
           <div class="card-body">
             <h2 class="card-title">
@@ -109,8 +109,10 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" /> Image Order </template>
-                      <DraggableBTSImages
+                      <OrderedList
                         v-model="editedArtist.btsImages"
+                        :image-field-name="'frontEndThumbUrl'"
+                        :label-field-name="'caption'"
                         :title="'Choose the order in which the images will be shown on the front end.'"
                       />
                     </b-tab>
@@ -133,8 +135,10 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
-                  <DraggableArtworks
+                  <OrderedList
                     v-model="publishedArtworks"
+                    :image-field-name="'cmsThumbUrl'"
+                    :label-field-name="'title'"
                     :title="'Choose the order in which this artist\'s published artworks will appear on the front end.'"
                   />
                 </b-tab>
@@ -163,8 +167,7 @@ import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageCaptions from "./BTSImageCaptions"
-import DraggableArtworks from "./DraggableArtworks"
-import DraggableBTSImages from "./DraggableBTSImages"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
 import DraggableCategories from "./DraggableCategories"
 import ImageCropper from "@/components/UI/ImageCropper"
 
@@ -182,8 +185,7 @@ export default {
     DatePicker,
     ArtistsImageSelector,
     BTSImageCaptions,
-    DraggableArtworks,
-    DraggableBTSImages,
+    OrderedList,
     DraggableCategories,
     ImageCropper,
   },

@@ -62,8 +62,6 @@ export const actions = {
 
   async saveImageOnWall(ctx, { artworkImage, wallImage, targetImageUrl }) {
     try {
-      console.log({ artworkImage, wallImage })
-
       // note: these multipliers should be the same, otherwise the aspect ratio would be messed up
       const widthMultiplier = wallImage.absoluteWidth / wallImage.relativeWidth
       const heightMultiplier = wallImage.absoluteHeight / wallImage.relativeHeight

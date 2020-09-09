@@ -95,13 +95,11 @@ export const actions = {
       const results = await Promise.all(promises)
       const coverImageUrls = Object.assign({}, results[0], results[1])
 
-      let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
-      coverImage.coverImageUrl = coverImageUrls.coverImageUrl
-      coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
-      coverImage.uncroppedImageUrl = uncroppedImageUrl
+      commit("setCoverImage", { coverImageUrls, fileName, uncroppedImageUrl })
+      const coverImage = state.artwork.images.find((i) => i.fileName === fileName)
 
-      await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`, coverImage)
-      commit("setCoverImage", coverImage)
+      const url = `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`
+      await this.$axios.$patch(url, coverImage)
       return coverImage
     } catch (error) {
       return Promise.reject(error)
@@ -142,13 +140,11 @@ export const mutations = {
     state.artwork.images.push(image)
   },
 
-  setCoverImage(state, coverImage) {
-    const images = state.artwork.images.filter((i) => {
-      return i.fileName !== coverImage.fileName
-    })
-    images.push(coverImage)
-    state.artwork.images = images
-    state.artwork.coverImage = coverImage.fileName
+  setCoverImage(state, { coverImageUrls, fileName, uncroppedImageUrl }) {
+    let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
+    coverImage.coverImageUrl = coverImageUrls.coverImageUrl
+    coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
+    coverImage.uncroppedImageUrl = uncroppedImageUrl
   },
 
   setEmails(state, emails) {

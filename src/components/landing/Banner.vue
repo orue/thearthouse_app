@@ -2,27 +2,22 @@
   <client-only>
     <!-- Start Main Banner Area -->
     <div class="home-slides-two">
-      <carousel
-        :autoplay="true"
-        :center-mode="true"
-        :autoplay-timeout="2000"
-        :autoplay-hover-pause="true"
-        :navigation-enabled="true"
-        :pagination-enabled="true"
-        :pagination-position="'bottom-overlay'"
-        :scroll-per-page="true"
-        :touch-drag="true"
-        :per-page-custom="[
-          [0, 1],
-          [768, 1],
-          [1024, 1],
-          [1200, 1],
-        ]"
+      <vueper-slides
+        lazy
+        lazy-load-on-drag
+        autoplay
+        :fixed-height="true"
+        :pause-on-hover="pauseOnHover"
+        @autoplay-pause="internalAutoPlaying = false"
+        @autoplay-resume="internalAutoPlaying = true"
       >
-        <slide v-for="bgImage in bgImages" :key="bgImage">
-          <div class="banner-section" :style="{ backgroundImage: 'url(' + bgImage + ')' }" />
-        </slide>
-      </carousel>
+        <vueper-slide v-for="bgImage in bgImages" :key="bgImage" :image="bgImage">
+          <template v-slot:loader>
+            <i class="icon icon-loader spinning" />
+            <span>Loading...</span>
+          </template>
+        </vueper-slide>
+      </vueper-slides>
     </div>
     <!-- End Main Banner Area -->
   </client-only>
@@ -34,17 +29,20 @@ export default {
   props: {
     bgImages: { type: Array, required: true },
   },
+  data: function () {
+    return {
+      pauseOnHover: true,
+      autoPlaying: true,
+      internalAutoPlaying: true,
+    }
+  },
 }
 </script>
 <style lang="scss" scoped>
-.banner-section {
-  height: 650px;
-  position: relative;
-  z-index: 1;
-  background: {
-    position: center center;
-    size: cover;
-    repeat: no-repeat;
-  }
+.vueperslide--loading .vueperslide__content-wrapper {
+  display: none !important;
+}
+.vueperslides--fixed-height {
+  height: 500px;
 }
 </style>
