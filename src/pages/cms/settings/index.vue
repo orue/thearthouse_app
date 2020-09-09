@@ -80,6 +80,16 @@
                     :title="'Medium'"
                   />
                 </b-tab>
+                <b-tab>
+                  <template slot="title">Categories</template>
+                  <OrderedList
+                    v-model="artworks.categories"
+                    card-height="40"
+                    image-field-name=""
+                    label-field-name="text"
+                    :title="'Categories'"
+                  />
+                </b-tab>
               </b-tabs>
             </b-tab>
             <b-tab>
@@ -87,12 +97,12 @@
               <b-tabs lazy>
                 <b-tab>
                   <template slot="title">Gender</template>
-                  <OrderedList
+                  <DraggableList
                     v-model="artists.gender"
-                    card-height="40"
-                    image-field-name=""
-                    label-field-name="text"
+                    page-name="artists"
+                    list-name="gender"
                     :title="'Gender'"
+                    @editText="editText"
                   />
                 </b-tab>
               </b-tabs>
@@ -164,6 +174,8 @@ export default {
           galleryContactInfo: this.editedContactInfo,
         })
         await this.patchLists("press", this.press)
+        await this.patchLists("artworks", this.artworks)
+        await this.patchLists("artists", this.artists)
 
         this.$snotify.success("Succesfully updated!", {
           timeout: 2000,
@@ -184,10 +196,17 @@ export default {
       const clone = { ...obj }
       return clone
     },
+    editText({ pageName, listName, oldText, newText }) {
+      const list = this.artists[listName]
+      const item = list.find((i) => i.text === oldText)
+      item.text = newText
+
+      this.$store.commit("resources/editText", { pageName, listName, oldText, newText })
+    },
     async patchLists(pageName, obj) {
       const promises = []
       Object.keys(obj).forEach((key) => {
-        promises.push(this.patchList(pageName, key, this.press[key]))
+        promises.push(this.patchList(pageName, key, obj[key]))
       })
       await Promise.all(promises)
       return true

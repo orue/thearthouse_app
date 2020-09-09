@@ -57,6 +57,11 @@ export const mutations = {
   addBannerImage(state, image) {
     state.settings.homePage.bannerImages.push(image)
   },
+  editText(state, { pageName, listName, oldText, newText }) {
+    const list = state[pageName][listName]
+    const item = list.find((i) => i.text === oldText)
+    item.text = newText
+  },
 }
 
 export const getters = {
