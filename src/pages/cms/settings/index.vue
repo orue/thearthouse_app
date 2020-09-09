@@ -1,126 +1,154 @@
 <template>
-  <div>
-    <h1>CMS - Settings</h1>
-    <b-form @submit.prevent="onSave">
-      <b-tabs :lazy="true">
-        <b-tab active>
-          <template slot="title">Contact Info</template>
-          <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
-          <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
-          <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
-          <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
-          <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
-        </b-tab>
+  <section class="form">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title">
+              CMS - Settings
+            </h2>
 
-        <b-tab>
-          <template slot="title"> Home Page Images</template>
-          <b-tabs :lazy="true">
-            <b-tab>
-              <template slot="title"> Banner</template>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" src="@/static/weblogo.jpg" class="cms-img-profile" />
+              </div>
+              <div class="cms-artits-title">
+                <h3 class="mt-3 mt-lg-0">Gallery Settings</h3>
+              </div>
+            </div>
+            <hr />
 
-              <ArtworksImageUploader
-                v-model="bannerImages"
-                :title="'Banner Image'"
-                :target-folder="resourceImageFolder"
-                :dispatch-action="'resources/addHomePageImage'"
-              />
-              <OrderedList
-                v-model="bannerImages"
-                :image-field-name="'cmsThumbUrl'"
-                :label-field-name="'title'"
-                :title="'Home Page Banner Image Order'"
-              />
-            </b-tab>
-            <b-tab>
-              <template slot="title"> Tiles</template>
-
-              <OrderedList
-                v-model="homePageTiles"
-                :image-field-name="'imageUrl'"
-                :label-field-name="'title'"
-                :title="'Home Page Tile Order'"
-              />
-            </b-tab>
-          </b-tabs>
-        </b-tab>
-
-        <b-tab>
-          <template slot="title"> <i class="ti-pencil-alt" />About</template>
-          <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
-        </b-tab>
-
-        <b-tab>
-          <template slot="title">Lists</template>
-          <b-tabs lazy>
-            <b-tab>
-              <template slot="title">Press</template>
-              <b-tabs lazy>
-                <b-tab>
-                  <template slot="title">Categories</template>
-                  <DraggableList
-                    v-model="press.categories"
-                    page-name="press"
-                    list-name="categories"
-                    :title="'Categories'"
-                    @editText="editText"
-                  />
+            <b-form @submit.prevent="onSave">
+              <b-tabs content-class="mt-3" :lazy="true">
+                <b-tab active>
+                  <template slot="title"><i class="ti-eye" />General</template>
+                  <div class="from-group row">
+                    <div class="col-sm-3">
+                      <h6>Gallery Contact</h6>
+                    </div>
+                    <div class="col-sm-6">
+                      <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
+                      <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
+                      <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
+                      <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
+                      <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
+                    </div>
+                  </div>
                 </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />About Us</template>
+                  <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
+                </b-tab>
+
+                <b-tab>
+                  <template slot="title"><i class="ti-gallery" />Home Page Images</template>
+                  <b-tabs :lazy="true">
+                    <b-tab>
+                      <template slot="title"> Banner</template>
+
+                      <ArtworksImageUploader
+                        v-model="bannerImages"
+                        :title="'Banner Image'"
+                        :target-folder="resourceImageFolder"
+                        :dispatch-action="'resources/addHomePageImage'"
+                      />
+                      <OrderedList
+                        v-model="bannerImages"
+                        :image-field-name="'cmsThumbUrl'"
+                        :label-field-name="'title'"
+                        :title="'Home Page Banner Image Order'"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> Tiles</template>
+
+                      <OrderedList
+                        v-model="homePageTiles"
+                        :image-field-name="'imageUrl'"
+                        :label-field-name="'title'"
+                        :title="'Home Page Tile Order'"
+                      />
+                    </b-tab>
+                  </b-tabs>
+                </b-tab>
+
+                <b-tab>
+                  <template slot="title"><i class="ti-check-box" />Lists</template>
+                  <b-tabs lazy>
+                    <b-tab>
+                      <template slot="title">Press</template>
+                      <b-tabs lazy>
+                        <b-tab>
+                          <template slot="title">Categories</template>
+                          <DraggableList
+                            v-model="press.categories"
+                            page-name="press"
+                            list-name="categories"
+                            :title="'Categories'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                      </b-tabs>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title">Artworks</template>
+                      <b-tabs lazy>
+                        <b-tab>
+                          <template slot="title">Medium</template>
+                          <DraggableList
+                            v-model="artworks.medium"
+                            page-name="artworks"
+                            list-name="medium"
+                            :title="'Medium'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                        <b-tab>
+                          <template slot="title">Categories</template>
+                          <DraggableList
+                            v-model="artworks.categories"
+                            page-name="artworks"
+                            list-name="categories"
+                            :title="'Categories'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                      </b-tabs>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title">Artists</template>
+                      <b-tabs lazy>
+                        <b-tab>
+                          <template slot="title">Gender</template>
+                          <DraggableList
+                            v-model="artists.gender"
+                            page-name="artists"
+                            list-name="gender"
+                            :title="'Gender'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                      </b-tabs>
+                    </b-tab>
+                  </b-tabs>
+                </b-tab>
+                <hr />
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
               </b-tabs>
-            </b-tab>
-            <b-tab>
-              <template slot="title">Artworks</template>
-              <b-tabs lazy>
-                <b-tab>
-                  <template slot="title">Medium</template>
-                  <DraggableList
-                    v-model="artworks.medium"
-                    page-name="artworks"
-                    list-name="medium"
-                    :title="'Medium'"
-                    @editText="editText"
-                  />
-                </b-tab>
-                <b-tab>
-                  <template slot="title">Categories</template>
-                  <DraggableList
-                    v-model="artworks.categories"
-                    page-name="artworks"
-                    list-name="categories"
-                    :title="'Categories'"
-                    @editText="editText"
-                  />
-                </b-tab>
-              </b-tabs>
-            </b-tab>
-            <b-tab>
-              <template slot="title">Artists</template>
-              <b-tabs lazy>
-                <b-tab>
-                  <template slot="title">Gender</template>
-                  <DraggableList
-                    v-model="artists.gender"
-                    page-name="artists"
-                    list-name="gender"
-                    :title="'Gender'"
-                    @editText="editText"
-                  />
-                </b-tab>
-              </b-tabs>
-            </b-tab>
-          </b-tabs>
-        </b-tab>
-      </b-tabs>
-      <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
-        Save
-      </b-btn>
-      <b-btn variant="light" @click="onCancel">
-        Cancel
-      </b-btn>
-    </b-form>
-    <client-only>
-      <vue-snotify />
-    </client-only>
-  </div>
+            </b-form>
+            <client-only>
+              <vue-snotify />
+            </client-only>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </template>
 
 <script>
@@ -217,3 +245,15 @@ export default {
   },
 }
 </script>
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 500px;
+}
+
+.cms-img-profile {
+  width: 50%;
+}
+.cms-artits-title {
+  padding: 1rem;
+}
+</style>
