@@ -1,5 +1,5 @@
 <template>
-  <div class="draggable-list col-6">
+  <div class="draggable-list col-12">
     <AddOptionModal
       v-if="showAddMoreModal"
       :show-modal="showAddMoreModal"

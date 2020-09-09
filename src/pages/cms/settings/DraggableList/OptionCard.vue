@@ -1,5 +1,5 @@
 <template>
-  <div class="option-card col-6">
+  <div class="option-card col-8">
     <b-form-checkbox v-show="!draggable" v-model="selected" :label="text">
       <b-input v-model="editedText" type="text" />
     </b-form-checkbox>
