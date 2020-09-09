@@ -57,12 +57,12 @@
               <b-tabs lazy>
                 <b-tab>
                   <template slot="title">Categories</template>
-                  <OrderedList
+                  <DraggableList
                     v-model="press.categories"
-                    card-height="40"
-                    image-field-name=""
-                    label-field-name="text"
+                    page-name="press"
+                    list-name="categories"
                     :title="'Categories'"
+                    @editText="editText"
                   />
                 </b-tab>
               </b-tabs>
@@ -72,22 +72,22 @@
               <b-tabs lazy>
                 <b-tab>
                   <template slot="title">Medium</template>
-                  <OrderedList
+                  <DraggableList
                     v-model="artworks.medium"
-                    card-height="40"
-                    image-field-name=""
-                    label-field-name="text"
+                    page-name="artworks"
+                    list-name="medium"
                     :title="'Medium'"
+                    @editText="editText"
                   />
                 </b-tab>
                 <b-tab>
                   <template slot="title">Categories</template>
-                  <OrderedList
+                  <DraggableList
                     v-model="artworks.categories"
-                    card-height="40"
-                    image-field-name=""
-                    label-field-name="text"
+                    page-name="artworks"
+                    list-name="categories"
                     :title="'Categories'"
+                    @editText="editText"
                   />
                 </b-tab>
               </b-tabs>
@@ -197,7 +197,7 @@ export default {
       return clone
     },
     editText({ pageName, listName, oldText, newText }) {
-      const list = this.artists[listName]
+      const list = this[pageName][listName]
       const item = list.find((i) => i.text === oldText)
       item.text = newText
 
