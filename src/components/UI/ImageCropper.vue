@@ -199,7 +199,7 @@ export default {
                 })
                 .then((image) => {
                   if (self.serverImageUrl !== fullImageUrl) {
-                    self.serverImageUrl = fullImageUrl
+                    self.serverImageUrl = image.uncroppedImageUrl
                     self.localFileUrl = ""
                   }
                   self.$emit("fileUploaded", image)

@@ -10,7 +10,7 @@
 
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" src="@/static/weblogo.jpg" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" src="@/static/weblogo.jpg" class="cms-logo" />
               </div>
               <div class="cms-artits-title">
                 <h3 class="mt-3 mt-lg-0">Gallery Settings</h3>
@@ -245,12 +245,12 @@ export default {
   },
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 500px;
 }
 
-.cms-img-profile {
+.cms-logo {
   width: 50%;
 }
 .cms-artits-title {

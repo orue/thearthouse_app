@@ -40,7 +40,6 @@ export const actions = {
       if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
         payload.galleryContactInfo = galleryContactInfo
       }
-      console.log({ payload })
       if (Object.keys(payload).length > 0) {
         await this.$axios.patch("/cms/settings", payload)
       }

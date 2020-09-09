@@ -153,6 +153,7 @@
                             :target-folder="imageFolder"
                             :dispatch-action="'cms/artworks/addImage'"
                             @selectedImage="updateSelectedImage"
+                            @uploadError="showUploadErrorMessage"
                           />
                         </div>
                         <div class="col-sm-4">
@@ -363,6 +364,10 @@ export default {
       this.coverImageUrl = image.coverImageUrl
       this.editedArtwork.coverImage = image.fileName
       this.editedArtwork.images = this.artworkImages
+    },
+    showUploadErrorMessage(fileName) {
+      const errorMessage = `A network error occurred when uploading ${fileName}.`
+      this.$snotify.error(errorMessage, { duration: 10000 })
     },
   },
 }

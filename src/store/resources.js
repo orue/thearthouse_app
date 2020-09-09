@@ -76,34 +76,28 @@ export const getters = {
   },
 
   pressCategories(state) {
-    return state.press.categories || []
+    return state.press.categories.map((c) => c.text) || []
   },
   gender(state) {
-    return state.artists.gender || []
+    return state.artists.gender.map((g) => g.text) || []
   },
   classification(state) {
-    return state.artworks.classification || []
+    return state.artworks.classification.map((c) => c.text) || []
   },
   medium(state) {
-    return state.artworks.medium || []
+    return state.artworks.medium.map((m) => m.text) || []
   },
   salesFlagOptions(state) {
-    return state.artworks.salesFlagOptions || []
+    return state.artworks.salesFlagOptions.map((o) => o.text) || []
   },
   buyNowOptions(state) {
-    return state.artworks.buyNowOptions || []
+    return state.artworks.buyNowOptions.map((o) => o.text) || []
   },
   shippingTypes(state) {
-    return state.artworks.shippingTypes || []
+    return state.artworks.shippingTypes.map((t) => t.text) || []
   },
   artworkCategories(state) {
-    const categoryKeys = Object.keys(state.artworks.categories)
-    let categories = []
-    categoryKeys.forEach((categoryKey) => {
-      const subList = state.artworks.categories[categoryKey]
-      categories = categories.concat(subList)
-    })
-    return categories
+    return state.artworks.categories.map((c) => c.text)
   },
   homePageBannerImageUrls(state) {
     return state.settings.homePage.bannerImages.map((i) => i.imageUrl)
