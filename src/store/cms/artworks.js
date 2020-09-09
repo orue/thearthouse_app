@@ -140,15 +140,6 @@ export const mutations = {
     state.artwork.images.push(image)
   },
 
-  // setCoverImage(state, coverImage) {
-  //   const images = state.artwork.images.filter((i) => {
-  //     return i.fileName !== coverImage.fileName
-  //   })
-  //   images.push(coverImage)
-  //   state.artwork.images = images
-  //   state.artwork.coverImage = coverImage.fileName
-  // },
-
   setCoverImage(state, { coverImageUrls, fileName, uncroppedImageUrl }) {
     let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
     coverImage.coverImageUrl = coverImageUrls.coverImageUrl
