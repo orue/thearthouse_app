@@ -22,8 +22,9 @@
         <div class="col-lg-12 col-md-12 exhibition-title">
           <h2>{{ exhibition.title }}</h2>
           <p>{{ exhibition.subtitle }}</p>
-          <p>{{ exhibition.venue }}</p>
-          <p>{{ exhibition.startDate | formatYear }}</p>
+          <p>
+            {{ exhibition.venue }}: {{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}
+          </p>
         </div>
 
         <div class="row">
@@ -57,7 +58,12 @@
               </div>
             </div>
             <hr />
-            <ArtistArtworks :artworks="exhibition.artworks" :artist="exhibition.title" />
+            <ArtworkCardGroup
+              :artworks="exhibition.artworks"
+              :artist-name="''"
+              :show-price="true"
+              :image-field-name="'coverImageUrl'"
+            />
           </div>
         </div>
       </div>
@@ -67,11 +73,11 @@
 
 <script>
 import { mapState } from "vuex"
-import ArtistArtworks from "@/components/frontEnd/artists/ArtistArtworks.vue"
+import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Exhibition",
-  components: { ArtistArtworks },
+  components: { ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
   },
