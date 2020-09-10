@@ -152,7 +152,11 @@ export default {
   },
   methods: {
     followArtist() {
-      this.$store.dispatch("user/followArtist", { artistSlug: this.artist.slug, follow: !this.userIsFollowing })
+      if (!this.user.uid) {
+        this.$router.push("/login")
+      } else {
+        this.$store.dispatch("user/followArtist", { artistSlug: this.artist.slug, follow: !this.userIsFollowing })
+      }
     },
   },
   head() {
