@@ -17,7 +17,8 @@ export default {
   components: { ArtworkForm },
   async fetch({ store, params }) {
     await store.dispatch("cms/artists/fetchArtists")
-    await store.dispatch("cms/artworks/fetchArtworkBySlug", params.slug)
+    await store.dispatch("cms/artworks/fetchArtworkBySlug", params.artworkSlug)
+    await store.dispatch("cms/artworks/fetchArtworks", { artistSlug: this.artistSlug })
   },
   computed: {
     ...mapGetters({
@@ -26,6 +27,9 @@ export default {
     referrer() {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
       else return "/cms/artworks"
+    },
+    artistSlug() {
+      return this.$route.query.artist || ""
     },
   },
   methods: {

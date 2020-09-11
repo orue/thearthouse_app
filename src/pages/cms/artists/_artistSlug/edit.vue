@@ -11,9 +11,11 @@ export default {
   components: { ArtistForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/artists/fetchArtistBySlug", { artist_slug: params.slug })
+    await store.dispatch("cms/artists/fetchArtistBySlug", { artist_slug: params.artistSlug })
     await store.dispatch("cms/artists/fetchEmails")
-    await store.dispatch("cms/artworks/fetchArtworks")
+
+    // this is only needed for the "next artwork" link
+    await store.dispatch("cms/artworks/fetchArtworks", { artistSlug: params.artistSlug })
   },
 
   computed: {
