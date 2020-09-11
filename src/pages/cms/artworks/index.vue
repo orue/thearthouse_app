@@ -7,7 +7,7 @@
       :button-text="'Add Artwork'"
       :button-to="'/cms/artworks/new'"
     />
-    <ArtworksTable />
+    <ArtworksTable :filter-by-artist-slug="artistSlug" />
     <div />
   </section>
 </template>
@@ -25,7 +25,7 @@ export default {
     ArtworkTableHeader,
   },
   async fetch({ store }) {
-    await store.dispatch("cms/artworks/fetchArtworks")
+    await store.dispatch("cms/artworks/fetchArtworks", {})
     await store.dispatch("cms/artists/fetchArtists")
   },
   computed: {

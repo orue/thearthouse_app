@@ -14,9 +14,10 @@ async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName)
 }
 
 export const actions = {
-  async fetchArtworks({ commit, state }) {
+  async fetchArtworks({ commit, state }, { artistSlug }) {
+    const url = artistSlug ? `/cms/artists/${artistSlug}/artworks` : "/cms/artworks"
     await this.$axios
-      .get("/cms/artworks")
+      .get(url)
       .then((res) => {
         const artworks = res.data
         commit("setArtworks", artworks)
@@ -122,7 +123,7 @@ export const actions = {
 
 export const mutations = {
   setArtworks(state, artworks) {
-    state.artworks = artworks
+    state.artworks = artworks.sort((a, b) => a.title <= b.title)
   },
 
   setArtwork(state, artwork) {
@@ -177,5 +178,14 @@ export const getters = {
   },
   getArtworkImages(state) {
     return state.artwork.images
+  },
+  nextArtwork(state) {
+    const artworksPool = state.artistSlug ? state.artworks.filter((a) => a.artist.slug === state.artistSlug) : state.artworks
+    const currentIndex = artworksPool.findIndex((a) => a.slug === state.artwork.slug)
+    const nextArtwork = currentIndex === -1 ? undefined : artworksPool[currentIndex + 1]
+
+    if (nextArtwork)
+      return { title: nextArtwork.title, url: `/cms/artists/${nextArtwork.artist.slug}/artworks/${nextArtwork.slug}/edit` }
+    else return { title: "", url: "" }
   },
 }
