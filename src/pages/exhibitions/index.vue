@@ -49,7 +49,11 @@ export default {
 
   computed: {
     ...mapState({
-      publishedExhibitions: (state) => state.frontEnd.exhibitions.exhibitions,
+      publishedExhibitions: (state) => {
+        return state.frontEnd.exhibitions.exhibitions.map((e) => {
+          return { ...e, url: `/exhibitions/${e.slug}` }
+        })
+      },
     }),
   },
   head: {
