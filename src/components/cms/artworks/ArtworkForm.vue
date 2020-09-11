@@ -5,15 +5,16 @@
         <div class="card">
           <div class="card-body">
             <b-row>
-              <div class="col-4">
+              <div class="col-4" align="left">
+                <nuxt-link :to="previousArtwork.url"> previous: {{ previousArtwork.title }} </nuxt-link>
+              </div>
+              <div class="col-4" align="center">
                 <h2 class="card-title">
                   {{ title }}
                 </h2>
               </div>
-              <div class="col-4">
-                <nuxt-link :to="nextArtwork.url">
-                  {{ nextArtwork.title }}
-                </nuxt-link>
+              <div class="col-4" align="right">
+                <nuxt-link :to="nextArtwork.url"> next: {{ nextArtwork.title }} </nuxt-link>
               </div>
             </b-row>
             <div class="d-lg-flex justify-content-start">
@@ -252,6 +253,20 @@ export default {
       type: String,
       required: true,
     },
+    nextArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
+    previousArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
   },
   data() {
     return {
@@ -265,7 +280,6 @@ export default {
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
-    ...mapGetters({ nextArtwork: "cms/artworks/nextArtwork" }),
     ...mapGetters("resources", [
       "classification",
       "medium",

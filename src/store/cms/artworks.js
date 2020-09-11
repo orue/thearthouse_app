@@ -169,6 +169,19 @@ export const mutations = {
   },
 }
 
+function getOffsetArtwork(artworks, artwork, artistSlug, offset) {
+  const artworksPool = artistSlug ? artworks.filter((a) => a.artist.slug === artistSlug) : artworks
+  const currentIndex = artworksPool.findIndex((a) => a.slug === artwork.slug)
+  const adjacentArtwork = currentIndex === -1 ? undefined : artworksPool[currentIndex + offset]
+
+  if (adjacentArtwork)
+    return {
+      title: adjacentArtwork.title,
+      url: `/cms/artists/${adjacentArtwork.artist.slug}/artworks/${adjacentArtwork.slug}/edit`,
+    }
+  else return { title: "", url: "" }
+}
+
 export const getters = {
   getAllArtworks(state) {
     return state.artworks
@@ -180,12 +193,9 @@ export const getters = {
     return state.artwork.images
   },
   nextArtwork(state) {
-    const artworksPool = state.artistSlug ? state.artworks.filter((a) => a.artist.slug === state.artistSlug) : state.artworks
-    const currentIndex = artworksPool.findIndex((a) => a.slug === state.artwork.slug)
-    const nextArtwork = currentIndex === -1 ? undefined : artworksPool[currentIndex + 1]
-
-    if (nextArtwork)
-      return { title: nextArtwork.title, url: `/cms/artists/${nextArtwork.artist.slug}/artworks/${nextArtwork.slug}/edit` }
-    else return { title: "", url: "" }
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, 1)
+  },
+  previousArtwork(state) {
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, -1)
   },
 }
