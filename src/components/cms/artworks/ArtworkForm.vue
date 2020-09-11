@@ -4,9 +4,18 @@
       <div class="col-10 grid-margi">
         <div class="card">
           <div class="card-body">
-            <h2 class="card-title">
-              {{ title }}
-            </h2>
+            <b-row>
+              <div class="col-4">
+                <h2 class="card-title">
+                  {{ title }}
+                </h2>
+              </div>
+              <div class="col-4">
+                <nuxt-link :to="nextArtwork.url">
+                  {{ nextArtwork.title }}
+                </nuxt-link>
+              </div>
+            </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
                 <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
@@ -256,6 +265,7 @@ export default {
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
+    ...mapGetters({ nextArtwork: "cms/artworks/nextArtwork" }),
     ...mapGetters("resources", [
       "classification",
       "medium",

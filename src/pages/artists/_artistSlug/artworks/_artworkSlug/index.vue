@@ -82,10 +82,13 @@
               <hr />
               <ul class="product-info">
                 <li>
-                  <span>{{ artwork.medium }}</span>
+                  <span>{{ artwork.materials }}</span>
                 </li>
                 <li>
-                  <span>{{ dimensions }}</span>
+                  <span>{{ inDimensions }}</span>
+                </li>
+                <li>
+                  <span>{{ cmDimensions }}</span>
                 </li>
                 <li>
                   <span>{{ artwork.classification }}</span>
@@ -206,10 +209,11 @@ export default {
     hasDimensions() {
       return this.artwork.height > 0 && this.artwork.width > 0
     },
-    dimensions() {
-      return `${this.artwork.width} x ${this.artwork.height} in. (${this.artwork.width * 2.54} x ${
-        this.artwork.height * 2.54
-      } cm)`
+    inDimensions() {
+      return `${this.artwork.width} x ${this.artwork.height} in.`
+    },
+    cmDimensions() {
+      return `${this.artwork.width * 2.54} x ${this.artwork.height * 2.54} cm`
     },
   },
   mounted() {
@@ -303,6 +307,7 @@ a {
 
 .img-over {
   cursor: pointer;
+  object-fit: contain;
 }
 
 .artwork-info {
