@@ -3,6 +3,7 @@ import Vue from "vue"
 export const state = () => ({
   exhibition: {},
   exhibitions: [],
+  exhibitionCount: 0,
 })
 
 export const actions = {
@@ -36,23 +37,11 @@ export const actions = {
 
 export const mutations = {
   setExhibitions(state, exhibitions) {
-    state.exhibitions = exhibitions
+    state.exhibitionCount = exhibitions.count
+    state.exhibitions = exhibitions.exhibitions
   },
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
-  },
-}
-
-export const getters = {
-  forSaleArtworks(state) {
-    return state.exhibition.artworks.filter((a) => {
-      return a.salesFlag === "For Sale"
-    })
-  },
-  notForSaleArtworks(state) {
-    return state.exhibition.artworks.filter((a) => {
-      return a.salesFlag !== "For Sale"
-    })
   },
 }
