@@ -79,6 +79,7 @@ export const actions = {
       const newImage = Object.assign({}, results[0], results[1], results[2])
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
+      newImage.orderId = state.artwork.images.length + 1
       commit("addImage", newImage)
 
       return newImage
@@ -123,7 +124,7 @@ export const actions = {
 
 export const mutations = {
   setArtworks(state, artworks) {
-    state.artworks = artworks.sort((a, b) => a.title <= b.title)
+    state.artworks = artworks
   },
 
   setArtwork(state, artwork) {
