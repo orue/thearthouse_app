@@ -47,7 +47,7 @@
                     fade
                     lazy
                     arrows-outside
-                    bullets-outside
+                    :bullets="false"
                     :autoplay="false"
                     :touchable="false"
                     fixed-height="540px"
@@ -95,7 +95,7 @@
               <hr />
               <ul class="product-info">
                 <li>
-                  <span>{{ artwork.medium }}</span>
+                  <span>{{ artwork.materials }}</span>
                 </li>
                 <li>
                   <span>{{ dimensionsIn }}</span>
@@ -130,7 +130,9 @@
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
                   <div v-else>
-                    <b-button block disabled class="btn btn-warning rounded-0 text-white"><span>Sold</span></b-button>
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
                   </div>
                 </div>
 
@@ -315,9 +317,8 @@ a {
 .product-details-content {
   margin-left: 25px;
   margin-right: 25px;
-  padding-left: 25px;
-  padding-right: 25px;
-  height: 540px;
+  padding-left: 10px;
+
   max-height: 540px;
 }
 .slide-img {
