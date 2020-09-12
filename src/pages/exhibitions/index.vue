@@ -35,7 +35,7 @@
 
 <script>
 import PressCard from "~/components/frontEnd/press/PressCard"
-import { mapState } from "vuex"
+import { mapState, mapGetters } from "vuex"
 
 export default {
   components: { PressCard },
@@ -55,6 +55,7 @@ export default {
         })
       },
     }),
+    ...mapGetters("frontEnd/exhibitions", ["currentExhibitions", "pastExhibitions", "upcom"]),
   },
   head: {
     title: "Exhibitions - The Art House Gallery",
