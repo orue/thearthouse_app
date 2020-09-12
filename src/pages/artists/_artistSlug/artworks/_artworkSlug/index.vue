@@ -208,9 +208,8 @@ export default {
       return this.artwork.height > 0 && this.artwork.width > 0
     },
     dimensions() {
-      return `${this.artwork.width} x ${this.artwork.height} in. (${this.artwork.width * 2.54} x ${
-        this.artwork.height * 2.54
-      } cm)`
+      return `${this.artwork.width} x ${this.artwork.height} in. (${(this.artwork.width * 2.54).toFixed(2)}
+       x ${(this.artwork.height * 2.54).toFixed(2)} cm)`
     },
   },
   mounted() {
