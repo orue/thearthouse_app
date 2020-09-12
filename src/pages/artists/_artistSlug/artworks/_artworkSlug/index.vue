@@ -43,7 +43,7 @@
             <div class="col-lg-6 col-md-6">
               <div class="products-page-gallery">
                 <div class="product-page-gallery-main">
-                  <vueper-slides :bullets="false" transition-speed="250">
+                  <vueper-slides fade lazy arrows-outside :bullets="false" class="no-shadow">
                     <vueper-slide
                       v-for="(img, imgIndex) in artwork.images"
                       :key="imgIndex"
