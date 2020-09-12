@@ -247,11 +247,23 @@ export default {
     this.publishedArtworks = this.filteredArtworks.filter((a) => a.isPublished)
   },
   methods: {
-    onSave() {
+    async onSave() {
       this.saving = true
-      this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
-      this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
-      this.$emit("submitted", this.editedArtist)
+      try {
+        this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
+        await this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
+        await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
+        this.$snotify.success("Succesfully updated!", {
+          timeout: 2000,
+          showProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
+        })
+      } catch (error) {
+        this.$snotify.error(error.message, { duration: 3000 })
+      } finally {
+        this.saving = false
+      }
     },
     onCancel() {
       this.$emit("canceled", this.editedArtist)

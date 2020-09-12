@@ -209,9 +209,6 @@
         </div>
       </div>
     </div>
-    <client-only>
-      <vue-snotify />
-    </client-only>
   </section>
 </template>
 
