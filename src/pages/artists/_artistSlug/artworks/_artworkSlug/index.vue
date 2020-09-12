@@ -43,10 +43,11 @@
             <div class="col-lg-6 col-md-6">
               <div class="products-page-gallery">
                 <div class="product-page-gallery-main">
-                  <vueper-slides :bullets="false">
+                  <vueper-slides :bullets="false" transition-speed="250">
                     <vueper-slide
                       v-for="(img, imgIndex) in artwork.images"
                       :key="imgIndex"
+                      slide-image-inside
                       :image="img.imageUrl"
                       class="img-over"
                       @click.native="onImgClick(imgIndex)"
@@ -315,5 +316,14 @@ a {
   padding: 5px;
   height: 100px;
   min-height: 130px;
+}
+.products-page-gallery .vueperslide,
+.products-page-gallery .vueperslide__image {
+  background-position: center;
+}
+.vueperslide {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 </style>
