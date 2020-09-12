@@ -76,9 +76,6 @@
               <div class="artwork-title">
                 <h3>{{ artwork.title }}, {{ artwork.publishYear }}</h3>
               </div>
-              <div class="price">
-                <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
-              </div>
 
               <hr />
               <ul class="product-info">
@@ -86,7 +83,10 @@
                   <span>{{ artwork.medium }}</span>
                 </li>
                 <li>
-                  <span>{{ dimensions }}</span>
+                  <span>{{ dimensionsIn }}</span>
+                </li>
+                <li>
+                  <span>{{ dimensionsCm }}</span>
                 </li>
                 <li>
                   <span>{{ artwork.classification }}</span>
@@ -97,11 +97,14 @@
               </ul>
               <hr />
 
-              <div class="product-info">
+              <ul class="product-info">
                 <li v-show="artwork.price">
                   <span>Ships from {{ artwork.location }}</span>
                 </li>
-              </div>
+                <li class="price">
+                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
+                </li>
+              </ul>
 
               <div class="buy-checkbox-btn">
                 <div class="item">
@@ -116,8 +119,8 @@
                   </div>
                 </div>
 
-                <div class="item">
-                  <span>Have a question? Read our auction FAQs or contact us.</span>
+                <div v-show="artwork.price" class="item">
+                  <span>Have a question? Read our FAQs or contact us.</span>
                 </div>
               </div>
             </div>
@@ -141,13 +144,6 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <!-- <div class="tab_content">
-                    <div class="tabs_item">
-                      <div class="products-details-tab-content">
-                        <p>{{ artwork.description }}</p>
-                      </div>
-                    </div>
-                  </div> -->
           </div>
         </div>
       </div>
@@ -207,9 +203,12 @@ export default {
     hasDimensions() {
       return this.artwork.height > 0 && this.artwork.width > 0
     },
-    dimensions() {
-      return `${this.artwork.width} x ${this.artwork.height} in. (${(this.artwork.width * 2.54).toFixed(2)}
-       x ${(this.artwork.height * 2.54).toFixed(2)} cm)`
+    dimensionsIn() {
+      return `${this.artwork.width} x ${this.artwork.height} in.`
+    },
+    dimensionsCm() {
+      return `${(this.artwork.width * 2.54).toFixed(2)}
+       x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
     },
   },
   mounted() {
@@ -255,9 +254,7 @@ export default {
   color: var(--primary);
   padding-bottom: 35px;
 }
-.price span {
-  color: var(--primary);
-}
+
 .scoll-text {
   padding: 5px;
   max-height: 280px;
@@ -271,7 +268,7 @@ export default {
   border: none;
 }
 .buy-checkbox-btn {
-  margin-top: 155px;
+  margin-top: 110px;
 }
 
 @media (min-width: 34em) {
