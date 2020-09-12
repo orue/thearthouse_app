@@ -1,58 +1,154 @@
 <template>
-  <div>
-    <h1>CMS - Settings</h1>
-    <b-form @submit.prevent="onSave">
-      <b-tabs :lazy="true">
-        <b-tab active>
-          <template slot="title">Contact Info</template>
-          <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
-          <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
-          <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
-          <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
-          <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
-        </b-tab>
+  <section class="form">
+    <div class="row">
+      <div class="col-12 grid-margin">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="card-title">
+              CMS - Settings
+            </h2>
 
-        <b-tab>
-          <template slot="title"> Front Page Images</template>
-          <ArtworksImageUploader
-            v-model="bannerImages"
-            :title="'Front Page Images'"
-            :target-folder="resourceImageFolder"
-            :dispatch-action="'resources/addHomePageImage'"
-          />
-          <DraggableArtworks v-model="bannerImages" :title="'Home Page Banner Image Order'" />
-        </b-tab>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" src="@/static/weblogo.jpg" class="cms-logo" />
+              </div>
+              <div class="cms-artits-title">
+                <h3 class="mt-3 mt-lg-0">Gallery Settings</h3>
+              </div>
+            </div>
+            <hr />
 
-        <b-tab>
-          <template slot="title"> <i class="ti-pencil-alt" />About</template>
-          <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
-        </b-tab>
+            <b-form @submit.prevent="onSave">
+              <b-tabs content-class="mt-3" :lazy="true">
+                <b-tab active>
+                  <template slot="title"><i class="ti-eye" />General</template>
+                  <div class="from-group row">
+                    <div class="col-sm-3">
+                      <h6>Gallery Contact</h6>
+                    </div>
+                    <div class="col-sm-6">
+                      <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
+                      <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
+                      <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
+                      <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
+                      <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
+                    </div>
+                  </div>
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />About Us</template>
+                  <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
+                </b-tab>
 
-        <b-tab>
-          <template slot="title">DropDowns</template>
-          <b-tabs :lazy="true">
-            <b-tab>
-              <template slot="title">Press Categories</template>
-              <DraggableList v-model="pressCategories" :title="'Press Categories'" />
-            </b-tab>
-            <b-tab>
-              <template slot="title">Artwork Medium</template>
-              <DraggableList v-model="artworkMedium" :title="'Artwork Medium'" />
-            </b-tab>
-          </b-tabs>
-        </b-tab>
-      </b-tabs>
-      <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
-        Save
-      </b-btn>
-      <b-btn variant="light" @click="onCancel">
-        Cancel
-      </b-btn>
-    </b-form>
-    <client-only>
-      <vue-snotify />
-    </client-only>
-  </div>
+                <b-tab>
+                  <template slot="title"><i class="ti-gallery" />Home Page Images</template>
+                  <b-tabs :lazy="true">
+                    <b-tab>
+                      <template slot="title"> Banner</template>
+
+                      <ArtworksImageUploader
+                        v-model="bannerImages"
+                        :title="'Banner Image'"
+                        :target-folder="resourceImageFolder"
+                        :dispatch-action="'resources/addHomePageImage'"
+                      />
+                      <OrderedList
+                        v-model="bannerImages"
+                        :image-field-name="'cmsThumbUrl'"
+                        :label-field-name="'title'"
+                        :title="'Home Page Banner Image Order'"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> Tiles</template>
+
+                      <OrderedList
+                        v-model="homePageTiles"
+                        :image-field-name="'imageUrl'"
+                        :label-field-name="'title'"
+                        :title="'Home Page Tile Order'"
+                      />
+                    </b-tab>
+                  </b-tabs>
+                </b-tab>
+
+                <b-tab>
+                  <template slot="title"><i class="ti-check-box" />Lists</template>
+                  <b-tabs lazy>
+                    <b-tab>
+                      <template slot="title">Press</template>
+                      <b-tabs lazy>
+                        <b-tab>
+                          <template slot="title">Categories</template>
+                          <DraggableList
+                            v-model="press.categories"
+                            page-name="press"
+                            list-name="categories"
+                            :title="'Categories'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                      </b-tabs>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title">Artworks</template>
+                      <b-tabs lazy>
+                        <b-tab>
+                          <template slot="title">Medium</template>
+                          <DraggableList
+                            v-model="artworks.medium"
+                            page-name="artworks"
+                            list-name="medium"
+                            :title="'Medium'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                        <b-tab>
+                          <template slot="title">Categories</template>
+                          <DraggableList
+                            v-model="artworks.categories"
+                            page-name="artworks"
+                            list-name="categories"
+                            :title="'Categories'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                      </b-tabs>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title">Artists</template>
+                      <b-tabs lazy>
+                        <b-tab>
+                          <template slot="title">Gender</template>
+                          <DraggableList
+                            v-model="artists.gender"
+                            page-name="artists"
+                            list-name="gender"
+                            :title="'Gender'"
+                            @editText="editText"
+                          />
+                        </b-tab>
+                      </b-tabs>
+                    </b-tab>
+                  </b-tabs>
+                </b-tab>
+                <hr />
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
+              </b-tabs>
+            </b-form>
+            <client-only>
+              <vue-snotify />
+            </client-only>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </template>
 
 <script>
@@ -62,68 +158,102 @@ import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
 
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
-import DraggableArtworks from "@/components/cms/artists/DraggableArtworks"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
 
-import { mapGetters } from "vuex"
+import { mapState } from "vuex"
 
 export default {
   layout: "dashboard",
-  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, DraggableArtworks },
+  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, OrderedList },
   data() {
     return {
-      pressCategories: [],
-      artworkMedium: [],
+      press: {},
+      artworks: {},
+      artists: {},
       editedContactInfo: {},
       aboutContent: "",
       resourceImageFolder: "resources",
       bannerImages: [],
+      homePageTiles: [],
       saving: false,
     }
   },
   async created() {
     await this.$store.dispatch("cms/settings/fetchAll")
-    this.aboutContent = this.$store.getters["cms/settings/about"]
-    this.pressCategories = this.createObjectArray(this.$store.getters["resources/pressCategories"])
-    this.artworkMedium = this.createObjectArray(this.$store.getters["resources/medium"])
-    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
+    // home page banner and tiles
     this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
+    this.homePageTiles = this.$store.getters["cms/settings/homePageTiles"]
+
+    this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
+    this.aboutContent = this.$store.getters["cms/settings/about"]
+
+    this.press = this.cloneLists(this.$store.getters["resources/press"])
+    this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
+    this.artists = this.cloneLists(this.$store.getters["resources/artists"])
   },
   methods: {
-    onSave() {
-      this.saving = true
-      this.$store
-        .dispatch("cms/settings/updateAll", {
-          about: this.aboutContent,
+    async onSave() {
+      try {
+        this.saving = true
+        await this.$store.dispatch("cms/settings/updateAll", {
           bannerImages: this.bannerImages,
+          homePageTiles: this.homePageTiles,
+          about: this.aboutContent,
           galleryContactInfo: this.editedContactInfo,
         })
-        .then(() => {
-          this.$snotify.success("Succesfully updated!", {
-            timeout: 2000,
-            showProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-          })
+        await this.patchLists("press", this.press)
+        await this.patchLists("artworks", this.artworks)
+        await this.patchLists("artists", this.artists)
+
+        this.$snotify.success("Succesfully updated!", {
+          timeout: 2000,
+          showProgressBar: false,
+          closeOnClick: false,
+          pauseOnHover: true,
         })
-        .catch((error) => {
-          this.$snotify.error(error.message, { duration: 3000 })
-        })
-        .finally(() => {
-          this.saving = false
-        })
+      } catch (error) {
+        this.$snotify.error(error.message, { duration: 3000 })
+      }
+
+      this.saving = false
     },
     onCancel() {
       this.$router.push("/cms")
     },
-    createObjectArray(list) {
-      const objectArray = []
-      let i = 0
-      list.forEach((listItem) => {
-        objectArray.push({ orderId: i, label: listItem })
-        i += 1
+    cloneLists(obj) {
+      const clone = { ...obj }
+      return clone
+    },
+    editText({ pageName, listName, oldText, newText }) {
+      const list = this[pageName][listName]
+      const item = list.find((i) => i.text === oldText)
+      item.text = newText
+
+      this.$store.commit("resources/editText", { pageName, listName, oldText, newText })
+    },
+    async patchLists(pageName, obj) {
+      const promises = []
+      Object.keys(obj).forEach((key) => {
+        promises.push(this.patchList(pageName, key, obj[key]))
       })
-      return objectArray
+      await Promise.all(promises)
+      return true
+    },
+    async patchList(pageName, listName, list) {
+      const result = await this.$store.dispatch("resources/patchList", { pageName, listName, list })
     },
   },
 }
 </script>
+<style lang="scss" scoped>
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 500px;
+}
+
+.cms-logo {
+  width: 50%;
+}
+.cms-artits-title {
+  padding: 1rem;
+}
+</style>

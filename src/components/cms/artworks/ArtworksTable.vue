@@ -17,7 +17,7 @@
             :sort-compare="customSortCompare"
           >
             <template v-slot:cell(cmsThumbUrl)="data">
-              <b-link @click="$router.push(`/cms/artworks/${data.item.slug}/edit`)">
+              <b-link @click="$router.push(`/cms/artists/${data.item.artist.slug}/artworks/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.cmsThumbUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -46,7 +46,7 @@
                 :record="data.item"
                 :record-type="'artwork'"
                 :record-identifier="data.item.title"
-                :edit-method="`/cms/artworks/${data.item.slug}/edit`"
+                :edit-method="`/cms/artists/${data.item.artist.slug}/artworks/${data.item.slug}/edit`"
                 :delete-method="`cms/artworks/deleteArtwork`"
                 :fetch-method="'cms/artworks/fetchArtworks'"
                 :referrer="referrer"
@@ -110,13 +110,7 @@ export default {
   },
   computed: {
     artistSlug() {
-      if (this.filterByArtistSlug) {
-        return this.filterByArtistSlug
-      } else if (this.$route.query && this.$route.query.artist) {
-        return this.$route.query.artist
-      } else {
-        return ""
-      }
+      return this.filterByArtistSlug || ""
     },
     ...mapState({
       artworks: (state) => {
@@ -152,6 +146,7 @@ export default {
         this.currentPage = 1
       }
     }
+    this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
   },
   methods: {
     customSortCompare(a, b, key) {

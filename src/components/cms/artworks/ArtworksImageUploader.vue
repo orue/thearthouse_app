@@ -94,24 +94,21 @@ export default {
   methods: {
     async afterComplete(file) {
       if (file.accepted === true) {
-        this.isLoading = true
+        const fileName = file.name
         try {
-          const fileName = file.name
-          var metadata = {
-            contentType: file.type,
-          }
           const imagePath = `${this.targetFolder}/${file.name}`
           const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
 
-          await imageRef.put(file, metadata)
+          await imageRef.put(file)
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
 
           const newImage = { fileName, imageUrl: absoluteImagePath, ...thumbUrls }
           this.editedImages.push(newImage)
         } catch (error) {
+          this.$emit("uploadError", fileName)
           console.error(error)
         }
         this.$refs.dropzone.removeFile(file)

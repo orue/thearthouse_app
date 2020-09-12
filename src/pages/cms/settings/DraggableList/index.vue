@@ -1,12 +1,29 @@
 <template>
-  <div class="draggable-list col-6">
+  <div class="draggable-list col-12">
     <AddOptionModal
       v-if="showAddMoreModal"
       :show-modal="showAddMoreModal"
-      :title="'Add a new category'"
-      @closeModal="closeModal"
+      :title="'Add a new option'"
+      @closeModal="closeAddModal"
       @saveChanges="saveChanges"
     />
+    <b-modal
+      id="modal-edit-text"
+      header-bg-variant="secondary"
+      header-text-variant="light"
+      button-size="sm"
+      ok-title="Next"
+      hide-backdrop
+      class="modal-xl"
+      content-class="shadow"
+      title="Edit text"
+      @ok="closeEditModal"
+    >
+      <form ref="form" @submit.stop.prevent="handleNext">
+        <b-form-input v-model="editModalNewText" @keydown.enter.prevent="() => {}" />
+      </form>
+    </b-modal>
+
     <div v-show="!showAddMoreModal">
       <h4>{{ title }}</h4>
 
@@ -21,16 +38,17 @@
         <OptionCard
           v-for="(object, idx) in editedObjectArray"
           :key="object.orderId"
-          :label="object.label"
+          :text="object.text"
           :idx="idx"
           :draggable="true"
           class="list-group-item"
           @removeAt="removeAt(object)"
+          @edit="edit(object.text)"
         />
       </draggable>
     </div>
     <div v-show="!showAddMoreModal" class="d-flex justify-content-center col-6">
-      <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
+      <button type="button" class="btn btn-primary" @click="toggleModal">
         Create New Option
       </button>
     </div>
@@ -46,6 +64,8 @@ export default {
   components: { OptionCard, AddOptionModal },
   props: {
     value: { type: Array, required: true },
+    pageName: { type: String, required: true },
+    listName: { type: String, required: true },
     title: {
       type: String,
       required: false,
@@ -62,8 +82,11 @@ export default {
       editedObjectArray: [],
       dragging: false,
       showAddMoreModal: false,
+      editModalOldText: "",
+      editModalNewText: "",
     }
   },
+
   watch: {
     editedObjectArray(newArtworks) {
       this.editedObjectArray.forEach((a, idx) => {
@@ -73,30 +96,45 @@ export default {
     },
   },
 
-  created() {
+  mounted() {
     this.editedObjectArray = this.value.map((o) => ({ ...o }))
     this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
   },
 
   methods: {
-    toggleShowArtworks() {
+    toggleModal() {
       this.showAddMoreModal = !this.showAddMoreModal
     },
 
     removeAt(objectToRemove) {
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
-        return a.label !== objectToRemove.label
+        return a.text !== objectToRemove.text
       })
     },
 
-    closeModal() {
-      this.toggleShowArtworks()
+    edit(text) {
+      this.editModalOldText = text
+      this.editModalNewText = text
+      this.$bvModal.show("modal-edit-text")
+    },
+
+    closeAddModal() {
+      this.toggleModal()
+    },
+
+    closeEditModal() {
+      this.$emit("editText", {
+        pageName: this.pageName,
+        listName: this.listName,
+        oldText: this.editModalOldText,
+        newText: this.editModalNewText,
+      })
     },
 
     saveChanges(newOptionText) {
-      const newOption = { orderId: this.editedObjectArray.length, label: newOptionText }
+      const newOption = { orderId: this.editedObjectArray.length, text: newOptionText }
       this.editedObjectArray.push(newOption)
-      this.closeModal()
+      this.closeAddModal()
     },
   },
 }

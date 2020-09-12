@@ -4,9 +4,19 @@
       <div class="col-10 grid-margi">
         <div class="card">
           <div class="card-body">
-            <h2 class="card-title">
-              {{ title }}
-            </h2>
+            <b-row>
+              <div class="col-4" align="left">
+                <nuxt-link :to="previousArtwork.url"> previous: {{ previousArtwork.title }} </nuxt-link>
+              </div>
+              <div class="col-4" align="center">
+                <h2 class="card-title">
+                  {{ title }}
+                </h2>
+              </div>
+              <div class="col-4" align="right">
+                <nuxt-link :to="nextArtwork.url"> next: {{ nextArtwork.title }} </nuxt-link>
+              </div>
+            </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
                 <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
@@ -142,31 +152,48 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" />Images</template>
-                  <div class="form-group row">
-                    <div class="col-sm-8">
-                      <ArtworksImageUploader
+                  <b-tabs>
+                    <b-tab lazy>
+                      <template slot="title"> <i class="ti-gallery" />Upload Images</template>
+                      <div class="form-group row">
+                        <div class="col-sm-8">
+                          <ArtworksImageUploader
+                            v-model="editedArtwork.images"
+                            :title="'Upload Additional Images'"
+                            :target-folder="imageFolder"
+                            :dispatch-action="'cms/artworks/addImage'"
+                            @selectedImage="updateSelectedImage"
+                            @uploadError="showUploadErrorMessage"
+                          />
+                        </div>
+                        <div class="col-sm-4">
+                          <b-form-group label="Cropper">
+                            <ImageCropper
+                              title="Cover Image"
+                              :original-server-image-url="selectedImageUrl"
+                              :target-folder="imageFolder"
+                              :show-choose-image-button="false"
+                              :aspect-ratio="1"
+                              :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
+                              :cropped-file-suffix="'_cropped'"
+                              @fileUploaded="updateCoverImage"
+                            />
+                          </b-form-group>
+                        </div>
+                      </div>
+                    </b-tab>
+                    <b-tab lazy>
+                      <template slot="title"> <i class="ti-gallery" />Image Order</template>
+                      <OrderedList
                         v-model="editedArtwork.images"
-                        :title="'Upload Additional Images'"
-                        :target-folder="imageFolder"
-                        :dispatch-action="'cms/artworks/addImage'"
-                        @selectedImage="updateSelectedImage"
+                        :image-field-name="'thumbUrl_x180'"
+                        :label-field-name="'fileName'"
+                        :title="'Choose the order in which the images will appear on the front end.'"
                       />
-                    </div>
-                    <div class="col-sm-4">
-                      <b-form-group label="Cropper">
-                        <ImageCropper
-                          title="Cover Image"
-                          :original-server-image-url="selectedImageUrl"
-                          :target-folder="imageFolder"
-                          :show-choose-image-button="false"
-                          :aspect-ratio="1"
-                          :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
-                          :cropped-file-suffix="'_cropped'"
-                          @fileUploaded="updateCoverImage"
-                        />
-                      </b-form-group>
-                    </div>
-                  </div>
+
+                      <div class="form-group row" />
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
 
                 <hr />
@@ -182,6 +209,9 @@
         </div>
       </div>
     </div>
+    <client-only>
+      <vue-snotify />
+    </client-only>
   </section>
 </template>
 
@@ -194,6 +224,8 @@ import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
+import OrderedList from "@/components/UI/OrderedList/OrderedList"
+
 import { mapGetters } from "vuex"
 import moment from "moment"
 
@@ -209,6 +241,7 @@ export default {
     DropDown,
     CheckBoxList,
     ArtworksImageUploader,
+    OrderedList,
   },
 
   props: {
@@ -219,6 +252,20 @@ export default {
     title: {
       type: String,
       required: true,
+    },
+    nextArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
+    previousArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
     },
   },
   data() {
@@ -254,11 +301,6 @@ export default {
         return artist.name
       })
     },
-    images() {
-      return Object.values(this.editedArtwork.images).map((image) => {
-        return { title: image.fileName, imageUrl: image.coverImageUrl }
-      })
-    },
   },
   watch: {
     artistName() {
@@ -278,23 +320,26 @@ export default {
   },
   created() {
     this.$store.dispatch("cms/artists/fetchArtists")
-    if (this.editedArtwork.artist) {
-      this.artistName = this.editedArtwork.artist.name
-      this.artistSlug = this.editedArtwork.artist.slug
-    } else {
-      this.artistName = ""
-      this.artistSlug = "undefined"
-    }
-    if (this.editedArtwork.publishDate)
-      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
-    this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
-      return this.editedArtwork.images[imageName].imageUrl
-    })
-
-    const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
-    if (coverImageUrl) this.coverImageUrl = coverImageUrl
+    this.refreshContent()
   },
   methods: {
+    refreshContent() {
+      if (this.editedArtwork.artist) {
+        this.artistName = this.editedArtwork.artist.name
+        this.artistSlug = this.editedArtwork.artist.slug
+      } else {
+        this.artistName = ""
+        this.artistSlug = "undefined"
+      }
+      if (this.editedArtwork.publishDate)
+        this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+      this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
+        return this.editedArtwork.images[imageName].imageUrl
+      })
+
+      const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
+      if (coverImageUrl) this.coverImageUrl = coverImageUrl
+    },
     getCoverImage(coverImageUrl) {
       const coverImage = this.editedArtwork.images.find((i) => {
         return i.fileName === this.editedArtwork.coverImage
@@ -314,7 +359,24 @@ export default {
         }
       }
       this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
-      this.$emit("submitted", this.editedArtwork)
+
+      this.$store
+        .dispatch("cms/artworks/editArtwork", this.editedArtwork)
+        .then((newEditedArtwork) => {
+          this.editedArtwork = { ...newEditedArtwork }
+          this.$snotify.success("Succesfully updated!", {
+            timeout: 2000,
+            showProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+          })
+        })
+        .catch((error) => {
+          this.$snotify.error(error.message, { duration: 3000 })
+        })
+        .finally(() => {
+          this.saving = false
+        })
     },
     onCancel() {
       this.$emit("canceled", this.editedArtwork)
@@ -326,6 +388,10 @@ export default {
       this.coverImageUrl = image.coverImageUrl
       this.editedArtwork.coverImage = image.fileName
       this.editedArtwork.images = this.artworkImages
+    },
+    showUploadErrorMessage(fileName) {
+      const errorMessage = `A network error occurred when uploading ${fileName}.`
+      this.$snotify.error(errorMessage, { duration: 10000 })
     },
   },
 }

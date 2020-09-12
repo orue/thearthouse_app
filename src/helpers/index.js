@@ -13,7 +13,7 @@ export function getUserFromCookie(req) {
     const decodedToken = jwtDecode(accessTokenCookie)
     if (!decodedToken) return
 
-    return decodedToken
+    return { token: accessTokenCookie, user: decodedToken }
   }
 }
 

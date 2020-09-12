@@ -14,9 +14,10 @@ async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName)
 }
 
 export const actions = {
-  async fetchArtworks({ commit, state }) {
+  async fetchArtworks({ commit, state }, { artistSlug }) {
+    const url = artistSlug ? `/cms/artists/${artistSlug}/artworks` : "/cms/artworks"
     await this.$axios
-      .get("/cms/artworks")
+      .get(url)
       .then((res) => {
         const artworks = res.data
         commit("setArtworks", artworks)
@@ -78,6 +79,7 @@ export const actions = {
       const newImage = Object.assign({}, results[0], results[1], results[2])
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
+      newImage.orderId = state.artwork.images.length + 1
       commit("addImage", newImage)
 
       return newImage
@@ -95,13 +97,11 @@ export const actions = {
       const results = await Promise.all(promises)
       const coverImageUrls = Object.assign({}, results[0], results[1])
 
-      let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
-      coverImage.coverImageUrl = coverImageUrls.coverImageUrl
-      coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
-      coverImage.uncroppedImageUrl = uncroppedImageUrl
+      commit("setCoverImage", { coverImageUrls, fileName, uncroppedImageUrl })
+      const coverImage = state.artwork.images.find((i) => i.fileName === fileName)
 
-      await this.$axios.$patch(`/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`, coverImage)
-      commit("setCoverImage", coverImage)
+      const url = `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`
+      await this.$axios.$patch(url, coverImage)
       return coverImage
     } catch (error) {
       return Promise.reject(error)
@@ -142,13 +142,11 @@ export const mutations = {
     state.artwork.images.push(image)
   },
 
-  setCoverImage(state, coverImage) {
-    const images = state.artwork.images.filter((i) => {
-      return i.fileName !== coverImage.fileName
-    })
-    images.push(coverImage)
-    state.artwork.images = images
-    state.artwork.coverImage = coverImage.fileName
+  setCoverImage(state, { coverImageUrls, fileName, uncroppedImageUrl }) {
+    let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
+    coverImage.coverImageUrl = coverImageUrls.coverImageUrl
+    coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
+    coverImage.uncroppedImageUrl = uncroppedImageUrl
   },
 
   setEmails(state, emails) {
@@ -172,6 +170,19 @@ export const mutations = {
   },
 }
 
+function getOffsetArtwork(artworks, artwork, artistSlug, offset) {
+  const artworksPool = artistSlug ? artworks.filter((a) => a.artist.slug === artistSlug) : artworks
+  const currentIndex = artworksPool.findIndex((a) => a.slug === artwork.slug)
+  const adjacentArtwork = currentIndex === -1 ? undefined : artworksPool[currentIndex + offset]
+
+  if (adjacentArtwork)
+    return {
+      title: adjacentArtwork.title,
+      url: `/cms/artists/${adjacentArtwork.artist.slug}/artworks/${adjacentArtwork.slug}/edit`,
+    }
+  else return { title: "", url: "" }
+}
+
 export const getters = {
   getAllArtworks(state) {
     return state.artworks
@@ -181,5 +192,11 @@ export const getters = {
   },
   getArtworkImages(state) {
     return state.artwork.images
+  },
+  nextArtwork(state) {
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, 1)
+  },
+  previousArtwork(state) {
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, -1)
   },
 }
