@@ -14,8 +14,7 @@ export default {
     await store.dispatch("cms/artists/fetchArtistBySlug", { artist_slug: params.artistSlug })
     await store.dispatch("cms/artists/fetchEmails")
 
-    // this is only needed for the "next artwork" link
-    await store.dispatch("cms/artworks/fetchArtworks", { artistSlug: params.artistSlug })
+    // await store.dispatch("cms/artworks/fetchArtworks", { artistSlug: params.artistSlug })
   },
 
   computed: {
