@@ -1,7 +1,8 @@
 <template>
   <div>
     <!-- Start Navbar Area -->
-    <div :class="['navbar-area', { 'is-sticky': isSticky }]">
+    <!-- <div :class="['navbar-area', { 'is-sticky': isSticky }]"> -->
+    <div :class="'navbar-area'">
       <div class="comero-nav">
         <div class="container">
           <b-navbar class="shadow-none" variant="faded" type="light" toggleable="md">

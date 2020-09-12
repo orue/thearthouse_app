@@ -43,12 +43,28 @@
             <div class="col-lg-6 col-md-6">
               <div class="products-page-gallery">
                 <div class="product-page-gallery-main">
-                  <vueper-slides :bullets="false">
+                  <vueper-slides
+                    fade
+                    lazy
+                    arrows-outside
+                    :bullets="false"
+                    :autoplay="false"
+                    :touchable="false"
+                    fixed-height="540px"
+                  >
+                    <template v-slot:arrow-left>
+                      <i class="icon icon-arrow-left" />
+                    </template>
+
+                    <template v-slot:arrow-right>
+                      <i class="icon icon-arrow-right" />
+                    </template>
                     <vueper-slide
                       v-for="(img, imgIndex) in artwork.images"
                       :key="imgIndex"
+                      slide-image-inside
                       :image="img.imageUrl"
-                      class="img-over"
+                      class="slide-img"
                       @click.native="onImgClick(imgIndex)"
                     />
                   </vueper-slides>
@@ -75,9 +91,6 @@
               <div class="artwork-title">
                 <h3>{{ artwork.title }}, {{ artwork.publishYear }}</h3>
               </div>
-              <div class="price">
-                <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
-              </div>
 
               <hr />
               <ul class="product-info">
@@ -85,10 +98,10 @@
                   <span>{{ artwork.materials }}</span>
                 </li>
                 <li>
-                  <span>{{ inDimensions }}</span>
+                  <span>{{ dimensionsIn }}</span>
                 </li>
                 <li>
-                  <span>{{ cmDimensions }}</span>
+                  <span>{{ dimensionsCm }}</span>
                 </li>
                 <li>
                   <span>{{ artwork.classification }}</span>
@@ -99,11 +112,14 @@
               </ul>
               <hr />
 
-              <div class="product-info">
+              <ul class="product-info">
                 <li v-show="artwork.price">
                   <span>Ships from {{ artwork.location }}</span>
                 </li>
-              </div>
+                <li class="price">
+                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
+                </li>
+              </ul>
 
               <div class="buy-checkbox-btn">
                 <div class="item">
@@ -114,12 +130,14 @@
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
                   <div v-else>
-                    <b-button block disabled class="btn btn-warning rounded-0 text-white"><span>Sold</span></b-button>
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
                   </div>
                 </div>
 
-                <div class="item">
-                  <span>Have a question? Read our auction FAQs or contact us.</span>
+                <div v-show="artwork.price" class="item">
+                  <span>Have a question? Read our FAQs or contact us.</span>
                 </div>
               </div>
             </div>
@@ -143,13 +161,6 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <!-- <div class="tab_content">
-                    <div class="tabs_item">
-                      <div class="products-details-tab-content">
-                        <p>{{ artwork.description }}</p>
-                      </div>
-                    </div>
-                  </div> -->
           </div>
         </div>
       </div>
@@ -209,11 +220,12 @@ export default {
     hasDimensions() {
       return this.artwork.height > 0 && this.artwork.width > 0
     },
-    inDimensions() {
+    dimensionsIn() {
       return `${this.artwork.width} x ${this.artwork.height} in.`
     },
-    cmDimensions() {
-      return `${this.artwork.width * 2.54} x ${this.artwork.height * 2.54} cm`
+    dimensionsCm() {
+      return `${(this.artwork.width * 2.54).toFixed(2)}
+       x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
     },
   },
   mounted() {
@@ -246,7 +258,6 @@ export default {
 </script>
 <style lang="scss" scoped>
 .artwork-links {
-  padding-top: 10px;
   text-align: center;
 }
 .artwork-links .btn {
@@ -259,9 +270,7 @@ export default {
   color: var(--primary);
   padding-bottom: 35px;
 }
-.price span {
-  color: var(--primary);
-}
+
 .scoll-text {
   padding: 5px;
   max-height: 280px;
@@ -274,8 +283,8 @@ export default {
 .card {
   border: none;
 }
-.buy-checkbox-btn {
-  margin-top: 155px;
+.buy-checkbox-btn button {
+  margin-top: 115px;
 }
 
 @media (min-width: 34em) {
@@ -305,10 +314,20 @@ a {
   background: transparent;
 }
 
-.img-over {
-  cursor: pointer;
-  object-fit: contain;
+.product-details-content {
+  margin-left: 25px;
+  margin-right: 25px;
+  padding-left: 10px;
+
+  max-height: 540px;
 }
+.slide-img {
+  cursor: zoom-in;
+}
+// .slide-img:hover {
+//   opacity: 0.9;
+//   transition: 0.5s ease;
+// }
 
 .artwork-info {
   padding-top: 40px;
@@ -320,5 +339,16 @@ a {
   padding: 5px;
   height: 100px;
   min-height: 130px;
+}
+
+.products-page-gallery .vueperslide,
+.products-page-gallery .vueperslide__image {
+  background-position: center;
+}
+
+.vueperslide {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 </style>
