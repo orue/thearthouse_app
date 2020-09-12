@@ -253,14 +253,9 @@ export default {
         this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
         await this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
         await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
-        this.$snotify.success("Succesfully updated!", {
-          timeout: 2000,
-          showProgressBar: false,
-          closeOnClick: false,
-          pauseOnHover: true,
-        })
+        this.$snotify.success("Succesfully updated!")
       } catch (error) {
-        this.$snotify.error(error.message, { duration: 3000 })
+        this.$snotify.error(error.message, { timeout: 3000 })
       } finally {
         this.saving = false
       }
