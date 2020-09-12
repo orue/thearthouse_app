@@ -43,13 +43,28 @@
             <div class="col-lg-6 col-md-6">
               <div class="products-page-gallery">
                 <div class="product-page-gallery-main">
-                  <vueper-slides fade lazy arrows-outside :bullets="false" class="no-shadow">
+                  <vueper-slides
+                    fade
+                    lazy
+                    arrows-outside
+                    bullets-outside
+                    :autoplay="false"
+                    :touchable="false"
+                    fixed-height="540px"
+                  >
+                    <template v-slot:arrow-left>
+                      <i class="icon icon-arrow-left" />
+                    </template>
+
+                    <template v-slot:arrow-right>
+                      <i class="icon icon-arrow-right" />
+                    </template>
                     <vueper-slide
                       v-for="(img, imgIndex) in artwork.images"
                       :key="imgIndex"
                       slide-image-inside
                       :image="img.imageUrl"
-                      class="img-over"
+                      class="slide-img"
                       @click.native="onImgClick(imgIndex)"
                     />
                   </vueper-slides>
@@ -241,7 +256,6 @@ export default {
 </script>
 <style lang="scss" scoped>
 .artwork-links {
-  padding-top: 10px;
   text-align: center;
 }
 .artwork-links .btn {
@@ -267,8 +281,8 @@ export default {
 .card {
   border: none;
 }
-.buy-checkbox-btn {
-  margin-top: 110px;
+.buy-checkbox-btn button {
+  margin-top: 115px;
 }
 
 @media (min-width: 34em) {
@@ -298,9 +312,21 @@ a {
   background: transparent;
 }
 
-.img-over {
-  cursor: pointer;
+.product-details-content {
+  margin-left: 25px;
+  margin-right: 25px;
+  padding-left: 25px;
+  padding-right: 25px;
+  height: 540px;
+  max-height: 540px;
 }
+.slide-img {
+  cursor: zoom-in;
+}
+// .slide-img:hover {
+//   opacity: 0.9;
+//   transition: 0.5s ease;
+// }
 
 .artwork-info {
   padding-top: 40px;
@@ -313,10 +339,12 @@ a {
   height: 100px;
   min-height: 130px;
 }
+
 .products-page-gallery .vueperslide,
 .products-page-gallery .vueperslide__image {
   background-position: center;
 }
+
 .vueperslide {
   background-size: contain;
   background-repeat: no-repeat;
