@@ -124,7 +124,7 @@ export const actions = {
 
 export const mutations = {
   setArtworks(state, artworks) {
-    state.artworks = artworks.sort((a, b) => a.title <= b.title)
+    state.artworks = artworks
   },
 
   setArtwork(state, artwork) {
