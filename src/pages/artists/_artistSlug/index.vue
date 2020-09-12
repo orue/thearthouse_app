@@ -104,7 +104,7 @@
                   </div>
                 </div>
                 <hr />
-                <ArtistArtworks :artworks="artist.artworks" :artist="artist.name" />
+                <ArtworkCardGroup :artworks="artist.artworks" :artist-name="artist.name" />
               </div>
             </div>
           </b-tab>
@@ -121,12 +121,12 @@
 
 <script>
 import { mapState } from "vuex"
-import ArtistArtworks from "@/components/frontEnd/artists/ArtistArtworks.vue"
+import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import BehindTheScenes from "@/components/frontEnd/artists/BehindTheScenes.vue"
 
 export default {
   name: "Artist",
-  components: { ArtistArtworks, BehindTheScenes },
+  components: { ArtworkCardGroup, BehindTheScenes },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
   },

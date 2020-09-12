@@ -4,9 +4,19 @@
       <div class="col-10 grid-margi">
         <div class="card">
           <div class="card-body">
-            <h2 class="card-title">
-              {{ title }}
-            </h2>
+            <b-row>
+              <div class="col-4" align="left">
+                <nuxt-link :to="previousArtwork.url"> previous: {{ previousArtwork.title }} </nuxt-link>
+              </div>
+              <div class="col-4" align="center">
+                <h2 class="card-title">
+                  {{ title }}
+                </h2>
+              </div>
+              <div class="col-4" align="right">
+                <nuxt-link :to="nextArtwork.url"> next: {{ nextArtwork.title }} </nuxt-link>
+              </div>
+            </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
                 <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
@@ -242,6 +252,20 @@ export default {
     title: {
       type: String,
       required: true,
+    },
+    nextArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
+    previousArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
     },
   },
   data() {

@@ -1,7 +1,7 @@
 <template>
   <div class="draggable-card">
     <b-form-checkbox v-show="!draggable" v-model="selected" :label="title">
-      <img :src="coverImageUrl" height="80" width="80" />
+      <img :src="coverImageUrl" height="80" />
       {{ label }}
     </b-form-checkbox>
     <b-row v-show="draggable" align-v="center">

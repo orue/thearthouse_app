@@ -14,9 +14,10 @@ async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName)
 }
 
 export const actions = {
-  async fetchArtworks({ commit, state }) {
+  async fetchArtworks({ commit, state }, { artistSlug }) {
+    const url = artistSlug ? `/cms/artists/${artistSlug}/artworks` : "/cms/artworks"
     await this.$axios
-      .get("/cms/artworks")
+      .get(url)
       .then((res) => {
         const artworks = res.data
         commit("setArtworks", artworks)
@@ -122,7 +123,7 @@ export const actions = {
 
 export const mutations = {
   setArtworks(state, artworks) {
-    state.artworks = artworks
+    state.artworks = artworks.sort((a, b) => a.title <= b.title)
   },
 
   setArtwork(state, artwork) {
@@ -168,6 +169,19 @@ export const mutations = {
   },
 }
 
+function getOffsetArtwork(artworks, artwork, artistSlug, offset) {
+  const artworksPool = artistSlug ? artworks.filter((a) => a.artist.slug === artistSlug) : artworks
+  const currentIndex = artworksPool.findIndex((a) => a.slug === artwork.slug)
+  const adjacentArtwork = currentIndex === -1 ? undefined : artworksPool[currentIndex + offset]
+
+  if (adjacentArtwork)
+    return {
+      title: adjacentArtwork.title,
+      url: `/cms/artists/${adjacentArtwork.artist.slug}/artworks/${adjacentArtwork.slug}/edit`,
+    }
+  else return { title: "", url: "" }
+}
+
 export const getters = {
   getAllArtworks(state) {
     return state.artworks
@@ -177,5 +191,11 @@ export const getters = {
   },
   getArtworkImages(state) {
     return state.artwork.images
+  },
+  nextArtwork(state) {
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, 1)
+  },
+  previousArtwork(state) {
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, -1)
   },
 }
