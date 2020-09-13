@@ -56,7 +56,9 @@ export const actions = {
     return this.$axios
       .post(`/exhibitions`, createdExhibition)
       .then((res) => {
-        commit("addExhibition", { ...createdExhibition, id: res.data.id })
+        const newExhibition = { ...createdExhibition, id: res.data.id }
+        commit("addExhibition", newExhibition)
+        commit("setExhibition", newExhibition)
       })
       .catch((error) => {
         throw error
@@ -73,8 +75,8 @@ export const actions = {
         throw error
       })
   },
-  deleteExhibition({ commit }, deleteExhibition) {
-    return this.$axios.$delete(`/exhibitions/${deleteExhibition.slug}`)
+  async deleteExhibition({ commit }, deleteExhibition) {
+    await this.$axios.$delete(`/exhibitions/${deleteExhibition.id}`)
   },
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
@@ -111,6 +113,10 @@ export const mutations = {
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
+  },
+
+  addExhibition(state, exhibition) {
+    state.exhibitions.push(exhibition)
   },
 
   setArtworkData(state, artworkData) {
