@@ -39,9 +39,31 @@ export const mutations = {
   setExhibitions(state, exhibitions) {
     state.exhibitionCount = exhibitions.count
     state.exhibitions = exhibitions.exhibitions
+    state.exhibitions.forEach((e) => {
+      e.eventStartDate = new Date(e.eventStartDate)
+      e.eventEndDate = new Date(e.eventEndDate)
+    })
   },
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
+  },
+}
+
+export const getters = {
+  allExhibitions(state) {
+    return state.exhibitions
+  },
+  pastExhibitions(state) {
+    const currentDate = Date.now()
+    return state.exhibitions.filter((e) => currentDate > e.eventEndDate)
+  },
+  currentExhibitions(state) {
+    const currentDate = Date.now()
+    return state.exhibitions.filter((e) => e.eventStartDate <= currentDate && currentDate <= e.eventEndDate)
+  },
+  upcomingExhibitions(state) {
+    const currentDate = Date.now()
+    return state.exhibitions.filter((e) => e.eventStartDate > currentDate)
   },
 }

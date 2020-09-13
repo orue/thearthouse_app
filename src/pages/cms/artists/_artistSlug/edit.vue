@@ -1,5 +1,5 @@
 <template>
-  <ArtistForm :title="'Edit Artist'" :artist="artist" @submitted="onArtistSubmitted" @canceled="onArtistCanceled" />
+  <ArtistForm :title="'Edit Artist'" :artist="artist" @canceled="onArtistCanceled" />
 </template>
 
 <script>
@@ -13,8 +13,6 @@ export default {
   async fetch({ store, params }) {
     await store.dispatch("cms/artists/fetchArtistBySlug", { artist_slug: params.artistSlug })
     await store.dispatch("cms/artists/fetchEmails")
-
-    // this is only needed for the "next artwork" link
     await store.dispatch("cms/artworks/fetchArtworks", { artistSlug: params.artistSlug })
   },
 
@@ -28,11 +26,6 @@ export default {
     },
   },
   methods: {
-    onArtistSubmitted(editedArtist) {
-      this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
-        this.$router.push(this.referrer)
-      })
-    },
     onArtistCanceled() {
       this.$router.push(this.referrer)
     },

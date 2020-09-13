@@ -141,9 +141,6 @@
                 </b-btn>
               </b-tabs>
             </b-form>
-            <client-only>
-              <vue-snotify />
-            </client-only>
           </div>
         </div>
       </div>

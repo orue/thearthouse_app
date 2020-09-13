@@ -136,7 +136,15 @@ export default {
   methods: {
     onSave() {
       this.saving = true
-      this.$emit("submit", this.editedPress)
+
+      try {
+        this.$store.dispatch("cms/press/editPressItem", this.editedPress)
+        this.$snotify.success("Succesfully updated!")
+      } catch (error) {
+        this.$snotify.error(error.message, { timeout: 3000 })
+      } finally {
+        this.saving = false
+      }
     },
     onCancel() {
       this.$emit("cancel", this.editedPress)

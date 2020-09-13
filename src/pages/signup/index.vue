@@ -80,9 +80,6 @@
         </div>
       </div>
     </section>
-    <client-only>
-      <vue-snotify />
-    </client-only>
   </div>
 </template>
 

@@ -82,9 +82,6 @@
               </nuxt-link>
             </div>
           </b-form>
-          <client-only>
-            <vue-snotify />
-          </client-only>
         </div>
       </div>
     </section>
