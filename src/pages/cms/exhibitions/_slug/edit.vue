@@ -1,5 +1,5 @@
 <template>
-  <ExhibitionForm :exhibition="exhibition" :title="'Edit Exhibition'" @cancel="onCanceled" />
+  <ExhibitionForm :exhibition="exhibition" :title="'Edit Exhibition'" @cancelEdit="onCanceled" />
 </template>
 
 <script>

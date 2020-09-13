@@ -1,5 +1,11 @@
 <template>
-  <ExhibitionForm :exhibition="exhibition" :title="'New Exhibition'" @cancel="onCanceled" />
+  <ExhibitionForm
+    :exhibition="exhibition"
+    :title="'New Exhibition'"
+    :cancel-button="'cancelNew'"
+    @cancelEdit="onCanceledEdit"
+    @cancelNew="onCanceledNew"
+  />
 </template>
 
 <script>
@@ -21,10 +27,12 @@ export default {
     }),
   },
   methods: {
-    onCanceled(editedExhibition) {
-      this.$store.dispatch("cms/exhibitions/deleteExhibition", editedExhibition).then(() => {
-        this.$router.push("/cms/exhibitions")
-      })
+    onCanceledEdit(editedExhibition) {
+      this.$router.push("/cms/exhibitions")
+    },
+    async onCanceledNew(editedExhibition) {
+      await this.$store.dispatch("cms/exhibitions/deleteExhibition", editedExhibition)
+      this.$router.push("/cms/exhibitions")
     },
   },
 }
