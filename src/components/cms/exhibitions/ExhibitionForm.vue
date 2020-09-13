@@ -155,11 +155,17 @@ export default {
     if (this.exhibition.eventEndDate) this.eventDates[1] = moment(this.exhibition.eventEndDate).format(this.dateFormat)
   },
   methods: {
-    onSave() {
+    async onSave() {
       this.saving = true
-      this.editedExhibition.eventStartDate = moment(this.eventDates[0], this.dateFormat)
-      this.editedExhibition.eventEndDate = moment(this.eventDates[1], this.dateFormat)
-      this.$emit("submit", this.editedExhibition)
+      try {
+        this.editedExhibition.eventStartDate = moment(this.eventDates[0], this.dateFormat)
+        this.editedExhibition.eventEndDate = moment(this.eventDates[1], this.dateFormat)
+        this.$store.dispatch("cms/exhibitions/editExhibition", this.editedExhibition)
+        this.$snotify.success("Succesfully updated!")
+      } catch (error) {
+        this.$snotify.error(error.message, { timeout: 3000 })
+      }
+      this.saving = false
     },
     onCancel() {
       this.$emit("cancel", this.editedExhibition)
