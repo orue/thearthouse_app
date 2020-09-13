@@ -82,9 +82,6 @@
               </nuxt-link>
             </div>
           </b-form>
-          <client-only>
-            <vue-snotify />
-          </client-only>
         </div>
       </div>
     </section>
@@ -114,23 +111,24 @@ export default {
     isFormValid() {
       return !this.$v.$invalid
     },
-  },
-  mounted() {
-    this.redirectUrl = this.$router.history.current.query.redirect
+    referrer() {
+      if (this.$route.query.redirect) return this.$route.query.redirect
+      else if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
+      else return "/"
+    },
   },
   methods: {
     redirectAfterLogin() {
-      const url = this.$route.query.redirect || "/"
       const self = this
       setTimeout(function () {
         if (!document.cookie.toString().includes("__session")) {
           self.redirectAfterLogin()
         } else {
-          self.$router.push(url)
+          self.$router.push(this.referrer)
         }
       }, 1000)
 
-      this.$router.push(url)
+      this.$router.push(this.referrer)
     },
     loginWithEmail() {
       this.$v.form.$touch()

@@ -4,9 +4,21 @@
       <div class="col-10 grid-margi">
         <div class="card">
           <div class="card-body">
-            <h2 class="card-title">
-              {{ title }}
-            </h2>
+            <b-row>
+              <div class="col-4" align="left">
+                <nuxt-link v-show="previousArtwork.title" :to="previousArtwork.url">
+                  <i class="fas fa-arrow-left" /> {{ previousArtwork.title }}
+                </nuxt-link>
+              </div>
+              <div class="col-4" align="center">
+                <h2 class="card-title">
+                  {{ title }}
+                </h2>
+              </div>
+              <div class="col-4" align="right">
+                <nuxt-link :to="nextArtwork.url">{{ nextArtwork.title }} <i class="fas fa-arrow-right" /> </nuxt-link>
+              </div>
+            </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
                 <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
@@ -199,9 +211,6 @@
         </div>
       </div>
     </div>
-    <client-only>
-      <vue-snotify />
-    </client-only>
   </section>
 </template>
 
@@ -242,6 +251,20 @@ export default {
     title: {
       type: String,
       required: true,
+    },
+    nextArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
+    previousArtwork: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
     },
   },
   data() {
@@ -372,7 +395,7 @@ export default {
   },
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 250px;
 }
@@ -389,5 +412,9 @@ export default {
 }
 .pub-year {
   padding-top: 0.55rem;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
 }
 </style>

@@ -3,7 +3,7 @@
     <AddOptionModal
       v-if="showAddMoreModal"
       :show-modal="showAddMoreModal"
-      :title="'Add a new category'"
+      :title="'Add a new option'"
       @closeModal="closeAddModal"
       @saveChanges="saveChanges"
     />

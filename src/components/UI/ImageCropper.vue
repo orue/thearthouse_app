@@ -35,9 +35,6 @@
       </div>
     </div>
     <div v-show="uploading" class="circle-loader" />
-    <client-only>
-      <vue-snotify />
-    </client-only>
   </div>
 </template>
 

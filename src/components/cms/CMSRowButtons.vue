@@ -6,9 +6,6 @@
     <button class="btn btn btn-danger btn-icon btn-secondary" @click="destroy()">
       <i class="fas fa-trash-alt" />
     </button>
-    <client-only>
-      <vue-snotify />
-    </client-only>
   </div>
 </template>
 

@@ -14,15 +14,18 @@ async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName)
 }
 
 export const actions = {
-  async fetchArtworks({ commit, state }) {
+  async fetchArtworks({ commit, state }, { artistSlug }) {
+    const url = artistSlug ? `/cms/artworks?artist=${artistSlug}` : "/cms/artworks"
     await this.$axios
-      .get("/cms/artworks")
+      .get(url)
       .then((res) => {
         const artworks = res.data
         commit("setArtworks", artworks)
         return state.artworks
       })
-      .catch((error) => Promise.reject(error))
+      .catch((error) => {
+        console.error(error)
+      })
   },
 
   async fetchArtworkBySlug({ commit }, slug) {
@@ -78,6 +81,7 @@ export const actions = {
       const newImage = Object.assign({}, results[0], results[1], results[2])
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
+      newImage.orderId = state.artwork.images.length + 1
       commit("addImage", newImage)
 
       return newImage
@@ -168,6 +172,19 @@ export const mutations = {
   },
 }
 
+function getOffsetArtwork(artworks, artwork, artistSlug, offset) {
+  const artworksPool = artistSlug ? artworks.filter((a) => a.artist.slug === artistSlug) : artworks
+  const currentIndex = artworksPool.findIndex((a) => a.slug === artwork.slug)
+  const adjacentArtwork = currentIndex === -1 ? undefined : artworksPool[currentIndex + offset]
+
+  if (adjacentArtwork)
+    return {
+      title: adjacentArtwork.title,
+      url: `/cms/artists/${adjacentArtwork.artist.slug}/artworks/${adjacentArtwork.slug}/edit`,
+    }
+  else return { title: "", url: "" }
+}
+
 export const getters = {
   getAllArtworks(state) {
     return state.artworks
@@ -177,5 +194,11 @@ export const getters = {
   },
   getArtworkImages(state) {
     return state.artwork.images
+  },
+  nextArtwork(state) {
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, 1)
+  },
+  previousArtwork(state) {
+    return getOffsetArtwork(state.artworks, state.artwork, state.artistSlug, -1)
   },
 }

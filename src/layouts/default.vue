@@ -5,6 +5,9 @@
     <nuxt />
     <TheBackToTop />
     <TheFooter />
+    <client-only>
+      <vue-snotify />
+    </client-only>
   </div>
 </template>
 

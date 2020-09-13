@@ -204,7 +204,7 @@ export default {
     },
   },
   async fetch({ store }) {
-    await store.dispatch("cms/artworks/fetchArtworks")
+    await store.dispatch("cms/artworks/fetchArtworks", {})
   },
   data: function () {
     return {
@@ -247,11 +247,18 @@ export default {
     this.publishedArtworks = this.filteredArtworks.filter((a) => a.isPublished)
   },
   methods: {
-    onSave() {
+    async onSave() {
       this.saving = true
-      this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
-      this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
-      this.$emit("submitted", this.editedArtist)
+      try {
+        this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
+        await this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
+        await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
+        this.$snotify.success("Succesfully updated!")
+      } catch (error) {
+        this.$snotify.error(error.message, { timeout: 3000 })
+      } finally {
+        this.saving = false
+      }
     },
     onCancel() {
       this.$emit("canceled", this.editedArtist)

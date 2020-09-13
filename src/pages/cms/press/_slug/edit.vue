@@ -1,5 +1,5 @@
 <template>
-  <PressForm :press="pressItem" :title="'Edit Press Item'" @submit="onSubmitted" @cancel="onCanceled" />
+  <PressForm :press="pressItem" :title="'Edit Press Item'" @cancel="onCanceled" />
 </template>
 
 <script>
@@ -21,11 +21,6 @@ export default {
     }),
   },
   methods: {
-    onSubmitted(editedPressItem) {
-      this.$store.dispatch("cms/press/editPressItem", editedPressItem).then(() => {
-        this.$router.push("/cms/press")
-      })
-    },
     onCanceled(editedPressItem) {
       this.$router.push("/cms/press")
     },

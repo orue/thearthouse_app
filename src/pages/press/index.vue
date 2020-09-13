@@ -69,7 +69,12 @@ export default {
 
   computed: {
     ...mapState({
-      publishedPress: (state) => state.frontEnd.press.items,
+      publishedPress: (state) => {
+        return state.frontEnd.press.items.map((i) => {
+          return { ...i, url: `/press/${i.slug}` }
+        })
+      },
+
       pagination: (state) => state.frontEnd.press.pagination,
     }),
     currentPage: {

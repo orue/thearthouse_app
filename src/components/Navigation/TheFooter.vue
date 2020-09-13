@@ -55,9 +55,10 @@
           </div>
           <ul class="quick-links">
             <li>
-              <b-form>
+              <b-form @submit.prevent="subscribe">
                 <b-input
                   id="email"
+                  v-model="email"
                   type="email"
                   class="form-control"
                   placeholder="Enter your email address"
@@ -79,15 +80,48 @@
           </div>
         </div>
       </div>
+      <client-only>
+        <vue-snotify />
+      </client-only>
     </div>
   </footer>
 </template>
 
 <script>
 export default {
+  data() {
+    return { email: "" }
+  },
   computed: {
     currentYear: function () {
       return new Date().getFullYear()
+    },
+  },
+  methods: {
+    subscribe() {
+      this.$axios
+        .post("/subscribe", { email: this.email })
+        .then((result) => {
+          this.$snotify.success("Success!", {
+            timeout: 2000,
+            showProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+          })
+        })
+        .catch((error) => {
+          const response = error.response
+          const status = response.status
+          const message = response.data
+
+          console.error(response)
+          this.$snotify.error(message, {
+            timeout: 2000,
+            showProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+          })
+        })
     },
   },
 }

@@ -63,9 +63,6 @@
               <span>Delete Account</span>
             </b-button>
           </b-form>
-          <client-only>
-            <vue-snotify />
-          </client-only>
         </div>
       </div>
     </section>

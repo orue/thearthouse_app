@@ -1,7 +1,7 @@
 <template>
   <div class="single-blog-post">
     <div class="blog-image">
-      <nuxt-link :to="`/press/${item.slug}`">
+      <nuxt-link :to="item.url">
         <img :src="item.featureImageUrl" :alt="item.title" />
       </nuxt-link>
     </div>
@@ -10,14 +10,14 @@
         <span>{{ item.category }}</span>
       </div>
       <h3>
-        <nuxt-link :to="`/press/${item.slug}`">
+        <nuxt-link :to="item.url">
           {{ item.title }}
         </nuxt-link>
       </h3>
       <span class="date"><i class="fas fa-calendar" /> {{ item.eventDate | formatDate }}</span>
       <br />
       <p>{{ item.preview }}</p>
-      <nuxt-link :to="`/press/${item.slug}`" class="read-more-btn">
+      <nuxt-link :to="item.url" class="read-more-btn">
         Read More
       </nuxt-link>
     </div>
