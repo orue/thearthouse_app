@@ -1,5 +1,6 @@
 <template>
   <ArtworkForm
+    :key="artwork.id"
     :title="'Edit Artwork'"
     :artwork="artwork"
     :referrer="referrer"
