@@ -1,5 +1,5 @@
 <template>
-  <PressForm :press="pressItem" :title="'Edit Press Item'" @cancel="onCanceled" />
+  <PressForm :press="pressItem" :title="'Edit Press Item'" @cancelEdit="onCanceled" />
 </template>
 
 <script>

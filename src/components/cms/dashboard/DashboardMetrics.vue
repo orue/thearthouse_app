@@ -1,62 +1,12 @@
 <template>
   <div class="row">
-    <div class="col-md-3 grid-margin stretch-card">
-      <div class="card">
-        <nuxt-link to="/cms/artists">
-          <div class="card-body">
-            <p class="card-title text-md-center text-xl-left">
-              Artists
-            </p>
-            <div
-              class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
-            >
-              <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">
-                {{ metrics.artistsCount }}
-              </h3>
-              <i class="ti-user icon-md text-muted mb-0 mb-md-3 mb-xl-0" />
-            </div>
-          </div>
-        </nuxt-link>
-      </div>
-    </div>
-    <div class="col-md-3 grid-margin stretch-card">
-      <div class="card">
-        <nuxt-link to="/cms/artworks">
-          <div class="card-body">
-            <p class="card-title text-md-center text-xl-left">
-              Artworks
-            </p>
-            <div
-              class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
-            >
-              <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">
-                {{ metrics.artworksCount }}
-              </h3>
-              <i class="ti-image icon-md text-muted mb-0 mb-md-3 mb-xl-0" />
-            </div>
-          </div>
-        </nuxt-link>
-      </div>
-    </div>
-    <div class="col-md-3 grid-margin stretch-card">
-      <div class="card">
-        <nuxt-link to="/cms/press">
-          <div class="card-body">
-            <p class="card-title text-md-center text-xl-left">
-              Press Items
-            </p>
-            <div
-              class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
-            >
-              <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">
-                {{ metrics.pressCount }}
-              </h3>
-              <i class="ti-announcement icon-md text-muted mb-0 mb-md-3 mb-xl-0" />
-            </div>
-          </div>
-        </nuxt-link>
-      </div>
-    </div>
+    <DashboardMetric title="Artists" :metric="metrics.artistsCount" icon="ti-user" />
+    <DashboardMetric title="Artworks" :metric="metrics.artworksCount" icon="ti-image" />
+    <DashboardMetric title="Press Items" :metric="metrics.pressCount" icon="ti-announcement" />
+    <div class="w-100" />
+    <DashboardMetric title="Exhibitions" :metric="metrics.exhibitionsCount" icon="ti-gallery" />
+    <DashboardMetric title="Auctions" :metric="metrics.auctionsCount" icon="ti-hand-stop" />
+
     <!-- <p class="mb-0 mt-2 text-success">
             10.00%
             <span class="text-black ml-1">
@@ -87,17 +37,16 @@
 </template>
 
 <script>
+import DashboardMetric from "./DashboardMetric"
+import { mapGetters } from "vuex"
+
 export default {
   name: "DashboardMetrics",
-  props: {
-    metrics: {
-      type: Object,
-      required: false,
-      default() {
-        return { artistsCount: 100, artworksCount: 1000, pressCount: 60 }
-      },
-    },
+  components: { DashboardMetric },
+  computed: {
+    ...mapGetters("cms/dashboard", ["metrics"]),
   },
+
   scripts: {
     redirect(path) {
       this.$router.push(path)

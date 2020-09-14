@@ -6,8 +6,7 @@
     :referrer="referrer"
     :next-artwork="nextArtwork"
     :previous-artwork="previousArtwork"
-    @submitted="onSubmitted"
-    @canceled="onCanceled"
+    @cancelEdit="onCanceled"
   />
 </template>
 
@@ -41,11 +40,6 @@ export default {
     },
   },
   methods: {
-    onSubmitted(editedArtwork) {
-      this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
-        this.$router.push(this.referrer)
-      })
-    },
     onCanceled(_) {
       this.$router.push(this.referrer)
     },

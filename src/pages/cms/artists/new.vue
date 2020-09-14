@@ -1,5 +1,11 @@
 <template>
-  <ArtistForm :artist="artist" :title="'New Artist'" @submitted="onSubmitted" @canceled="onCanceled" />
+  <ArtistForm
+    :artist="artist"
+    :title="'New Artist'"
+    :cancel-button="'cancelNew'"
+    @cancelEdit="onCanceledEdit"
+    @cancelNew="onCanceledNew"
+  />
 </template>
 
 <script>
@@ -21,12 +27,10 @@ export default {
     }),
   },
   methods: {
-    onSubmitted(editedArtist) {
-      this.$store.dispatch("cms/artists/editArtist", editedArtist).then(() => {
-        this.$router.push("/cms/artists")
-      })
+    onCanceledEdit(editedArtist) {
+      this.$router.push("/cms/artists")
     },
-    onCanceled(editedArtist) {
+    onCanceledNew(editedArtist) {
       this.$store.dispatch("cms/artists/deleteArtist", editedArtist).then(() => {
         this.$router.push("/cms/artists")
       })
