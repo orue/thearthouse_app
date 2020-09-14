@@ -1,5 +1,11 @@
 <template>
-  <PressForm :press="pressItem" :title="'New Press Item'" @submit="onSubmitted" @cancel="onCanceled" />
+  <PressForm
+    :press="pressItem"
+    :title="'New Press Item'"
+    :cancel-button="'cancelNew'"
+    @cancelEdit="onCanceledEdit"
+    @cancelNew="onCanceledNew"
+  />
 </template>
 
 <script>
@@ -21,12 +27,10 @@ export default {
     }),
   },
   methods: {
-    onSubmitted(editedPressItem) {
-      this.$store.dispatch("cms/press/editPressItem", editedPressItem).then(() => {
-        this.$router.push("/cms/press")
-      })
+    onCanceledEdit(editedPressItem) {
+      this.$router.push("/cms/press")
     },
-    onCanceled(editedPressItem) {
+    onCanceledNew(editedPressItem) {
       this.$store.dispatch("cms/press/deletePressItem", editedPressItem).then(() => {
         this.$router.push("/cms/press")
       })

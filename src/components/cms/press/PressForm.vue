@@ -68,7 +68,10 @@
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   <span>Save</span>
                 </b-btn>
-                <b-btn variant="light" @click="onCancel">
+                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
+                  Cancel
+                </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">
                   Cancel
                 </b-btn>
               </b-tabs>
@@ -112,6 +115,13 @@ export default {
         return {}
       },
     },
+    cancelButton: {
+      type: String,
+      required: false,
+      default() {
+        return "cancelEdit"
+      },
+    },
   },
 
   data() {
@@ -125,6 +135,7 @@ export default {
           },
       aspectRatio: 8 / 6,
       saving: false,
+      currentCancelButton: this.cancelButton,
     }
   },
   computed: {
@@ -146,8 +157,11 @@ export default {
         this.saving = false
       }
     },
-    onCancel() {
-      this.$emit("cancel", this.editedPress)
+    onCancelEdit() {
+      this.$emit("cancelEdit", this.editedExhibition)
+    },
+    onCancelNew() {
+      this.$emit("cancelNew", this.editedExhibition)
     },
     updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
       this.editedPress.imageUrl = ""
