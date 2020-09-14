@@ -1,7 +1,7 @@
 <template>
   <div class="col-md-4 grid-margin stretch-card">
     <div class="card">
-      <nuxt-link to="/cms/artists">
+      <nuxt-link :to="url">
         <div class="card-body">
           <p class="card-title text-md-center text-xl-left">
             {{ title }}
@@ -27,6 +27,7 @@ export default {
     title: { type: String, required: true },
     metric: { type: Number, required: true },
     icon: { type: String, required: true },
+    url: { type: String, required: true },
   },
   computed: {
     iconClass() {
