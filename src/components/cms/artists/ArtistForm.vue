@@ -146,7 +146,10 @@
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
-                <b-btn variant="light" @click="onCancel">
+                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
+                  Cancel
+                </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">
                   Cancel
                 </b-btn>
               </b-tabs>
@@ -202,6 +205,13 @@ export default {
       type: String,
       required: true,
     },
+    cancelButton: {
+      type: String,
+      required: false,
+      default() {
+        return "cancelEdit"
+      },
+    },
   },
   async fetch({ store }) {
     await store.dispatch("cms/artworks/fetchArtworks", {})
@@ -214,6 +224,7 @@ export default {
       saving: false,
       coverImage: {},
       selectedImageUrl: "",
+      currentCancelButton: this.cancelButton,
     }
   },
   computed: {
@@ -253,6 +264,7 @@ export default {
         this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
         await this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
         await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
+        this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {
         this.$snotify.error(error.message, { timeout: 3000 })
@@ -260,8 +272,11 @@ export default {
         this.saving = false
       }
     },
-    onCancel() {
-      this.$emit("canceled", this.editedArtist)
+    onCancelEdit() {
+      this.$emit("cancelEdit", this.editedArtist)
+    },
+    onCancelNew() {
+      this.$emit("cancelNew", this.editedArtist)
     },
     updateSelectedFileUrl: function (url) {
       this.editedArtist.coverImageUrl = url

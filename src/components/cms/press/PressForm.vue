@@ -150,6 +150,7 @@ export default {
 
       try {
         this.$store.dispatch("cms/press/editPressItem", this.editedPress)
+        this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {
         this.$snotify.error(error.message, { timeout: 3000 })
@@ -158,10 +159,10 @@ export default {
       }
     },
     onCancelEdit() {
-      this.$emit("cancelEdit", this.editedExhibition)
+      this.$emit("cancelEdit", this.editedPress)
     },
     onCancelNew() {
-      this.$emit("cancelNew", this.editedExhibition)
+      this.$emit("cancelNew", this.editedPress)
     },
     updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
       this.editedPress.imageUrl = ""
