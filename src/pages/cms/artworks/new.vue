@@ -1,5 +1,11 @@
 <template>
-  <ArtworkForm :artwork="artwork" :title="'New Artwork'" @submitted="onSubmitted" @canceled="onCanceled" />
+  <ArtworkForm
+    :artwork="artwork"
+    :title="'New Artwork'"
+    :cancel-button="'cancelNew'"
+    @cancelEdit="onCanceledEdit"
+    @cancelNew="onCanceledNew"
+  />
 </template>
 
 <script>
@@ -26,12 +32,10 @@ export default {
   },
 
   methods: {
-    onSubmitted(editedArtwork) {
-      this.$store.dispatch("cms/artworks/editArtwork", editedArtwork).then(() => {
-        this.$router.push(this.referrer)
-      })
+    onCanceledEdit(editedArtwork) {
+      this.$router.push(this.referrer)
     },
-    onCanceled(editedArtwork) {
+    onCanceledNew(editedArtwork) {
       this.$store.dispatch("cms/artworks/deleteArtwork", editedArtwork).then(() => {
         this.$router.push(this.referrer)
       })

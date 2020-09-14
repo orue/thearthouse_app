@@ -202,7 +202,10 @@
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
-                <b-btn variant="light" @click="onCancel">
+                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
+                  Cancel
+                </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">
                   Cancel
                 </b-btn>
               </b-tabs>
@@ -266,6 +269,13 @@ export default {
         return {}
       },
     },
+    cancelButton: {
+      type: String,
+      required: false,
+      default() {
+        return "cancelEdit"
+      },
+    },
   },
   data() {
     return {
@@ -275,6 +285,7 @@ export default {
       coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
+      currentCancelButton: this.cancelButton,
     }
   },
   computed: {
@@ -362,6 +373,7 @@ export default {
       this.$store
         .dispatch("cms/artworks/editArtwork", this.editedArtwork)
         .then((newEditedArtwork) => {
+          this.currentCancelButton = "cancelEdit"
           this.editedArtwork = { ...newEditedArtwork }
           this.$snotify.success("Succesfully updated!", {
             timeout: 2000,
@@ -377,8 +389,11 @@ export default {
           this.saving = false
         })
     },
-    onCancel() {
-      this.$emit("canceled", this.editedArtwork)
+    onCancelEdit() {
+      this.$emit("cancelEdit", this.editedArtwork)
+    },
+    onCancelNew() {
+      this.$emit("cancelNew", this.editedArtwork)
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
