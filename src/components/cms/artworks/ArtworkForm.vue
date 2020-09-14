@@ -4,29 +4,25 @@
       <div class="col-10 grid-margi">
         <div class="card">
           <div class="card-body">
-            <b-row>
-              <div class="col-4" align="left">
-                <nuxt-link v-show="previousArtwork.title" :to="previousArtwork.url">
-                  <i class="fas fa-arrow-left" /> {{ previousArtwork.title }}
-                </nuxt-link>
-              </div>
-              <div class="col-4" align="center">
-                <h2 class="card-title">
-                  {{ title }}
-                </h2>
-              </div>
-              <div class="col-4" align="right">
-                <nuxt-link :to="nextArtwork.url">{{ nextArtwork.title }} <i class="fas fa-arrow-right" /> </nuxt-link>
-              </div>
+            <b-row class="d-flex justify-content-between p-1">
+              <nuxt-link v-show="previousArtwork.title" :to="previousArtwork.url" class="text-primary">
+                <i class="fas fa-arrow-left" /> {{ previousArtwork.title }}
+              </nuxt-link>
+              <h2 class="card-title">
+                {{ title }}
+              </h2>
+              <nuxt-link v-show="nextArtwork.title" :to="nextArtwork.url" class="text-primary">
+                {{ nextArtwork.title }} <i class="fas fa-arrow-right" />
+              </nuxt-link>
             </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
                 <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
               </div>
-              <div class="artwork-title">
+              <div class="pl-1">
                 <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 artist-name">{{ editedArtwork.title }}</h3>
+                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pt-2">{{ editedArtwork.title }}</h3>
                 </div>
                 <div class="d-flex align-items-center">
                   <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pub-year">{{ editedArtwork.publishYear }}</h4>
@@ -202,7 +198,10 @@
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
-                <b-btn variant="light" @click="onCancel">
+                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
+                  Cancel
+                </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">
                   Cancel
                 </b-btn>
               </b-tabs>
@@ -256,14 +255,21 @@ export default {
       type: Object,
       required: false,
       default() {
-        return {}
+        return { title: "", url: "" }
       },
     },
     previousArtwork: {
       type: Object,
       required: false,
       default() {
-        return {}
+        return { title: "", url: "" }
+      },
+    },
+    cancelButton: {
+      type: String,
+      required: false,
+      default() {
+        return "cancelEdit"
       },
     },
   },
@@ -275,6 +281,7 @@ export default {
       coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
+      currentCancelButton: this.cancelButton,
     }
   },
   computed: {
@@ -362,6 +369,7 @@ export default {
       this.$store
         .dispatch("cms/artworks/editArtwork", this.editedArtwork)
         .then((newEditedArtwork) => {
+          this.currentCancelButton = "cancelEdit"
           this.editedArtwork = { ...newEditedArtwork }
           this.$snotify.success("Succesfully updated!", {
             timeout: 2000,
@@ -377,8 +385,11 @@ export default {
           this.saving = false
         })
     },
-    onCancel() {
-      this.$emit("canceled", this.editedArtwork)
+    onCancelEdit() {
+      this.$emit("cancelEdit", this.editedArtwork)
+    },
+    onCancelNew() {
+      this.$emit("cancelNew", this.editedArtwork)
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
@@ -403,18 +414,5 @@ export default {
 .cms-img-profile {
   width: 130px;
   height: 130px;
-}
-.artwork-title {
-  padding: 0 0 0 1rem;
-}
-.artist-name {
-  padding-top: 1rem;
-}
-.pub-year {
-  padding-top: 0.55rem;
-}
-a {
-  color: var(--primary);
-  text-decoration: none;
 }
 </style>

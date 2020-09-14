@@ -12,12 +12,7 @@
         </div>
       </div>
     </div>
-    <DashboardMetrics :metrics="getMetrics" />
-    <div class="row" />
-
-    <div class="row" />
-    <div class="row" />
-    <div class="row" />
+    <DashboardMetrics />
   </section>
 </template>
 
@@ -28,12 +23,9 @@ import DashboardMetrics from "@/components/cms/dashboard/DashboardMetrics"
 export default {
   name: "Dashboard",
   components: { DashboardMetrics },
+  layout: "dashboard",
   async fetch({ store }) {
     await store.dispatch("cms/dashboard/fetchMetrics")
   },
-  computed: {
-    ...mapGetters("cms/dashboard", ["getMetrics"]),
-  },
-  layout: "dashboard",
 }
 </script>
