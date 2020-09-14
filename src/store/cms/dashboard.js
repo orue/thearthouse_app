@@ -22,7 +22,7 @@ export const mutations = {
 }
 
 export const getters = {
-  getMetrics(state) {
+  metrics(state) {
     return state.metrics
   },
 }
