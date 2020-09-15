@@ -166,7 +166,8 @@
                   <span class="text-primary"><i class="ti-palette" />Additional Information</span>
                 </template>
                 <div class="text-overflow overflow-auto">
-                  <span class="text-justify">{{ artwork.material }}</span>
+                  <p v-show="artwork.series" class="text-justify px-2 .scroll-text">Series: {{ artwork.series }}</p>
+                  <p v-show="artwork.framed" class="text-justify px-2 .scroll-text">Framed</p>
                 </div>
               </b-tab>
             </b-tabs>
