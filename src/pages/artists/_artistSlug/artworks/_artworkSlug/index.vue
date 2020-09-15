@@ -114,10 +114,21 @@
 
               <ul class="product-info">
                 <li v-show="artwork.price">
-                  <span>Ships from {{ artwork.location }}</span>
+                  <span>Ships from: {{ artwork.location }}</span>
+                </li>
+                <li>
+                  <span v-show="artwork.shippingType">Shipping Type: {{ artwork.shippingType }}</span>
+                </li>
+                <li>
+                  <span v-show="artwork.internationalShipping">
+                    International Shipping: ${{ artwork.internationalShipping }}
+                  </span>
+                </li>
+                <li>
+                  <span v-show="artwork.domesticShipping">Domestic Shipping: ${{ artwork.domesticShipping }}</span>
                 </li>
                 <li class="price">
-                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
                 </li>
               </ul>
 
@@ -284,7 +295,7 @@ export default {
   border: none;
 }
 .buy-checkbox-btn button {
-  margin-top: 115px;
+  // margin-top: 115px;
 }
 
 @media (min-width: 34em) {
@@ -324,10 +335,6 @@ a {
 .slide-img {
   cursor: zoom-in;
 }
-// .slide-img:hover {
-//   opacity: 0.9;
-//   transition: 0.5s ease;
-// }
 
 .artwork-info {
   padding-top: 40px;
