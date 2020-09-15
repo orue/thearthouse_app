@@ -171,6 +171,10 @@
                 </div>
               </b-tab>
             </b-tabs>
+            <div class="row b-flex justify-content-center">
+              <nuxt-link :to="artist.url"> <i class="ti-back-left" />All Artworks for: </nuxt-link
+              ><span class="pl-2"> {{ artist.name }}</span>
+            </div>
           </div>
         </div>
       </div>
