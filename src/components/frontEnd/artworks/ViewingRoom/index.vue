@@ -19,8 +19,8 @@
               <DraggableImage
                 :src="artwork.imageUrl || ''"
                 :alt="artwork.title"
-                :height="relativeImageHeight"
-                :width="relativeImageWidth"
+                :height="artworkHeightOnScreen"
+                :width="artworkWidthOnScreen"
                 :x="x"
                 :y="y"
                 :boundary-x="wallImageDivWidth - 4"
@@ -69,8 +69,8 @@ export default {
   },
   data() {
     return {
-      relativeImageHeight: 0,
-      relativeImageWidth: 0,
+      artworkHeightOnScreen: 0,
+      artworkWidthOnScreen: 0,
       x: 0,
       y: 0,
       wallImageDivHeight: 600,
@@ -163,38 +163,38 @@ export default {
         this.$refs.WallImageDiv.width = this.wallImageDivHeight * this.artworkAspectRatio
       }
       // set the size relative to the background wall
-      this.relativeImageHeight = this.artwork.height * this.pixelsPerInch
-      this.relativeImageWidth = this.artwork.width * this.pixelsPerInch
+      this.artworkHeightOnScreen = this.artwork.height * this.pixelsPerInch
+      this.artworkWidthOnScreen = this.artwork.width * this.pixelsPerInch
 
       if (reCenterImage) {
-        this.x = (this.wallImageDivWidth - this.relativeImageWidth) / 2
+        this.x = (this.wallImageDivWidth - this.artworkWidthOnScreen) / 2
 
-        const centerY = (this.wallImageDivHeight - this.relativeImageHeight) / 2
-        const distanceFromTop = this.wallImageDivHeight / 2 - this.relativeImageHeight / 2
+        const centerY = (this.wallImageDivHeight - this.artworkHeightOnScreen) / 2
+        const distanceFromTop = this.wallImageDivHeight / 2 - this.artworkHeightOnScreen / 2
         const halfDistanceFromTop = distanceFromTop / 2
         this.y = centerY - halfDistanceFromTop
 
         this.currentPosition.left = this.x
         this.currentPosition.top = this.y
-        this.currentPosition.clip = { left: 0, top: 0, right: this.relativeImageWidth, bottom: this.relativeImageHeight }
+        this.currentPosition.clip = { left: 0, top: 0, right: this.artworkWidthOnScreen, bottom: this.artworkHeightOnScreen }
       }
     },
     async saveImageOnWall() {
       const artworkImageUrl = this.artwork.imageUrl
       const wallImage = {
         imageUrl: this.wall.imageUrl,
-        relativeWidth: this.wallImageDivWidth,
-        relativeHeight: this.wallImageDivHeight,
+        widthOnScreen: this.wallImageDivWidth,
+        heightOnScreen: this.wallImageDivHeight,
         absoluteWidth: this.wall.imageDimensions.width,
         absoluteHeight: this.wall.imageDimensions.height,
       }
       const artworkImage = {
         imageUrl: this.artwork.imageUrl,
-        relativeWidth: this.relativeImageWidth,
-        relativeHeight: this.relativeImageHeight,
-        relativeX: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
-        relativeY: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
-        relativeClip: this.currentPosition.clip,
+        widthOnScreen: this.artworkWidthOnScreen,
+        heightOnScreen: this.artworkHeightOnScreen,
+        X: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
+        Y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
+        clipOnScreen: this.currentPosition.clip,
       }
       const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.wall.name}.jpg`
       const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
