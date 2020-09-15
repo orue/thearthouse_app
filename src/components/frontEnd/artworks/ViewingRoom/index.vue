@@ -188,18 +188,18 @@ export default {
         absoluteWidth: this.wall.imageDimensions.width,
         absoluteHeight: this.wall.imageDimensions.height,
       }
-      const artworkImage = {
+      const artworkImageOnScreen = {
         imageUrl: this.artwork.imageUrl,
-        widthOnScreen: this.artworkWidthOnScreen,
-        heightOnScreen: this.artworkHeightOnScreen,
-        X: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
-        Y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
-        clipOnScreen: this.currentPosition.clip,
+        width: this.artworkWidthOnScreen,
+        height: this.artworkHeightOnScreen,
+        x: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
+        y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
+        clip: this.currentPosition.clip,
       }
       const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.wall.name}.jpg`
       const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
       await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
-        artworkImage,
+        artworkImageOnScreen,
         wallImage,
         targetImageUrl,
       })

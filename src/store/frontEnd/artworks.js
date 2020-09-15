@@ -60,24 +60,26 @@ export const actions = {
       })
   },
 
-  async saveImageOnWall(ctx, { artworkImage, wallImage, targetImageUrl }) {
+  async saveImageOnWall(ctx, { artworkImageOnScreen, wallImage, targetImageUrl }) {
     try {
       // note: these multipliers should be the same, otherwise the aspect ratio would be messed up
       const widthMultiplier = wallImage.absoluteWidth / wallImage.widthOnScreen
       const heightMultiplier = wallImage.absoluteHeight / wallImage.heightOnScreen
       // console.log({ widthMultiplier, heightMultiplier })
 
-      artworkImage.absoluteWidth = Math.floor(artworkImage.widthOnScreen * heightMultiplier)
-      artworkImage.absoluteHeight = Math.floor(artworkImage.heightOnScreen * heightMultiplier)
-
-      artworkImage.absoluteX = Math.floor(artworkImage.X * heightMultiplier)
-      artworkImage.absoluteY = Math.floor(artworkImage.Y * heightMultiplier)
-
-      artworkImage.absoluteClip = {
-        left: Math.floor(artworkImage.clipOnScreen.left * heightMultiplier),
-        top: Math.floor(artworkImage.clipOnScreen.top * heightMultiplier),
-        right: Math.floor(artworkImage.clipOnScreen.right * heightMultiplier),
-        bottom: Math.floor(artworkImage.clipOnScreen.bottom * heightMultiplier),
+      // "relative" coordinates (relative to the full wall image)
+      const artworkImage = {
+        imageUrl: artworkImageOnScreen.imageUrl,
+        width: Math.floor(artworkImageOnScreen.width * heightMultiplier),
+        height: Math.floor(artworkImageOnScreen.height * heightMultiplier),
+        X: Math.floor(artworkImageOnScreen.x * heightMultiplier),
+        Y: Math.floor(artworkImageOnScreen.y * heightMultiplier),
+        clip: {
+          left: Math.floor(artworkImageOnScreen.clip.left * heightMultiplier),
+          top: Math.floor(artworkImageOnScreen.clip.top * heightMultiplier),
+          right: Math.floor(artworkImageOnScreen.clip.right * heightMultiplier),
+          bottom: Math.floor(artworkImageOnScreen.clip.bottom * heightMultiplier),
+        },
       }
 
       const payload = { artworkImage, wallImage, targetImageUrl }
