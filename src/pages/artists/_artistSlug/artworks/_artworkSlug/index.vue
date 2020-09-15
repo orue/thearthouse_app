@@ -70,18 +70,16 @@
                   </vueper-slides>
                 </div>
               </div>
-              <div class="wishlist-compare-btn artwork-links">
-                <nuxt-link :to="previewUrl" class="btn btn-light"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
-                <a href="#" class="btn btn-light" @click="favoriteArtwork"
-                  ><i class="ti-heart" /> {{ favoriteArtworkMessage }}
-                </a>
-                <a href="#" class="btn btn-light"><i class="ti-share" /> Share</a>
+              <div class="row b-flex justify-content-around p-2">
+                <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
+                <a href="#" class="p-2" @click="favoriteArtwork"><i class="ti-heart" /> {{ favoriteArtworkMessage }} </a>
+                <a href="#" class="p-2"><i class="ti-share" /> Share</a>
               </div>
             </div>
           </client-only>
 
           <div class="col-lg-6 col-md-6">
-            <div class="product-details-content">
+            <div class="product-details-content mx-4 pl-2">
               <nuxt-link :to="artist.url">
                 <h4>
                   {{ artist.name }}
@@ -153,22 +151,22 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-12 col-md-12 artwork-info">
+          <div class="col-lg-12 col-md-12 mt-3 pt-4">
             <b-tabs content-class="mt-1" class="tab-minimal tab-minimal-success" nav-wrapper-class="w-10" justified small>
               <b-tab active>
                 <template slot="title">
-                  <span class="artwork-details"><i class="ti-brush" />About the Work</span>
+                  <span class="text-primary"><i class="ti-brush" />About the Work</span>
                 </template>
                 <div class="text-overflow overflow-auto">
-                  <p class="text-justify" v-html="artwork.description" />
+                  <p class="text-justify px-2 .scroll-text" v-html="artwork.description" />
                 </div>
               </b-tab>
               <b-tab>
                 <template slot="title">
-                  <span class="artwork-details"><i class="ti-palette" />Additional Information</span>
+                  <span class="text-primary"><i class="ti-palette" />Additional Information</span>
                 </template>
                 <div class="text-overflow overflow-auto">
-                  <p class="text-justify" v-html="artwork.material" />
+                  <span class="text-justify">{{ artwork.material }}</span>
                 </div>
               </b-tab>
             </b-tabs>
@@ -268,34 +266,12 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.artwork-links {
-  text-align: center;
-}
-.artwork-links .btn {
-  font-size: 0.75rem;
-}
-.artwork-links .btn i {
-  font-size: 0.85rem;
-}
-.artist-name a {
-  color: var(--primary);
-  padding-bottom: 35px;
-}
-
-.scoll-text {
-  padding: 5px;
+.scroll-text {
   max-height: 280px;
-}
-
-.artist-profile {
-  padding-bottom: 45px;
 }
 
 .card {
   border: none;
-}
-.buy-checkbox-btn button {
-  // margin-top: 115px;
 }
 
 @media (min-width: 34em) {
@@ -305,19 +281,6 @@ export default {
     column-count: 4;
   }
 }
-.artwork-title {
-  padding-bottom: 1em;
-}
-.artwork-title h3 {
-  display: inline;
-}
-.artwork-title h5 {
-  display: inline;
-}
-.artwork-wall {
-  padding-top: 0.78rem;
-  padding-left: 0.5rem;
-}
 
 a {
   color: var(--primary);
@@ -325,25 +288,11 @@ a {
   background: transparent;
 }
 
-.product-details-content {
-  margin-left: 25px;
-  margin-right: 25px;
-  padding-left: 10px;
-
-  max-height: 540px;
-}
 .slide-img {
   cursor: zoom-in;
 }
 
-.artwork-info {
-  padding-top: 40px;
-}
-.artwork-details {
-  color: var(--primary);
-}
 .text-overflow {
-  padding: 5px;
   height: 100px;
   min-height: 130px;
 }
