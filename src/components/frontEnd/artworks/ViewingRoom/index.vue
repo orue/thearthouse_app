@@ -176,6 +176,7 @@ export default {
 
         this.currentPosition.left = this.x
         this.currentPosition.top = this.y
+        this.currentPosition.clip = { left: 0, top: 0, right: this.relativeImageWidth, bottom: this.relativeImageHeight }
       }
     },
     async saveImageOnWall() {
