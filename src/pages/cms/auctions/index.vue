@@ -1,60 +1,31 @@
 <template>
   <section class="tables">
-    <div class="row">
-      <div class="col-lg-12 grid-margin stretch-card">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">
-              Auctions
-            </h4>
-            <b-table
-              id="table-list"
-              :items="items"
-              responsive
-              :per-page="perPage"
-              :current-page="currentPage"
-              :fields="fields"
-              :sort-by.sync="sortBy"
-              :sort-desc.sync="sortDesc"
-            />
-            <b-pagination
-              v-model="currentPage"
-              :total-rows="rows"
-              :per-page="perPage"
-              aria-controls="table-list"
-              align="right"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    <CMSTableHeader :title="'Auctions'" :button-text="'Add Auction'" :button-to="'/cms/auctions/new'" />
+    <ExhibitionsTable />
     <div />
   </section>
 </template>
 
 <script>
+import ExhibitionsTable from "@/components/cms/exhibitions/ExhibitionsTable"
+import CMSTableHeader from "@/components/cms/CMSTableHeader"
+
 export default {
   layout: "dashboard",
-  data: function () {
-    return {
-      sortBy: "name",
-      perPage: 10,
-      currentPage: 1,
-      sortDesc: true,
-      sortByFormatted: true,
-      filterByFormatted: true,
-      sortable: true,
-      fields: [
-        { key: "name", label: "", sortable: true },
-        { key: "action", lable: "", sortable: false },
-      ],
-      items: [],
-    }
+
+  components: {
+    CMSTableHeader,
+    ExhibitionsTable,
   },
-  computed: {
-    rows() {
-      return this.items.length
-    },
+
+  async fetch({ store }) {
+    await store.dispatch("cms/auctions/fetchAuctions")
   },
 }
 </script>
+
+<style scoped>
+span {
+  padding-right: 5px;
+}
+</style>
