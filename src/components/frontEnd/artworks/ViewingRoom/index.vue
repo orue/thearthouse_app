@@ -17,6 +17,7 @@
           <div id="WallImageDiv" ref="WallImageDiv">
             <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
               <DraggableImage
+                :key="artwork.slug"
                 :src="artwork.imageUrl || ''"
                 :alt="artwork.title"
                 :height="artworkHeightOnScreen"
