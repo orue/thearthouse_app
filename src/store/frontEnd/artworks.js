@@ -82,11 +82,7 @@ export const actions = {
         },
       }
 
-      const payload = { artworkImage, wallImage, targetImageUrl }
-      console.log(JSON.stringify(payload))
-      debugger
-
-      const response = await this.$axios.post("/images/viewingRoom", payload)
+      const response = await this.$axios.post("/images/viewingRoom", { artworkImage, wallImage, targetImageUrl })
       const imageUrl = response.data
       return imageUrl
     } catch (error) {
