@@ -61,6 +61,9 @@ import { mapState } from "vuex"
 
 export default {
   components: { CMSRowButtons },
+  props: {
+    exhibitions: { type: Array, required: true },
+  },
   data() {
     return {
       id: 0,
@@ -81,9 +84,6 @@ export default {
   },
   computed: {
     ...mapState({
-      exhibitions: (state) => {
-        return state.cms.exhibitions.exhibitions
-      },
       pageNum: (state) => {
         return state.cms.exhibitions.pagination.pageNum
       },
