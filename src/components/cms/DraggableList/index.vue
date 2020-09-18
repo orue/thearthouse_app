@@ -1,13 +1,5 @@
 <template>
   <div class="col-6">
-    <AddObjectsModal
-      v-if="showAddMoreModal"
-      :object-array="editedObjectArray"
-      :show-modal="showAddMoreModal"
-      :title="'Choose artworks for this exhibition'"
-      @closeModal="closeModal"
-      @saveChanges="saveChanges"
-    />
     <div v-show="!showAddMoreModal">
       <h4>{{ title }}</h4>
 
@@ -31,31 +23,7 @@
       </draggable>
     </div>
     <div class="d-flex align-items-center">
-      <a class="modal-link" href="#" @click="$bvModal.show('add-artwork')">Add Artworks</a>
-      <b-modal
-        id="add-artwork"
-        button-size="sm"
-        size="lg"
-        ok-title="Save Changes"
-        hide-header-close
-        hide-backdrop
-        class="modal-xl"
-        content-class="shadow"
-        title="Exhibition Artwork Sellection"
-        @ok="AddArtworks"
-      >
-        <div class="modal-body">
-          <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
-        </div>
-        <ImageCard
-          v-for="(artwork, idx) in searchResults"
-          ref="ImageCard"
-          :key="idx"
-          :artwork="artwork"
-          :idx="idx"
-          :draggable="false"
-        />
-      </b-modal>
+      <AddObjectsModal :object-array="editedObjectArray" @saveChanges="AddArtworks" />
     </div>
   </div>
 </template>
@@ -137,8 +105,8 @@ export default {
       this.showAddMoreModal = !this.showAddMoreModal
     },
 
-    AddArtworks() {
-      console.log("AddArtworks")
+    AddArtworks(artworks) {
+      this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
 
     removeAt(objectToRemove) {
@@ -147,10 +115,6 @@ export default {
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a.coverImageUrl !== objectToRemove.coverImageUrl
       })
-    },
-
-    closeModal() {
-      this.toggleShowArtworks()
     },
 
     saveChanges(selectedOjbects) {
