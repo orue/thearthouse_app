@@ -1,14 +1,21 @@
 <template>
-  <ExhibitionForm :exhibition="exhibition" :title="'Edit Exhibition'" @cancelEdit="onCanceled" />
+  <EventForm
+    :event="exhibition"
+    title="Edit Exhibition"
+    event-type="exhibitions"
+    cover-image-action="cms/exhibitions/createThumbnails"
+    edit-action="cms/exhibitions/editExhibition"
+    @cancelEdit="onCanceled"
+  />
 </template>
 
 <script>
 import { mapGetters } from "vuex"
-import ExhibitionForm from "@/components/cms/exhibitions/ExhibitionForm"
+import EventForm from "@/components/cms/events/EventForm"
 
 export default {
   layout: "dashboard",
-  components: { ExhibitionForm },
+  components: { EventForm },
 
   async fetch({ store, params }) {
     await store.dispatch("cms/exhibitions/fetchExhibitionById", params.slug)

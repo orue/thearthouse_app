@@ -1,7 +1,10 @@
 <template>
-  <ExhibitionForm
-    :exhibition="exhibition"
+  <EventForm
+    :event="exhibition"
     :title="'New Exhibition'"
+    event-type="exhibitions"
+    cover-image-action="cms/exhibitions/createThumbnails"
+    edit-action="cms/exhibitions/editExhibition"
     :cancel-button="'cancelNew'"
     @cancelEdit="onCanceledEdit"
     @cancelNew="onCanceledNew"
@@ -10,12 +13,12 @@
 
 <script>
 import { mapGetters } from "vuex"
-import ExhibitionForm from "@/components/cms/exhibitions/ExhibitionForm"
+import EventForm from "@/components/cms/events/EventForm"
 
 export default {
   layout: "dashboard",
 
-  components: { ExhibitionForm },
+  components: { EventForm },
 
   async fetch({ store, params }) {
     await store.dispatch("cms/exhibitions/addExhibition", {})

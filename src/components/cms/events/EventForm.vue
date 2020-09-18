@@ -9,12 +9,12 @@
             </h3>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedExhibition.thumbUrl" class="exhibition-img-profile" />
+                <b-img thumbnail rounded="0" :src="editedEvent.thumbUrl" class="exhibition-img-profile" />
               </div>
               <div class="exhibition-title">
                 <p class="mt-3 mt-lg-0">Event Dates: {{ eventDates[0] }} - {{ eventDates[1] }}</p>
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedExhibition.title }}</h3>
+                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedEvent.title }}</h3>
                 </div>
               </div>
             </div>
@@ -28,9 +28,9 @@
                       <h6>Basics</h6>
                     </div>
                     <div class="col-sm-6">
-                      <InputControl v-model="editedExhibition.title" :title="'Title'" />
-                      <InputControl v-model="editedExhibition.subtitle" :title="'Subtitle'" />
-                      <InputControl v-model="editedExhibition.venue" :title="'Venue'" />
+                      <InputControl v-model="editedEvent.title" :title="'Title'" />
+                      <InputControl v-model="editedEvent.subtitle" :title="'Subtitle'" />
+                      <InputControl v-model="editedEvent.venue" :title="'Venue'" />
                       <hr />
                       <b-form-group horizontal label="Event Dates">
                         <client-only>
@@ -46,7 +46,7 @@
                       </b-form-group>
 
                       <b-form-group horizontal label="Publish">
-                        <b-form-checkbox id="switch" v-model="editedExhibition.published" variant="success" switch />
+                        <b-form-checkbox id="switch" v-model="editedEvent.published" variant="success" switch />
                       </b-form-group>
                     </div>
                   </div>
@@ -55,7 +55,7 @@
                   <template slot="title"> <i class="ti-pencil-alt" />Content</template>
                   <div class="col-md-12">
                     <b-form-group horizontal label="Content">
-                      <CKEditor v-model="editedExhibition.body" :body="editedExhibition.body" :image-folder="imageFolder" />
+                      <CKEditor v-model="editedEvent.body" :body="editedEvent.body" :image-folder="imageFolder" />
                     </b-form-group>
                   </div>
                 </b-tab>
@@ -65,10 +65,10 @@
                     <b-form-group horizontal label="Set featured image">
                       <ImageCropper
                         class="cropper"
-                        :original-server-image-url="editedExhibition.imageUrl"
+                        :original-server-image-url="editedEvent.imageUrl"
                         :aspect-ratio="aspectRatio"
                         :target-folder="imageFolder"
-                        :cover-image-action="'cms/exhibitions/createThumbnails'"
+                        :cover-image-action="coverImageAction"
                         @fileUploaded="updateSelectedFileUrl"
                       />
                     </b-form-group>
@@ -76,7 +76,7 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
-                  <DraggableList v-model="editedExhibition.artworks" :title="'Artworks'" />
+                  <DraggableList v-model="editedEvent.artworks" :title="'Artworks'" />
                 </b-tab>
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
@@ -108,7 +108,7 @@ const moment = require("moment")
 
 export default {
   layout: "dashboard",
-  name: "ExhibitionForm",
+  name: "EventForm",
 
   components: {
     InputControl,
@@ -118,13 +118,13 @@ export default {
   },
 
   props: {
-    title: {
-      type: String,
-      required: true,
-    },
-    exhibition: {
+    title: { type: String, required: true },
+    eventType: { type: String, required: true },
+    editAction: { type: String, required: true },
+    coverImageAction: { type: String, required: true },
+    event: {
       type: Object,
-      required: false,
+      required: true,
       default() {
         return {}
       },
@@ -140,8 +140,8 @@ export default {
 
   data() {
     return {
-      editedExhibition: this.exhibition
-        ? { ...this.exhibition }
+      editedEvent: this.event
+        ? { ...this.event }
         : {
             title: "",
             published: false,
@@ -155,23 +155,23 @@ export default {
   },
   computed: {
     imageFolder() {
-      return `exhibitions/${this.editedExhibition.id}`
+      return `${this.eventType}/${this.editedEvent.id}`
     },
     dateFormat() {
       return "MM-DD-YYYY"
     },
   },
   created() {
-    if (this.exhibition.eventStartDate) this.eventDates[0] = moment(this.exhibition.eventStartDate).format(this.dateFormat)
-    if (this.exhibition.eventEndDate) this.eventDates[1] = moment(this.exhibition.eventEndDate).format(this.dateFormat)
+    if (this.event.eventStartDate) this.eventDates[0] = moment(this.event.eventStartDate).format(this.dateFormat)
+    if (this.event.eventEndDate) this.eventDates[1] = moment(this.event.eventEndDate).format(this.dateFormat)
   },
   methods: {
     async onSave() {
       this.saving = true
       try {
-        this.editedExhibition.eventStartDate = moment(this.eventDates[0], this.dateFormat)
-        this.editedExhibition.eventEndDate = moment(this.eventDates[1], this.dateFormat)
-        this.$store.dispatch("cms/exhibitions/editExhibition", this.editedExhibition)
+        this.editedEvent.eventStartDate = moment(this.eventDates[0], this.dateFormat)
+        this.editedEvent.eventEndDate = moment(this.eventDates[1], this.dateFormat)
+        this.$store.dispatch(this.editAction, this.editedEvent)
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {
@@ -180,20 +180,20 @@ export default {
       this.saving = false
     },
     onCancelEdit() {
-      this.$emit("cancelEdit", this.editedExhibition)
+      this.$emit("cancelEdit", this.editedEvent)
     },
     onCancelNew() {
-      this.$emit("cancelNew", this.editedExhibition)
+      this.$emit("cancelNew", this.editedEvent)
     },
     updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
-      this.editedExhibition.imageUrl = ""
-      this.editedExhibition.thumbUrl = ""
-      this.editedExhibition.featureImageUrl = ""
+      this.editedEvent.imageUrl = ""
+      this.editedEvent.thumbUrl = ""
+      this.editedEvent.featureImageUrl = ""
 
       this.$nextTick(() => {
-        this.editedExhibition.imageUrl = imageUrl
-        this.editedExhibition.thumbUrl = thumbUrl
-        this.editedExhibition.featureImageUrl = featureImageUrl
+        this.editedEvent.imageUrl = imageUrl
+        this.editedEvent.thumbUrl = thumbUrl
+        this.editedEvent.featureImageUrl = featureImageUrl
       })
     },
   },

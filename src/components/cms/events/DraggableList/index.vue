@@ -1,14 +1,6 @@
 <template>
   <div class="col-6">
-    <AddObjectsModal
-      v-if="showAddMoreModal"
-      :object-array="editedObjectArray"
-      :show-modal="showAddMoreModal"
-      :title="'Choose artworks for this exhibition'"
-      @closeModal="closeModal"
-      @saveChanges="saveChanges"
-    />
-    <div v-show="!showAddMoreModal">
+    <div>
       <h4>{{ title }}</h4>
 
       <draggable
@@ -26,14 +18,12 @@
           :idx="idx"
           :draggable="true"
           class="list-group-item"
-          @removeAt="removeAt(object)"
+          @removeAt="RemoveArtwork(object)"
         />
       </draggable>
     </div>
-    <div v-show="!showAddMoreModal" class="d-flex justify-content-center">
-      <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
-        Add Artworks
-      </button>
+    <div class="d-flex align-items-center">
+      <AddObjectsModal :object-array="editedObjectArray" @saveChanges="AddArtworks" />
     </div>
   </div>
 </template>
@@ -62,7 +52,8 @@ export default {
       enabled: true,
       editedObjectArray: [],
       dragging: false,
-      showAddMoreModal: false,
+      searchText: "",
+      attributesToWatch: ["title", "artistName"],
     }
   },
   watch: {
@@ -80,30 +71,16 @@ export default {
   },
 
   methods: {
-    // mfd
-    add: function () {
-      this.showAddMoreModal = true
+    AddArtworks(artworks) {
+      this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
 
-    toggleShowArtworks() {
-      this.showAddMoreModal = !this.showAddMoreModal
-    },
-
-    removeAt(objectToRemove) {
+    RemoveArtwork(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a.coverImageUrl !== objectToRemove.coverImageUrl
       })
-    },
-
-    closeModal() {
-      this.toggleShowArtworks()
-    },
-
-    saveChanges(selectedOjbects) {
-      this.editedObjectArray = this.editedObjectArray.concat(selectedOjbects)
-      this.closeModal()
     },
   },
 }

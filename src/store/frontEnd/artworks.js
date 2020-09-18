@@ -60,27 +60,26 @@ export const actions = {
       })
   },
 
-  async saveImageOnWall(ctx, { artworkImage, wallImage, targetImageUrl }) {
+  async saveImageOnWall(ctx, { artworkImageOnScreen, wallImage, targetImageUrl }) {
     try {
       // note: these multipliers should be the same, otherwise the aspect ratio would be messed up
-      const widthMultiplier = wallImage.absoluteWidth / wallImage.relativeWidth
-      const heightMultiplier = wallImage.absoluteHeight / wallImage.relativeHeight
+      const widthMultiplier = wallImage.absoluteWidth / wallImage.widthOnScreen
+      const heightMultiplier = wallImage.absoluteHeight / wallImage.heightOnScreen
       // console.log({ widthMultiplier, heightMultiplier })
 
-      artworkImage.relativeWidth = artworkImage.relativeClip.right - artworkImage.relativeClip.left
-      artworkImage.relativeHeight = artworkImage.relativeClip.bottom - artworkImage.relativeClip.top
-
-      artworkImage.absoluteWidth = Math.floor(artworkImage.relativeWidth * heightMultiplier)
-      artworkImage.absoluteHeight = Math.floor(artworkImage.relativeHeight * heightMultiplier)
-
-      artworkImage.absoluteX = Math.floor(artworkImage.relativeX * heightMultiplier)
-      artworkImage.absoluteY = Math.floor(artworkImage.relativeY * heightMultiplier)
-
-      artworkImage.absoluteClip = {
-        left: Math.floor(artworkImage.relativeClip.left * heightMultiplier),
-        top: Math.floor(artworkImage.relativeClip.top * heightMultiplier),
-        right: Math.floor(artworkImage.relativeClip.right * heightMultiplier),
-        bottom: Math.floor(artworkImage.relativeClip.bottom * heightMultiplier),
+      // "relative" coordinates (relative to the full wall image)
+      const artworkImage = {
+        imageUrl: artworkImageOnScreen.imageUrl,
+        width: Math.floor(artworkImageOnScreen.width * heightMultiplier),
+        height: Math.floor(artworkImageOnScreen.height * heightMultiplier),
+        X: Math.floor(artworkImageOnScreen.x * heightMultiplier),
+        Y: Math.floor(artworkImageOnScreen.y * heightMultiplier),
+        clip: {
+          left: Math.floor(artworkImageOnScreen.clip.left * heightMultiplier),
+          top: Math.floor(artworkImageOnScreen.clip.top * heightMultiplier),
+          right: Math.floor(artworkImageOnScreen.clip.right * heightMultiplier),
+          bottom: Math.floor(artworkImageOnScreen.clip.bottom * heightMultiplier),
+        },
       }
 
       const response = await this.$axios.post("/images/viewingRoom", { artworkImage, wallImage, targetImageUrl })

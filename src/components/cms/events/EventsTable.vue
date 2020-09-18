@@ -9,7 +9,7 @@
             striped
             hover
             :fields="fields"
-            :items="exhibitions"
+            :items="events"
             :per-page="perPage"
             :current-page="currentPage"
             :sort-by.sync="sortBy"
@@ -17,7 +17,7 @@
             :sort-compare="customSortCompare"
           >
             <template v-slot:cell(thumbUrl)="data">
-              <b-link @click="$router.push(`/cms/exhibitions/${data.item.slug}/edit`)">
+              <b-link @click="$router.push(`/cms/${eventType}/${data.item.slug}/edit`)">
                 <b-img thumbnail fload rounded="0" :src="data.item.thumbUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -35,9 +35,9 @@
                 :record="data.item"
                 :record-type="'exhibition'"
                 :record-identifier="data.item.title"
-                :edit-method="`/cms/exhibitions/${data.item.slug}/edit`"
-                :delete-method="`cms/exhibitions/deleteExhibition`"
-                :fetch-method="'cms/exhibitions/fetchExhibitions'"
+                :edit-method="`/cms/${eventType}/${data.item.slug}/edit`"
+                :delete-method="deleteMethod"
+                :fetch-method="fetchMethod"
               />
             </template>
           </b-table>
@@ -61,6 +61,14 @@ import { mapState } from "vuex"
 
 export default {
   components: { CMSRowButtons },
+  props: {
+    events: { type: Array, required: true },
+    eventType: { type: String, required: true },
+    deleteMethod: { type: String, required: true },
+    fetchMethod: { type: String, required: true },
+    pageNum: { type: Number, required: true },
+    rows: { type: Number, required: true },
+  },
   data() {
     return {
       id: 0,
@@ -79,22 +87,9 @@ export default {
       ],
     }
   },
-  computed: {
-    ...mapState({
-      exhibitions: (state) => {
-        return state.cms.exhibitions.exhibitions
-      },
-      pageNum: (state) => {
-        return state.cms.exhibitions.pagination.pageNum
-      },
-    }),
-    rows() {
-      return this.exhibitions.length
-    },
-  },
   watch: {
     currentPage(newPage) {
-      this.$store.commit("cms/exhibitions/setPageNum", this.currentPage)
+      this.$store.commit("cms/events/setPageNum", this.currentPage)
     },
   },
   mounted() {
