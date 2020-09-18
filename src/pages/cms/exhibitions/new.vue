@@ -13,7 +13,7 @@
 
 <script>
 import { mapGetters } from "vuex"
-import EventForm from "@/components/cms/EventForm"
+import EventForm from "@/components/cms/events/EventForm"
 
 export default {
   layout: "dashboard",

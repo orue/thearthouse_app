@@ -4,8 +4,8 @@
     <EventsTable
       :events="exhibitions"
       event-type="exhibitions"
-      delete-method="cms/exhibitions/deleteExhibition`"
-      fetch-method="cms/exhibitions/fetchExhibitions'"
+      delete-method="cms/exhibitions/deleteExhibition"
+      fetch-method="cms/exhibitions/fetchExhibitions"
       :page-num="pageNum"
       :rows="rows"
     />
@@ -14,7 +14,7 @@
 </template>
 
 <script>
-import EventsTable from "@/components/cms/EventsTable"
+import EventsTable from "@/components/cms/events/EventsTable"
 import CMSTableHeader from "@/components/cms/CMSTableHeader"
 import { mapState } from "vuex"
 
