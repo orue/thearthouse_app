@@ -1,13 +1,20 @@
 <template>
   <section class="tables">
     <CMSTableHeader :title="'Auctions'" :button-text="'Add Auction'" :button-to="'/cms/auctions/new'" />
-    <ExhibitionsTable :exhibitions="auctions" />
+    <EventsTable
+      :events="auctions"
+      event-type="auctions"
+      delete-method="cms/auctions/deleteAuction`"
+      fetch-method="cms/auctions/fetchAuctions'"
+      :page-num="pageNum"
+      :rows="rows"
+    />
     <div />
   </section>
 </template>
 
 <script>
-import ExhibitionsTable from "@/components/cms/exhibitions/ExhibitionsTable"
+import EventsTable from "@/components/cms/EventsTable"
 import CMSTableHeader from "@/components/cms/CMSTableHeader"
 import { mapState } from "vuex"
 
@@ -16,7 +23,7 @@ export default {
 
   components: {
     CMSTableHeader,
-    ExhibitionsTable,
+    EventsTable,
   },
 
   async fetch({ store }) {
@@ -27,9 +34,12 @@ export default {
       auctions: (state) => {
         return state.cms.auctions.auctions
       },
+      pageNum: (state) => {
+        return state.cms.auctions.pagination.pageNum
+      },
     }),
     rows() {
-      return this.exhibitions.length
+      return this.auctions.length
     },
   },
 }
