@@ -1,7 +1,10 @@
 <template>
-  <ExhibitionForm
-    :exhibition="exhibition"
-    :title="'New Exhibition'"
+  <EventForm
+    :event="auction"
+    :title="'New Auction'"
+    event-type="auctions"
+    cover-image-action="cms/auctions/createThumbnails"
+    edit-action="cms/auctions/editAuction"
     :cancel-button="'cancelNew'"
     @cancelEdit="onCanceledEdit"
     @cancelNew="onCanceledNew"
@@ -10,29 +13,29 @@
 
 <script>
 import { mapGetters } from "vuex"
-import ExhibitionForm from "@/components/cms/exhibitions/ExhibitionForm"
+import EventForm from "@/components/cms/EventForm"
 
 export default {
   layout: "dashboard",
 
-  components: { ExhibitionForm },
+  components: { EventForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/exhibitions/addExhibition", {})
+    await store.dispatch("cms/auctions/addAuction", {})
   },
 
   computed: {
     ...mapGetters({
-      exhibition: "cms/exhibitions/getExhibition",
+      exhibition: "cms/auctions/getAuction",
     }),
   },
   methods: {
-    onCanceledEdit(editedExhibition) {
-      this.$router.push("/cms/exhibitions")
+    onCanceledEdit(editedAuction) {
+      this.$router.push("/cms/auctions")
     },
-    async onCanceledNew(editedExhibition) {
-      await this.$store.dispatch("cms/exhibitions/deleteExhibition", editedExhibition)
-      this.$router.push("/cms/exhibitions")
+    async onCanceledNew(editedAuction) {
+      await this.$store.dispatch("cms/auctions/deleteAuction", editedAuction)
+      this.$router.push("/cms/auctions")
     },
   },
 }
