@@ -1,6 +1,6 @@
 <template>
   <div class="col-6">
-    <div v-show="!showAddMoreModal">
+    <div>
       <h4>{{ title }}</h4>
 
       <draggable
@@ -18,7 +18,7 @@
           :idx="idx"
           :draggable="true"
           class="list-group-item"
-          @removeAt="removeAt(object)"
+          @removeAt="RemoveArtwork(object)"
         />
       </draggable>
     </div>
@@ -52,39 +52,9 @@ export default {
       enabled: true,
       editedObjectArray: [],
       dragging: false,
-      showAddMoreModal: false,
       searchText: "",
       attributesToWatch: ["title", "artistName"],
     }
-  },
-  computed: {
-    allObjects() {
-      return this.$store.getters["cms/exhibitions/getArtworkData"]
-    },
-    unchosenObjects() {
-      const url = this.editedObjectArray.map((a) => a.url)
-      return this.allObjects.filter(function (a) {
-        return !url.includes(a.url)
-      })
-    },
-    selectedObjects() {
-      const ImageCards = this.$refs.ImageCard
-      const selectedImages = ImageCards.filter((ic) => {
-        return ic.selected
-      }).map((ic) => ic.artwork)
-      return selectedImages
-    },
-    searchResults() {
-      if (this.searchText.length <= 2) {
-        return this.unchosenObjects
-      } else {
-        return this.unchosenObjects.filter((a) => {
-          return this.attributesToWatch.some((watcher) => {
-            return a[watcher].toLowerCase().includes(this.searchText.toLowerCase())
-          })
-        })
-      }
-    },
   },
   watch: {
     editedObjectArray(newArtworks) {
@@ -101,25 +71,16 @@ export default {
   },
 
   methods: {
-    toggleShowArtworks() {
-      this.showAddMoreModal = !this.showAddMoreModal
-    },
-
     AddArtworks(artworks) {
       this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
 
-    removeAt(objectToRemove) {
+    RemoveArtwork(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a.coverImageUrl !== objectToRemove.coverImageUrl
       })
-    },
-
-    saveChanges(selectedOjbects) {
-      this.editedObjectArray = this.editedObjectArray.concat(selectedOjbects)
-      this.closeModal()
     },
   },
 }
