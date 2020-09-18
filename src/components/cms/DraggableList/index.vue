@@ -42,6 +42,7 @@
         class="modal-xl"
         content-class="shadow"
         title="Exhibition Artwork Sellection"
+        @ok="AddArtworks"
       >
         <div class="modal-body">
           <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
@@ -132,13 +133,12 @@ export default {
   },
 
   methods: {
-    // mfd
-    add: function () {
-      this.showAddMoreModal = true
-    },
-
     toggleShowArtworks() {
       this.showAddMoreModal = !this.showAddMoreModal
+    },
+
+    AddArtworks() {
+      console.log("AddArtworks")
     },
 
     removeAt(objectToRemove) {
