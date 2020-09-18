@@ -124,18 +124,24 @@ export const actions = {
   },
 }
 
+function coalesce(val) {
+  if (val !== undefined) return val.toString()
+  else return ""
+}
+
 export const mutations = {
   setArtworks(state, artworks) {
     state.artworks = artworks
   },
 
   setArtwork(state, artwork) {
-    if (artwork.price) artwork.price = artwork.price.toString()
-    if (artwork.height) artwork.height = artwork.height.toString()
-    if (artwork.width) artwork.width = artwork.width.toString()
-    if (artwork.depth) artwork.depth = artwork.depth.toString()
-    if (artwork.domesticShipping) artwork.domesticShipping = artwork.domesticShipping.toString()
-    if (artwork.internationalShipping) artwork.internationalShipping = artwork.internationalShipping.toString()
+    artwork.price = coalesce(artwork.price)
+    artwork.height = coalesce(artwork.height)
+    artwork.width = coalesce(artwork.width)
+    artwork.depth = coalesce(artwork.depth)
+    artwork.domesticShipping = coalesce(artwork.domesticShipping)
+    artwork.internationalShipping = coalesce(artwork.internationalShipping)
+
     if (!artwork.publishDate) artwork.publishDate = undefined
     state.artwork = artwork
   },
