@@ -30,10 +30,26 @@
         />
       </draggable>
     </div>
-    <div v-show="!showAddMoreModal" class="d-flex justify-content-center">
+    <!-- <div v-show="!showAddMoreModal" class="d-flex justify-content-center">
       <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
         Add Artworks
       </button>
+    </div> -->
+    <div class="d-flex align-items-center">
+      <a class="modal-link" href="#" @click="$bvModal.show('add-artwork')">Add Artworks</a>
+      <b-modal
+        id="add-artwork"
+        button-size="sm"
+        size="lg"
+        ok-title="Save Changes"
+        hide-header-close
+        hide-backdrop
+        class="modal-xl"
+        content-class="shadow"
+        title="Exhibition Artwork Sellection"
+      >
+        <!-- <ArtistsImageSelector v-model="coverImage" :images="coverImages" /> -->
+      </b-modal>
     </div>
   </div>
 </template>
