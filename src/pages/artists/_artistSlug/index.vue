@@ -104,7 +104,11 @@
                   </div>
                 </div>
                 <hr />
-                <ArtworkCardGroup :artworks="artist.artworks" :artist-name="artist.name" />
+                <ArtworkCardGroup
+                  :artworks="artist.artworks"
+                  :artist-name="artist.name"
+                  :image-field-name="'thumbUrl_265x'"
+                />
               </div>
             </div>
           </b-tab>

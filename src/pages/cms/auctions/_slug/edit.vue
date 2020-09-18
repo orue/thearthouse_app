@@ -1,28 +1,35 @@
 <template>
-  <ExhibitionForm :exhibition="exhibition" :title="'Edit Exhibition'" @cancelEdit="onCanceled" />
+  <EventForm
+    :event="auction"
+    event-type="auctions"
+    cover-image-action="cms/auctions/createThumbnails"
+    edit-action="cms/auctions/editAuction"
+    title="Edit Auction"
+    @cancelEdit="onCanceled"
+  />
 </template>
 
 <script>
 import { mapGetters } from "vuex"
-import ExhibitionForm from "@/components/cms/exhibitions/ExhibitionForm"
+import EventForm from "@/components/cms/EventForm"
 
 export default {
   layout: "dashboard",
-  components: { ExhibitionForm },
+  components: { EventForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/exhibitions/fetchExhibitionById", params.slug)
-    await store.dispatch("cms/exhibitions/fetchAllArtworkData")
+    await store.dispatch("cms/auctions/fetchAuctionById", params.slug)
+    await store.dispatch("cms/auctions/fetchAllArtworkData")
   },
 
   computed: {
     ...mapGetters({
-      exhibition: "cms/exhibitions/getExhibition",
+      auction: "cms/auctions/getAuction",
     }),
   },
   methods: {
     onCanceled() {
-      this.$router.push("/cms/exhibitions")
+      this.$router.push("/cms/auctions")
     },
   },
 }
