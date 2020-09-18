@@ -30,10 +30,31 @@
         />
       </draggable>
     </div>
-    <div v-show="!showAddMoreModal" class="d-flex justify-content-center">
-      <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
-        Add Artworks
-      </button>
+    <div class="d-flex align-items-center">
+      <a class="modal-link" href="#" @click="$bvModal.show('add-artwork')">Add Artworks</a>
+      <b-modal
+        id="add-artwork"
+        button-size="sm"
+        size="lg"
+        ok-title="Save Changes"
+        hide-header-close
+        hide-backdrop
+        class="modal-xl"
+        content-class="shadow"
+        title="Exhibition Artwork Sellection"
+      >
+        <div class="modal-body">
+          <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
+        </div>
+        <ImageCard
+          v-for="(artwork, idx) in searchResults"
+          ref="ImageCard"
+          :key="idx"
+          :artwork="artwork"
+          :idx="idx"
+          :draggable="false"
+        />
+      </b-modal>
     </div>
   </div>
 </template>
@@ -63,7 +84,38 @@ export default {
       editedObjectArray: [],
       dragging: false,
       showAddMoreModal: false,
+      searchText: "",
+      attributesToWatch: ["title", "artistName"],
     }
+  },
+  computed: {
+    allObjects() {
+      return this.$store.getters["cms/exhibitions/getArtworkData"]
+    },
+    unchosenObjects() {
+      const url = this.editedObjectArray.map((a) => a.url)
+      return this.allObjects.filter(function (a) {
+        return !url.includes(a.url)
+      })
+    },
+    selectedObjects() {
+      const ImageCards = this.$refs.ImageCard
+      const selectedImages = ImageCards.filter((ic) => {
+        return ic.selected
+      }).map((ic) => ic.artwork)
+      return selectedImages
+    },
+    searchResults() {
+      if (this.searchText.length <= 2) {
+        return this.unchosenObjects
+      } else {
+        return this.unchosenObjects.filter((a) => {
+          return this.attributesToWatch.some((watcher) => {
+            return a[watcher].toLowerCase().includes(this.searchText.toLowerCase())
+          })
+        })
+      }
+    },
   },
   watch: {
     editedObjectArray(newArtworks) {
