@@ -182,11 +182,12 @@
                     </b-tab>
                     <b-tab lazy>
                       <template slot="title"> <i class="ti-gallery" />Image Order</template>
-                      <OrderedList
+                      <DraggableList
                         v-model="editedArtwork.images"
-                        :image-field-name="'thumbUrl_x180'"
-                        :label-field-name="'fileName'"
-                        :title="'Choose the order in which the images will appear on the front end.'"
+                        image-field-name="thumbUrl_x180"
+                        label-field-name="fileName"
+                        title="Choose the order in which the images will appear on the front end."
+                        :show-add-more-button="true"
                       />
 
                       <div class="form-group row" />
@@ -222,7 +223,7 @@ import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
-import OrderedList from "@/components/UI/OrderedList/OrderedList"
+import DraggableList from "@/components/UI/DraggableList"
 
 import { mapGetters } from "vuex"
 import moment from "moment"
@@ -239,7 +240,7 @@ export default {
     DropDown,
     CheckBoxList,
     ArtworksImageUploader,
-    OrderedList,
+    DraggableList,
   },
 
   props: {

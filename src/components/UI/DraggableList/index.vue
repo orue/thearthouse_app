@@ -25,7 +25,11 @@
       </draggable>
     </div>
     <div class="d-flex align-items-center">
-      <AddObjectsModal :object-array="editedObjectArray" @saveChanges="AddArtworks" />
+      <AddObjectsModal
+        :object-array="editedObjectArray"
+        :show-add-more-button="showAddMoreButton"
+        @saveChanges="AddArtworks"
+      />
     </div>
   </div>
 </template>
@@ -48,6 +52,7 @@ export default {
     },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
+    showAddMoreButton: { type: Boolean, required: false, default: true },
   },
 
   data() {

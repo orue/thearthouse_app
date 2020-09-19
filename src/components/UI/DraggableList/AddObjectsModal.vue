@@ -1,7 +1,7 @@
 <template>
   <div class="d-flex align-items-center p-3">
-    <b-btn class="btn rounded-0" variant="primary" @click="$bvModal.show('add-artwork')">
-      <span>Add Artworks </span><i class="far fa-plus-square" />
+    <b-btn v-show="showAddMoreButton" class="btn rounded-0" variant="primary" @click="$bvModal.show('add-artwork')">
+      <span>Add</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
       id="add-artwork"
@@ -51,6 +51,7 @@ export default {
         return "cms/exhibitions/getArtworkData"
       },
     },
+    showAddMoreButton: { type: Boolean, required: true },
   },
   data() {
     return {
