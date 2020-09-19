@@ -76,7 +76,12 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
-                  <DraggableList v-model="editedEvent.artworks" :title="'Artworks'" />
+                  <DraggableList
+                    v-model="editedEvent.artworks"
+                    title="Artworks"
+                    image-field-name="coverImageUrl"
+                    label-field-name="label"
+                  />
                 </b-tab>
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
@@ -164,6 +169,9 @@ export default {
   created() {
     if (this.event.eventStartDate) this.eventDates[0] = moment(this.event.eventStartDate).format(this.dateFormat)
     if (this.event.eventEndDate) this.eventDates[1] = moment(this.event.eventEndDate).format(this.dateFormat)
+    this.editedEvent.artworks = this.editedEvent.artworks.map((a) => {
+      return { ...a, label: `${a.title} by ${a.artistName}` }
+    })
   },
   methods: {
     async onSave() {

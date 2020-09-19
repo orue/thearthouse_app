@@ -18,6 +18,8 @@
           :idx="idx"
           :draggable="true"
           class="list-group-item"
+          :image-field-name="imageFieldName"
+          :label-field-name="labelFieldName"
           @removeAt="RemoveArtwork(object)"
         />
       </draggable>
@@ -41,11 +43,12 @@ export default {
       type: String,
       required: false,
       default() {
-        return ""
+        return "TITLE GOES HERE"
       },
     },
+    imageFieldName: { type: String, required: true },
+    labelFieldName: { type: String, required: true },
   },
-  order: 0,
 
   data() {
     return {

@@ -5,10 +5,10 @@
         <i class="ti-arrows-vertical handle" />
       </b-col>
       <b-col class="col-2">
-        <b-img :src="coverImageUrl" thumbnail fload rounded="0" height="100" width="100" />
+        <b-img :src="artwork[imageFieldName]" thumbnail fload rounded="0" height="100" width="100" />
       </b-col>
       <b-col class="col-8">
-        <span class="title">{{ label }}</span>
+        <span class="title">{{ artwork[labelFieldName] }}</span>
       </b-col>
       <b-col class="col-1">
         <i class="ti-close" @click="removeAt" />
@@ -24,23 +24,11 @@ export default {
     artwork: { type: Object, required: true },
     idx: { type: Number, required: true },
     draggable: { type: Boolean, required: true },
+    imageFieldName: { type: String, required: true },
+    labelFieldName: { type: String, required: true },
   },
   data() {
     return { selected: false }
-  },
-  computed: {
-    coverImageUrl() {
-      return this.artwork.coverImageUrl
-    },
-    title() {
-      return this.artwork.title
-    },
-    artistName() {
-      return this.artwork.artistName
-    },
-    label() {
-      return `${this.title} - ${this.artistName}`
-    },
   },
   methods: {
     removeAt() {
