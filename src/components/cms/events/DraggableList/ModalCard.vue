@@ -11,7 +11,7 @@
 
 <script>
 export default {
-  name: "ImageCard",
+  name: "ModalCard",
   props: {
     artwork: { type: Object, required: true },
     idx: { type: Number, required: true },

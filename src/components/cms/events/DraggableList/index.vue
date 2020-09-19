@@ -11,7 +11,7 @@
         @start="dragging = true"
         @end="dragging = false"
       >
-        <ImageCard
+        <DraggableCard
           v-for="(object, idx) in editedObjectArray"
           :key="object.orderId"
           :artwork="object"
@@ -29,12 +29,12 @@
 </template>
 
 <script>
-import ImageCard from "./ImageCard.vue"
+import DraggableCard from "./DraggableCard.vue"
 import AddObjectsModal from "./AddObjectsModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { ImageCard, AddObjectsModal },
+  components: { DraggableCard, AddObjectsModal },
   props: {
     value: { type: Array, required: true },
     title: {

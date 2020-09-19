@@ -19,7 +19,7 @@
 
 <script>
 export default {
-  name: "ImageCard",
+  name: "DraggableCard",
   props: {
     artwork: { type: Object, required: true },
     idx: { type: Number, required: true },
