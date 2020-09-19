@@ -113,6 +113,7 @@ export const mutations = {
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
+    state.exhibition.artworks = JSON.parse(JSON.stringify(exhibition.artworks))
   },
 
   addExhibition(state, exhibition) {
