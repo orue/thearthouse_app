@@ -113,6 +113,7 @@
                         image-field-name="frontEndThumbUrl"
                         label-field-name="caption"
                         title="Choose the order in which the images will be shown on the front end."
+                        :show-add-more-button="false"
                       />
                     </b-tab>
                     <b-tab>
@@ -139,6 +140,7 @@
                     image-field-name="cmsThumbUrl"
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
+                    :show-add-more-button="false"
                   />
                 </b-tab>
                 <hr />
