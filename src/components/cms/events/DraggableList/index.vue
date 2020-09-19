@@ -1,5 +1,5 @@
 <template>
-  <div class="col-6">
+  <div class="col-12">
     <div>
       <h4>{{ title }}</h4>
 

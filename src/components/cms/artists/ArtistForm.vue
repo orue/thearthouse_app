@@ -23,7 +23,6 @@
                     id="modal-cover-img"
                     button-size="sm"
                     size="lg"
-                    hide-header-close
                     hide-backdrop
                     ok-only
                     class="modal-xl"

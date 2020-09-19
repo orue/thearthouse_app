@@ -1,21 +1,17 @@
 <template>
-  <div class="draggable-card">
-    <b-form-checkbox v-show="!draggable" v-model="selected" :label="title">
-      <img :src="coverImageUrl" height="80" />
-      {{ label }}
-    </b-form-checkbox>
-    <b-row v-show="draggable" align-v="center">
+  <div class="draggable-card all-scroll">
+    <b-row align-v="center">
       <b-col class="col-1">
-        <i class="fa fa-align-justify handle" />
+        <i class="ti-arrows-vertical handle" />
       </b-col>
       <b-col class="col-2">
-        <img :src="coverImageUrl" height="80" width="80" />
+        <b-img :src="coverImageUrl" thumbnail fload rounded="0" height="100" width="100" />
       </b-col>
       <b-col class="col-8">
-        {{ label }}
+        <span class="title">{{ label }}</span>
       </b-col>
       <b-col class="col-1">
-        <i class="fa fa-times close" @click="removeAt" />
+        <i class="ti-close" @click="removeAt" />
       </b-col>
     </b-row>
   </div>
@@ -43,7 +39,7 @@ export default {
       return this.artwork.artistName
     },
     label() {
-      return `${this.title} (${this.artistName})`
+      return `${this.title} - ${this.artistName}`
     },
   },
   methods: {
@@ -53,5 +49,8 @@ export default {
   },
 }
 </script>
-
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.all-scroll {
+  cursor: all-scroll;
+}
+</style>
