@@ -4,7 +4,7 @@
       <b-col class="col-1">
         <i class="ti-arrows-vertical handle" />
       </b-col>
-      <b-col class="col-2">
+      <b-col v-show="artwork[imageFieldName]" class="col-2">
         <b-img :src="artwork[imageFieldName]" thumbnail fload rounded="0" height="100" width="100" />
       </b-col>
       <b-col class="col-8">

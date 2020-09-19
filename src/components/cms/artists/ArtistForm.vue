@@ -108,11 +108,11 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" /> Image Order </template>
-                      <OrderedList
+                      <DraggableList
                         v-model="editedArtist.btsImages"
-                        :image-field-name="'frontEndThumbUrl'"
-                        :label-field-name="'caption'"
-                        :title="'Choose the order in which the images will be shown on the front end.'"
+                        image-field-name="frontEndThumbUrl"
+                        label-field-name="caption"
+                        title="Choose the order in which the images will be shown on the front end."
                       />
                     </b-tab>
                     <b-tab>
@@ -134,11 +134,11 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
-                  <OrderedList
+                  <DraggableList
                     v-model="publishedArtworks"
-                    :image-field-name="'cmsThumbUrl'"
-                    :label-field-name="'title'"
-                    :title="'Choose the order in which this artist\'s published artworks will appear on the front end.'"
+                    image-field-name="cmsThumbUrl"
+                    label-field-name="title"
+                    title="Choose the order in which this artist's published artworks will appear on the front end."
                   />
                 </b-tab>
                 <hr />
@@ -169,7 +169,7 @@ import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageCaptions from "./BTSImageCaptions"
-import OrderedList from "@/components/UI/OrderedList/OrderedList"
+import DraggableList from "@/components/UI/DraggableList"
 import DraggableCategories from "./DraggableCategories"
 import ImageCropper from "@/components/UI/ImageCropper"
 
@@ -187,7 +187,7 @@ export default {
     DatePicker,
     ArtistsImageSelector,
     BTSImageCaptions,
-    OrderedList,
+    DraggableList,
     DraggableCategories,
     ImageCropper,
   },
