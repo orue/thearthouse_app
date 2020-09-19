@@ -92,6 +92,7 @@ export const mutations = {
 
   setArtist(state, artist) {
     state.artist = artist
+    state.artist.btsImages = JSON.parse(JSON.stringify(artist.btsImages))
   },
 
   addBTSImage(state, image) {

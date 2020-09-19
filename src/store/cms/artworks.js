@@ -144,6 +144,7 @@ export const mutations = {
 
     if (!artwork.publishDate) artwork.publishDate = undefined
     state.artwork = artwork
+    state.artwork.images = JSON.parse(JSON.stringify(artwork.images))
   },
 
   addImage(state, image) {
