@@ -69,7 +69,7 @@ export const actions = {
     this.$axios
       .patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
       .then((res) => {
-        commit("setExhibition", editedExhibition)
+        commit("setExhibition", { ...editedExhibition })
       })
       .catch((error) => {
         throw error
