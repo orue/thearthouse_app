@@ -69,7 +69,7 @@ export const actions = {
     this.$axios
       .patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
       .then((res) => {
-        commit("setExhibition", editedExhibition)
+        commit("setExhibition", { ...editedExhibition })
       })
       .catch((error) => {
         throw error
@@ -113,6 +113,7 @@ export const mutations = {
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
+    state.exhibition.artworks = JSON.parse(JSON.stringify(exhibition.artworks))
   },
 
   addExhibition(state, exhibition) {

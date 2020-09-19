@@ -1,39 +1,33 @@
 <template>
-  <div>
-    <a class="modal-link" href="#" @click="$bvModal.show('add-artwork')">Add Artworks</a>
+  <div class="d-flex align-items-center p-3">
+    <b-btn v-show="showAddMoreButton" class="btn rounded-0" variant="primary" @click="$bvModal.show('add-artwork')">
+      <span>Add</span><i class="far fa-plus-square" />
+    </b-btn>
     <b-modal
       id="add-artwork"
       button-size="sm"
       size="lg"
       ok-title="Save Changes"
-      hide-header-close
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
       title="Exhibition Artwork Sellection"
       @ok="saveChanges"
     >
-      <div class="modal-body">
+      <div>
         <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
       </div>
-      <ImageCard
-        v-for="(artwork, idx) in searchResults"
-        ref="ImageCard"
-        :key="idx"
-        :artwork="artwork"
-        :idx="idx"
-        :draggable="false"
-      />
+      <ModalCard v-for="(artwork, idx) in searchResults" ref="ImageCard" :key="idx" :artwork="artwork" :idx="idx" />
     </b-modal>
   </div>
 </template>
 
 <script>
-import ImageCard from "./ImageCard.vue"
+import ModalCard from "./ModalCard.vue"
 
 export default {
   name: "AddObjects",
-  components: { ImageCard },
+  components: { ModalCard },
   props: {
     objectArray: { type: Array, required: true },
     title: {
@@ -57,6 +51,7 @@ export default {
         return "cms/exhibitions/getArtworkData"
       },
     },
+    showAddMoreButton: { type: Boolean, required: true },
   },
   data() {
     return {

@@ -1,5 +1,5 @@
 <template>
-  <div class="col-6">
+  <div class="col-12">
     <div>
       <h4>{{ title }}</h4>
 
@@ -11,41 +11,49 @@
         @start="dragging = true"
         @end="dragging = false"
       >
-        <ImageCard
+        <DraggableCard
           v-for="(object, idx) in editedObjectArray"
           :key="object.orderId"
           :artwork="object"
           :idx="idx"
           :draggable="true"
           class="list-group-item"
+          :image-field-name="imageFieldName"
+          :label-field-name="labelFieldName"
           @removeAt="RemoveArtwork(object)"
         />
       </draggable>
     </div>
     <div class="d-flex align-items-center">
-      <AddObjectsModal :object-array="editedObjectArray" @saveChanges="AddArtworks" />
+      <AddObjectsModal
+        :object-array="editedObjectArray"
+        :show-add-more-button="showAddMoreButton"
+        @saveChanges="AddArtworks"
+      />
     </div>
   </div>
 </template>
 
 <script>
-import ImageCard from "./ImageCard.vue"
+import DraggableCard from "./DraggableCard.vue"
 import AddObjectsModal from "./AddObjectsModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { ImageCard, AddObjectsModal },
+  components: { DraggableCard, AddObjectsModal },
   props: {
     value: { type: Array, required: true },
     title: {
       type: String,
       required: false,
       default() {
-        return ""
+        return "TITLE GOES HERE"
       },
     },
+    imageFieldName: { type: String, required: true },
+    labelFieldName: { type: String, required: true },
+    showAddMoreButton: { type: Boolean, required: false, default: true },
   },
-  order: 0,
 
   data() {
     return {

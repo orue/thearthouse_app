@@ -57,7 +57,7 @@ export const actions = {
 
     const url = `/artists/${originalArtist}/artworks/${editedArtwork.id}`
     return this.$axios.patch(url, editedArtwork).then((res) => {
-      commit("setArtwork", editedArtwork)
+      commit("setArtwork", { ...editedArtwork })
       return state.artwork
     })
   },
@@ -144,6 +144,7 @@ export const mutations = {
 
     if (!artwork.publishDate) artwork.publishDate = undefined
     state.artwork = artwork
+    state.artwork.images = JSON.parse(JSON.stringify(artwork.images))
   },
 
   addImage(state, image) {

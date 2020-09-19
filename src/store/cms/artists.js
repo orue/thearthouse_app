@@ -44,7 +44,7 @@ export const actions = {
 
   editArtist({ commit, state }, artist) {
     return this.$axios.patch(`/artists/${artist.id}`, artist).then((res) => {
-      commit("setArtist", artist)
+      commit("setArtist", { ...artist })
       return state.artist
     })
   },
@@ -92,6 +92,7 @@ export const mutations = {
 
   setArtist(state, artist) {
     state.artist = artist
+    state.artist.btsImages = JSON.parse(JSON.stringify(artist.btsImages))
   },
 
   addBTSImage(state, image) {
