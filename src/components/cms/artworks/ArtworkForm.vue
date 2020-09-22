@@ -172,7 +172,7 @@
                               :target-folder="imageFolder"
                               :show-choose-image-button="false"
                               :aspect-ratio="1"
-                              :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
+                              :cover-image-action="'cms/artworks/createCoverImageThumbnail'"
                               :cropped-file-suffix="'_cropped'"
                               @fileUploaded="updateCoverImage"
                             />
