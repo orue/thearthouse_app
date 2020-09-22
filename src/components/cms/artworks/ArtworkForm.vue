@@ -17,7 +17,7 @@
             </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" :src="cmsFormThumbUrl" class="cms-img-artwork" />
               </div>
               <div class="pl-1">
                 <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
@@ -308,6 +308,10 @@ export default {
         return artist.name
       })
     },
+    cmsFormThumbUrl() {
+      if (this.editedArtwork.images) return this.editedArtwork.images[0].cmsFormThumbUrl
+      else return ""
+    },
   },
   watch: {
     artistName() {
@@ -412,8 +416,9 @@ export default {
   min-height: 250px;
 }
 
-.cms-img-profile {
+.cms-img-artwork {
   width: 130px;
   height: 130px;
+  object-fit: contain;
 }
 </style>
