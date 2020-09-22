@@ -48,7 +48,7 @@
             <h5>Artist Studio</h5>
           </div>
         </div>
-
+        <hr />
         <BTSImages :bts-images="artist.btsImages" />
       </div>
     </div>
