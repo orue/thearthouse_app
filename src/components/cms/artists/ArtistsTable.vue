@@ -17,7 +17,7 @@
           >
             <template v-slot:cell(coverImageUrl)="data">
               <b-link @click="$router.push(`/cms/artists/${data.item.slug}/edit`)">
-                <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
+                <b-img thumbnail float rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.name }}
                 </span>
