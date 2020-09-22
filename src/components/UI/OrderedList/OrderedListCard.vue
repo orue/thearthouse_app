@@ -5,7 +5,7 @@
         <i class="fa fa-align-justify handle" />
       </b-col>
       <b-col class="col-2">
-        <b-img :src="imageUrl" thumbnail fload rounded="0" :style="{ height: cardHeight + 'px' }" />
+        <b-img :src="imageUrl" thumbnail float rounded="0" :style="{ height: cardHeight + 'px' }" />
       </b-col>
       <b-col class="col-8">
         <span class="title">

@@ -137,7 +137,7 @@
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
                   <DraggableList
                     v-model="publishedArtworks"
-                    image-field-name="cmsThumbUrl"
+                    image-field-name="cmsTableThumbUrl"
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
                     :show-add-more-button="false"

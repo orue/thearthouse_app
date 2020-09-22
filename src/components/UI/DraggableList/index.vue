@@ -13,7 +13,7 @@
       >
         <DraggableCard
           v-for="(object, idx) in editedObjectArray"
-          :key="object.orderId"
+          :key="idx"
           :artwork="object"
           :idx="idx"
           :draggable="true"
