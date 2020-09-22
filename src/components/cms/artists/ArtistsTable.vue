@@ -17,7 +17,7 @@
           >
             <template v-slot:cell(coverImageUrl)="data">
               <b-link @click="$router.push(`/cms/artists/${data.item.slug}/edit`)">
-                <b-img thumbnail fload rounded="0" :src="data.item.coverImageUrl" />
+                <b-img thumbnail float rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.name }}
                 </span>
@@ -44,7 +44,7 @@
                 :record="data.item"
                 :record-type="'artist'"
                 :record-identifier="data.item.name || ''"
-                :custom-message="'This will delete all of the artworks associated with this artist.'"
+                :custom-message="'This will also delete all of the artworks associated with this artist.'"
                 :edit-method="`/cms/artists/${data.item.slug}/edit`"
                 :delete-method="'cms/artists/deleteArtist'"
                 :fetch-method="'cms/artists/fetchArtists'"

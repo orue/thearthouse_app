@@ -6,8 +6,8 @@ export const state = () => ({
   artworkOrder: [],
 })
 
-async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName) {
-  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite })
+async function ResizeImage(imageUrl, height, width, axios, overwrite, maintainAspectRatio, imageName) {
+  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite, maintainAspectRatio })
   const result = {}
   result[imageName] = response.data.imageUrl
   return result
@@ -74,9 +74,8 @@ export const actions = {
       const fileName = imageUrl.split("/").pop()
       const promises = []
 
-      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, "thumbUrl_x180"))
-      promises.push(ResizeImage(imageUrl, 180, 0, this.$axios, true, "thumbUrl_180x"))
-      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, "thumbUrl_265x"))
+      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, true, "thumbUrl_x180"))
+      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, true, "thumbUrl_265x"))
       const results = await Promise.all(promises)
       const newImage = Object.assign({}, results[0], results[1], results[2])
       newImage.imageUrl = imageUrl
@@ -90,11 +89,10 @@ export const actions = {
     }
   },
 
-  async createCoverImageThumbnails({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
+  async createCoverImageThumbnail({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
       const promises = []
-      promises.push(ResizeImage(imageUrl, 270, 270, this.$axios, true, "coverImageUrl"))
-      promises.push(ResizeImage(imageUrl, 120, 120, this.$axios, true, "cmsThumbUrl"))
+      promises.push(ResizeImage(imageUrl, 270, 270, this.$axios, true, true, "coverImageUrl"))
 
       const results = await Promise.all(promises)
       const coverImageUrls = Object.assign({}, results[0], results[1])
@@ -154,7 +152,7 @@ export const mutations = {
   setCoverImage(state, { coverImageUrls, fileName, uncroppedImageUrl }) {
     let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
     coverImage.coverImageUrl = coverImageUrls.coverImageUrl
-    coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
+    coverImage.cmsTableThumbUrl = coverImageUrls.cmsTableThumbUrl
     coverImage.uncroppedImageUrl = uncroppedImageUrl
   },
 
