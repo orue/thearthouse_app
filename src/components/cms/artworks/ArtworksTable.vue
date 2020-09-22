@@ -16,10 +16,10 @@
             :sort-desc.sync="sortDesc"
             :sort-compare="customSortCompare"
           >
-            <template v-slot:cell(cmsThumbUrl)="data">
+            <template v-slot:cell(cmsTableThumbUrl)="data">
               <b-link @click="$router.push(`/cms/artists/${data.item.artist.slug}/artworks/${data.item.slug}/edit`)">
-                <b-img thumbnail fload rounded="0" :src="data.item.cmsThumbUrl" />
-                <span class="title">
+                <b-img float rounded="0" :src="data.item.cmsTableThumbUrl" />
+                <span class="title pl-3">
                   {{ data.item.title }}
                 </span>
               </b-link>
@@ -101,7 +101,7 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "cmsThumbUrl", label: "Title", sortable: true },
+        { key: "cmsTableThumbUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "isPublished", label: "Published", sortable: true },
         { key: "action", sortable: false },
@@ -150,7 +150,7 @@ export default {
   },
   methods: {
     customSortCompare(a, b, key) {
-      if (key === "cmsThumbUrl") {
+      if (key === "cmsTableThumbUrl") {
         return a["title"].localeCompare(b["title"])
       } else {
         return false
@@ -168,14 +168,9 @@ a:visited {
   color: #df8024;
 }
 .table td img {
-  width: 80px;
+  object-fit: contain;
   height: 80px;
-  border-radius: 100%;
-}
-
-.table td img {
   width: 80px;
-  height: 80px;
   border-radius: 100%;
 }
 </style>
