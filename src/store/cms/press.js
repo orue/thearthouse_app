@@ -57,7 +57,7 @@ export const actions = {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
-        height: 120,
+        height: 90,
         width: 120,
         overwrite: true,
       })
