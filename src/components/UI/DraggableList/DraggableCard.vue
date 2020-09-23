@@ -5,7 +5,7 @@
         <i class="ti-arrows-vertical handle" />
       </b-col>
       <b-col v-show="artwork[imageFieldName]" class="col-2">
-        <b-img :src="artwork[imageFieldName]" float rounded="0" height="80" width="80" object-fit="contain" />
+        <b-img :src="artwork[imageFieldName]" float rounded="0" />
       </b-col>
       <b-col class="col-8">
         <b-badge v-show="showOrderNumber" pill variant="warning">{{ artwork.orderId }}</b-badge>
@@ -43,5 +43,12 @@ export default {
 <style lang="scss" scoped>
 .all-scroll {
   cursor: all-scroll;
+}
+
+img {
+  object-fit: contain;
+  height: 80px;
+  width: 80px;
+  border-radius: 100%;
 }
 </style>
