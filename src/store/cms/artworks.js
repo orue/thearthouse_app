@@ -77,7 +77,7 @@ export const actions = {
       promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, true, "thumbUrl_x180"))
       promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, true, "thumbUrl_265x"))
       const results = await Promise.all(promises)
-      const newImage = Object.assign({}, results[0], results[1], results[2])
+      const newImage = Object.assign({}, results[0], results[1])
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
       newImage.orderId = state.artwork.images.length + 1
@@ -91,13 +91,9 @@ export const actions = {
 
   async createCoverImageThumbnail({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
-      const promises = []
-      promises.push(ResizeImage(imageUrl, 270, 270, this.$axios, true, true, "coverImageUrl"))
+      const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios, true, true, "coverImageUrl")
 
-      const results = await Promise.all(promises)
-      const coverImageUrls = Object.assign({}, results[0], results[1])
-
-      commit("setCoverImage", { coverImageUrls, fileName, uncroppedImageUrl })
+      commit("setCoverImage", { coverImageUrl, fileName, uncroppedImageUrl })
       const coverImage = state.artwork.images.find((i) => i.fileName === fileName)
 
       const url = `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`
@@ -149,10 +145,9 @@ export const mutations = {
     state.artwork.images.push(image)
   },
 
-  setCoverImage(state, { coverImageUrls, fileName, uncroppedImageUrl }) {
+  setCoverImage(state, { coverImageUrl, fileName, uncroppedImageUrl }) {
     let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
-    coverImage.coverImageUrl = coverImageUrls.coverImageUrl
-    coverImage.cmsTableThumbUrl = coverImageUrls.cmsTableThumbUrl
+    coverImage.coverImageUrl = coverImageUrl
     coverImage.uncroppedImageUrl = uncroppedImageUrl
   },
 
