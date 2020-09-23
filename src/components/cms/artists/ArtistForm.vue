@@ -85,7 +85,16 @@
                     :title="'Artist Statement'"
                   />
                 </b-tab>
-
+                <b-tab>
+                  <template slot="title"> <i class="ti-gallery" /> Artworks </template>
+                  <DraggableList
+                    v-model="publishedArtworks"
+                    image-field-name="cmsTableThumbUrl"
+                    label-field-name="title"
+                    title="Choose the order in which this artist's published artworks will appear on the front end."
+                    :show-add-more-button="false"
+                  />
+                </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
                   <b-tabs lazy>
@@ -131,18 +140,25 @@
                         />
                       </div>
                     </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-youtube" /> YouTube video</template>
+                      <p>
+                        1. Start watching the video on youtube.com.
+                      </p>
+                      <p>
+                        2. Click “Share” under the YouTube video.
+                      </p>
+                      <p>
+                        3. Click copy to copy URL to clipboard.
+                      </p>
+                      <p>
+                        4. Paste the URL here and click SAVE when done editing.
+                      </p>
+                      <InputControl v-model="editedArtist.btsVideoUrl" />
+                    </b-tab>
                   </b-tabs>
                 </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-gallery" /> Artworks </template>
-                  <DraggableList
-                    v-model="publishedArtworks"
-                    image-field-name="cmsTableThumbUrl"
-                    label-field-name="title"
-                    title="Choose the order in which this artist's published artworks will appear on the front end."
-                    :show-add-more-button="false"
-                  />
-                </b-tab>
+
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
@@ -291,7 +307,7 @@ export default {
   },
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 500px;
 }
