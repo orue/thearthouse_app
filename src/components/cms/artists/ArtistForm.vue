@@ -240,7 +240,7 @@ export default {
     },
     coverImages() {
       return this.filteredArtworks.map((artwork) => {
-        return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsThumbUrl }
+        return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsTableThumbUrl }
       })
     },
     btsImageFolder() {
