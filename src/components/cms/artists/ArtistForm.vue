@@ -143,16 +143,7 @@
                     <b-tab>
                       <template slot="title"> <i class="ti-youtube" /> YouTube video</template>
                       <p>
-                        1. Start watching the video on youtube.com.
-                      </p>
-                      <p>
-                        2. Click “Share” under the YouTube video.
-                      </p>
-                      <p>
-                        3. Click copy to copy URL to clipboard.
-                      </p>
-                      <p>
-                        4. Paste the URL here and click SAVE when done editing.
+                        Paste the video URL here and click SAVE when done editing.
                       </p>
                       <InputControl v-model="editedArtist.btsVideoUrl" />
                     </b-tab>

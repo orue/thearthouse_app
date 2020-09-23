@@ -56,9 +56,9 @@
     <div class="row">
       <div class="col-md-6">
         <client-only>
-          <div v-show="artist.btsVideoUrl" class="embed-responsive embed-responsive-16by9">
+          <div v-show="artist.btsVideoId" class="embed-responsive embed-responsive-16by9">
             <iframe
-              :src="artist.btsVideoUrl"
+              :src="artist.btsEmbedUrl"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
             />
