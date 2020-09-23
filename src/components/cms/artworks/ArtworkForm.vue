@@ -309,7 +309,7 @@ export default {
       })
     },
     cmsFormThumbUrl() {
-      if (this.editedArtwork.images) return this.editedArtwork.images[0].cmsFormThumbUrl
+      if (this.editedArtwork.images.length > 0) return this.editedArtwork.images[0].cmsFormThumbUrl
       else return ""
     },
   },
