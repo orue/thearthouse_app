@@ -35,9 +35,9 @@ export default {
     },
   },
   methods: {
-    destroy() {
-      this.$bvModal
-        .msgBoxConfirm(
+    async destroy() {
+      try {
+        const value = await this.$bvModal.msgBoxConfirm(
           `Are you sure you want to remove ${this.recordType} "${this.recordIdentifier}"? \n ${this.customMessage}`,
           {
             title: "Delete Confirmation",
@@ -53,26 +53,19 @@ export default {
             contentClass: "shadow",
           }
         )
-        .then((value) => {
-          if (value) {
-            this.$store
-              .dispatch(this.deleteMethod, this.record)
-              .then((_) =>
-                this.$snotify.success("Succesfully deleted!", {
-                  timeout: 2000,
-                  showProgressBar: false,
-                  closeOnClick: false,
-                  pauseOnHover: true,
-                })
-              )
-              .then(() => {
-                this.$store.dispatch(this.fetchMethod)
-              })
-          }
-        })
-        .catch((err) => {
-          console.error(err)
-        })
+
+        if (value) {
+          await this.$store.dispatch(this.deleteMethod, this.record)
+          this.$snotify.success("Succesfully deleted!", {
+            timeout: 2000,
+            showProgressBar: false,
+            closeOnClick: false,
+            pauseOnHover: true,
+          })
+        }
+      } catch (error) {
+        console.error(error)
+      }
     },
     edit() {
       this.$router.push(`${this.editMethod}?referrer=${this.referrer}`)
