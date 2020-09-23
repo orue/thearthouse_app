@@ -103,7 +103,7 @@ export default {
   },
   methods: {
     followExhibition() {
-      if (!this.user.uid) {
+      if (!this.user.id) {
         this.$router.push("/login")
       } else {
         this.$store.dispatch("user/followExhibition", {

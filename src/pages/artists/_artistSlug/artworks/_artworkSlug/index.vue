@@ -256,7 +256,7 @@ export default {
       this.index = index
     },
     favoriteArtwork() {
-      if (!this.user.uid) {
+      if (!this.user.id) {
         this.$router.push("/login")
       } else {
         this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
