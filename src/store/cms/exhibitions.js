@@ -69,7 +69,7 @@ export const actions = {
     this.$axios
       .patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
       .then((res) => {
-        commit("setExhibition", editedExhibition)
+        commit("setExhibition", { ...editedExhibition })
       })
       .catch((error) => {
         throw error
@@ -82,7 +82,7 @@ export const actions = {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
-        height: 120,
+        height: 90,
         width: 120,
         overwrite: true,
       })
@@ -113,6 +113,7 @@ export const mutations = {
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
+    state.exhibition.artworks = JSON.parse(JSON.stringify(exhibition.artworks))
   },
 
   addExhibition(state, exhibition) {

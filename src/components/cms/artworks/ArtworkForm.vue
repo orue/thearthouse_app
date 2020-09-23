@@ -17,7 +17,7 @@
             </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="coverImageUrl" class="cms-img-profile" />
+                <b-img thumbnail rounded="0" :src="cmsFormThumbUrl" class="cms-img-artwork" />
               </div>
               <div class="pl-1">
                 <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
@@ -40,13 +40,13 @@
                     </div>
                     <div class="col-sm-4">
                       <DropDown v-model="editedArtwork.salesFlag" :options="salesFlagOptions" title="Availability" />
-                      <div v-show="editedArtwork.salesFlag == 'For Sale'">
+                      <div v-show="editedArtwork.salesFlag === 'For Sale'">
                         <DropDown v-model="editedArtwork.buyNowFlag" :options="buyNowOptions" title="Buy Now Option" />
                       </div>
-                      <div v-show="editedArtwork.buyNowFlag == 'Buy Now'">
+                      <div v-show="editedArtwork.buyNowFlag === 'Buy Now'">
                         <DropDown v-model="editedArtwork.shippingType" :options="shippingTypes" title="Shipping Type" />
                       </div>
-                      <div v-show="editedArtwork.shippingType == 'Flat Rate'">
+                      <div v-show="editedArtwork.shippingType === 'Flat Rate'">
                         <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
                         <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
                       </div>
@@ -172,7 +172,7 @@
                               :target-folder="imageFolder"
                               :show-choose-image-button="false"
                               :aspect-ratio="1"
-                              :cover-image-action="'cms/artworks/createCoverImageThumbnails'"
+                              :cover-image-action="'cms/artworks/createCoverImageThumbnail'"
                               :cropped-file-suffix="'_cropped'"
                               @fileUploaded="updateCoverImage"
                             />
@@ -182,11 +182,12 @@
                     </b-tab>
                     <b-tab lazy>
                       <template slot="title"> <i class="ti-gallery" />Image Order</template>
-                      <OrderedList
+                      <DraggableList
                         v-model="editedArtwork.images"
-                        :image-field-name="'thumbUrl_x180'"
-                        :label-field-name="'fileName'"
-                        :title="'Choose the order in which the images will appear on the front end.'"
+                        image-field-name="thumbUrl_x180"
+                        label-field-name="fileName"
+                        title="Choose the order in which the images will appear on the front end."
+                        :show-add-more-button="true"
                       />
 
                       <div class="form-group row" />
@@ -222,7 +223,7 @@ import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import CheckBoxList from "@/components/UI/CheckBoxList"
-import OrderedList from "@/components/UI/OrderedList/OrderedList"
+import DraggableList from "@/components/UI/DraggableList"
 
 import { mapGetters } from "vuex"
 import moment from "moment"
@@ -239,7 +240,7 @@ export default {
     DropDown,
     CheckBoxList,
     ArtworksImageUploader,
-    OrderedList,
+    DraggableList,
   },
 
   props: {
@@ -306,6 +307,10 @@ export default {
       return this.artists.map((artist) => {
         return artist.name
       })
+    },
+    cmsFormThumbUrl() {
+      if (this.editedArtwork.images.length > 0) return this.editedArtwork.images[0].cmsFormThumbUrl
+      else return ""
     },
   },
   watch: {
@@ -411,8 +416,9 @@ export default {
   min-height: 250px;
 }
 
-.cms-img-profile {
+.cms-img-artwork {
   width: 130px;
   height: 130px;
+  object-fit: contain;
 }
 </style>

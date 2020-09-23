@@ -104,7 +104,11 @@
                   </div>
                 </div>
                 <hr />
-                <ArtworkCardGroup :artworks="artist.artworks" :artist-name="artist.name" />
+                <ArtworkCardGroup
+                  :artworks="artist.artworks"
+                  :artist-name="artist.name"
+                  :image-field-name="'thumbUrl_265x'"
+                />
               </div>
             </div>
           </b-tab>
@@ -152,7 +156,7 @@ export default {
   },
   methods: {
     followArtist() {
-      if (!this.user.uid) {
+      if (!this.user.id) {
         this.$router.push("/login")
       } else {
         this.$store.dispatch("user/followArtist", { artistSlug: this.artist.slug, follow: !this.userIsFollowing })

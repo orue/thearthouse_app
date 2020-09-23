@@ -6,8 +6,8 @@ export const state = () => ({
   artworkOrder: [],
 })
 
-async function ResizeImage(imageUrl, height, width, axios, overwrite, imageName) {
-  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite })
+async function ResizeImage(imageUrl, height, width, axios, overwrite, maintainAspectRatio, imageName) {
+  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite, maintainAspectRatio })
   const result = {}
   result[imageName] = response.data.imageUrl
   return result
@@ -57,7 +57,7 @@ export const actions = {
 
     const url = `/artists/${originalArtist}/artworks/${editedArtwork.id}`
     return this.$axios.patch(url, editedArtwork).then((res) => {
-      commit("setArtwork", editedArtwork)
+      commit("setArtwork", { ...editedArtwork })
       return state.artwork
     })
   },
@@ -74,11 +74,10 @@ export const actions = {
       const fileName = imageUrl.split("/").pop()
       const promises = []
 
-      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, "thumbUrl_x180"))
-      promises.push(ResizeImage(imageUrl, 180, 0, this.$axios, true, "thumbUrl_180x"))
-      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, "thumbUrl_265x"))
+      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, true, "thumbUrl_x180"))
+      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, true, "thumbUrl_265x"))
       const results = await Promise.all(promises)
-      const newImage = Object.assign({}, results[0], results[1], results[2])
+      const newImage = Object.assign({}, results[0], results[1])
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
       newImage.orderId = state.artwork.images.length + 1
@@ -90,16 +89,11 @@ export const actions = {
     }
   },
 
-  async createCoverImageThumbnails({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
+  async createCoverImageThumbnail({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
-      const promises = []
-      promises.push(ResizeImage(imageUrl, 270, 270, this.$axios, true, "coverImageUrl"))
-      promises.push(ResizeImage(imageUrl, 120, 120, this.$axios, true, "cmsThumbUrl"))
+      const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios, true, true, "coverImageUrl")
 
-      const results = await Promise.all(promises)
-      const coverImageUrls = Object.assign({}, results[0], results[1])
-
-      commit("setCoverImage", { coverImageUrls, fileName, uncroppedImageUrl })
+      commit("setCoverImage", { coverImageUrl, fileName, uncroppedImageUrl })
       const coverImage = state.artwork.images.find((i) => i.fileName === fileName)
 
       const url = `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`
@@ -124,30 +118,36 @@ export const actions = {
   },
 }
 
+function coalesce(val) {
+  if (val !== undefined) return val.toString()
+  else return ""
+}
+
 export const mutations = {
   setArtworks(state, artworks) {
     state.artworks = artworks
   },
 
   setArtwork(state, artwork) {
-    if (artwork.price) artwork.price = artwork.price.toString()
-    if (artwork.height) artwork.height = artwork.height.toString()
-    if (artwork.width) artwork.width = artwork.width.toString()
-    if (artwork.depth) artwork.depth = artwork.depth.toString()
-    if (artwork.domesticShipping) artwork.domesticShipping = artwork.domesticShipping.toString()
-    if (artwork.internationalShipping) artwork.internationalShipping = artwork.internationalShipping.toString()
+    artwork.price = coalesce(artwork.price)
+    artwork.height = coalesce(artwork.height)
+    artwork.width = coalesce(artwork.width)
+    artwork.depth = coalesce(artwork.depth)
+    artwork.domesticShipping = coalesce(artwork.domesticShipping)
+    artwork.internationalShipping = coalesce(artwork.internationalShipping)
+
     if (!artwork.publishDate) artwork.publishDate = undefined
     state.artwork = artwork
+    state.artwork.images = JSON.parse(JSON.stringify(artwork.images))
   },
 
   addImage(state, image) {
     state.artwork.images.push(image)
   },
 
-  setCoverImage(state, { coverImageUrls, fileName, uncroppedImageUrl }) {
+  setCoverImage(state, { coverImageUrl, fileName, uncroppedImageUrl }) {
     let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
-    coverImage.coverImageUrl = coverImageUrls.coverImageUrl
-    coverImage.cmsThumbUrl = coverImageUrls.cmsThumbUrl
+    coverImage.coverImageUrl = coverImageUrl
     coverImage.uncroppedImageUrl = uncroppedImageUrl
   },
 

@@ -1,14 +1,6 @@
 <template>
-  <div class="col-6">
-    <AddObjectsModal
-      v-if="showAddMoreModal"
-      :object-array="editedObjectArray"
-      :show-modal="showAddMoreModal"
-      :title="'Choose artworks for this exhibition'"
-      @closeModal="closeModal"
-      @saveChanges="saveChanges"
-    />
-    <div v-show="!showAddMoreModal">
+  <div class="col-12">
+    <div>
       <h4>{{ title }}</h4>
 
       <draggable
@@ -19,50 +11,57 @@
         @start="dragging = true"
         @end="dragging = false"
       >
-        <ImageCard
+        <DraggableCard
           v-for="(object, idx) in editedObjectArray"
-          :key="object.orderId"
+          :key="idx"
           :artwork="object"
           :idx="idx"
           :draggable="true"
           class="list-group-item"
-          @removeAt="removeAt(object)"
+          :image-field-name="imageFieldName"
+          :label-field-name="labelFieldName"
+          @removeAt="RemoveArtwork(object)"
         />
       </draggable>
     </div>
-    <div v-show="!showAddMoreModal" class="d-flex justify-content-center">
-      <button type="button" class="btn btn-primary" @click="toggleShowArtworks">
-        Add Artworks
-      </button>
+    <div class="d-flex align-items-center">
+      <AddObjectsModal
+        :object-array="editedObjectArray"
+        :show-add-more-button="showAddMoreButton"
+        @saveChanges="AddArtworks"
+      />
     </div>
   </div>
 </template>
 
 <script>
-import ImageCard from "./ImageCard.vue"
+import DraggableCard from "./DraggableCard.vue"
 import AddObjectsModal from "./AddObjectsModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { ImageCard, AddObjectsModal },
+  components: { DraggableCard, AddObjectsModal },
   props: {
     value: { type: Array, required: true },
     title: {
       type: String,
       required: false,
       default() {
-        return ""
+        return "TITLE GOES HERE"
       },
     },
+    imageFieldName: { type: String, required: true },
+    labelFieldName: { type: String, required: true },
+    showAddMoreButton: { type: Boolean, required: false, default: true },
   },
-  order: 0,
 
   data() {
     return {
       enabled: true,
       editedObjectArray: [],
       dragging: false,
-      showAddMoreModal: false,
+      searchText: "",
+      attributesToWatch: ["title", "artistName"],
     }
   },
   watch: {
@@ -80,30 +79,16 @@ export default {
   },
 
   methods: {
-    // mfd
-    add: function () {
-      this.showAddMoreModal = true
+    AddArtworks(artworks) {
+      this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
 
-    toggleShowArtworks() {
-      this.showAddMoreModal = !this.showAddMoreModal
-    },
-
-    removeAt(objectToRemove) {
+    RemoveArtwork(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a.coverImageUrl !== objectToRemove.coverImageUrl
       })
-    },
-
-    closeModal() {
-      this.toggleShowArtworks()
-    },
-
-    saveChanges(selectedOjbects) {
-      this.editedObjectArray = this.editedObjectArray.concat(selectedOjbects)
-      this.closeModal()
     },
   },
 }

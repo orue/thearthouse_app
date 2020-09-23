@@ -46,7 +46,7 @@ export const actions = {
 
   editPressItem({ commit, state }, editedPressItem) {
     return this.$axios.patch(`/press/${editedPressItem.id}`, editedPressItem).then((res) => {
-      commit("setPressItem", editedPressItem)
+      commit("setPressItem", { ...editedPressItem })
       return state.editedPressItem
     })
   },
@@ -57,7 +57,7 @@ export const actions = {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
-        height: 120,
+        height: 90,
         width: 120,
         overwrite: true,
       })

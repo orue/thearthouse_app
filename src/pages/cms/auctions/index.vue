@@ -1,60 +1,52 @@
 <template>
   <section class="tables">
-    <div class="row">
-      <div class="col-lg-12 grid-margin stretch-card">
-        <div class="card">
-          <div class="card-body">
-            <h4 class="card-title">
-              Auctions
-            </h4>
-            <b-table
-              id="table-list"
-              :items="items"
-              responsive
-              :per-page="perPage"
-              :current-page="currentPage"
-              :fields="fields"
-              :sort-by.sync="sortBy"
-              :sort-desc.sync="sortDesc"
-            />
-            <b-pagination
-              v-model="currentPage"
-              :total-rows="rows"
-              :per-page="perPage"
-              aria-controls="table-list"
-              align="right"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+    <CMSTableHeader :title="'Auctions'" :button-text="'Add Auction'" :button-to="'/cms/auctions/new'" />
+    <EventsTable
+      :events="auctions"
+      event-type="auctions"
+      delete-method="cms/auctions/deleteAuction"
+      fetch-method="cms/auctions/fetchAuctions"
+      :page-num="pageNum"
+      :rows="rows"
+    />
     <div />
   </section>
 </template>
 
 <script>
+import EventsTable from "@/components/cms/events/EventsTable"
+import CMSTableHeader from "@/components/cms/CMSTableHeader"
+import { mapState } from "vuex"
+
 export default {
   layout: "dashboard",
-  data: function () {
-    return {
-      sortBy: "name",
-      perPage: 10,
-      currentPage: 1,
-      sortDesc: true,
-      sortByFormatted: true,
-      filterByFormatted: true,
-      sortable: true,
-      fields: [
-        { key: "name", label: "", sortable: true },
-        { key: "action", lable: "", sortable: false },
-      ],
-      items: [],
-    }
+
+  components: {
+    CMSTableHeader,
+    EventsTable,
+  },
+
+  async fetch({ store }) {
+    await store.dispatch("cms/auctions/fetchAuctions")
   },
   computed: {
+    ...mapState({
+      auctions: (state) => {
+        return state.cms.auctions.auctions
+      },
+      pageNum: (state) => {
+        return state.cms.auctions.pagination.pageNum
+      },
+    }),
     rows() {
-      return this.items.length
+      return this.auctions.length
     },
   },
 }
 </script>
+
+<style scoped>
+span {
+  padding-right: 5px;
+}
+</style>

@@ -76,7 +76,10 @@ export default {
       // set the element's new position:
       this.$refs.draggableContainer.style.top = this.top + "px"
       this.$refs.draggableContainer.style.left = this.left + "px"
+      this.emitImageMoved()
+    },
 
+    emitImageMoved() {
       const topOverflow = this.top < 0 ? 0 - this.top : 0
       const leftOverflow = this.left < 0 ? 0 - this.left : 0
 

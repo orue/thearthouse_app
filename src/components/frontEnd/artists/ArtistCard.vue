@@ -8,7 +8,7 @@
       <h6>
         Total works:
         <span>
-          {{ artist.totalArtworksCount }}
+          {{ artist.publishedArtworksCount }}
         </span>
       </h6>
 

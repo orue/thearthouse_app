@@ -1,11 +1,11 @@
 <template>
   <div class="row">
-    <DashboardMetric title="Artists" :metric="metrics.artistsCount" icon="ti-user" />
-    <DashboardMetric title="Artworks" :metric="metrics.artworksCount" icon="ti-image" />
-    <DashboardMetric title="Press Items" :metric="metrics.pressCount" icon="ti-announcement" />
+    <DashboardMetric title="Artists" :metric="metrics.artistsCount" url="/cms/artists" icon="ti-user" />
+    <DashboardMetric title="Artworks" :metric="metrics.artworksCount" url="/cms/artworks" icon="ti-image" />
+    <DashboardMetric title="Press Items" :metric="metrics.pressCount" url="/cms/press" icon="ti-announcement" />
     <div class="w-100" />
-    <DashboardMetric title="Exhibitions" :metric="metrics.exhibitionsCount" icon="ti-gallery" />
-    <DashboardMetric title="Auctions" :metric="metrics.auctionsCount" icon="ti-hand-stop" />
+    <DashboardMetric title="Exhibitions" :metric="metrics.exhibitionsCount" url="/cms/exhibitions" icon="ti-gallery" />
+    <DashboardMetric title="Auctions" :metric="metrics.auctionsCount" url="/cms/auctions" icon="ti-hand-stop" />
 
     <!-- <p class="mb-0 mt-2 text-success">
             10.00%

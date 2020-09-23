@@ -23,7 +23,6 @@
                     id="modal-cover-img"
                     button-size="sm"
                     size="lg"
-                    hide-header-close
                     hide-backdrop
                     ok-only
                     class="modal-xl"
@@ -86,7 +85,16 @@
                     :title="'Artist Statement'"
                   />
                 </b-tab>
-
+                <b-tab>
+                  <template slot="title"> <i class="ti-gallery" /> Artworks </template>
+                  <DraggableList
+                    v-model="publishedArtworks"
+                    image-field-name="cmsTableThumbUrl"
+                    label-field-name="title"
+                    title="Choose the order in which this artist's published artworks will appear on the front end."
+                    :show-add-more-button="false"
+                  />
+                </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-palette" /> Behind the Scenes </template>
                   <b-tabs lazy>
@@ -109,11 +117,12 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" /> Image Order </template>
-                      <OrderedList
+                      <DraggableList
                         v-model="editedArtist.btsImages"
-                        :image-field-name="'frontEndThumbUrl'"
-                        :label-field-name="'caption'"
-                        :title="'Choose the order in which the images will be shown on the front end.'"
+                        image-field-name="frontEndThumbUrl"
+                        label-field-name="caption"
+                        title="Choose the order in which the images will be shown on the front end."
+                        :show-add-more-button="false"
                       />
                     </b-tab>
                     <b-tab>
@@ -131,17 +140,16 @@
                         />
                       </div>
                     </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-youtube" /> YouTube video</template>
+                      <p>
+                        Paste the video URL here and click SAVE when done editing.
+                      </p>
+                      <InputControl v-model="editedArtist.btsVideoUrl" />
+                    </b-tab>
                   </b-tabs>
                 </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-gallery" /> Artworks </template>
-                  <OrderedList
-                    v-model="publishedArtworks"
-                    :image-field-name="'cmsThumbUrl'"
-                    :label-field-name="'title'"
-                    :title="'Choose the order in which this artist\'s published artworks will appear on the front end.'"
-                  />
-                </b-tab>
+
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
@@ -170,7 +178,7 @@ import DatePicker from "@/components/UI/DatePicker"
 import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageCaptions from "./BTSImageCaptions"
-import OrderedList from "@/components/UI/OrderedList/OrderedList"
+import DraggableList from "@/components/UI/DraggableList"
 import DraggableCategories from "./DraggableCategories"
 import ImageCropper from "@/components/UI/ImageCropper"
 
@@ -188,7 +196,7 @@ export default {
     DatePicker,
     ArtistsImageSelector,
     BTSImageCaptions,
-    OrderedList,
+    DraggableList,
     DraggableCategories,
     ImageCropper,
   },
@@ -239,7 +247,7 @@ export default {
     },
     coverImages() {
       return this.filteredArtworks.map((artwork) => {
-        return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsThumbUrl }
+        return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsTableThumbUrl }
       })
     },
     btsImageFolder() {
@@ -290,7 +298,7 @@ export default {
   },
 }
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 500px;
 }
