@@ -19,6 +19,7 @@
           class="list-group-item"
           :image-field-name="imageFieldName"
           :label-field-name="labelFieldName"
+          :allow-edit-label="allowEditLabel"
           @removeAt="RemoveObject(object)"
         />
       </draggable>

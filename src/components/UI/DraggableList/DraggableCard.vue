@@ -13,9 +13,11 @@
           <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
           <input
             v-show="allowEditLabel === true && editing === true"
+            ref="labelInputBox"
             v-model="object[labelFieldName]"
             @blur="updateText"
             @keyup.enter="updateText"
+            @keyup.esc="cancelEdit"
           />
         </span>
       </b-col>
@@ -36,7 +38,7 @@ export default {
     labelFieldName: { type: String, required: true },
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
-    allowEditLabel: { type: Boolean, required: false, default: false },
+    allowEditLabel: { type: Boolean, required: true },
   },
   data() {
     return {
@@ -54,11 +56,19 @@ export default {
       this.$emit("removeAt")
     },
     setEditable() {
-      if (this.allowEditLabel === true) this.editing = true
+      if (this.allowEditLabel === true) {
+        this.editing = true
+        this.$nextTick().then((_) => {
+          this.$refs.labelInputBox.focus()
+        })
+      }
     },
     updateText(newText) {
       this.editing = false
       this.$emit("updateText")
+    },
+    cancelEdit() {
+      this.editing = false
     },
   },
 }
