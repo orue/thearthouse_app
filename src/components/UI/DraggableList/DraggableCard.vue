@@ -9,7 +9,15 @@
       </b-col>
       <b-col class="col-8">
         <b-badge v-show="showOrderNumber" pill variant="warning">{{ artwork.orderId }}</b-badge>
-        <span class="title">{{ artwork[labelFieldName] }}</span>
+        <span class="title">
+          <label v-show="editing === false" @dblclick="setEditable"> {{ artwork[labelFieldName] }} </label>
+          <input
+            v-show="allowEditLabel === true && editing === true"
+            v-model="artwork[labelFieldName]"
+            @blur="updateText"
+            @keyup.enter="updateText"
+          />
+        </span>
       </b-col>
       <b-col class="col-1">
         <i v-show="showRemoveButton" class="ti-close" @click="removeAt" />
@@ -29,13 +37,29 @@ export default {
     labelFieldName: { type: String, required: true },
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
+    allowEditLabel: { type: Boolean, required: false, default: true },
   },
   data() {
-    return { selected: false }
+    return {
+      selected: false,
+      editing: false,
+    }
   },
+  // watch: {
+  //   artwork() {
+  //     this.editedLabel = this.artwork[this.labelField]
+  //   },
+  // },
   methods: {
     removeAt() {
       this.$emit("removeAt")
+    },
+    setEditable() {
+      if (this.allowEditLabel === true) this.editing = true
+    },
+    updateText(newText) {
+      this.editing = false
+      this.$emit("updateText")
     },
   },
 }

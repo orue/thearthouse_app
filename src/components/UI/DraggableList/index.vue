@@ -53,6 +53,7 @@ export default {
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
     showAddMoreButton: { type: Boolean, required: false, default: true },
+    allowEditLabel: { type: Boolean, required: false, default: false },
   },
 
   data() {
