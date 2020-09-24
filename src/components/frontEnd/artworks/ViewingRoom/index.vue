@@ -1,7 +1,8 @@
 <template>
   <section>
     <b-row>
-      <div class="col-1 d-flex align-items-stretch" />
+      <!-- Artwork Image selector -->
+      <!-- <div class="col-1 d-flex align-items-stretch" />
       <div class="col-2 d-flex align-items-stretch">
         <ImageSelector
           v-model="selectedArtworkImage"
@@ -9,11 +10,11 @@
           :title="artworkImageSelectorTitle"
           :show-remove-button="false"
         />
-      </div>
+      </div> -->
       <div class="col-6">
         <div v-show="loadingImage" class="circle-loader" />
 
-        <b-form-group v-show="!loadingImage" label="Viewing Room" label-align="center">
+        <b-form-group v-show="!loadingImage">
           <div id="WallImageDiv" ref="WallImageDiv">
             <div id="WallImageDiv" ref="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
               <DraggableImage
@@ -33,6 +34,7 @@
         </b-form-group>
         <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button>
       </div>
+      <!-- Wall image selector -->
       <div class="col-2 d-flex align-items-stretch">
         <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
       </div>

@@ -32,15 +32,22 @@
         </ul>
       </div>
     </div>
+
     <section class="ptb-60">
-      <div id="WallImageDiv" ref="WallImageDiv">
-        <ViewingRoom
-          :artwork="artwork"
-          :artworks="artworks"
-          :artist-name="artistName"
-          @artworkChanged="artworkChanged"
-          @wallChanged="wallChanged"
-        />
+      <div class="container">
+        <div class="section-title">
+          <h2><span class="dot" /> Viewing Room</h2>
+        </div>
+
+        <div id="WallImageDiv" ref="WallImageDiv">
+          <ViewingRoom
+            :artwork="artwork"
+            :artworks="artworks"
+            :artist-name="artistName"
+            @artworkChanged="artworkChanged"
+            @wallChanged="wallChanged"
+          />
+        </div>
       </div>
     </section>
   </div>
@@ -108,4 +115,12 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.section-title h2 .dot {
+  border: 1px solid #df8023;
+}
+.section-title h2 .dot::before {
+  // background: #222222;
+  background: #df8023;
+}
+</style>

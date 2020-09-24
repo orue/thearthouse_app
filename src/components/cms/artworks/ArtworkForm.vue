@@ -104,12 +104,22 @@
                       <p>USD</p>
                     </div>
                     <div class="col-sm-4">
+                      <b-label>Buy Now Price</b-label>
                       <b-form-group>
                         <b-input-group>
                           <b-input-group-text slot="prepend" class="bg-secondary text-white">
                             <span>$</span>
                           </b-input-group-text>
-                          <b-form-input v-model="editedArtwork.price" placeholder="Price" />
+                          <b-form-input v-model="editedArtwork.price" placeholder="Buy Now Price" />
+                        </b-input-group>
+                      </b-form-group>
+                      <b-label>Auction Starting Bid</b-label>
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>$</span>
+                          </b-input-group-text>
+                          <b-form-input v-model="editedArtwork.startingBid" placeholder="Starting Bid" />
                         </b-input-group>
                       </b-form-group>
                     </div>
