@@ -52,7 +52,7 @@ export default {
     },
     allObjectsGetterPath: {
       type: String,
-      requierd: false,
+      required: false,
       default() {
         return "cms/exhibitions/getArtworkData"
       },
@@ -99,7 +99,12 @@ export default {
       this.$emit("closeModal")
     },
     saveChanges() {
-      this.$emit("saveChanges", this.selectedObjects)
+      this.$emit(
+        "saveChanges",
+        this.selectedObjects.map((o) => {
+          return { ...o, label: `${o.title} by ${o.artistName}` }
+        })
+      )
     },
   },
 }

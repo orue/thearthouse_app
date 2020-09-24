@@ -55,8 +55,6 @@ export default {
       enabled: true,
       editedObjectArray: [],
       dragging: false,
-      searchText: "",
-      attributesToWatch: ["title", "artistName"],
     }
   },
   watch: {
