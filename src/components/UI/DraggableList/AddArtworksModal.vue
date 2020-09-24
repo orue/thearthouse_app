@@ -1,7 +1,7 @@
 <template>
   <div class="d-flex align-items-center p-3">
     <b-btn v-show="showAddMoreButton" class="btn rounded-0" variant="primary" @click="$bvModal.show('add-artwork')">
-      <span>Add</span><i class="far fa-plus-square" />
+      <span>Add Artworks&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
       id="add-artwork"
