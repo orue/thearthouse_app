@@ -16,7 +16,6 @@
           :key="idx"
           :object="object"
           :idx="idx"
-          :draggable="true"
           class="list-group-item"
           :image-field-name="imageFieldName"
           :label-field-name="labelFieldName"
@@ -43,15 +42,9 @@ export default {
   components: { DraggableCard, AddObjectsModal },
   props: {
     value: { type: Array, required: true },
-    title: {
-      type: String,
-      required: false,
-      default() {
-        return "TITLE GOES HERE"
-      },
-    },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
+    title: { type: String, required: false, default: "" },
     showAddMoreButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: false, default: false },
   },

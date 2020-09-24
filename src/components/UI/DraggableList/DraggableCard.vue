@@ -34,7 +34,6 @@ export default {
     idx: { type: Number, required: true },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
-    draggable: { type: Boolean, required: true },
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: false, default: true },
