@@ -17,17 +17,23 @@
       <div>
         <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
       </div>
-      <ModalCard v-for="(artwork, idx) in searchResults" ref="ImageCard" :key="idx" :artwork="artwork" :idx="idx" />
+      <AddArtworksModalCard
+        v-for="(artwork, idx) in searchResults"
+        ref="ImageCard"
+        :key="idx"
+        :artwork="artwork"
+        :idx="idx"
+      />
     </b-modal>
   </div>
 </template>
 
 <script>
-import ModalCard from "./ModalCard.vue"
+import AddArtworksModalCard from "./AddArtworksModalCard.vue"
 
 export default {
   name: "AddObjects",
-  components: { ModalCard },
+  components: { AddArtworksModalCard },
   props: {
     objectArray: { type: Array, required: true },
     title: {
