@@ -4,23 +4,23 @@
       <b-col class="col-1">
         <i class="ti-arrows-vertical handle" />
       </b-col>
-      <b-col v-show="artwork[imageFieldName]" class="col-2">
-        <b-img :src="artwork[imageFieldName]" float rounded="0" />
+      <b-col v-show="object[imageFieldName]" class="col-2">
+        <b-img :src="object[imageFieldName]" float rounded="0" />
       </b-col>
       <b-col class="col-8">
-        <b-badge v-show="showOrderNumber" pill variant="warning">{{ artwork.orderId }}</b-badge>
+        <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge>
         <span class="title">
-          <label v-show="editing === false" @dblclick="setEditable"> {{ artwork[labelFieldName] }} </label>
+          <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
           <input
             v-show="allowEditLabel === true && editing === true"
-            v-model="artwork[labelFieldName]"
+            v-model="object[labelFieldName]"
             @blur="updateText"
             @keyup.enter="updateText"
           />
         </span>
       </b-col>
       <b-col class="col-1">
-        <i v-show="showRemoveButton" class="ti-close" @click="removeAt" />
+        <i v-show="showRemoveButton" class="ti-close close-button" @click="removeAt" />
       </b-col>
     </b-row>
   </div>
@@ -30,11 +30,11 @@
 export default {
   name: "DraggableCard",
   props: {
-    artwork: { type: Object, required: true },
+    object: { type: Object, required: true },
     idx: { type: Number, required: true },
-    draggable: { type: Boolean, required: true },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
+    draggable: { type: Boolean, required: true },
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: false, default: true },
@@ -46,8 +46,8 @@ export default {
     }
   },
   // watch: {
-  //   artwork() {
-  //     this.editedLabel = this.artwork[this.labelField]
+  //   object() {
+  //     this.editedLabel = this.object[this.labelField]
   //   },
   // },
   methods: {
@@ -67,6 +67,10 @@ export default {
 <style lang="scss" scoped>
 .all-scroll {
   cursor: all-scroll;
+}
+
+.close-button {
+  cursor: pointer;
 }
 
 img {

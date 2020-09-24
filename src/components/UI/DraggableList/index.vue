@@ -14,13 +14,13 @@
         <DraggableCard
           v-for="(object, idx) in editedObjectArray"
           :key="idx"
-          :artwork="object"
+          :object="object"
           :idx="idx"
           :draggable="true"
           class="list-group-item"
           :image-field-name="imageFieldName"
           :label-field-name="labelFieldName"
-          @removeAt="RemoveArtwork(object)"
+          @removeAt="RemoveObject(object)"
         />
       </draggable>
     </div>
@@ -28,7 +28,7 @@
       <AddObjectsModal
         :object-array="editedObjectArray"
         :show-add-more-button="showAddMoreButton"
-        @saveChanges="AddArtworks"
+        @saveChanges="AddObjects"
       />
     </div>
   </div>
@@ -66,7 +66,7 @@ export default {
     }
   },
   watch: {
-    editedObjectArray(newArtworks) {
+    editedObjectArray() {
       this.editedObjectArray.forEach((a, idx) => {
         a.orderId = idx + 1
       })
@@ -80,11 +80,11 @@ export default {
   },
 
   methods: {
-    AddArtworks(artworks) {
+    AddObjects(artworks) {
       this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
 
-    RemoveArtwork(objectToRemove) {
+    RemoveObject(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
