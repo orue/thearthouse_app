@@ -36,7 +36,7 @@ export default {
     labelFieldName: { type: String, required: true },
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
-    allowEditLabel: { type: Boolean, required: false, default: true },
+    allowEditLabel: { type: Boolean, required: false, default: false },
   },
   data() {
     return {

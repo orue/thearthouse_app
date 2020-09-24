@@ -24,7 +24,7 @@
       </draggable>
     </div>
     <div class="d-flex align-items-center">
-      <AddObjectsModal
+      <AddArtworksModal
         :object-array="editedObjectArray"
         :show-add-more-button="showAddMoreButton"
         @saveChanges="AddObjects"
@@ -35,11 +35,11 @@
 
 <script>
 import DraggableCard from "./DraggableCard.vue"
-import AddObjectsModal from "./AddObjectsModal.vue"
+import AddArtworksModal from "./AddArtworksModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { DraggableCard, AddObjectsModal },
+  components: { DraggableCard, AddArtworksModal },
   props: {
     value: { type: Array, required: true },
     imageFieldName: { type: String, required: true },
