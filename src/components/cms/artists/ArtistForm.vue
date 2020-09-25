@@ -144,8 +144,9 @@
                     <b-tab>
                       <template slot="title"> <i class="ti-youtube" /> Recent Media</template>
                       Article
-                      <b-form-checkbox v-model="editedArtist.btsHasVideo" label="Form-checkbox" switch />
-                      Video
+                      <b-form-checkbox v-model="editedArtist.btsHasVideo" class="video-switch" label="Form-checkbox" switch>
+                        Video
+                      </b-form-checkbox>
                       <div v-show="editedArtist.btsHasVideo">
                         <p>
                           Paste the video URL here and click SAVE when done editing.
@@ -313,6 +314,10 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.video-switch {
+  display: inline;
+}
+
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 500px;
 }
