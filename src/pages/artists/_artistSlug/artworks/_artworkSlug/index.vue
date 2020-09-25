@@ -115,7 +115,7 @@
                   <span>Ships from: {{ artwork.location }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.shippingType">Shipping Type: {{ artwork.shippingType }}</span>
+                  <span v-show="artwork.shippingType">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
                   <span v-show="artwork.internationalShipping">
@@ -124,6 +124,11 @@
                 </li>
                 <li>
                   <span v-show="artwork.domesticShipping">Domestic Shipping: ${{ artwork.domesticShipping }}</span>
+                </li>
+                <li>
+                  <span v-show="artwork.allowLocalPickup">
+                    Local pickup is available
+                  </span>
                 </li>
                 <li class="price">
                   <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
@@ -166,6 +171,7 @@
                   <span class="text-primary"><i class="ti-palette" />Additional Information</span>
                 </template>
                 <div class="text-overflow overflow-auto">
+                  <p v-show="artwork.signature" class="text-justify px-2 .scroll-text">Signature: {{ artwork.signature }}</p>
                   <p v-show="artwork.series" class="text-justify px-2 .scroll-text">Series: {{ artwork.series }}</p>
                   <p v-show="artwork.framed" class="text-justify px-2 .scroll-text">Framed</p>
                 </div>
