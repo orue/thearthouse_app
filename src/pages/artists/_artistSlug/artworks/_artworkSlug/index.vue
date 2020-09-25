@@ -115,7 +115,7 @@
                   <span>Ships from: {{ artwork.location }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.shippingType">Shipping Type: {{ artwork.shippingType }}</span>
+                  <span v-show="artwork.shippingType">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
                   <span v-show="artwork.internationalShipping">
