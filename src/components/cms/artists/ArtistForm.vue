@@ -143,10 +143,23 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-youtube" /> Recent Media</template>
-                      Article
-                      <b-form-checkbox v-model="editedArtist.btsHasVideo" class="video-switch" label="Form-checkbox" switch>
-                        Video
-                      </b-form-checkbox>
+                      <InputControl v-model="editedArtist.btsRecentMediaHeader" title="Recent Media Header" />
+                      <hr />
+                      <div class="col-sm-3">
+                        <h6>Recent Media Type</h6>
+                      </div>
+                      <div class="col-sm-3">
+                        Article
+                        <b-form-checkbox
+                          v-model="editedArtist.btsHasVideo"
+                          class="video-switch"
+                          label="Form-checkbox"
+                          switch
+                        >
+                          Video
+                        </b-form-checkbox>
+                      </div>
+                      <hr />
                       <div v-show="editedArtist.btsHasVideo">
                         <p>
                           Paste the video URL here and click SAVE when done editing.

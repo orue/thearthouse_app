@@ -55,6 +55,7 @@
     <hr />
     <div class="row">
       <div class="col-md-6">
+        <h5>{{ artist.btsRecentMediaHeader }}</h5>
         <client-only>
           <div v-show="artist.btsHasVideo" class="embed-responsive embed-responsive-16by9">
             <iframe
