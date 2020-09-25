@@ -123,6 +123,12 @@
                   </span>
                 </li>
                 <li>
+                  <span v-show="artwork.allowLocalPickup">
+                    Local pickup is available
+                  </span>
+                </li>
+
+                <li>
                   <span v-show="artwork.domesticShipping">Domestic Shipping: ${{ artwork.domesticShipping }}</span>
                 </li>
                 <li class="price">

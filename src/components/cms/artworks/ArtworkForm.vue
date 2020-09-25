@@ -40,7 +40,7 @@
                       <p>USD</p>
                     </div>
                     <div class="col-sm-4">
-                      <b-label>Buy Now Price</b-label>
+                      <label>Buy Now Price</label>
                       <b-form-group>
                         <b-input-group>
                           <b-input-group-text slot="prepend" class="bg-secondary text-white">
@@ -49,7 +49,7 @@
                           <b-form-input v-model="editedArtwork.price" placeholder="Buy Now Price" />
                         </b-input-group>
                       </b-form-group>
-                      <b-label>Auction Starting Bid</b-label>
+                      <label>Auction Starting Bid</label>
                       <b-form-group>
                         <b-input-group>
                           <b-input-group-text slot="prepend" class="bg-secondary text-white">
@@ -77,9 +77,8 @@
                         <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
                         <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
                       </div>
-                      <div>
-                        <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
-                      </div>
+                      <InputControl v-model="editedArtwork.location" title="Artwork location" />
+                      <SwitchControl v-model="editedArtwork.allowLocalPickup" title="Allow local pickup?" />
                     </div>
                   </div>
                   <hr />
