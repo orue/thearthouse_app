@@ -89,11 +89,13 @@
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
                   <DraggableList
                     v-model="publishedArtworks"
+                    :all-artworks="validArtworks"
                     image-field-name="cmsTableThumbUrl"
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
                     :show-remove-button="true"
-                    :show-add-more-button="false"
+                    :show-add-more-button="true"
+                    @RemoveObject="unpublishArtwork"
                   />
                 </b-tab>
                 <b-tab>
@@ -255,8 +257,8 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      filteredArtworks: [],
       publishedArtworks: [],
+      artworksToUnpublish: [],
       saving: false,
       coverImage: {},
       selectedImageUrl: "",
@@ -270,11 +272,14 @@ export default {
       },
     }),
     ...mapGetters("resources", ["gender"]),
+    validArtworks() {
+      return this.artworks.filter((a) => a.isValid)
+    },
     targetFolder() {
       return `artists/${this.editedArtist.id}`
     },
     coverImages() {
-      return this.filteredArtworks.map((artwork) => {
+      return this.artworks.map((artwork) => {
         return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsTableThumbUrl }
       })
     },
@@ -285,20 +290,24 @@ export default {
   created() {
     this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
     this.coverImage = { imageUrl: this.artist.coverImageUrl }
-    this.filteredArtworks = this.artworks.filter((artwork) => {
-      return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
-    })
     if (this.editedArtist.btsProfileImage && this.editedArtist.btsProfileImage.imageUrl) {
       this.selectedImageUrl = this.editedArtist.btsProfileImage.imageUrl
     }
-    this.publishedArtworks = this.filteredArtworks.filter((a) => a.isPublished)
+    this.publishedArtworks = this.artworks.filter((a) => a.isPublished)
   },
   methods: {
     async onSave() {
       this.saving = true
       try {
         this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
-        await this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
+        await this.$store.dispatch("cms/artworks/updateArtworkOrder", {
+          artistId: this.editedArtist.id,
+          artworks: this.publishedArtworks,
+        })
+        await this.$store.dispatch("cms/artworks/unpublishArtworks", {
+          artistId: this.editedArtist.id,
+          artworksToUnpublish: this.artworksToUnpublish,
+        })
         await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
@@ -322,6 +331,9 @@ export default {
     },
     updateProfileImage(image) {
       this.editedArtist.btsProfileImage = image
+    },
+    unpublishArtwork(artwork) {
+      this.artworksToUnpublish.push(artwork)
     },
   },
 }

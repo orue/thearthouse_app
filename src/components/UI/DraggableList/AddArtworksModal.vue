@@ -19,7 +19,7 @@
       </div>
       <AddArtworksModalCard
         v-for="(artwork, idx) in searchResults"
-        ref="ImageCard"
+        ref="ArtworkModalCard"
         :key="idx"
         :artwork="artwork"
         :idx="idx"
@@ -35,7 +35,8 @@ export default {
   name: "AddObjects",
   components: { AddArtworksModalCard },
   props: {
-    objectArray: { type: Array, required: true },
+    selectedObjects: { type: Array, required: true },
+    allObjects: { type: Array, required: true },
     title: {
       type: String,
       required: false,
@@ -50,33 +51,30 @@ export default {
         return ["title", "artistName"]
       },
     },
-    allObjectsGetterPath: {
-      type: String,
-      required: false,
-      default() {
-        return "cms/exhibitions/getArtworkData"
-      },
-    },
     showAddMoreButton: { type: Boolean, required: true },
   },
   data() {
     return {
-      editedObjectArray: this.objectArray.map((o) => ({ ...o })),
+      editedObjectArray: this.selectedObjects.map((o) => ({ ...o })),
       searchText: "",
     }
   },
   computed: {
-    allObjects() {
-      return this.$store.getters[this.allObjectsGetterPath]
+    selectedUrls() {
+      return this.selectedObjects.map((a) => `/artists/${a.artist.slug}/artworks/${a.slug}`)
     },
     unchosenObjects() {
-      const url = this.objectArray.map((a) => a.url)
-      return this.allObjects.filter(function (a) {
-        return !url.includes(a.url)
-      })
+      const urls = this.selectedUrls
+      return this.allObjects
+        .filter(function (a) {
+          return !urls.includes(`/artists/${a.artist.slug}/artworks/${a.slug}`)
+        })
+        .map((a) => {
+          return { ...a, artistName: a.artist.name }
+        })
     },
-    selectedObjects() {
-      const ImageCards = this.$refs.ImageCard
+    newChoices() {
+      const ImageCards = this.$refs.ArtworkModalCard
       const selectedImages = ImageCards.filter((ic) => {
         return ic.selected
       }).map((ic) => ic.artwork)
@@ -101,7 +99,7 @@ export default {
     saveChanges() {
       this.$emit(
         "saveChanges",
-        this.selectedObjects.map((o) => {
+        this.newChoices.map((o) => {
           return { ...o, label: `${o.title} by ${o.artistName}` }
         })
       )

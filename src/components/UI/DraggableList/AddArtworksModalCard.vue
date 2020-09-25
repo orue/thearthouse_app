@@ -11,7 +11,7 @@
 
 <script>
 export default {
-  name: "ModalCard",
+  name: "AddArtworksModalCard",
   props: {
     artwork: { type: Object, required: true },
     idx: { type: Number, required: true },
@@ -21,7 +21,7 @@ export default {
   },
   computed: {
     coverImageUrl() {
-      return this.artwork.coverImageUrl
+      return this.artwork.cmsTableThumbUrl
     },
     title() {
       return this.artwork.title

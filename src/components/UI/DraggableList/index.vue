@@ -26,7 +26,8 @@
     </div>
     <div class="d-flex align-items-center">
       <AddArtworksModal
-        :object-array="editedObjectArray"
+        :selected-objects="editedObjectArray"
+        :all-objects="allArtworks"
         :show-add-more-button="showAddMoreButton"
         @saveChanges="AddObjects"
       />
@@ -35,6 +36,7 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
 import DraggableCard from "./DraggableCard.vue"
 import AddArtworksModal from "./AddArtworksModal.vue"
 
@@ -43,6 +45,13 @@ export default {
   components: { DraggableCard, AddArtworksModal },
   props: {
     value: { type: Array, required: true },
+    allArtworks: {
+      type: Array,
+      required: false,
+      default() {
+        return []
+      },
+    },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
     title: { type: String, required: false, default: "" },
@@ -57,6 +66,7 @@ export default {
       dragging: false,
     }
   },
+
   watch: {
     editedObjectArray() {
       this.editedObjectArray.forEach((a, idx) => {
@@ -79,8 +89,9 @@ export default {
     RemoveObject(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
+      this.$emit("RemoveObject", objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
-        return a.coverImageUrl !== objectToRemove.coverImageUrl
+        return a[this.imageFieldName] !== objectToRemove[this.imageFieldName]
       })
     },
   },

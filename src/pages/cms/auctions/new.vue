@@ -1,6 +1,7 @@
 <template>
   <EventForm
     :event="auction"
+    :all-artworks="allArtworks"
     :title="'New Auction'"
     event-type="auctions"
     cover-image-action="cms/auctions/createThumbnails"
@@ -22,11 +23,13 @@ export default {
 
   async fetch({ store, params }) {
     await store.dispatch("cms/auctions/addAuction", {})
+    await store.dispatch("cms/auctions/fetchAllArtworkData")
   },
 
   computed: {
     ...mapGetters({
-      exhibition: "cms/auctions/getAuction",
+      auction: "cms/auctions/getAuction",
+      allArtworks: "cms/auctions/getArtworkData",
     }),
   },
   methods: {

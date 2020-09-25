@@ -1,6 +1,7 @@
 <template>
   <EventForm
     :event="auction"
+    :all-artworks="allArtworks"
     event-type="auctions"
     cover-image-action="cms/auctions/createThumbnails"
     edit-action="cms/auctions/editAuction"
@@ -25,6 +26,7 @@ export default {
   computed: {
     ...mapGetters({
       auction: "cms/auctions/getAuction",
+      allArtworks: "cms/auctions/getArtworkData",
     }),
   },
   methods: {
