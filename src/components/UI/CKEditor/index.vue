@@ -33,6 +33,13 @@ export default {
         return ""
       },
     },
+    placeholder: {
+      type: String,
+      required: false,
+      default() {
+        return "Type the content here!"
+      },
+    },
   },
 
   data() {
@@ -41,7 +48,7 @@ export default {
       editorConfig: {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
-        placeholder: "Type the content here!",
+        placeholder: this.placeholder,
       },
       editedBody: this.body ? this.body : "",
     }
