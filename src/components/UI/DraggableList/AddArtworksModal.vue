@@ -65,9 +65,13 @@ export default {
     },
     unchosenObjects() {
       const urls = this.selectedUrls
-      return this.allObjects.filter(function (a) {
-        return !urls.includes(`/artists/${a.artist.slug}/artworks/${a.slug}`)
-      })
+      return this.allObjects
+        .filter(function (a) {
+          return !urls.includes(`/artists/${a.artist.slug}/artworks/${a.slug}`)
+        })
+        .map((a) => {
+          return { ...a, artistName: a.artist.name }
+        })
     },
     newChoices() {
       const ImageCards = this.$refs.ArtworkModalCard

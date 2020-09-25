@@ -21,7 +21,7 @@ export default {
   },
   computed: {
     coverImageUrl() {
-      return this.artwork.coverImageUrl
+      return this.artwork.cmsTableThumbUrl
     },
     title() {
       return this.artwork.title
