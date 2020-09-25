@@ -52,21 +52,26 @@
                         :target-folder="resourceImageFolder"
                         :dispatch-action="'resources/addHomePageImage'"
                       />
-                      <OrderedList
+                      <DraggableList
                         v-model="bannerImages"
                         :image-field-name="'cmsThumbUrl'"
                         :label-field-name="'title'"
                         :title="'Home Page Banner Image Order'"
+                        :show-add-more-button="false"
+                        :allow-edit-label="false"
                       />
+                      <!-- todo: add a new modal for uploading a file  -->
                     </b-tab>
                     <b-tab>
                       <template slot="title"> Tiles</template>
 
-                      <OrderedList
+                      <DraggableList
                         v-model="homePageTiles"
                         :image-field-name="'imageUrl'"
                         :label-field-name="'title'"
                         :title="'Home Page Tile Order'"
+                        :show-add-more-button="false"
+                        :allow-edit-label="false"
                       />
                     </b-tab>
                   </b-tabs>
@@ -163,13 +168,12 @@ import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
 
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
-import OrderedList from "@/components/UI/OrderedList/OrderedList"
 
 import { mapState } from "vuex"
 
 export default {
   layout: "dashboard",
-  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader, OrderedList },
+  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader },
   data() {
     return {
       press: {},
