@@ -1,6 +1,7 @@
 <template>
   <EventForm
     :event="exhibition"
+    :all-artworks="allArtworks"
     title="Edit Exhibition"
     event-type="exhibitions"
     cover-image-action="cms/exhibitions/createThumbnails"
@@ -25,6 +26,7 @@ export default {
   computed: {
     ...mapGetters({
       exhibition: "cms/exhibitions/getExhibition",
+      allArtworks: "cms/exhibitions/getArtworkData",
     }),
   },
   methods: {

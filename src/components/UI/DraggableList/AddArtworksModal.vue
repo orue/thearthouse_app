@@ -51,13 +51,6 @@ export default {
         return ["title", "artistName"]
       },
     },
-    allObjectsGetterPath: {
-      type: String,
-      required: false,
-      default() {
-        return "cms/exhibitions/getArtworkData"
-      },
-    },
     showAddMoreButton: { type: Boolean, required: true },
   },
   data() {

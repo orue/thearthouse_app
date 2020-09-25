@@ -26,10 +26,9 @@
     </div>
     <div class="d-flex align-items-center">
       <AddArtworksModal
-        :object-array="editedObjectArray"
-        :show-add-more-button="showAddMoreButton"
         :selected-objects="editedObjectArray"
         :all-objects="allArtworks"
+        :show-add-more-button="showAddMoreButton"
         @saveChanges="AddObjects"
       />
     </div>
@@ -46,6 +45,13 @@ export default {
   components: { DraggableCard, AddArtworksModal },
   props: {
     value: { type: Array, required: true },
+    allArtworks: {
+      type: Array,
+      required: false,
+      default() {
+        return []
+      },
+    },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
     title: { type: String, required: false, default: "" },
@@ -60,9 +66,7 @@ export default {
       dragging: false,
     }
   },
-  computed: {
-    ...mapGetters("cms/exhibitions/", { allArtworks: "getArtworkData" }),
-  },
+
   watch: {
     editedObjectArray() {
       this.editedObjectArray.forEach((a, idx) => {
