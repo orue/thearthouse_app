@@ -39,15 +39,13 @@
           <h2><span class="dot" /> Viewing Room</h2>
         </div>
 
-        <div id="WallImageDiv" ref="WallImageDiv">
-          <ViewingRoom
-            :artwork="artwork"
-            :artworks="artworks"
-            :artist-name="artistName"
-            @artworkChanged="artworkChanged"
-            @wallChanged="wallChanged"
-          />
-        </div>
+        <ViewingRoom
+          :artwork="artwork"
+          :artworks="artworks"
+          :artist-name="artistName"
+          @artworkChanged="artworkChanged"
+          @wallChanged="wallChanged"
+        />
       </div>
     </section>
   </div>
