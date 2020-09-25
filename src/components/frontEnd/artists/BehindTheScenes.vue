@@ -56,12 +56,15 @@
     <div class="row">
       <div class="col-md-6">
         <client-only>
-          <div v-show="artist.btsVideoId" class="embed-responsive embed-responsive-16by9">
+          <div v-show="artist.btsHasVideo" class="embed-responsive embed-responsive-16by9">
             <iframe
               :src="artist.btsEmbedUrl"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
             />
+          </div>
+          <div class="text-overflow-bio overflow-auto">
+            <p class="text-justify" v-html="artist.btsRecentMediaContent" />
           </div>
         </client-only>
       </div>
