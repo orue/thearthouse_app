@@ -63,7 +63,7 @@
               allowfullscreen
             />
           </div>
-          <div class="text-overflow-bio overflow-auto">
+          <div v-show="!artist.btsHasVideo" class="text-overflow-bio overflow-auto">
             <p class="text-justify" v-html="artist.btsRecentMediaContent" />
           </div>
         </client-only>
