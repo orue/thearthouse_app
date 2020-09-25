@@ -28,6 +28,8 @@
       <AddArtworksModal
         :object-array="editedObjectArray"
         :show-add-more-button="showAddMoreButton"
+        :selected-objects="editedObjectArray"
+        :all-objects="allArtworks"
         @saveChanges="AddObjects"
       />
     </div>
@@ -35,6 +37,7 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
 import DraggableCard from "./DraggableCard.vue"
 import AddArtworksModal from "./AddArtworksModal.vue"
 
@@ -56,6 +59,9 @@ export default {
       editedObjectArray: [],
       dragging: false,
     }
+  },
+  computed: {
+    ...mapGetters("cms/exhibitions/", { allArtworks: "getArtworkData" }),
   },
   watch: {
     editedObjectArray() {

@@ -93,7 +93,7 @@
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
                     :show-remove-button="true"
-                    :show-add-more-button="false"
+                    :show-add-more-button="true"
                     @RemoveObject="unpublishArtwork"
                   />
                 </b-tab>

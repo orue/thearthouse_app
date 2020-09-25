@@ -35,7 +35,8 @@ export default {
   name: "AddObjects",
   components: { AddArtworksModalCard },
   props: {
-    objectArray: { type: Array, required: true },
+    selectedObjects: { type: Array, required: true },
+    allObjects: { type: Array, required: true },
     title: {
       type: String,
       required: false,
@@ -61,21 +62,18 @@ export default {
   },
   data() {
     return {
-      editedObjectArray: this.objectArray.map((o) => ({ ...o })),
+      editedObjectArray: this.selectedObjects.map((o) => ({ ...o })),
       searchText: "",
     }
   },
   computed: {
-    allObjects() {
-      return this.$store.getters[this.allObjectsGetterPath]
-    },
     unchosenObjects() {
-      const url = this.objectArray.map((a) => a.url)
+      const url = this.selectedObjects.map((a) => a.url)
       return this.allObjects.filter(function (a) {
         return !url.includes(a.url)
       })
     },
-    selectedObjects() {
+    newChoices() {
       const ImageCards = this.$refs.ImageCard
       const selectedImages = ImageCards.filter((ic) => {
         return ic.selected
@@ -101,7 +99,7 @@ export default {
     saveChanges() {
       this.$emit(
         "saveChanges",
-        this.selectedObjects.map((o) => {
+        this.newChoices.map((o) => {
           return { ...o, label: `${o.title} by ${o.artistName}` }
         })
       )
