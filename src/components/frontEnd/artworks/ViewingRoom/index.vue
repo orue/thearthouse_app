@@ -15,18 +15,18 @@
 
       <b-form-group v-show="!loadingImage">
         <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
-          <!-- <DraggableImage
-              :key="artwork.slug"
-              :src="artwork.imageUrl || ''"
-              :alt="artwork.title"
-              :height="artworkHeightOnScreen"
-              :width="artworkWidthOnScreen"
-              :x="x"
-              :y="y"
-              :boundary-x="wallImageDivWidth - 4"
-              :boundary-y="wallImageDivHeight - 4"
-              @imageMoved="imageMoved"
-            /> -->
+          <DraggableImage
+            :key="artwork.slug"
+            :src="artwork.imageUrl || ''"
+            :alt="artwork.title"
+            :height="artworkHeightOnScreen"
+            :width="artworkWidthOnScreen"
+            :x="x"
+            :y="y"
+            :boundary-x="wallImageDivWidth - 4"
+            :boundary-y="wallImageDivHeight - 4"
+            @imageMoved="imageMoved"
+          />
         </div>
       </b-form-group>
       <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button>
@@ -240,7 +240,7 @@ export default {
   background-position: center;
   background-size: cover;
   // background-size: 900px 600px;
-  width: 100%;
+  width: 900px;
   height: 600px;
   position: relative;
   margin: auto;
