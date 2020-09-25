@@ -114,9 +114,20 @@ export const actions = {
     commit("setArtworkOrder", newOrder)
   },
 
-  async updateArtworkOrder({ state }, artistId) {
+  async updateArtworkOrder({ state }, { artistId }) {
     if (state.artworkOrder.length > 0) {
       await this.$axios.patch(`/artists/${artistId}/artworkOrder`, state.artworkOrder)
+    }
+  },
+
+  async unpublishArtworks({ state }, { artistId, artworksToUnpublish }) {
+    if (artworksToUnpublish.length > 0) {
+      await this.$axios.patch(
+        `/artists/${artistId}/unpublishArtworks`,
+        artworksToUnpublish.map((a) => {
+          return { id: a.id }
+        })
+      )
     }
   },
 }

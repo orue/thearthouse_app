@@ -60,7 +60,6 @@
                         :show-add-more-button="false"
                         :allow-edit-label="false"
                       />
-                      <!-- todo: add a new modal for uploading a file  -->
                     </b-tab>
                     <b-tab>
                       <template slot="title"> Tiles</template>

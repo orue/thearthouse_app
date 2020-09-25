@@ -79,6 +79,7 @@ export default {
     RemoveObject(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
+      this.$emit("RemoveObject", objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a[this.imageFieldName] !== objectToRemove[this.imageFieldName]
       })
