@@ -77,6 +77,9 @@
                         <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
                         <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
                       </div>
+                      <div>
+                        <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
+                      </div>
                     </div>
                   </div>
                   <hr />
@@ -84,15 +87,13 @@
                     <div class="col-sm-4">
                       <h6>Basics</h6>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-sm-4">
                       <DropDown v-model="artistName" title="Artist" :options="artistNames" />
                       <InputControl v-model="editedArtwork.title" :title="'Title'" />
                       <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" />
                       <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
                       <InputControl v-model="editedArtwork.materials" :title="'Materials'" />
                       <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
-                      <InputControl v-model="editedArtwork.series" :title="'Series'" />
-                      <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork already framed?'" />
                       <SwitchControl v-model="editedArtwork.isEditioned" :title="'Is this an editioned work?'" />
                     </div>
                   </div>
@@ -118,18 +119,12 @@
                   <hr />
                   <div class="form-group row">
                     <div class="col-sm-4">
-                      <h6>Location</h6>
+                      <h6>Additional Information</h6>
                     </div>
-                    <div class="col-sm-8">
-                      <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
-                    </div>
-                  </div>
-                  <hr />
-                  <div class="form-group row">
                     <div class="col-sm-4">
-                      <h6>Authenticity</h6>
-                    </div>
-                    <div class="col-sm-8">
+                      <InputControl v-model="editedArtwork.series" :title="'Series'" />
+                      <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork framed?'" />
+                      <InputControl v-model="editedArtwork.signature" :title="'Signature'" />
                       <SwitchControl
                         v-model="editedArtwork.hasCertificateOfAuthenticity"
                         :title="'Does this artwork include a certificate of authenticity?'"
