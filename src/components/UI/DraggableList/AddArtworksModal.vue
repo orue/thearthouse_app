@@ -19,7 +19,7 @@
       </div>
       <AddArtworksModalCard
         v-for="(artwork, idx) in searchResults"
-        ref="ImageCard"
+        ref="ArtworkModalCard"
         :key="idx"
         :artwork="artwork"
         :idx="idx"
@@ -60,14 +60,17 @@ export default {
     }
   },
   computed: {
+    selectedUrls() {
+      return this.selectedObjects.map((a) => `/artists/${a.artist.slug}/artworks/${a.slug}`)
+    },
     unchosenObjects() {
-      const url = this.selectedObjects.map((a) => a.url)
+      const urls = this.selectedUrls
       return this.allObjects.filter(function (a) {
-        return !url.includes(a.url)
+        return !urls.includes(`/artists/${a.artist.slug}/artworks/${a.slug}`)
       })
     },
     newChoices() {
-      const ImageCards = this.$refs.ImageCard
+      const ImageCards = this.$refs.ArtworkModalCard
       const selectedImages = ImageCards.filter((ic) => {
         return ic.selected
       }).map((ic) => ic.artwork)
