@@ -14,21 +14,21 @@
         <DraggableCard
           v-for="(object, idx) in editedObjectArray"
           :key="idx"
-          :artwork="object"
+          :object="object"
           :idx="idx"
-          :draggable="true"
           class="list-group-item"
           :image-field-name="imageFieldName"
           :label-field-name="labelFieldName"
-          @removeAt="RemoveArtwork(object)"
+          :allow-edit-label="allowEditLabel"
+          @removeAt="RemoveObject(object)"
         />
       </draggable>
     </div>
     <div class="d-flex align-items-center">
-      <AddObjectsModal
+      <AddArtworksModal
         :object-array="editedObjectArray"
         :show-add-more-button="showAddMoreButton"
-        @saveChanges="AddArtworks"
+        @saveChanges="AddObjects"
       />
     </div>
   </div>
@@ -36,23 +36,18 @@
 
 <script>
 import DraggableCard from "./DraggableCard.vue"
-import AddObjectsModal from "./AddObjectsModal.vue"
+import AddArtworksModal from "./AddArtworksModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { DraggableCard, AddObjectsModal },
+  components: { DraggableCard, AddArtworksModal },
   props: {
     value: { type: Array, required: true },
-    title: {
-      type: String,
-      required: false,
-      default() {
-        return "TITLE GOES HERE"
-      },
-    },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
+    title: { type: String, required: false, default: "" },
     showAddMoreButton: { type: Boolean, required: false, default: true },
+    allowEditLabel: { type: Boolean, required: false, default: false },
   },
 
   data() {
@@ -60,12 +55,10 @@ export default {
       enabled: true,
       editedObjectArray: [],
       dragging: false,
-      searchText: "",
-      attributesToWatch: ["title", "artistName"],
     }
   },
   watch: {
-    editedObjectArray(newArtworks) {
+    editedObjectArray() {
       this.editedObjectArray.forEach((a, idx) => {
         a.orderId = idx + 1
       })
@@ -79,11 +72,11 @@ export default {
   },
 
   methods: {
-    AddArtworks(artworks) {
+    AddObjects(artworks) {
       this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
 
-    RemoveArtwork(objectToRemove) {
+    RemoveObject(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {

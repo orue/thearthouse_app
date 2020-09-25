@@ -92,6 +92,7 @@
                     image-field-name="cmsTableThumbUrl"
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
+                    :show-remove-button="true"
                     :show-add-more-button="false"
                   />
                 </b-tab>
@@ -141,11 +142,38 @@
                       </div>
                     </b-tab>
                     <b-tab>
-                      <template slot="title"> <i class="ti-youtube" /> YouTube video</template>
-                      <p>
-                        Paste the video URL here and click SAVE when done editing.
-                      </p>
-                      <InputControl v-model="editedArtist.btsVideoUrl" />
+                      <template slot="title"> <i class="ti-youtube" /> Recent Media</template>
+                      <InputControl v-model="editedArtist.btsRecentMediaHeader" title="Recent Media Header" />
+                      <hr />
+                      <div class="col-sm-3">
+                        <h6>Recent Media Type</h6>
+                      </div>
+                      <div class="col-sm-3">
+                        Article
+                        <b-form-checkbox
+                          v-model="editedArtist.btsHasVideo"
+                          class="video-switch"
+                          label="Form-checkbox"
+                          switch
+                        >
+                          Video
+                        </b-form-checkbox>
+                      </div>
+                      <hr />
+                      <div v-show="editedArtist.btsHasVideo">
+                        <p>
+                          Paste the video URL here and click SAVE when done editing.
+                        </p>
+                        <InputControl v-model="editedArtist.btsVideoUrl" />
+                      </div>
+                      <div v-show="!editedArtist.btsHasVideo">
+                        <CKEditor
+                          v-model="editedArtist.btsRecentMediaContent"
+                          :body="editedArtist.btsRecentMediaContent"
+                          :image-folder="targetFolder"
+                          placeholder="Add recent media content here"
+                        />
+                      </div>
                     </b-tab>
                   </b-tabs>
                 </b-tab>
@@ -299,6 +327,10 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.video-switch {
+  display: inline;
+}
+
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 500px;
 }
