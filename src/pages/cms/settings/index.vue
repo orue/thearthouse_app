@@ -82,10 +82,12 @@
                           <template slot="title">Categories</template>
                           <DraggableList
                             v-model="press.categories"
-                            page-name="press"
-                            list-name="categories"
-                            :title="'Categories'"
-                            @editText="editText"
+                            title="Categories"
+                            label-field-name="text"
+                            image-field-name=""
+                            :show-add-more-button="true"
+                            :allow-edit-label="true"
+                            @updateText="updateText"
                           />
                         </b-tab>
                       </b-tabs>
@@ -97,20 +99,24 @@
                           <template slot="title">Medium</template>
                           <DraggableList
                             v-model="artworks.medium"
-                            page-name="artworks"
-                            list-name="medium"
-                            :title="'Medium'"
-                            @editText="editText"
+                            title="Medium"
+                            label-field-name="text"
+                            image-field-name=""
+                            :show-add-more-button="true"
+                            :allow-edit-label="true"
+                            @updateText="updateText"
                           />
                         </b-tab>
                         <b-tab>
                           <template slot="title">Categories</template>
                           <DraggableList
                             v-model="artworks.categories"
-                            page-name="artworks"
-                            list-name="categories"
-                            :title="'Categories'"
-                            @editText="editText"
+                            title="Categories"
+                            label-field-name="text"
+                            image-field-name=""
+                            :show-add-more-button="true"
+                            :allow-edit-label="true"
+                            @updateText="updateText"
                           />
                         </b-tab>
                       </b-tabs>
@@ -122,10 +128,12 @@
                           <template slot="title">Gender</template>
                           <DraggableList
                             v-model="artists.gender"
-                            page-name="artists"
-                            list-name="gender"
-                            :title="'Gender'"
-                            @editText="editText"
+                            title="Gender"
+                            label-field-name="text"
+                            image-field-name=""
+                            :show-add-more-button="true"
+                            :allow-edit-label="true"
+                            @updateText="updateText"
                           />
                         </b-tab>
                       </b-tabs>
@@ -149,7 +157,7 @@
 </template>
 
 <script>
-import DraggableList from "./DraggableList"
+import DraggableList from "@/components/UI/DraggableList"
 import InputControl from "@/components/UI/InputControl"
 import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
@@ -221,12 +229,9 @@ export default {
       const clone = { ...obj }
       return clone
     },
-    editText({ pageName, listName, oldText, newText }) {
-      const list = this[pageName][listName]
-      const item = list.find((i) => i.text === oldText)
-      item.text = newText
-
-      this.$store.commit("resources/editText", { pageName, listName, oldText, newText })
+    updateText({ obj }) {
+      console.log("updateText")
+      // this.$store.commit("resources/editText", { pageName, listName, oldText, newText })
     },
     async patchLists(pageName, obj) {
       const promises = []

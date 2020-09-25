@@ -1,7 +1,7 @@
 <template>
   <div class="d-flex align-items-center p-3">
     <b-btn v-show="showAddMoreButton" class="btn rounded-0" variant="primary" @click="$bvModal.show('add-artwork')">
-      <span>Add</span><i class="far fa-plus-square" />
+      <span>Add Artworks&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
       id="add-artwork"
@@ -17,17 +17,23 @@
       <div>
         <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
       </div>
-      <ModalCard v-for="(artwork, idx) in searchResults" ref="ImageCard" :key="idx" :artwork="artwork" :idx="idx" />
+      <AddArtworksModalCard
+        v-for="(artwork, idx) in searchResults"
+        ref="ImageCard"
+        :key="idx"
+        :artwork="artwork"
+        :idx="idx"
+      />
     </b-modal>
   </div>
 </template>
 
 <script>
-import ModalCard from "./ModalCard.vue"
+import AddArtworksModalCard from "./AddArtworksModalCard.vue"
 
 export default {
   name: "AddObjects",
-  components: { ModalCard },
+  components: { AddArtworksModalCard },
   props: {
     objectArray: { type: Array, required: true },
     title: {
@@ -46,7 +52,7 @@ export default {
     },
     allObjectsGetterPath: {
       type: String,
-      requierd: false,
+      required: false,
       default() {
         return "cms/exhibitions/getArtworkData"
       },
@@ -93,7 +99,12 @@ export default {
       this.$emit("closeModal")
     },
     saveChanges() {
-      this.$emit("saveChanges", this.selectedObjects)
+      this.$emit(
+        "saveChanges",
+        this.selectedObjects.map((o) => {
+          return { ...o, label: `${o.title} by ${o.artistName}` }
+        })
+      )
     },
   },
 }

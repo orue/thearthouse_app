@@ -4,15 +4,25 @@
       <b-col class="col-1">
         <i class="ti-arrows-vertical handle" />
       </b-col>
-      <b-col v-show="artwork[imageFieldName]" class="col-2">
-        <b-img :src="artwork[imageFieldName]" float rounded="0" />
+      <b-col v-show="object[imageFieldName]" class="col-2">
+        <b-img :src="object[imageFieldName]" float rounded="0" />
       </b-col>
       <b-col class="col-8">
-        <b-badge v-show="showOrderNumber" pill variant="warning">{{ artwork.orderId }}</b-badge>
-        <span class="title">{{ artwork[labelFieldName] }}</span>
+        <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge>
+        <span class="title">
+          <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
+          <input
+            v-show="allowEditLabel === true && editing === true"
+            ref="labelInputBox"
+            v-model="object[labelFieldName]"
+            @blur="updateText"
+            @keyup.enter="updateText"
+            @keyup.esc="cancelEdit"
+          />
+        </span>
       </b-col>
       <b-col class="col-1">
-        <i v-show="showRemoveButton" class="ti-close" @click="removeAt" />
+        <i v-show="showRemoveButton" class="ti-close close-button" @click="removeAt" />
       </b-col>
     </b-row>
   </div>
@@ -22,20 +32,43 @@
 export default {
   name: "DraggableCard",
   props: {
-    artwork: { type: Object, required: true },
+    object: { type: Object, required: true },
     idx: { type: Number, required: true },
-    draggable: { type: Boolean, required: true },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
+    allowEditLabel: { type: Boolean, required: true },
   },
   data() {
-    return { selected: false }
+    return {
+      selected: false,
+      editing: false,
+    }
   },
+  // watch: {
+  //   object() {
+  //     this.editedLabel = this.object[this.labelField]
+  //   },
+  // },
   methods: {
     removeAt() {
       this.$emit("removeAt")
+    },
+    setEditable() {
+      if (this.allowEditLabel === true) {
+        this.editing = true
+        this.$nextTick().then((_) => {
+          this.$refs.labelInputBox.focus()
+        })
+      }
+    },
+    updateText(newText) {
+      this.editing = false
+      this.$emit("updateText")
+    },
+    cancelEdit() {
+      this.editing = false
     },
   },
 }
@@ -43,6 +76,10 @@ export default {
 <style lang="scss" scoped>
 .all-scroll {
   cursor: all-scroll;
+}
+
+.close-button {
+  cursor: pointer;
 }
 
 img {

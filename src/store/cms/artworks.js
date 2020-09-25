@@ -62,11 +62,14 @@ export const actions = {
     })
   },
 
-  deleteArtwork({ commit }, artwork) {
-    const artistSlug = artwork.artist.slug || "no-artist"
-    return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`).catch((err) => {
-      throw err
-    })
+  async deleteArtwork({ commit }, artwork) {
+    try {
+      const artistSlug = artwork.artist.slug || "no-artist"
+      await this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`)
+      commit("removeArtwork", artwork)
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
 
   async addImage({ commit, state }, imageUrl) {
@@ -143,6 +146,10 @@ export const mutations = {
 
   addImage(state, image) {
     state.artwork.images.push(image)
+  },
+
+  removeArtwork(state, artwork) {
+    state.artworks = state.artworks.filter((a) => a.id !== artwork.id)
   },
 
   setCoverImage(state, { coverImageUrl, fileName, uncroppedImageUrl }) {
