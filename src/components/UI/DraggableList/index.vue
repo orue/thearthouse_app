@@ -80,7 +80,7 @@ export default {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
-        return a.coverImageUrl !== objectToRemove.coverImageUrl
+        return a[this.imageFieldName] !== objectToRemove[this.imageFieldName]
       })
     },
   },
