@@ -73,7 +73,6 @@ export default {
         a.orderId = idx + 1
       })
       this.$emit("input", this.editedObjectArray)
-      this.$store.dispatch("cms/artworks/trackArtworkOrder", this.editedObjectArray)
     },
   },
 

@@ -300,7 +300,10 @@ export default {
       this.saving = true
       try {
         this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
-        await this.$store.dispatch("cms/artworks/updateArtworkOrder", { artistId: this.editedArtist.id })
+        await this.$store.dispatch("cms/artworks/updateArtworkOrder", {
+          artistId: this.editedArtist.id,
+          artworks: this.publishedArtworks,
+        })
         await this.$store.dispatch("cms/artworks/unpublishArtworks", {
           artistId: this.editedArtist.id,
           artworksToUnpublish: this.artworksToUnpublish,

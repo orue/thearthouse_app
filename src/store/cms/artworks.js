@@ -3,7 +3,6 @@ export const state = () => ({
   artwork: {},
   artistSlug: "",
   pagination: {},
-  artworkOrder: [],
 })
 
 async function ResizeImage(imageUrl, height, width, axios, overwrite, maintainAspectRatio, imageName) {
@@ -107,17 +106,11 @@ export const actions = {
     }
   },
 
-  async trackArtworkOrder({ commit }, newArtworks) {
-    const newOrder = newArtworks.map((artwork) => {
+  async updateArtworkOrder({ state }, { artistId, artworks }) {
+    const artworkOrder = artworks.map((artwork) => {
       return { id: artwork.id, orderId: artwork.orderId }
     })
-    commit("setArtworkOrder", newOrder)
-  },
-
-  async updateArtworkOrder({ state }, { artistId }) {
-    if (state.artworkOrder.length > 0) {
-      await this.$axios.patch(`/artists/${artistId}/artworkOrder`, state.artworkOrder)
-    }
+    await this.$axios.patch(`/artists/${artistId}/artworkOrder`, artworkOrder)
   },
 
   async unpublishArtworks({ state }, { artistId, artworksToUnpublish }) {
@@ -179,10 +172,6 @@ export const mutations = {
 
   setPageNum(state, newPage) {
     state.pagination.pageNum = newPage
-  },
-
-  setArtworkOrder(state, artworkOrder) {
-    state.artworkOrder = artworkOrder
   },
 
   setArtistSlug(state, artistSlug) {
