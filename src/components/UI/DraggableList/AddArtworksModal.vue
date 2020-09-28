@@ -61,17 +61,13 @@ export default {
   },
   computed: {
     selectedUrls() {
-      return this.selectedObjects.map((a) => `/artists/${a.artist.slug}/artworks/${a.slug}`)
+      return this.selectedObjects.map((a) => a.url)
     },
     unchosenObjects() {
       const urls = this.selectedUrls
-      return this.allObjects
-        .filter(function (a) {
-          return !urls.includes(`/artists/${a.artist.slug}/artworks/${a.slug}`)
-        })
-        .map((a) => {
-          return { ...a, artistName: a.artist.name }
-        })
+      return this.allObjects.filter(function (a) {
+        return !urls.includes(a.url)
+      })
     },
     newChoices() {
       const ImageCards = this.$refs.ArtworkModalCard
