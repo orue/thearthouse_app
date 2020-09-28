@@ -134,16 +134,8 @@ img {
   margin-left: 1.5em;
 }
 
-// ::v-deep figure {
-//   // display: block;
-//   border: 1px #cccccc solid;
-//   // padding: 4px;
-//   // margin: auto;
-// }
-
 ::v-deep .image-style-align-right {
   float: right;
-  // margin-left: var(--ck-image-style-spacing);
 }
 
 ::v-deep .image.image_resized {
