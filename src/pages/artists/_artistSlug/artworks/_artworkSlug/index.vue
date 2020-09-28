@@ -131,7 +131,7 @@
                   </span>
                 </li>
                 <li class="price">
-                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
                 </li>
               </ul>
 
