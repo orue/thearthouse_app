@@ -1,8 +1,9 @@
 <template>
   <div class="img-wrap">
-    <img :src="coverImageUrl" />
+    <img :src="artwork.cmsTableThumbUrl" />
     <b-form-checkbox v-model="selected">
-      <h4>{{ label }}</h4>
+      <h6>{{ artwork.title }}</h6>
+      <p>{{ artwork.artistName }}</p>
     </b-form-checkbox>
   </div>
 </template>
@@ -16,20 +17,6 @@ export default {
   },
   data() {
     return { selected: false }
-  },
-  computed: {
-    coverImageUrl() {
-      return this.artwork.cmsTableThumbUrl
-    },
-    title() {
-      return this.artwork.title
-    },
-    artistName() {
-      return this.artwork.artistName
-    },
-    label() {
-      return `${this.title} (${this.artistName})`
-    },
   },
 }
 </script>
