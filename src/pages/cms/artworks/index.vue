@@ -7,7 +7,7 @@
       :button-text="'Add Artwork'"
       :button-to="'/cms/artworks/new'"
     />
-    <ArtworksTable :filter-by-artist-slug="artistSlug" />
+    <ArtworksTable :filter-by-artist-slug="artistSlug" :completed="completed" />
     <div />
   </section>
 </template>
@@ -36,11 +36,17 @@ export default {
         return ""
       }
     },
+    completed() {
+      if (this.$route.query) return this.$route.query.completed === "true"
+      else return false
+    },
     artistSlugNames() {
       return this.$store.getters["cms/artists/artistSlugNames"]
     },
     title() {
-      return this.artistSlug ? `Artworks: ${this.artistName}` : "Artworks"
+      let t = this.artistSlug ? `Artworks: ${this.artistName}` : "Artworks"
+      if (this.completed) t += " (completed only)"
+      return t
     },
     artistName() {
       return this.artistSlugNames[this.artistSlug] || this.artistSlug || ""

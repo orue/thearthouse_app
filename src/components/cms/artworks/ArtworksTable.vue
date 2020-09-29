@@ -81,6 +81,13 @@ import { mapState } from "vuex"
 export default {
   components: { CMSRowButtons },
   props: {
+    completed: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
+      },
+    },
     filterByArtistSlug: {
       type: String,
       required: false,
@@ -127,13 +134,10 @@ export default {
         return state.cms.artworks.pagination.pageNum
       },
       filteredArtworks() {
-        if (this.artistSlug) {
-          return this.artworks.filter((a) => {
-            return a.artist.slug == this.artistSlug
-          })
-        } else {
-          return this.artworks
-        }
+        let artworks = this.artworks
+        if (this.artistSlug) artworks = this.artworks.filter((a) => a.artist.slug == this.artistSlug)
+        if (this.completed) artworks = artworks.filter((a) => a.isValid)
+        return artworks
       },
     }),
     rows() {
