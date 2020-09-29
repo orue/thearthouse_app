@@ -37,9 +37,13 @@
 
             <template v-slot:cell(isPublished)="data">
               <span class="title">
-                {{
-                  data.item.isPublished ? "yes" : data.item.missingFields ? `no (missing ${data.item.missingFields})` : "no"
-                }}
+                {{ data.item.isPublished ? "yes" : "no" }}
+              </span>
+            </template>
+
+            <template v-slot:cell(isValid)="data">
+              <span class="title">
+                {{ data.item.isValid ? "yes" : data.item.missingFields ? `no (missing ${data.item.missingFields})` : "no" }}
               </span>
             </template>
 
@@ -106,6 +110,7 @@ export default {
         { key: "cmsTableThumbUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "isPublished", label: "Published", sortable: true },
+        { key: "isValid", label: "Completed", sortable: true },
         { key: "action", sortable: false },
       ],
     }
