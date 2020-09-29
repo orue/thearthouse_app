@@ -88,6 +88,13 @@ export default {
         return false
       },
     },
+    published: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
+      },
+    },
     filterByArtistSlug: {
       type: String,
       required: false,
@@ -137,6 +144,7 @@ export default {
         let artworks = this.artworks
         if (this.artistSlug) artworks = this.artworks.filter((a) => a.artist.slug == this.artistSlug)
         if (this.completed) artworks = artworks.filter((a) => a.isValid)
+        if (this.published) artworks = artworks.filter((a) => a.isPublished)
         return artworks
       },
     }),
