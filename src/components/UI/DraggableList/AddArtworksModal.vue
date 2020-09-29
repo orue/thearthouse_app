@@ -11,7 +11,7 @@
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
-      title="Exhibition Artwork Sellection"
+      title="Exhibition Artwork Selection"
       @ok="saveChanges"
     >
       <div>

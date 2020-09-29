@@ -21,7 +21,7 @@
             <hr />
             <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3" :lazy="true">
-                <b-tab active>
+                <b-tab>
                   <template slot="title"> <i class="ti-eye" />Overview</template>
                   <div class="form-group row">
                     <div class="col-sm-2">
@@ -74,7 +74,7 @@
                     </b-form-group>
                   </div>
                 </b-tab>
-                <b-tab>
+                <b-tab active>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
                   <DraggableList
                     v-model="editedEvent.artworks"

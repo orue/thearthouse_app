@@ -1,10 +1,12 @@
 <template>
   <b-form-group>
     <div class="col-12">
-      <img :src="coverImageUrl" thumbnail />
-      <b-form-checkbox v-model="selected" :label="title">
+      <div class="img-wrap">
+        <img :src="coverImageUrl" />
+      </div>
+      <!-- <b-form-checkbox v-model="selected">
         <h4>{{ label }}</h4>
-      </b-form-checkbox>
+      </b-form-checkbox> -->
     </div>
   </b-form-group>
 </template>
@@ -35,3 +37,30 @@ export default {
   },
 }
 </script>
+<style lang="scss" scoped>
+.img-wrap {
+  margin: 10px;
+  position: relative;
+  display: inline-block;
+  font-size: 0;
+}
+.img-wrap .close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 100;
+  background-color: #fff;
+  padding: 5px 2px 2px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.2;
+  text-align: center;
+  font-size: 22px;
+  line-height: 10px;
+  border-radius: 50%;
+}
+.img-wrap:hover .close {
+  opacity: 1;
+}
+</style>
