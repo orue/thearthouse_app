@@ -80,7 +80,7 @@
                     v-model="editedEvent.artworks"
                     :all-artworks="allArtworks"
                     title="Artworks"
-                    image-field-name="coverImageUrl"
+                    image-field-name="cmsTableThumbUrl"
                     label-field-name="label"
                   />
                 </b-tab>
