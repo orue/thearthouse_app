@@ -17,13 +17,15 @@
       <div>
         <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
       </div>
-      <AddArtworksModalCard
-        v-for="(artwork, idx) in searchResults"
-        ref="ArtworkModalCard"
-        :key="idx"
-        :artwork="artwork"
-        :idx="idx"
-      />
+      <b-form-group>
+        <AddArtworksModalCard
+          v-for="(artwork, idx) in searchResults"
+          ref="ArtworkModalCard"
+          :key="idx"
+          :artwork="artwork"
+          :idx="idx"
+        />
+      </b-form-group>
     </b-modal>
   </div>
 </template>

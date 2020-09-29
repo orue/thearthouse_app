@@ -1,14 +1,10 @@
 <template>
-  <b-form-group>
-    <div class="col-12">
-      <div class="img-wrap">
-        <img :src="coverImageUrl" />
-      </div>
-      <!-- <b-form-checkbox v-model="selected">
-        <h4>{{ label }}</h4>
-      </b-form-checkbox> -->
-    </div>
-  </b-form-group>
+  <div class="img-wrap">
+    <img :src="coverImageUrl" />
+    <b-form-checkbox v-model="selected">
+      <h4>{{ label }}</h4>
+    </b-form-checkbox>
+  </div>
 </template>
 
 <script>
