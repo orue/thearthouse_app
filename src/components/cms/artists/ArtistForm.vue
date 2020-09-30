@@ -89,7 +89,7 @@
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
                   <DraggableList
                     v-model="publishedArtworks"
-                    :all-artworks="validArtworks"
+                    :all-artworks="completedArtworks"
                     image-field-name="cmsTableThumbUrl"
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
@@ -205,7 +205,6 @@ import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import DatePicker from "@/components/UI/DatePicker"
-import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageCaptions from "./BTSImageCaptions"
 import DraggableList from "@/components/UI/DraggableList"
@@ -272,8 +271,8 @@ export default {
       },
     }),
     ...mapGetters("resources", ["gender"]),
-    validArtworks() {
-      return this.artworks.filter((a) => a.isValid)
+    completedArtworks() {
+      return this.artworks.filter((a) => a.isCompleted)
     },
     targetFolder() {
       return `artists/${this.editedArtist.id}`
@@ -308,7 +307,10 @@ export default {
           artistId: this.editedArtist.id,
           artworksToUnpublish: this.artworksToUnpublish,
         })
-        await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
+        await this.$store.dispatch("cms/artists/editArtist", {
+          ...this.editedArtist,
+          publishedArtworksCount: this.publishedArtworks.length,
+        })
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {
