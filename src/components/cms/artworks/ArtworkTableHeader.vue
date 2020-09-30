@@ -6,21 +6,8 @@
           <h4 class="font-weight-bold">
             {{ title }}
           </h4>
-          <nuxt-link v-show="showAllLink" :to="showAllLinkHref">remove filter</nuxt-link>
         </div>
-        <div class="col-4">
-          <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
-          <b-form-checkbox-group
-            v-model="completedArtworksSelections"
-            label="Completed Artworks"
-            :options="completedArtworksOptions"
-          />
-          <b-form-checkbox-group
-            v-model="publishedArtworksSelections"
-            label="Published Artworks"
-            :options="publishedArtworksOptions"
-          />
-        </div>
+        <ArtworkTableFilters @changeFilter="changeFilter" />
         <div class="col-8 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
             <div class="border-right pr-4 mb-3 mb-xl-0" />
@@ -56,11 +43,13 @@
 
 <script>
 import DropDown from "@/components/UI/DropDown"
+import ArtworkTableFilters from "./ArtworkTableFilters"
 import { mapGetters } from "vuex"
 
 export default {
   components: {
     DropDown,
+    ArtworkTableFilters,
   },
   props: {
     title: { type: String, required: true },
@@ -144,12 +133,8 @@ export default {
       const url = `/cms/artworks/new`
       this.$router.push(url)
     },
-    changeFilter() {
-      this.$emit("changeFilter", {
-        artistSlug: this.artistNameSlugs[this.artistFilter],
-        completed: this.completedArtworksFilter,
-        published: this.publishedArtworksFilter,
-      })
+    changeFilter(filter) {
+      this.$emit("changeFilter", filter)
     },
   },
 }
