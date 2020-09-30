@@ -89,7 +89,7 @@
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
                   <DraggableList
                     v-model="publishedArtworks"
-                    :all-artworks="validArtworks"
+                    :all-artworks="completedArtworks"
                     image-field-name="cmsTableThumbUrl"
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
@@ -271,8 +271,8 @@ export default {
       },
     }),
     ...mapGetters("resources", ["gender"]),
-    validArtworks() {
-      return this.artworks.filter((a) => a.isValid)
+    completedArtworks() {
+      return this.artworks.filter((a) => a.isCompleted)
     },
     targetFolder() {
       return `artists/${this.editedArtist.id}`

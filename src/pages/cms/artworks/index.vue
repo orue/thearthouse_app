@@ -37,12 +37,12 @@ export default {
       }
     },
     completed() {
-      if (this.$route.query) return this.$route.query.completed === "true"
-      else return false
+      if (this.$route.query && this.$route.query.completed) return this.$route.query.completed === "true"
+      else return undefined
     },
     published() {
-      if (this.$route.query) return this.$route.query.published === "true"
-      else return false
+      if (this.$route.query && this.$route.query.published) return this.$route.query.published === "true"
+      else return undefined
     },
     artistSlugNames() {
       return this.$store.getters["cms/artists/artistSlugNames"]

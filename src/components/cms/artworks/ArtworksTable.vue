@@ -41,9 +41,11 @@
               </span>
             </template>
 
-            <template v-slot:cell(isValid)="data">
+            <template v-slot:cell(isCompleted)="data">
               <span class="title">
-                {{ data.item.isValid ? "yes" : data.item.missingFields ? `no (missing ${data.item.missingFields})` : "no" }}
+                {{
+                  data.item.isCompleted ? "yes" : data.item.missingFields ? `no (missing ${data.item.missingFields})` : "no"
+                }}
               </span>
             </template>
 
@@ -85,14 +87,14 @@ export default {
       type: Boolean,
       required: false,
       default() {
-        return false
+        return undefined
       },
     },
     published: {
       type: Boolean,
       required: false,
       default() {
-        return false
+        return undefined
       },
     },
     filterByArtistSlug: {
@@ -124,7 +126,7 @@ export default {
         { key: "cmsTableThumbUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "isPublished", label: "Published", sortable: true },
-        { key: "isValid", label: "Completed", sortable: true },
+        { key: "isCompleted", label: "Completed", sortable: true },
         { key: "action", sortable: false },
       ],
     }
@@ -142,9 +144,9 @@ export default {
       },
       filteredArtworks() {
         let artworks = this.artworks
-        if (this.artistSlug) artworks = this.artworks.filter((a) => a.artist.slug == this.artistSlug)
-        if (this.completed) artworks = artworks.filter((a) => a.isValid)
-        if (this.published) artworks = artworks.filter((a) => a.isPublished)
+        if (this.artistSlug) artworks = artworks.filter((a) => a.artist.slug == this.artistSlug)
+        if (this.completed !== undefined) artworks = artworks.filter((a) => a.isCompleted === this.completed)
+        if (this.published !== undefined) artworks = artworks.filter((a) => a.isPublished === this.published)
         return artworks
       },
     }),
