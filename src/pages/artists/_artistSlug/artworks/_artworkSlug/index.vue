@@ -30,7 +30,7 @@
     <!-- Start Artwork Details Area -->
     <section class="products-details-area ptb-60">
       <div class="container">
-        <div class="row">
+        <div class="row" oncontextmenu="return false">
           <client-only>
             <CoolLightBox
               :items="imageUrls"
@@ -103,6 +103,12 @@
                 </li>
                 <li>
                   <span>{{ artwork.classification }}</span>
+                </li>
+                <li v-if="artwork.exhibition">
+                  <EventCard event-type="exhibition" :event="artwork.exhibition" />
+                </li>
+                <li v-if="artwork.auction">
+                  <EventCard event-type="auction" :event="artwork.auction" />
                 </li>
                 <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
@@ -190,9 +196,11 @@
 
 <script>
 import { mapState } from "vuex"
+import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 
 export default {
   name: "Artwork",
+  components: { EventCard },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
@@ -247,15 +255,6 @@ export default {
       return `${(this.artwork.width * 2.54).toFixed(2)}
        x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
     },
-  },
-  mounted() {
-    window.addEventListener(
-      "contextmenu",
-      function (e) {
-        e.preventDefault()
-      },
-      false
-    )
   },
   methods: {
     onImgClick(index) {

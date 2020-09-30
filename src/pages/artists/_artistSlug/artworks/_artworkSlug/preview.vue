@@ -34,7 +34,7 @@
     </div>
 
     <section class="ptb-60">
-      <div class="container">
+      <div class="container" oncontextmenu="return false">
         <div class="section-title">
           <h2><span class="dot" /> Viewing Room</h2>
         </div>
@@ -87,15 +87,6 @@ export default {
     artistName() {
       return this.artist ? this.artist.name || "" : ""
     },
-  },
-  mounted() {
-    window.addEventListener(
-      "contextmenu",
-      function (e) {
-        e.preventDefault()
-      },
-      false
-    )
   },
   methods: {
     artworkChanged({ id }) {
