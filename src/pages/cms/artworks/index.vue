@@ -32,17 +32,11 @@ export default {
   data() {
     return {
       artistSlug: this.$route.query ? this.$route.query.artist || "" : "",
+      completed: this.$route.query && this.$route.query.completed ? this.$route.query.completed === "true" : undefined,
+      published: this.$route.query && this.$route.query.published ? this.$route.query.published === "true" : undefined,
     }
   },
   computed: {
-    completed() {
-      if (this.$route.query && this.$route.query.completed) return this.$route.query.completed === "true"
-      else return undefined
-    },
-    published() {
-      if (this.$route.query && this.$route.query.published) return this.$route.query.published === "true"
-      else return undefined
-    },
     artistSlugNames() {
       return this.$store.getters["cms/artists/artistSlugNames"]
     },
@@ -57,8 +51,9 @@ export default {
     },
   },
   methods: {
-    changeFilter({ artistSlug }) {
+    changeFilter({ artistSlug, completed }) {
       this.artistSlug = artistSlug
+      this.completed = completed
     },
   },
 }

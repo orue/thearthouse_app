@@ -9,7 +9,12 @@
           <nuxt-link v-show="showAllLink" :to="showAllLinkHref">remove filter</nuxt-link>
         </div>
         <div class="col-4">
-          <DropDown v-model="filterByArtist" title="Artist" :options="artistNames" />
+          <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
+          <b-form-checkbox-group
+            v-model="completedArtworksSelections"
+            label="Completed Artworks"
+            :options="completedArtworksOptions"
+          />
         </div>
         <div class="col-8 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
@@ -86,7 +91,9 @@ export default {
   data() {
     return {
       artistName: "",
-      filterByArtist: "",
+      artistFilter: "",
+      completedArtworksOptions: ["show completed", "show incompleted"],
+      completedArtworksSelections: [],
     }
   },
   computed: {
@@ -97,10 +104,19 @@ export default {
     artistSlug() {
       return this.artistNameSlugs[this.artistName]
     },
+    completedArtworksFilter() {
+      if (this.completedArtworksSelections.length === 0 || this.completedArtworksSelections.length === 2) {
+        return undefined
+      } else if (this.completedArtworksSelections.includes("show completed")) return true
+      else return false
+    },
   },
   watch: {
-    filterByArtist() {
-      this.$emit("changeFilter", { artistSlug: this.artistNameSlugs[this.filterByArtist] })
+    artistFilter() {
+      this.changeFilter()
+    },
+    completedArtworksSelections() {
+      this.changeFilter()
     },
   },
   methods: {
@@ -111,6 +127,12 @@ export default {
       this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
       const url = `/cms/artworks/new`
       this.$router.push(url)
+    },
+    changeFilter() {
+      this.$emit("changeFilter", {
+        artistSlug: this.artistNameSlugs[this.artistFilter],
+        completed: this.completedArtworksFilter,
+      })
     },
   },
 }
