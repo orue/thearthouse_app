@@ -11,19 +11,28 @@
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
-      title="Exhibition Artwork Sellection"
+      title="Artwork Selection"
       @ok="saveChanges"
     >
       <div>
-        <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
+        <input
+          v-model="searchText"
+          placeholder="Search"
+          class="m-2 p-2 form-control"
+          label="filter by artist or artwork"
+          type="text"
+          @keydown.enter.prevent="() => {}"
+        />
       </div>
-      <AddArtworksModalCard
-        v-for="(artwork, idx) in searchResults"
-        ref="ArtworkModalCard"
-        :key="idx"
-        :artwork="artwork"
-        :idx="idx"
-      />
+      <b-form-group class="m-2 p-1 form-group">
+        <AddArtworksModalCard
+          v-for="(artwork, idx) in searchResults"
+          ref="ArtworkModalCard"
+          :key="idx"
+          :artwork="artwork"
+          :idx="idx"
+        />
+      </b-form-group>
     </b-modal>
   </div>
 </template>

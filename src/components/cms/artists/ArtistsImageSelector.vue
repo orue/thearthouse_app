@@ -3,7 +3,7 @@
     <div class="col-12">
       <h4>{{ selectedImageTitle }}</h4>
       <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
-        <img ref="selectedImage" :src="img.imageUrl" :class="img.class" />
+        <img ref="selectedImage" :src="img.imageUrl" />
       </div>
     </div>
   </b-form-group>

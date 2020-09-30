@@ -1,12 +1,13 @@
 <template>
-  <b-form-group>
-    <div class="col-12">
-      <img :src="coverImageUrl" thumbnail />
-      <b-form-checkbox v-model="selected" :label="title">
-        <h4>{{ label }}</h4>
-      </b-form-checkbox>
+  <div class="m-1 p-1" :class="!selected ? 'img-wrap' : 'img-wrap-clicked'" @click="selectImage">
+    <i v-if="selected" class="fa fa-check" />
+    <b-img-lazy class="img-modal" :src="artwork.cmsTableThumbUrl" />
+    <b-form-checkbox v-model="selected" />
+    <div class="px-1 pt-2 artwork-info">
+      <h6>{{ artwork.title }}</h6>
+      <p>{{ artwork.artistName }}</p>
     </div>
-  </b-form-group>
+  </div>
 </template>
 
 <script>
@@ -19,19 +20,55 @@ export default {
   data() {
     return { selected: false }
   },
-  computed: {
-    coverImageUrl() {
-      return this.artwork.cmsTableThumbUrl
-    },
-    title() {
-      return this.artwork.title
-    },
-    artistName() {
-      return this.artwork.artistName
-    },
-    label() {
-      return `${this.title} (${this.artistName})`
+  methods: {
+    selectImage: function () {
+      this.selected = !this.selected
     },
   },
 }
 </script>
+<style lang="scss" scoped>
+.img-wrap {
+  border: 3px #d3d3d3 solid;
+  position: relative;
+  display: inline-block;
+}
+.img-wrap-clicked {
+  border: 3px var(--primary) solid;
+  position: relative;
+  display: inline-block;
+}
+.img-modal {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+.artwork-info {
+  width: 180px;
+  // font-size: fit-width;
+  word-wrap: break-word;
+}
+
+.fa {
+  position: absolute;
+  color: var(--primary);
+  // background-color: #fff;
+  padding: 10px;
+  top: 0;
+  right: 0;
+}
+.fa {
+  display: block !important;
+}
+
+.custom-control {
+  display: none;
+}
+h6 {
+  font-size: 0.8rem;
+}
+
+p {
+  font-size: 0.75rem;
+}
+</style>
