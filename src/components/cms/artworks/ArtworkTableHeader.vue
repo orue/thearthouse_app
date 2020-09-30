@@ -2,13 +2,16 @@
   <div class="row">
     <div class="col-md-12 grid-margin">
       <div class="row">
-        <div class="col-12 col-xl-5 mb-4 mb-xl-0">
+        <div class="col-4 col-xl-5 mb-4 mb-xl-0">
           <h4 class="font-weight-bold">
             {{ title }}
           </h4>
           <nuxt-link v-show="showAllLink" :to="showAllLinkHref">remove filter</nuxt-link>
         </div>
-        <div class="col-12 col-xl-7">
+        <div class="col-4">
+          <DropDown v-model="filterByArtist" title="Artist" :options="artistNames" />
+        </div>
+        <div class="col-8 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
             <div class="border-right pr-4 mb-3 mb-xl-0" />
             <div class="mb-3 mb-xl-0">
@@ -83,7 +86,7 @@ export default {
   data() {
     return {
       artistName: "",
-      options: [],
+      filterByArtist: "",
     }
   },
   computed: {
@@ -93,6 +96,11 @@ export default {
     },
     artistSlug() {
       return this.artistNameSlugs[this.artistName]
+    },
+  },
+  watch: {
+    filterByArtist() {
+      this.$emit("changeFilter", { artistSlug: this.artistNameSlugs[this.filterByArtist] })
     },
   },
   methods: {

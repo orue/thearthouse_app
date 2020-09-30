@@ -6,6 +6,7 @@
       :show-all-link-href="'/cms/artworks'"
       :button-text="'Add Artwork'"
       :button-to="'/cms/artworks/new'"
+      @changeFilter="changeFilter"
     />
     <ArtworksTable :filter-by-artist-slug="artistSlug" :completed="completed" :published="published" />
     <div />
@@ -28,14 +29,12 @@ export default {
     await store.dispatch("cms/artworks/fetchArtworks", {})
     await store.dispatch("cms/artists/fetchArtists")
   },
+  data() {
+    return {
+      artistSlug: this.$route.query ? this.$route.query.artist || "" : "",
+    }
+  },
   computed: {
-    artistSlug() {
-      if (this.$route.query) {
-        return this.$route.query.artist
-      } else {
-        return ""
-      }
-    },
     completed() {
       if (this.$route.query && this.$route.query.completed) return this.$route.query.completed === "true"
       else return undefined
@@ -55,6 +54,11 @@ export default {
     },
     artistName() {
       return this.artistSlugNames[this.artistSlug] || this.artistSlug || ""
+    },
+  },
+  methods: {
+    changeFilter({ artistSlug }) {
+      this.artistSlug = artistSlug
     },
   },
 }
