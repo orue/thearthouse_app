@@ -6,9 +6,9 @@
           <h4 class="font-weight-bold">
             {{ title }}
           </h4>
+          <ArtworkTableFilters @changeFilter="changeFilter" />
         </div>
-        <ArtworkTableFilters @changeFilter="changeFilter" />
-        <div class="col-8 col-xl-7">
+        <div class="col-4 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
             <div class="border-right pr-4 mb-3 mb-xl-0" />
             <div class="mb-3 mb-xl-0">

@@ -1,17 +1,44 @@
 <template>
-  <div class="col-4">
-    <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
-    <b-form-checkbox-group
-      v-model="completedArtworksSelections"
-      label="Completed Artworks"
-      :options="completedArtworksOptions"
-    />
-    <b-form-checkbox-group
-      v-model="publishedArtworksSelections"
-      label="Published Artworks"
-      :options="publishedArtworksOptions"
-    />
-    <label @click="removeFilters">remove all filters</label>
+  <div>
+    <b-btn @click="$bvModal.show('modal-show-filters')">
+      <span>filters</span>
+    </b-btn>
+
+    <b-modal
+      id="modal-show-filters"
+      header-bg-variant="secondary"
+      header-text-variant="light"
+      button-size="sm"
+      ok-title="Ok"
+      cancel-title="Clear All"
+      hide-backdrop
+      class="modal-xl"
+      content-class="shadow"
+      title="Filters"
+      @hide="onModalHide"
+    >
+      <form ref="form" @submit.stop.prevent="handleNext">
+        <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
+        <hr />
+        <b-form-group label="Completed Artworks">
+          <b-form-checkbox-group
+            v-model="completedArtworksSelections"
+            label="Completed Artworks"
+            :options="completedArtworksOptions"
+          />
+        </b-form-group>
+        <hr />
+        <b-form-group label="Published Artworks">
+          <b-form-checkbox-group
+            v-model="publishedArtworksSelections"
+            label="Published Artworks"
+            :options="publishedArtworksOptions"
+          />
+        </b-form-group>
+        <hr />
+        <label @click="removeFilters">remove all filters</label>
+      </form>
+    </b-modal>
   </div>
 </template>
 
@@ -21,9 +48,7 @@ import { mapGetters } from "vuex"
 
 export default {
   name: "ArtworkFilters",
-  components: {
-    DropDown,
-  },
+  components: { DropDown },
   data() {
     return {
       artistName: "",
@@ -78,6 +103,11 @@ export default {
       this.artistFilter = ""
       this.completedArtworksSelections = []
       this.publishedArtworksSelections = []
+    },
+    onModalHide(e) {
+      if (e.trigger === "cancel") {
+        this.removeFilters()
+      }
     },
   },
 }
