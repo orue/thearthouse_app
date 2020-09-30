@@ -101,7 +101,6 @@ export default {
         { key: "totalArtworksCount", label: "Artworks", sortable: true },
         { key: "completedArtworksCount", label: "Completed", sortable: true },
         { key: "publishedArtworksCount", label: "Published", sortable: true },
-        { key: "soldArtworksCount", label: "Sold", sortable: true },
         { key: "action", sortable: false },
       ],
     }
