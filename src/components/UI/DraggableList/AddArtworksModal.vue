@@ -15,9 +15,16 @@
       @ok="saveChanges"
     >
       <div>
-        <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
+        <input
+          v-model="searchText"
+          placeholder="Search by Artits"
+          class="m-2 p-2 form-control"
+          label="filter by artist or artwork"
+          type="text"
+          @keydown.enter.prevent="() => {}"
+        />
       </div>
-      <b-form-group>
+      <b-form-group class="m-2 p-1 form-group">
         <AddArtworksModalCard
           v-for="(artwork, idx) in searchResults"
           ref="ArtworkModalCard"
