@@ -6,6 +6,9 @@
       :show-all-link-href="'/cms/artworks'"
       :button-text="'Add Artwork'"
       :button-to="'/cms/artworks/new'"
+      :initial-artist-slug="artistSlug"
+      :initial-completed="completed"
+      :initial-published="published"
       @changeFilter="changeFilter"
     />
     <ArtworksTable :filter-by-artist-slug="artistSlug" :completed="completed" :published="published" />
@@ -42,8 +45,10 @@ export default {
     },
     title() {
       let t = this.artistSlug ? `Artworks: ${this.artistName}` : "Artworks"
-      if (this.completed) t += " (completed only)"
-      if (this.published) t += " (published only)"
+      if (this.completed === true) t += " (complete only)"
+      else if (this.completed === false) t += " (incomplete only)"
+      if (this.published === true) t += " (published only)"
+      else if (this.published === false) t += " (unpublished only)"
       return t
     },
     artistName() {

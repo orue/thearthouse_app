@@ -6,7 +6,12 @@
           <h4 class="font-weight-bold">
             {{ title }}
           </h4>
-          <ArtworkTableFilters @changeFilter="changeFilter" />
+          <ArtworkTableFilters
+            :initial-artist-slug="initialArtistSlug"
+            :initial-completed="initialCompleted"
+            :initial-published="initialPublished"
+            @changeFilter="changeFilter"
+          />
         </div>
         <div class="col-4 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
@@ -53,6 +58,9 @@ export default {
   },
   props: {
     title: { type: String, required: true },
+    initialArtistSlug: { type: String, required: false, default: "" },
+    initialCompleted: { type: Boolean, required: false, default: undefined },
+    initialPublished: { type: Boolean, required: false, default: undefined },
     buttonText: {
       type: String,
       required: false,
@@ -85,11 +93,6 @@ export default {
   data() {
     return {
       artistName: "",
-      artistFilter: "",
-      completedArtworksOptions: ["show completed", "show incompleted"],
-      completedArtworksSelections: [],
-      publishedArtworksOptions: ["show published", "show unpublished"],
-      publishedArtworksSelections: [],
     }
   },
   computed: {
@@ -99,29 +102,6 @@ export default {
     },
     artistSlug() {
       return this.artistNameSlugs[this.artistName]
-    },
-    completedArtworksFilter() {
-      if (this.completedArtworksSelections.length === 0 || this.completedArtworksSelections.length === 2) {
-        return undefined
-      } else if (this.completedArtworksSelections.includes("show completed")) return true
-      else return false
-    },
-    publishedArtworksFilter() {
-      if (this.publishedArtworksSelections.length === 0 || this.publishedArtworksSelections.length === 2) {
-        return undefined
-      } else if (this.publishedArtworksSelections.includes("show published")) return true
-      else return false
-    },
-  },
-  watch: {
-    artistFilter() {
-      this.changeFilter()
-    },
-    completedArtworksSelections() {
-      this.changeFilter()
-    },
-    publishedArtworksSelections() {
-      this.changeFilter()
     },
   },
   methods: {

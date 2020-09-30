@@ -36,7 +36,6 @@
           />
         </b-form-group>
         <hr />
-        <label @click="removeFilters">remove all filters</label>
       </form>
     </b-modal>
   </div>
@@ -49,9 +48,14 @@ import { mapGetters } from "vuex"
 export default {
   name: "ArtworkFilters",
   components: { DropDown },
+  props: {
+    initialArtistSlug: { type: String, required: false, default: "" },
+    initialCompleted: { type: Boolean, required: false, default: undefined },
+    initialPublished: { type: Boolean, required: false, default: undefined },
+  },
   data() {
     return {
-      artistName: "",
+      artistName: this.initialArtistName,
       artistFilter: "",
       completedArtworksOptions: ["show completed", "show incompleted"],
       completedArtworksSelections: [],
@@ -60,7 +64,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters({ artistNameSlugs: "cms/artists/artistNameSlugs" }),
+    ...mapGetters({ artistNameSlugs: "cms/artists/artistNameSlugs", artistSlugNames: "cms/artists/artistSlugNames" }),
     artistNames() {
       return Object.keys(this.artistNameSlugs)
     },
@@ -90,6 +94,9 @@ export default {
     publishedArtworksSelections() {
       this.changeFilter()
     },
+  },
+  mounted() {
+    if (this.initialArtistSlug) this.artistFilter = this.artistSlugNames[this.initialArtistSlug]
   },
   methods: {
     changeFilter() {
