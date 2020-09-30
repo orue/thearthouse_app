@@ -11,13 +11,13 @@
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
-      title="Exhibition Artwork Selection"
+      title="Artwork Selection"
       @ok="saveChanges"
     >
       <div>
         <input
           v-model="searchText"
-          placeholder="Search by Artits"
+          placeholder="Search"
           class="m-2 p-2 form-control"
           label="filter by artist or artwork"
           type="text"
