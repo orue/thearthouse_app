@@ -15,6 +15,11 @@
             label="Completed Artworks"
             :options="completedArtworksOptions"
           />
+          <b-form-checkbox-group
+            v-model="publishedArtworksSelections"
+            label="Published Artworks"
+            :options="publishedArtworksOptions"
+          />
         </div>
         <div class="col-8 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
@@ -94,6 +99,8 @@ export default {
       artistFilter: "",
       completedArtworksOptions: ["show completed", "show incompleted"],
       completedArtworksSelections: [],
+      publishedArtworksOptions: ["show published", "show unpublished"],
+      publishedArtworksSelections: [],
     }
   },
   computed: {
@@ -110,12 +117,21 @@ export default {
       } else if (this.completedArtworksSelections.includes("show completed")) return true
       else return false
     },
+    publishedArtworksFilter() {
+      if (this.publishedArtworksSelections.length === 0 || this.publishedArtworksSelections.length === 2) {
+        return undefined
+      } else if (this.publishedArtworksSelections.includes("show published")) return true
+      else return false
+    },
   },
   watch: {
     artistFilter() {
       this.changeFilter()
     },
     completedArtworksSelections() {
+      this.changeFilter()
+    },
+    publishedArtworksSelections() {
       this.changeFilter()
     },
   },
@@ -132,6 +148,7 @@ export default {
       this.$emit("changeFilter", {
         artistSlug: this.artistNameSlugs[this.artistFilter],
         completed: this.completedArtworksFilter,
+        published: this.publishedArtworksFilter,
       })
     },
   },

@@ -51,9 +51,10 @@ export default {
     },
   },
   methods: {
-    changeFilter({ artistSlug, completed }) {
+    changeFilter({ artistSlug, completed, published }) {
       this.artistSlug = artistSlug
       this.completed = completed
+      this.published = published
     },
   },
 }
