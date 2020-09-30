@@ -1,10 +1,11 @@
 <template>
-  <div class="img-wrap">
-    <img :src="artwork.cmsTableThumbUrl" />
-    <b-form-checkbox v-model="selected">
-      <h6>{{ artwork.title }}</h6>
+  <div class="m-2 p-1" :class="!selected ? 'img-wrap' : 'img-wrap-clicked'">
+    <b-img class="img-modal" :src="artwork.cmsTableThumbUrl" />
+    <b-form-checkbox v-model="selected" />
+    <div class="p-1 artwork-info">
+      <p>{{ artwork.title }}</p>
       <p>{{ artwork.artistName }}</p>
-    </b-form-checkbox>
+    </div>
   </div>
 </template>
 
@@ -22,28 +23,26 @@ export default {
 </script>
 <style lang="scss" scoped>
 .img-wrap {
-  margin: 10px;
+  border: 1px #d3d3d3 solid;
   position: relative;
   display: inline-block;
-  font-size: 0;
 }
-.img-wrap .close {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  z-index: 100;
-  background-color: #fff;
-  padding: 5px 2px 2px;
-  color: #000;
-  font-weight: bold;
-  cursor: pointer;
-  opacity: 0.2;
-  text-align: center;
-  font-size: 22px;
-  line-height: 10px;
-  border-radius: 50%;
+.img-wrap-clicked {
+  border-color: var(--primary);
+  border-style: solid;
+  position: relative;
+  display: inline-block;
 }
-.img-wrap:hover .close {
-  opacity: 1;
+.img-modal {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
 }
+.artwork-info {
+  width: 180px;
+  word-wrap: break-word;
+}
+// .custom-control {
+//   display: none;
+// }
 </style>
