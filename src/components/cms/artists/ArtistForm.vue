@@ -307,7 +307,10 @@ export default {
           artistId: this.editedArtist.id,
           artworksToUnpublish: this.artworksToUnpublish,
         })
-        await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
+        await this.$store.dispatch("cms/artists/editArtist", {
+          ...this.editedArtist,
+          publishedArtworksCount: this.publishedArtworks.length,
+        })
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {
