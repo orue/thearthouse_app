@@ -67,7 +67,7 @@ export const actions = {
 
   editExhibition({ commit, state }, editedExhibition) {
     this.$axios
-      .patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
+      .patch(`/exhibitions/${editedExhition.id}`, editedExhibition)
       .then((res) => {
         commit("setExhibition", { ...editedExhibition })
       })
@@ -113,7 +113,8 @@ export const mutations = {
 
   setExhibition(state, exhibition) {
     state.exhibition = exhibition
-    state.exhibition.artworks = JSON.parse(JSON.stringify(exhibition.artworks))
+    if (exhibition.artworks) state.exhibition.artworks = JSON.parse(JSON.stringify(exhibition.artworks))
+    else state.exhibition.artworks = []
   },
 
   addExhibition(state, exhibition) {
