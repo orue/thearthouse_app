@@ -52,12 +52,6 @@
         <hr />
         <div class="container-fluid">
           <div class="row artwork-list">
-            <div class="col-md-8">
-              <div class="col-lg-12 col-md-12">
-                <h5>Artworks</h5>
-              </div>
-            </div>
-            <hr />
             <ArtworkCardGroup
               :artworks="exhibition.artworks"
               :artist-name="''"

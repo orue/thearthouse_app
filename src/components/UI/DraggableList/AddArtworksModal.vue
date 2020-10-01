@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex align-items-center p-3">
-    <b-btn v-show="showAddMoreButton" class="btn rounded-0" variant="primary" @click="$bvModal.show('add-artwork')">
+    <b-btn v-show="showAddMoreButton" class="btn rounded-0" variant="primary" @click="showModal">
       <span>Add Artworks&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
@@ -82,8 +82,9 @@ export default {
       const ImageCards = this.$refs.ArtworkModalCard
       const selectedImages = ImageCards.filter((ic) => {
         return ic.selected
-      }).map((ic) => ic.artwork)
-      return selectedImages
+      })
+      const selectedArtworks = selectedImages.map((ic) => ic.artwork)
+      return selectedArtworks
     },
     searchResults() {
       if (this.searchText.length <= 2) {
@@ -98,6 +99,10 @@ export default {
     },
   },
   methods: {
+    showModal() {
+      this.searchText = ""
+      this.$bvModal.show("add-artwork")
+    },
     closeModal() {
       this.$emit("closeModal")
     },
@@ -108,6 +113,10 @@ export default {
           return { ...o, label: `${o.title} by ${o.artistName}` }
         })
       )
+      const ImageCards = this.$refs.ArtworkModalCard
+      ImageCards.forEach((el) => {
+        el.selected = false
+      })
     },
   },
 }
