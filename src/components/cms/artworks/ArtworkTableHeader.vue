@@ -4,7 +4,10 @@
       <div class="row">
         <div class="col-4 col-xl-5 mb-4 mb-xl-0">
           <h4 class="font-weight-bold">
-            {{ title }}
+            Artworks
+          </h4>
+          <h4 class="font-weight-normal mb-0">
+            {{ filter }}
           </h4>
         </div>
         <div class="col-4 col-xl-7">
@@ -61,7 +64,7 @@ export default {
     ArtworkTableFilters,
   },
   props: {
-    title: { type: String, required: true },
+    filter: { type: String, required: true },
     initialArtistSlug: { type: String, required: false, default: "" },
     initialCompleted: { type: Boolean, required: false, default: undefined },
     initialPublished: { type: Boolean, required: false, default: undefined },

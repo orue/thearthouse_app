@@ -1,7 +1,7 @@
 <template>
   <section class="tables">
     <ArtworkTableHeader
-      :title="title"
+      :filter="filter"
       :show-all-link="Boolean(artistSlug)"
       :show-all-link-href="'/cms/artworks'"
       :button-text="'Add Artwork'"
@@ -43,12 +43,12 @@ export default {
     artistSlugNames() {
       return this.$store.getters["cms/artists/artistSlugNames"]
     },
-    title() {
-      let t = this.artistSlug ? `Artworks: ${this.artistName}` : "Artworks"
-      if (this.completed === true) t += " (complete only)"
-      else if (this.completed === false) t += " (incomplete only)"
-      if (this.published === true) t += " (published only)"
-      else if (this.published === false) t += " (unpublished only)"
+    filter() {
+      let t = this.artistName + " "
+      if (this.completed === true) t += "(complete only) "
+      else if (this.completed === false) t += "(incomplete only) "
+      if (this.published === true) t += "(published only) "
+      else if (this.published === false) t += "(unpublished only) "
       return t
     },
     artistName() {
