@@ -2,9 +2,9 @@
   <nuxt-link :to="artwork.url">
     <b-card :img-src="artwork[imageFieldName]" :alt="artwork.title" img-top>
       <b-card-body>
-        <b-card-title>{{ artistName }}</b-card-title>
+        <b-card-title class="pt-2">{{ artistName }}</b-card-title>
         <b-card-sub-title> {{ artwork.title }}, {{ artwork.publishYear }} </b-card-sub-title>
-        <b-card-text v-show="showPrice">
+        <b-card-text v-show="showPrice" class="pt-1">
           <span v-if="artwork.price">${{ artwork.price }}</span>
           <span v-else>{{ artwork.salesFlag }}</span>
         </b-card-text>
