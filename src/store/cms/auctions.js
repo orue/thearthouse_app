@@ -113,7 +113,8 @@ export const mutations = {
 
   setAuction(state, auction) {
     state.auction = auction
-    state.auction.artworks = JSON.parse(JSON.stringify(auction.artworks))
+    if (auction.artworks) state.auction.artworks = JSON.parse(JSON.stringify(auction.artworks))
+    else state.auction.artworks = []
   },
 
   addAuction(state, auction) {
