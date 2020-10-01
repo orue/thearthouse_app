@@ -1,0 +1,123 @@
+<template>
+  <div>
+    <b-btn @click="$bvModal.show('modal-show-filters')">
+      <span>filters</span>
+    </b-btn>
+
+    <b-modal
+      id="modal-show-filters"
+      header-bg-variant="secondary"
+      header-text-variant="light"
+      button-size="sm"
+      ok-title="Ok"
+      cancel-title="Clear All"
+      hide-backdrop
+      class="modal-xl"
+      content-class="shadow"
+      title="Filters"
+      @hide="onModalHide"
+    >
+      <form ref="form" @submit.stop.prevent="handleNext">
+        <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
+        <hr />
+        <b-form-group label="Completed Artworks">
+          <b-form-checkbox-group
+            v-model="completedArtworksSelections"
+            label="Completed Artworks"
+            :options="completedArtworksOptions"
+          />
+        </b-form-group>
+        <hr />
+        <b-form-group label="Published Artworks">
+          <b-form-checkbox-group
+            v-model="publishedArtworksSelections"
+            label="Published Artworks"
+            :options="publishedArtworksOptions"
+          />
+        </b-form-group>
+        <hr />
+      </form>
+    </b-modal>
+  </div>
+</template>
+
+<script>
+import DropDown from "@/components/UI/DropDown"
+import { mapGetters } from "vuex"
+
+export default {
+  name: "ArtworkFilters",
+  components: { DropDown },
+  props: {
+    initialArtistSlug: { type: String, required: false, default: "" },
+    initialCompleted: { type: Boolean, required: false, default: undefined },
+    initialPublished: { type: Boolean, required: false, default: undefined },
+  },
+  data() {
+    return {
+      artistName: this.initialArtistName,
+      artistFilter: "",
+      completedArtworksOptions: ["show completed", "show incompleted"],
+      completedArtworksSelections: [],
+      publishedArtworksOptions: ["show published", "show unpublished"],
+      publishedArtworksSelections: [],
+    }
+  },
+  computed: {
+    ...mapGetters({ artistNameSlugs: "cms/artists/artistNameSlugs", artistSlugNames: "cms/artists/artistSlugNames" }),
+    artistNames() {
+      return Object.keys(this.artistNameSlugs)
+    },
+    artistSlug() {
+      return this.artistNameSlugs[this.artistName]
+    },
+    completedArtworksFilter() {
+      if (this.completedArtworksSelections.length === 0 || this.completedArtworksSelections.length === 2) {
+        return undefined
+      } else if (this.completedArtworksSelections.includes("show completed")) return true
+      else return false
+    },
+    publishedArtworksFilter() {
+      if (this.publishedArtworksSelections.length === 0 || this.publishedArtworksSelections.length === 2) {
+        return undefined
+      } else if (this.publishedArtworksSelections.includes("show published")) return true
+      else return false
+    },
+  },
+  watch: {
+    artistFilter() {
+      this.changeFilter()
+    },
+    completedArtworksSelections() {
+      this.changeFilter()
+    },
+    publishedArtworksSelections() {
+      this.changeFilter()
+    },
+  },
+  mounted() {
+    if (this.initialArtistSlug) this.artistFilter = this.artistSlugNames[this.initialArtistSlug]
+  },
+  methods: {
+    changeFilter() {
+      this.$emit("changeFilter", {
+        artistSlug: this.artistNameSlugs[this.artistFilter],
+        completed: this.completedArtworksFilter,
+        published: this.publishedArtworksFilter,
+      })
+    },
+    removeFilters() {
+      this.artistFilter = ""
+      this.completedArtworksSelections = []
+      this.publishedArtworksSelections = []
+    },
+    onModalHide(e) {
+      if (e.trigger === "cancel") {
+        this.removeFilters()
+      }
+    },
+  },
+}
+</script>
+
+<style lang="scss" scoped></style>
