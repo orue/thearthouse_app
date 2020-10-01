@@ -67,7 +67,7 @@ export const actions = {
 
   editExhibition({ commit, state }, editedExhibition) {
     this.$axios
-      .patch(`/exhibitions/${editedExhition.id}`, editedExhibition)
+      .patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
       .then((res) => {
         commit("setExhibition", { ...editedExhibition })
       })
