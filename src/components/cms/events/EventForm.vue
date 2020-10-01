@@ -78,8 +78,9 @@
                   <template slot="title"> <i class="ti-image" />Artworks</template>
                   <DraggableList
                     v-model="editedEvent.artworks"
+                    :all-artworks="allArtworks"
                     title="Artworks"
-                    image-field-name="coverImageUrl"
+                    image-field-name="cmsTableThumbUrl"
                     label-field-name="label"
                   />
                 </b-tab>
@@ -127,13 +128,8 @@ export default {
     eventType: { type: String, required: true },
     editAction: { type: String, required: true },
     coverImageAction: { type: String, required: true },
-    event: {
-      type: Object,
-      required: true,
-      default() {
-        return {}
-      },
-    },
+    event: { type: Object, required: true },
+    allArtworks: { type: Array, required: true },
     cancelButton: {
       type: String,
       required: false,

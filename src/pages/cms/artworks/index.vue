@@ -1,13 +1,17 @@
 <template>
   <section class="tables">
     <ArtworkTableHeader
-      :title="title"
+      :filter="filter"
       :show-all-link="Boolean(artistSlug)"
       :show-all-link-href="'/cms/artworks'"
       :button-text="'Add Artwork'"
       :button-to="'/cms/artworks/new'"
+      :initial-artist-slug="artistSlug"
+      :initial-completed="completed"
+      :initial-published="published"
+      @changeFilter="changeFilter"
     />
-    <ArtworksTable :filter-by-artist-slug="artistSlug" />
+    <ArtworksTable :filter-by-artist-slug="artistSlug" :completed="completed" :published="published" />
     <div />
   </section>
 </template>
@@ -28,22 +32,34 @@ export default {
     await store.dispatch("cms/artworks/fetchArtworks", {})
     await store.dispatch("cms/artists/fetchArtists")
   },
+  data() {
+    return {
+      artistSlug: this.$route.query ? this.$route.query.artist || "" : "",
+      completed: this.$route.query && this.$route.query.completed ? this.$route.query.completed === "true" : undefined,
+      published: this.$route.query && this.$route.query.published ? this.$route.query.published === "true" : undefined,
+    }
+  },
   computed: {
-    artistSlug() {
-      if (this.$route.query) {
-        return this.$route.query.artist
-      } else {
-        return ""
-      }
-    },
     artistSlugNames() {
       return this.$store.getters["cms/artists/artistSlugNames"]
     },
-    title() {
-      return this.artistSlug ? `Artworks: ${this.artistName}` : "Artworks"
+    filter() {
+      let t = this.artistName + " "
+      if (this.completed === true) t += "(complete only) "
+      else if (this.completed === false) t += "(incomplete only) "
+      if (this.published === true) t += "(published only) "
+      else if (this.published === false) t += "(unpublished only) "
+      return t
     },
     artistName() {
       return this.artistSlugNames[this.artistSlug] || this.artistSlug || ""
+    },
+  },
+  methods: {
+    changeFilter({ artistSlug, completed, published }) {
+      this.artistSlug = artistSlug
+      this.completed = completed
+      this.published = published
     },
   },
 }

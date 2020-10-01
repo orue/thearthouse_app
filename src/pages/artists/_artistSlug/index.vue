@@ -80,7 +80,7 @@
                       <p class="text-justify" v-html="artist.cv" />
                     </div>
                   </b-tab>
-                  <b-tab lazy>
+                  <b-tab v-if="!artist.exhibitions.length == 0" lazy>
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
                     </template>

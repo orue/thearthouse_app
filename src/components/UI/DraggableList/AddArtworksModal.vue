@@ -1,7 +1,7 @@
 <template>
   <div class="d-flex align-items-center p-3">
     <b-btn v-show="showAddMoreButton" class="btn rounded-0" variant="primary" @click="$bvModal.show('add-artwork')">
-      <span>Add</span><i class="far fa-plus-square" />
+      <span>Add Artworks&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
       id="add-artwork"
@@ -11,25 +11,41 @@
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
-      title="Exhibition Artwork Sellection"
+      title="Artwork Selection"
       @ok="saveChanges"
     >
       <div>
-        <input v-model="searchText" label="filter by artist or artwork" type="text" @keydown.enter.prevent="() => {}" />
+        <input
+          v-model="searchText"
+          placeholder="Search"
+          class="m-2 p-2 form-control"
+          label="filter by artist or artwork"
+          type="text"
+          @keydown.enter.prevent="() => {}"
+        />
       </div>
-      <ModalCard v-for="(artwork, idx) in searchResults" ref="ImageCard" :key="idx" :artwork="artwork" :idx="idx" />
+      <b-form-group class="m-2 p-1 form-group">
+        <AddArtworksModalCard
+          v-for="(artwork, idx) in searchResults"
+          ref="ArtworkModalCard"
+          :key="idx"
+          :artwork="artwork"
+          :idx="idx"
+        />
+      </b-form-group>
     </b-modal>
   </div>
 </template>
 
 <script>
-import ModalCard from "./ModalCard.vue"
+import AddArtworksModalCard from "./AddArtworksModalCard.vue"
 
 export default {
   name: "AddObjects",
-  components: { ModalCard },
+  components: { AddArtworksModalCard },
   props: {
-    objectArray: { type: Array, required: true },
+    selectedObjects: { type: Array, required: true },
+    allObjects: { type: Array, required: true },
     title: {
       type: String,
       required: false,
@@ -44,33 +60,26 @@ export default {
         return ["title", "artistName"]
       },
     },
-    allObjectsGetterPath: {
-      type: String,
-      requierd: false,
-      default() {
-        return "cms/exhibitions/getArtworkData"
-      },
-    },
     showAddMoreButton: { type: Boolean, required: true },
   },
   data() {
     return {
-      editedObjectArray: this.objectArray.map((o) => ({ ...o })),
+      editedObjectArray: this.selectedObjects.map((o) => ({ ...o })),
       searchText: "",
     }
   },
   computed: {
-    allObjects() {
-      return this.$store.getters[this.allObjectsGetterPath]
+    selectedUrls() {
+      return this.selectedObjects.map((a) => a.url)
     },
     unchosenObjects() {
-      const url = this.objectArray.map((a) => a.url)
+      const urls = this.selectedUrls
       return this.allObjects.filter(function (a) {
-        return !url.includes(a.url)
+        return !urls.includes(a.url)
       })
     },
-    selectedObjects() {
-      const ImageCards = this.$refs.ImageCard
+    newChoices() {
+      const ImageCards = this.$refs.ArtworkModalCard
       const selectedImages = ImageCards.filter((ic) => {
         return ic.selected
       }).map((ic) => ic.artwork)
@@ -93,7 +102,12 @@ export default {
       this.$emit("closeModal")
     },
     saveChanges() {
-      this.$emit("saveChanges", this.selectedObjects)
+      this.$emit(
+        "saveChanges",
+        this.newChoices.map((o) => {
+          return { ...o, label: `${o.title} by ${o.artistName}` }
+        })
+      )
     },
   },
 }

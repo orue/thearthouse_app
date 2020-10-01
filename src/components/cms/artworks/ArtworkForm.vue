@@ -36,6 +36,33 @@
                   <template slot="title"> <i class="ti-eye" />Overview</template>
                   <div class="form-group row">
                     <div class="col-sm-4">
+                      <h6>Pricing</h6>
+                      <p>USD</p>
+                    </div>
+                    <div class="col-sm-4">
+                      <label>Buy Now Price</label>
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>$</span>
+                          </b-input-group-text>
+                          <b-form-input v-model="editedArtwork.price" placeholder="Buy Now Price" />
+                        </b-input-group>
+                      </b-form-group>
+                      <label>Auction Starting Bid</label>
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>$</span>
+                          </b-input-group-text>
+                          <b-form-input v-model="editedArtwork.startingBid" placeholder="Starting Bid" />
+                        </b-input-group>
+                      </b-form-group>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="form-group row">
+                    <div class="col-sm-4">
                       <h6>Status</h6>
                     </div>
                     <div class="col-sm-4">
@@ -50,6 +77,8 @@
                         <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
                         <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
                       </div>
+                      <InputControl v-model="editedArtwork.location" title="Artwork location" />
+                      <SwitchControl v-model="editedArtwork.allowLocalPickup" title="Allow local pickup?" />
                     </div>
                   </div>
                   <hr />
@@ -57,15 +86,13 @@
                     <div class="col-sm-4">
                       <h6>Basics</h6>
                     </div>
-                    <div class="col-sm-8">
+                    <div class="col-sm-4">
                       <DropDown v-model="artistName" title="Artist" :options="artistNames" />
                       <InputControl v-model="editedArtwork.title" :title="'Title'" />
                       <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" />
                       <DropDown v-model="editedArtwork.medium" :options="medium" title="Medium" />
                       <InputControl v-model="editedArtwork.materials" :title="'Materials'" />
                       <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
-                      <InputControl v-model="editedArtwork.series" :title="'Series'" />
-                      <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork already framed?'" />
                       <SwitchControl v-model="editedArtwork.isEditioned" :title="'Is this an editioned work?'" />
                     </div>
                   </div>
@@ -91,35 +118,12 @@
                   <hr />
                   <div class="form-group row">
                     <div class="col-sm-4">
-                      <h6>Location</h6>
-                    </div>
-                    <div class="col-sm-8">
-                      <InputControl v-model="editedArtwork.location" :title="'Artwork location'" />
-                    </div>
-                  </div>
-                  <hr />
-                  <div class="form-group row">
-                    <div class="col-sm-4">
-                      <h6>Pricing</h6>
-                      <p>USD</p>
+                      <h6>Additional Information</h6>
                     </div>
                     <div class="col-sm-4">
-                      <b-form-group>
-                        <b-input-group>
-                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
-                            <span>$</span>
-                          </b-input-group-text>
-                          <b-form-input v-model="editedArtwork.price" placeholder="Price" />
-                        </b-input-group>
-                      </b-form-group>
-                    </div>
-                  </div>
-                  <hr />
-                  <div class="form-group row">
-                    <div class="col-sm-4">
-                      <h6>Authenticity</h6>
-                    </div>
-                    <div class="col-sm-8">
+                      <InputControl v-model="editedArtwork.series" :title="'Series'" />
+                      <SwitchControl v-model="editedArtwork.isFramed" :title="'Is the artwork framed?'" />
+                      <InputControl v-model="editedArtwork.signature" :title="'Signature'" />
                       <SwitchControl
                         v-model="editedArtwork.hasCertificateOfAuthenticity"
                         :title="'Does this artwork include a certificate of authenticity?'"

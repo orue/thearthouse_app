@@ -105,4 +105,7 @@ export const getters = {
   homePageTiles(state) {
     return state.settings.homePage.tiles
   },
+  about(state) {
+    return state.settings.about
+  },
 }

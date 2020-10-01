@@ -30,7 +30,7 @@
     <!-- Start Artwork Details Area -->
     <section class="products-details-area ptb-60">
       <div class="container">
-        <div class="row">
+        <div class="row" oncontextmenu="return false">
           <client-only>
             <CoolLightBox
               :items="imageUrls"
@@ -107,6 +107,12 @@
                 <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
+                <li v-if="artwork.exhibition">
+                  <EventCard event-type="exhibition" :event="artwork.exhibition" />
+                </li>
+                <li v-if="artwork.auction">
+                  <EventCard event-type="auction" :event="artwork.auction" />
+                </li>
               </ul>
               <hr />
 
@@ -115,7 +121,7 @@
                   <span>Ships from: {{ artwork.location }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.shippingType">Shipping Type: {{ artwork.shippingType }}</span>
+                  <span v-show="artwork.shippingType">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
                   <span v-show="artwork.internationalShipping">
@@ -125,8 +131,13 @@
                 <li>
                   <span v-show="artwork.domesticShipping">Domestic Shipping: ${{ artwork.domesticShipping }}</span>
                 </li>
+                <li>
+                  <span v-show="artwork.allowLocalPickup">
+                    Local pickup is available
+                  </span>
+                </li>
                 <li class="price">
-                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
                 </li>
               </ul>
 
@@ -166,6 +177,7 @@
                   <span class="text-primary"><i class="ti-palette" />Additional Information</span>
                 </template>
                 <div class="text-overflow overflow-auto">
+                  <p v-show="artwork.signature" class="text-justify px-2 .scroll-text">Signature: {{ artwork.signature }}</p>
                   <p v-show="artwork.series" class="text-justify px-2 .scroll-text">Series: {{ artwork.series }}</p>
                   <p v-show="artwork.framed" class="text-justify px-2 .scroll-text">Framed</p>
                 </div>
@@ -184,9 +196,11 @@
 
 <script>
 import { mapState } from "vuex"
+import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 
 export default {
   name: "Artwork",
+  components: { EventCard },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
@@ -241,15 +255,6 @@ export default {
       return `${(this.artwork.width * 2.54).toFixed(2)}
        x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
     },
-  },
-  mounted() {
-    window.addEventListener(
-      "contextmenu",
-      function (e) {
-        e.preventDefault()
-      },
-      false
-    )
   },
   methods: {
     onImgClick(index) {

@@ -2,19 +2,31 @@
   <div class="row">
     <div class="col-md-12 grid-margin">
       <div class="row">
-        <div class="col-12 col-xl-5 mb-4 mb-xl-0">
+        <div class="col-4 col-xl-5 mb-4 mb-xl-0">
           <h4 class="font-weight-bold">
-            {{ title }}
+            Artworks
           </h4>
-          <nuxt-link v-show="showAllLink" :to="showAllLinkHref">remove filter</nuxt-link>
+          <h4 class="font-weight-normal mb-0">
+            {{ filter }}
+          </h4>
         </div>
-        <div class="col-12 col-xl-7">
+        <div class="col-4 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
             <div class="border-right pr-4 mb-3 mb-xl-0" />
+            <div class="border-right pr-4 mb-3 mb-xl-0" />
+            <div class="border-right pr-4 mb-3 mb-xl-0" />
+            <div class="mb-3 mb-xl-0">
+              <ArtworkTableFilters
+                :initial-artist-slug="initialArtistSlug"
+                :initial-completed="initialCompleted"
+                :initial-published="initialPublished"
+                @changeFilter="changeFilter"
+              />
+            </div>
             <div class="mb-3 mb-xl-0">
               <b-btn class="btn btn-warning rounded-0 text-white" @click="$bvModal.show('modal-select-artist')">
-                <span>Add Artwork</span>
                 <i class="far fa-plus-square" />
+                <span>Add Artwork</span>
               </b-btn>
             </div>
           </div>
@@ -43,14 +55,19 @@
 
 <script>
 import DropDown from "@/components/UI/DropDown"
+import ArtworkTableFilters from "./ArtworkTableFilters"
 import { mapGetters } from "vuex"
 
 export default {
   components: {
     DropDown,
+    ArtworkTableFilters,
   },
   props: {
-    title: { type: String, required: true },
+    filter: { type: String, required: true },
+    initialArtistSlug: { type: String, required: false, default: "" },
+    initialCompleted: { type: Boolean, required: false, default: undefined },
+    initialPublished: { type: Boolean, required: false, default: undefined },
     buttonText: {
       type: String,
       required: false,
@@ -83,7 +100,6 @@ export default {
   data() {
     return {
       artistName: "",
-      options: [],
     }
   },
   computed: {
@@ -103,6 +119,9 @@ export default {
       this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
       const url = `/cms/artworks/new`
       this.$router.push(url)
+    },
+    changeFilter(filter) {
+      this.$emit("changeFilter", filter)
     },
   },
 }

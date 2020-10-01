@@ -3,7 +3,6 @@ export const state = () => ({
   artwork: {},
   artistSlug: "",
   pagination: {},
-  artworkOrder: [],
 })
 
 async function ResizeImage(imageUrl, height, width, axios, overwrite, maintainAspectRatio, imageName) {
@@ -62,11 +61,14 @@ export const actions = {
     })
   },
 
-  deleteArtwork({ commit }, artwork) {
-    const artistSlug = artwork.artist.slug || "no-artist"
-    return this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`).catch((err) => {
-      throw err
-    })
+  async deleteArtwork({ commit }, artwork) {
+    try {
+      const artistSlug = artwork.artist.slug || "no-artist"
+      await this.$axios.delete(`/artists/${artistSlug}/artworks/${artwork.id}`)
+      commit("removeArtwork", artwork)
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
 
   async addImage({ commit, state }, imageUrl) {
@@ -93,7 +95,7 @@ export const actions = {
     try {
       const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios, true, true, "coverImageUrl")
 
-      commit("setCoverImage", { coverImageUrl, fileName, uncroppedImageUrl })
+      commit("setCoverImage", { coverImageUrl: coverImageUrl.coverImageUrl, fileName, uncroppedImageUrl })
       const coverImage = state.artwork.images.find((i) => i.fileName === fileName)
 
       const url = `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`
@@ -104,16 +106,21 @@ export const actions = {
     }
   },
 
-  async trackArtworkOrder({ commit }, newArtworks) {
-    const newOrder = newArtworks.map((artwork) => {
+  async updateArtworkOrder({ state }, { artistId, artworks }) {
+    const artworkOrder = artworks.map((artwork) => {
       return { id: artwork.id, orderId: artwork.orderId }
     })
-    commit("setArtworkOrder", newOrder)
+    await this.$axios.patch(`/artists/${artistId}/artworkOrder`, artworkOrder)
   },
 
-  async updateArtworkOrder({ state }, artistId) {
-    if (state.artworkOrder.length > 0) {
-      await this.$axios.patch(`/artists/${artistId}/artworkOrder`, state.artworkOrder)
+  async unpublishArtworks({ state }, { artistId, artworksToUnpublish }) {
+    if (artworksToUnpublish.length > 0) {
+      await this.$axios.patch(
+        `/artists/${artistId}/unpublishArtworks`,
+        artworksToUnpublish.map((a) => {
+          return { id: a.id }
+        })
+      )
     }
   },
 }
@@ -145,6 +152,10 @@ export const mutations = {
     state.artwork.images.push(image)
   },
 
+  removeArtwork(state, artwork) {
+    state.artworks = state.artworks.filter((a) => a.id !== artwork.id)
+  },
+
   setCoverImage(state, { coverImageUrl, fileName, uncroppedImageUrl }) {
     let coverImage = state.artwork.images.find((i) => i.fileName === fileName)
     coverImage.coverImageUrl = coverImageUrl
@@ -161,10 +172,6 @@ export const mutations = {
 
   setPageNum(state, newPage) {
     state.pagination.pageNum = newPage
-  },
-
-  setArtworkOrder(state, artworkOrder) {
-    state.artworkOrder = artworkOrder
   },
 
   setArtistSlug(state, artistSlug) {

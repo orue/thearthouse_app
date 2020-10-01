@@ -37,7 +37,15 @@
 
             <template v-slot:cell(isPublished)="data">
               <span class="title">
-                {{ data.item.isPublished ? "yes" : `no (missing ${data.item.missingFields})` }}
+                {{ data.item.isPublished ? "yes" : "no" }}
+              </span>
+            </template>
+
+            <template v-slot:cell(isCompleted)="data">
+              <span class="title">
+                {{
+                  data.item.isCompleted ? "yes" : data.item.missingFields ? `no (missing ${data.item.missingFields})` : "no"
+                }}
               </span>
             </template>
 
@@ -75,6 +83,20 @@ import { mapState } from "vuex"
 export default {
   components: { CMSRowButtons },
   props: {
+    completed: {
+      type: Boolean,
+      required: false,
+      default() {
+        return undefined
+      },
+    },
+    published: {
+      type: Boolean,
+      required: false,
+      default() {
+        return undefined
+      },
+    },
     filterByArtistSlug: {
       type: String,
       required: false,
@@ -104,6 +126,7 @@ export default {
         { key: "cmsTableThumbUrl", label: "Title", sortable: true },
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "isPublished", label: "Published", sortable: true },
+        { key: "isCompleted", label: "Completed", sortable: true },
         { key: "action", sortable: false },
       ],
     }
@@ -120,13 +143,11 @@ export default {
         return state.cms.artworks.pagination.pageNum
       },
       filteredArtworks() {
-        if (this.artistSlug) {
-          return this.artworks.filter((a) => {
-            return a.artist.slug == this.artistSlug
-          })
-        } else {
-          return this.artworks
-        }
+        let artworks = this.artworks
+        if (this.artistSlug) artworks = artworks.filter((a) => a.artist.slug == this.artistSlug)
+        if (this.completed !== undefined) artworks = artworks.filter((a) => a.isCompleted === this.completed)
+        if (this.published !== undefined) artworks = artworks.filter((a) => a.isPublished === this.published)
+        return artworks
       },
     }),
     rows() {

@@ -89,10 +89,13 @@
                   <template slot="title"> <i class="ti-gallery" /> Artworks </template>
                   <DraggableList
                     v-model="publishedArtworks"
+                    :all-artworks="completedArtworks"
                     image-field-name="cmsTableThumbUrl"
                     label-field-name="title"
                     title="Choose the order in which this artist's published artworks will appear on the front end."
-                    :show-add-more-button="false"
+                    :show-remove-button="true"
+                    :show-add-more-button="true"
+                    @RemoveObject="unpublishArtwork"
                   />
                 </b-tab>
                 <b-tab>
@@ -141,11 +144,38 @@
                       </div>
                     </b-tab>
                     <b-tab>
-                      <template slot="title"> <i class="ti-youtube" /> YouTube video</template>
-                      <p>
-                        Paste the video URL here and click SAVE when done editing.
-                      </p>
-                      <InputControl v-model="editedArtist.btsVideoUrl" />
+                      <template slot="title"> <i class="ti-youtube" /> Recent Media</template>
+                      <InputControl v-model="editedArtist.btsRecentMediaHeader" title="Recent Media Header" />
+                      <hr />
+                      <div class="col-sm-3">
+                        <h6>Recent Media Type</h6>
+                      </div>
+                      <div class="col-sm-3">
+                        Article
+                        <b-form-checkbox
+                          v-model="editedArtist.btsHasVideo"
+                          class="video-switch"
+                          label="Form-checkbox"
+                          switch
+                        >
+                          Video
+                        </b-form-checkbox>
+                      </div>
+                      <hr />
+                      <div v-show="editedArtist.btsHasVideo">
+                        <p>
+                          Paste the video URL here and click SAVE when done editing.
+                        </p>
+                        <InputControl v-model="editedArtist.btsVideoUrl" />
+                      </div>
+                      <div v-show="!editedArtist.btsHasVideo">
+                        <CKEditor
+                          v-model="editedArtist.btsRecentMediaContent"
+                          :body="editedArtist.btsRecentMediaContent"
+                          :image-folder="targetFolder"
+                          placeholder="Add recent media content here"
+                        />
+                      </div>
                     </b-tab>
                   </b-tabs>
                 </b-tab>
@@ -175,7 +205,6 @@ import SwitchControl from "@/components/UI/SwitchControl"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import DatePicker from "@/components/UI/DatePicker"
-import ArtworksTable from "@/components/cms/artworks/ArtworksTable"
 import ArtistsImageSelector from "@/components/cms/artists/ArtistsImageSelector"
 import BTSImageCaptions from "./BTSImageCaptions"
 import DraggableList from "@/components/UI/DraggableList"
@@ -227,8 +256,8 @@ export default {
   data: function () {
     return {
       editedArtist: {},
-      filteredArtworks: [],
       publishedArtworks: [],
+      artworksToUnpublish: [],
       saving: false,
       coverImage: {},
       selectedImageUrl: "",
@@ -242,11 +271,14 @@ export default {
       },
     }),
     ...mapGetters("resources", ["gender"]),
+    completedArtworks() {
+      return this.artworks.filter((a) => a.isCompleted)
+    },
     targetFolder() {
       return `artists/${this.editedArtist.id}`
     },
     coverImages() {
-      return this.filteredArtworks.map((artwork) => {
+      return this.artworks.map((artwork) => {
         return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsTableThumbUrl }
       })
     },
@@ -257,21 +289,28 @@ export default {
   created() {
     this.editedArtist = { ...this.artist, artworkCategories: this.artist.artworkCategories }
     this.coverImage = { imageUrl: this.artist.coverImageUrl }
-    this.filteredArtworks = this.artworks.filter((artwork) => {
-      return artwork.artist.slug === this.artist.slug || artwork.artist.id === this.artist.slug
-    })
     if (this.editedArtist.btsProfileImage && this.editedArtist.btsProfileImage.imageUrl) {
       this.selectedImageUrl = this.editedArtist.btsProfileImage.imageUrl
     }
-    this.publishedArtworks = this.filteredArtworks.filter((a) => a.isPublished)
+    this.publishedArtworks = this.artworks.filter((a) => a.isPublished)
   },
   methods: {
     async onSave() {
       this.saving = true
       try {
         this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
-        await this.$store.dispatch("cms/artworks/updateArtworkOrder", this.editedArtist.id)
-        await this.$store.dispatch("cms/artists/editArtist", this.editedArtist)
+        await this.$store.dispatch("cms/artworks/updateArtworkOrder", {
+          artistId: this.editedArtist.id,
+          artworks: this.publishedArtworks,
+        })
+        await this.$store.dispatch("cms/artworks/unpublishArtworks", {
+          artistId: this.editedArtist.id,
+          artworksToUnpublish: this.artworksToUnpublish,
+        })
+        await this.$store.dispatch("cms/artists/editArtist", {
+          ...this.editedArtist,
+          publishedArtworksCount: this.publishedArtworks.length,
+        })
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {
@@ -295,10 +334,17 @@ export default {
     updateProfileImage(image) {
       this.editedArtist.btsProfileImage = image
     },
+    unpublishArtwork(artwork) {
+      this.artworksToUnpublish.push(artwork)
+    },
   },
 }
 </script>
 <style lang="scss" scoped>
+.video-switch {
+  display: inline;
+}
+
 .ck-editor__editable:not(.ck-editor__nested-editable) {
   min-height: 500px;
 }

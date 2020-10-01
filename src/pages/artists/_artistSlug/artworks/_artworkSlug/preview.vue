@@ -32,8 +32,13 @@
         </ul>
       </div>
     </div>
+
     <section class="ptb-60">
-      <div id="WallImageDiv" ref="WallImageDiv">
+      <div class="container" oncontextmenu="return false">
+        <div class="section-title">
+          <h2><span class="dot" /> Viewing Room</h2>
+        </div>
+
         <ViewingRoom
           :artwork="artwork"
           :artworks="artworks"
@@ -83,15 +88,6 @@ export default {
       return this.artist ? this.artist.name || "" : ""
     },
   },
-  mounted() {
-    window.addEventListener(
-      "contextmenu",
-      function (e) {
-        e.preventDefault()
-      },
-      false
-    )
-  },
   methods: {
     artworkChanged({ id }) {
       const newArtwork = this.artworks.find((a) => a.id === id)
@@ -108,4 +104,12 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.section-title h2 .dot {
+  border: 1px solid #df8023;
+}
+.section-title h2 .dot::before {
+  // background: #222222;
+  background: #df8023;
+}
+</style>
