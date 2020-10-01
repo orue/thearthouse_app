@@ -1,15 +1,17 @@
 <template>
   <div>
-    <b-btn @click="$bvModal.show('modal-show-filters')">
+    <b-btn class="btn btn-success rounded-0 text-white" @click="$bvModal.show('modal-show-filters')">
+      <i class="fas fa-filter" />
       <span>filters</span>
     </b-btn>
 
     <b-modal
       id="modal-show-filters"
-      header-bg-variant="secondary"
+      header-bg-variant="success"
       header-text-variant="light"
       button-size="sm"
-      ok-title="Ok"
+      ok-title="Apply"
+      ok-variant="success"
       cancel-title="Clear All"
       hide-backdrop
       class="modal-xl"

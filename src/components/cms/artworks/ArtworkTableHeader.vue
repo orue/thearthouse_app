@@ -6,20 +6,24 @@
           <h4 class="font-weight-bold">
             {{ title }}
           </h4>
-          <ArtworkTableFilters
-            :initial-artist-slug="initialArtistSlug"
-            :initial-completed="initialCompleted"
-            :initial-published="initialPublished"
-            @changeFilter="changeFilter"
-          />
         </div>
         <div class="col-4 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
             <div class="border-right pr-4 mb-3 mb-xl-0" />
+            <div class="border-right pr-4 mb-3 mb-xl-0" />
+            <div class="border-right pr-4 mb-3 mb-xl-0" />
+            <div class="mb-3 mb-xl-0">
+              <ArtworkTableFilters
+                :initial-artist-slug="initialArtistSlug"
+                :initial-completed="initialCompleted"
+                :initial-published="initialPublished"
+                @changeFilter="changeFilter"
+              />
+            </div>
             <div class="mb-3 mb-xl-0">
               <b-btn class="btn btn-warning rounded-0 text-white" @click="$bvModal.show('modal-select-artist')">
-                <span>Add Artwork</span>
                 <i class="far fa-plus-square" />
+                <span>Add Artwork</span>
               </b-btn>
             </div>
           </div>
