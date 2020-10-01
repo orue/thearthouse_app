@@ -34,24 +34,12 @@
               </b-link>
             </template>
             <template v-slot:cell(publishedArtworksCount)="data">
-              <b-link @click="$router.push(`/cms/artworks?artist=${data.item.slug}&published=true`)">
-                <span class="title">
-                  <b-badge pill variant="outline-warning">
-                    {{ data.item.publishedArtworksCount }}
-                  </b-badge>
-                  View published
-                </span>
-              </b-link>
+              <span class="title">
+                {{ data.item.publishedArtworksCount }}
+              </span>
             </template>
             <template v-slot:cell(completedArtworksCount)="data">
-              <b-link @click="$router.push(`/cms/artworks?artist=${data.item.slug}&completed=true`)">
-                <span class="title">
-                  <b-badge pill variant="outline-warning">
-                    {{ data.item.completedArtworksCount }}
-                  </b-badge>
-                  View completed
-                </span>
-              </b-link>
+              {{ data.item.completedArtworksCount }}
             </template>
 
             <template v-slot:cell(action)="data" class="col-sm-3">
