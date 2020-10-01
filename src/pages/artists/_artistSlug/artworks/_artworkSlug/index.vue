@@ -104,14 +104,14 @@
                 <li>
                   <span>{{ artwork.classification }}</span>
                 </li>
+                <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
+                  <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
+                </li>
                 <li v-if="artwork.exhibition">
                   <EventCard event-type="exhibition" :event="artwork.exhibition" />
                 </li>
                 <li v-if="artwork.auction">
                   <EventCard event-type="auction" :event="artwork.auction" />
-                </li>
-                <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
-                  <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
               </ul>
               <hr />

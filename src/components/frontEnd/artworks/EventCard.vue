@@ -1,7 +1,8 @@
 <template>
   <span>
+    <b-img :src="event.thumbUrl" rounded="0" />
     {{ label }}
-    <nuxt-link :to="event.url"> {{ event.title }} </nuxt-link>
+    <nuxt-link :to="event.url"> {{ event.title }}</nuxt-link>
   </span>
 </template>
 
@@ -20,4 +21,9 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+img {
+  width: 45px;
+  height: 45px;
+}
+</style>
