@@ -62,7 +62,7 @@
               :artworks="exhibition.artworks"
               :artist-name="''"
               :show-price="true"
-              :image-field-name="'coverImageUrl'"
+              :image-field-name="'thumbUrl_265x'"
             />
           </div>
         </div>
