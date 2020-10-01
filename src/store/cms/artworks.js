@@ -95,7 +95,7 @@ export const actions = {
     try {
       const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios, true, true, "coverImageUrl")
 
-      commit("setCoverImage", { coverImageUrl, fileName, uncroppedImageUrl })
+      commit("setCoverImage", { coverImageUrl: coverImageUrl.coverImageUrl, fileName, uncroppedImageUrl })
       const coverImage = state.artwork.images.find((i) => i.fileName === fileName)
 
       const url = `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`
