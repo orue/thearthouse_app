@@ -78,8 +78,10 @@ export const actions = {
 
       promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, true, "thumbUrl_x180"))
       promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, true, "thumbUrl_265x"))
+      promises.push(ResizeImage(imageUrl, 80, 80, this.$axios, true, true, "cmsTableThumbUrl"))
+      promises.push(ResizeImage(imageUrl, 130, 130, this.$axios, true, true, "cmsFormThumbUrl"))
       const results = await Promise.all(promises)
-      const newImage = Object.assign({}, results[0], results[1])
+      const newImage = Object.assign({}, results[0], results[1], results[2], results[3])
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
       newImage.orderId = state.artwork.images.length + 1
