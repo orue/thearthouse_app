@@ -144,7 +144,9 @@
               <div class="buy-checkbox-btn">
                 <div class="item">
                   <div v-if="artwork.buyNowFlag === 'Buy Now'">
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
+                    <nuxt-link to="buyNow">
+                      <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
+                    </nuxt-link>
                   </div>
                   <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>

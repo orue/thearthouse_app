@@ -48,6 +48,7 @@
 <script>
 import PressCard from "~/components/frontEnd/press/PressCard"
 import { mapState } from "vuex"
+import moment from "moment"
 
 export default {
   components: { PressCard },
@@ -71,7 +72,7 @@ export default {
     ...mapState({
       publishedPress: (state) => {
         return state.frontEnd.press.items.map((i) => {
-          return { ...i, url: `/press/${i.slug}` }
+          return { ...i, eventDates: moment(i.eventDate, "YYYY-MM-DD HH:mm:ss").format("LL"), url: `/press/${i.slug}` }
         })
       },
 
