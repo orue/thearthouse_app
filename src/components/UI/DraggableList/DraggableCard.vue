@@ -8,7 +8,16 @@
         <b-img :src="object[imageFieldName]" float rounded="0" />
       </b-col>
       <b-col class="col-8">
-        <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge>
+        <b-form-input
+          ref="orderInput"
+          v-model="object.orderId"
+          type="number"
+          @onFocus="selectOrderInputValue"
+          @blur="updateOrder"
+          @keydown.enter.prevent="updateOrder"
+        />
+
+        <!-- <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge> -->
         <span class="title">
           <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
           <input
@@ -46,12 +55,10 @@ export default {
       editing: false,
     }
   },
-  // watch: {
-  //   object() {
-  //     this.editedLabel = this.object[this.labelField]
-  //   },
-  // },
   methods: {
+    updateOrder() {
+      this.$emit("updateOrder")
+    },
     removeAt() {
       this.$emit("removeAt")
     },
@@ -60,8 +67,12 @@ export default {
         this.editing = true
         this.$nextTick().then((_) => {
           this.$refs.labelInputBox.focus()
+          this.$refs.labelInputBox.select()
         })
       }
+    },
+    selectOrderInputValue() {
+      this.$refs.orderInput.select()
     },
     updateText(newText) {
       this.editing = false
