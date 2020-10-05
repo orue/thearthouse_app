@@ -12,7 +12,7 @@
           ref="orderInput"
           v-model="object.orderId"
           type="number"
-          @onFocus="selectOrderInputValue"
+          @focus="selectOrderInput"
           @blur="updateOrder"
           @keydown.enter.prevent="updateOrder"
         />
@@ -71,7 +71,7 @@ export default {
         })
       }
     },
-    selectOrderInputValue() {
+    selectOrderInput() {
       this.$refs.orderInput.select()
     },
     updateText(newText) {
