@@ -144,9 +144,9 @@
               <div class="buy-checkbox-btn">
                 <div class="item">
                   <div v-if="artwork.buyNowFlag === 'Buy Now'">
-                    <nuxt-link to="buyNow">
-                      <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
-                    </nuxt-link>
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
                   </div>
                   <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
@@ -267,6 +267,20 @@ export default {
         this.$router.push("/login")
       } else {
         this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
+      }
+    },
+    async buyNow() {
+      try {
+        if (!this.user.id) {
+          this.$router.push("/login")
+        } else {
+          const reservation = await this.$store.dispatch("frontEnd/artworks/addToCart", { userId: this.user.id })
+          debugger
+          this.$store.commit("user/reserve", reservation)
+          this.$router.push("/checkout")
+        }
+      } catch (error) {
+        this.$snotify.error(error.message)
       }
     },
   },
