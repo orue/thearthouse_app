@@ -108,10 +108,10 @@
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
                 <li v-if="artwork.exhibition">
-                  <EventCard event-type="exhibition" :event="artwork.exhibition" />
+                  <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
                 </li>
                 <li v-if="artwork.auction">
-                  <EventCard event-type="auction" :event="artwork.auction" />
+                  <EventCard event-type="auction" :event="artwork.auction || {}" />
                 </li>
               </ul>
               <hr />
@@ -144,9 +144,9 @@
               <div class="buy-checkbox-btn">
                 <div class="item">
                   <div v-if="artwork.buyNowFlag === 'Buy Now'">
-                    <nuxt-link to="buyNow">
-                      <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
-                    </nuxt-link>
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
                   </div>
                   <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
@@ -214,8 +214,8 @@ export default {
   computed: {
     ...mapState({
       artwork: (state) => {
-        const artwork = state.frontEnd.artworks.artwork
-        return { ...artwork }
+        const artwork = { ...state.frontEnd.artworks.artwork }
+        return artwork
       },
       user: (state) => {
         return state.user.user
@@ -267,6 +267,19 @@ export default {
         this.$router.push("/login")
       } else {
         this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
+      }
+    },
+    async buyNow() {
+      try {
+        if (!this.user.id) {
+          this.$router.push("/login")
+        } else {
+          const reservation = await this.$store.dispatch("frontEnd/artworks/addToCart", { userId: this.user.id })
+          this.$store.commit("user/reserveItem", reservation)
+          this.$router.push("/checkout")
+        }
+      } catch (error) {
+        this.$snotify.error(error.message)
       }
     },
   },

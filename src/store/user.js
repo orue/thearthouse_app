@@ -1,5 +1,6 @@
 export const state = () => ({
   user: {},
+  reservation: {},
 })
 
 export const actions = {
@@ -67,6 +68,9 @@ export const mutations = {
   unsaveArtwork(state, artworkUrl) {
     if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
     state.user.savedArtworkUrls = state.user.savedArtworkUrls.filter((a) => a != artworkUrl)
+  },
+  async reserveItem(state, reservation) {
+    state.reservation = reservation
   },
 }
 
