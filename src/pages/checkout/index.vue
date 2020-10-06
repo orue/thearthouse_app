@@ -1,5 +1,8 @@
 <template>
   <div>
+    <div>Reservation: {{ reservation.id }}</div>
+    <div>Artwork: {{ reservation.artworkUrl }}</div>
+    <div>User: {{ reservation.userId }}</div>
     <div>Deadline: {{ deadline }}</div>
     <div>Current Time: {{ currentTime }}</div>
     <div>Expired: {{ expired }}</div>
