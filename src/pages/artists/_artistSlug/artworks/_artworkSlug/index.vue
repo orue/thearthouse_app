@@ -143,7 +143,7 @@
 
               <div class="buy-checkbox-btn">
                 <div class="item">
-                  <div v-if="artwork.buyNowFlag === 'Buy Now'">
+                  <div v-if="artwork.buyNowFlag === 'Buy Now' && artwork.price > 0">
                     <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
                     </b-button>
@@ -279,7 +279,7 @@ export default {
           this.$router.push("/checkout")
         }
       } catch (error) {
-        this.$snotify.error(error.message)
+        this.$snotify.error(error)
       }
     },
   },
