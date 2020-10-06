@@ -108,10 +108,10 @@
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
                 <li v-if="artwork.exhibition">
-                  <EventCard event-type="exhibition" :event="artwork.exhibition" />
+                  <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
                 </li>
                 <li v-if="artwork.auction">
-                  <EventCard event-type="auction" :event="artwork.auction" />
+                  <EventCard event-type="auction" :event="artwork.auction || {}" />
                 </li>
               </ul>
               <hr />
@@ -214,8 +214,8 @@ export default {
   computed: {
     ...mapState({
       artwork: (state) => {
-        const artwork = state.frontEnd.artworks.artwork
-        return { ...artwork }
+        const artwork = { ...state.frontEnd.artworks.artwork }
+        return artwork
       },
       user: (state) => {
         return state.user.user
@@ -275,8 +275,7 @@ export default {
           this.$router.push("/login")
         } else {
           const reservation = await this.$store.dispatch("frontEnd/artworks/addToCart", { userId: this.user.id })
-          debugger
-          this.$store.commit("user/reserve", reservation)
+          this.$store.commit("user/reserveItem", reservation)
           this.$router.push("/checkout")
         }
       } catch (error) {
