@@ -73,6 +73,20 @@ export const actions = {
     }
   },
 
+  async placeBid({ commit, state }, { auctionId, bid }) {
+    try {
+      const payload = { auctionId, bid }
+      const bidResponse = await this.$axios.post(
+        `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/bid`,
+        payload
+      )
+      const bidData = bidResponse.data
+      return bidData
+    } catch (error) {
+      return Promise.reject(error.response.data)
+    }
+  },
+
   async saveImageOnWall(ctx, { artworkImageOnScreen, wallImage, targetImageUrl }) {
     try {
       // note: these multipliers should be the same, otherwise the aspect ratio would be messed up

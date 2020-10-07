@@ -8,6 +8,11 @@ Vue.filter("formatDate", (date) => {
   else return ""
 })
 
+Vue.filter("formatDateTime", (date) => {
+  if (date) return moment(date, dateTimeFormat).format(dateTimeFormat)
+  else return ""
+})
+
 Vue.filter("formatYear", (date) => {
   if (date) return moment(date, dateTimeFormat).format("YYYY")
   else return ""
