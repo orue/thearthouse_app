@@ -69,7 +69,7 @@ export const actions = {
       commit("addToCart", userId)
       return reservation
     } catch (error) {
-      return Promise.reject(error)
+      return Promise.reject(error.response.data)
     }
   },
 

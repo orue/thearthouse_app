@@ -39,7 +39,7 @@
 </template>
 
 <script>
-const moment = require("moment")
+const moments = require("@/mixins/moments").default
 import { Cropper, CircleStencil } from "vue-advanced-cropper"
 
 export default {
@@ -167,7 +167,7 @@ export default {
     },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
-      const ts = moment(Date.now()).format("YYYYMMDDHHmmSS")
+      const ts = moments.TimeStamp(Date.now())
 
       const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}_${ts}.${this.fileExtension}`
 

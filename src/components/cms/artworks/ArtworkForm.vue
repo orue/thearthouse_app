@@ -230,7 +230,7 @@ import CheckBoxList from "@/components/UI/CheckBoxList"
 import DraggableList from "@/components/UI/DraggableList"
 
 import { mapGetters } from "vuex"
-import moment from "moment"
+import moments from "@/mixins/moments"
 
 export default {
   layout: "dashboard",
@@ -346,8 +346,7 @@ export default {
         this.artistName = ""
         this.artistSlug = "undefined"
       }
-      if (this.editedArtwork.publishDate)
-        this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate).format("MM-DD-YYYY")
+      if (this.editedArtwork.publishDate) this.editedArtwork.publishDate = moments.ToString(this.editedArtwork.publishDate)
       this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
         return this.editedArtwork.images[imageName].imageUrl
       })
@@ -373,7 +372,7 @@ export default {
           this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
         }
       }
-      this.editedArtwork.publishDate = moment(this.editedArtwork.publishDate, "MM-DD-YYYY")
+      this.editedArtwork.publishDate = moments.ToDateMoment(this.editedArtwork.publishDate)
 
       this.$store
         .dispatch("cms/artworks/editArtwork", this.editedArtwork)

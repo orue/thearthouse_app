@@ -1,0 +1,28 @@
+import moment from "moment"
+
+const _dateFormat = "MM-DD-YYYY"
+const _dateTimeFormat = "YYYY-MM-DD HH:mm:ss"
+
+export default {
+  data() {
+    return {
+      dateFormat: _dateFormat,
+      dateTimeFormat: _dateTimeFormat,
+    }
+  },
+  ToString(date, dateFormat = _dateFormat) {
+    return moment(date).format(dateFormat)
+  },
+  ToDateMoment(date, dateFormat = _dateFormat) {
+    return moment(date, dateFormat)
+  },
+  ToDateTimeMoment(date, dateTimeFormat = _dateTimeFormat) {
+    return moment(date, dateTimeFormat)
+  },
+  TimeStamp(date) {
+    return moment(date).format("YYYYMMDDHHmmSS")
+  },
+  formatDate(date, dateTimeFormat = _dateTimeFormat) {
+    return moment(date, dateTimeFormat).format("LL")
+  },
+}
