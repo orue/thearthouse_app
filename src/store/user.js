@@ -47,7 +47,9 @@ export const actions = {
       Promise.reject(error)
     }
   },
-  async fetchCart({ commit }, user) {
+  async fetchCart({ commit }) {
+    if (!state.user) return Promise.reject("no state.user")
+
     try {
       const reservation = await this.$axios.get(`/users/${state.user.id}/cart`)
       commit("reserveItem", reservation.data)
