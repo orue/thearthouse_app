@@ -3,13 +3,12 @@
     <div>Reservation: {{ reservation.id }}</div>
     <div>Artwork: {{ reservation.artworkUrl }}</div>
     <div>User: {{ reservation.userId }}</div>
-    <div>Deadline: {{ deadline }}</div>
-    <div>Current Time: {{ currentTime }}</div>
-    <div>Expired: {{ expired }}</div>
+    <Timer :deadline="reservationDate" />
   </div>
 </template>
 
 <script>
+import Timer from "@/components/shared/Timer"
 import { mapGetters, mapState } from "vuex"
 import moment from "moment"
 
@@ -19,6 +18,11 @@ function getReservation() {
   )
 }
 export default {
+  name: "Checkout",
+  components: { Timer },
+  fetch() {
+    this.$store.dispatch("user/fetchCart")
+  },
   data() {
     return {
       currentTime: null,
@@ -38,6 +42,9 @@ export default {
         else return getReservation()
       },
     }),
+    reservationDate() {
+      return moment(this.reservation.dateCreated).add(5, "minutes")
+    },
   },
   mounted() {
     const createDate = this.reservation ? moment(this.reservation.dateCreated) : undefined
