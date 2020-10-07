@@ -82,8 +82,10 @@
                   {{ oldBid.bidTime | formatDateTime }}
                 </li>
               </ul>
-
-              <span v-show="artwork.startingBid" class="new-price">${{ artwork.startingBid }}</span>
+              <hr />
+              <div v-show="artwork.startingBid" class="new-price">Starting Bid: ${{ artwork.startingBid }}</div>
+              <div v-show="currentBid" class="new-price">Current Bid: ${{ currentBid }}</div>
+              <hr />
 
               <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
               <div class="buy-checkbox-btn">
@@ -108,6 +110,7 @@
 <script>
 import { mapState } from "vuex"
 import rtdb from "@/plugins/rtdb"
+const url = `auctions/XaKmBYnGO8wg4VEqHPgF/artworks/uJzOhWgCPJPWciYAEXLf`
 
 export default {
   name: "Artwork",
@@ -117,12 +120,11 @@ export default {
   data: function () {
     return {
       index: null,
-      auctionId: "XaKmBYnGO8wg4VEqHPgF",
       bidInfo: {},
       bid: undefined,
     }
   },
-  firebase: { bidInfo: rtdb.ref("auctions/XaKmBYnGO8wg4VEqHPgF/artworks/uJzOhWgCPJPWciYAEXLf") },
+  firebase: { bidInfo: rtdb.ref(url) },
   computed: {
     ...mapState({
       artwork: (state) => {
@@ -133,6 +135,12 @@ export default {
         return state.user.user
       },
     }),
+    auctionId() {
+      return this.artwork.auction.id
+    },
+    bidInfoUrl() {
+      return `auctions/${this.auctionId}/artworks/${this.artwork.id}`
+    },
     artworkUrl() {
       return `/artists/${this.artist.slug}/artworks/${this.artwork.slug}`
     },
@@ -148,6 +156,11 @@ export default {
     },
     bids() {
       return this.bidInfo.bids
+    },
+    currentBid() {
+      if (this.bidInfo.currentBidId) {
+        return Number(this.bidInfo.bids[this.bidInfo.currentBidId].bid)
+      } else return 0
     },
     minimumBid() {
       if (this.bidInfo.currentBidId) {
