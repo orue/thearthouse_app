@@ -109,6 +109,7 @@ module.exports = {
         ssr: true,
       },
       firestore: true,
+      realtimeDb: true,
       storage: true,
     },
   },
