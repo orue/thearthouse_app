@@ -47,7 +47,7 @@ export const actions = {
       Promise.reject(error)
     }
   },
-  async fetchCart({ commit }) {
+  async fetchCart({ commit, state }) {
     if (!state.user) return Promise.reject("no state.user")
 
     try {
