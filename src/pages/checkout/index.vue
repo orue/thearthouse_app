@@ -43,7 +43,6 @@ export default {
   },
   mounted() {
     if (IsEmptyObject(this.reservation)) {
-      debugger
       // reservation won't be populated on page refresh or direct link
       this.$store.dispatch("user/fetchCart")
     }
