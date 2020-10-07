@@ -3,7 +3,7 @@
     <div>Reservation: {{ reservation.id }}</div>
     <div>Artwork: {{ reservation.artworkUrl }}</div>
     <div>User: {{ reservation.userId }}</div>
-    <Timer :deadline="reservationDate" />
+    <Timer :deadline="expirationDate" />
   </div>
 </template>
 
@@ -37,7 +37,7 @@ export default {
         return state.user ? state.user.user : {}
       },
     }),
-    reservationDate() {
+    expirationDate() {
       return moment(this.reservation.dateExpired)
     },
   },
