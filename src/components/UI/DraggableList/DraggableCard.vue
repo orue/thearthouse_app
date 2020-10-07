@@ -7,16 +7,18 @@
       <b-col v-show="object[imageFieldName]" class="col-2">
         <b-img :src="object[imageFieldName]" float rounded="0" />
       </b-col>
-      <b-col class="col-8">
+      <b-col class="col-2">
         <b-form-input
           ref="orderInput"
           v-model="object.orderId"
+          size="sm"
           type="number"
           @focus="selectOrderInput"
           @blur="updateOrder"
           @keydown.enter.prevent="updateOrder"
         />
-
+      </b-col>
+      <b-col class="col-6">
         <!-- <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge> -->
         <span class="title">
           <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
