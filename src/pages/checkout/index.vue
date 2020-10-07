@@ -11,6 +11,7 @@
 import Timer from "@/components/shared/Timer"
 import { mapGetters, mapState } from "vuex"
 import moment from "moment"
+import global from "@/mixins/global"
 
 export default {
   name: "Checkout",
@@ -41,7 +42,7 @@ export default {
     },
   },
   mounted() {
-    if (this.reservation !== {}) {
+    if (global.methods.IsEmptyObject(this.reservation)) {
       // reservation won't be populated on page refresh or direct link
       this.$store.dispatch("user/fetchCart")
     }
