@@ -10,7 +10,7 @@
 <script>
 import Timer from "@/components/shared/Timer"
 import { mapGetters, mapState } from "vuex"
-import moment from "moment"
+import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 
 export default {
@@ -38,7 +38,7 @@ export default {
       },
     }),
     expirationDate() {
-      return moment(this.reservation.dateExpired)
+      return moments.ToDateTimeMoment(this.reservation.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
   },
   mounted() {

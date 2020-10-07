@@ -8,7 +8,7 @@
 
 <script>
 import { mapGetters, mapState } from "vuex"
-import moment from "moment"
+import moments from "@/mixins/moments"
 
 export default {
   props: {
@@ -26,7 +26,7 @@ export default {
     if (!this.deadline && !this.secondsToComplete) throw new Error("Specify deadline or secondsToComplete")
     if (this.deadline && this.secondsToComplete) throw new Error("Specify only one - deadline or secondsToComplete")
     if (!this.deadline) {
-      this.deadline = moment(new Date()).add(this.secondsToComplete, "seconds")
+      this.deadline = moments.ToDateTimeMoment(new Date()).add(this.secondsToComplete, "seconds")
     }
     setTimeout(this.countdown, 1)
   },

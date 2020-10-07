@@ -14,7 +14,7 @@
 </template>
 
 <script>
-const moment = require("moment")
+const moments = require("@/mixins/moments").default
 
 export default {
   name: "DatePickerControl",
@@ -37,23 +37,23 @@ export default {
       type: String,
       required: false,
       default() {
-        return "MM-DD-YYYY"
+        return moments.data().dateFormat
       },
     },
     originalDateFormat: {
       type: String,
       required: false,
       default() {
-        return "YYYY-MM-DD HH:mm:ss"
+        return moments.data().dateTimeFormat
       },
     },
   },
   data() {
-    return { formattedValue: moment(this.value, this.originalDateFormat).format("MM-DD-YYYY") }
+    return { formattedValue: moments.ToDateMoment(this.value, this.originalDateFormat).format(this.dateFormat) }
   },
   methods: {
     onChange() {
-      this.$emit("input", moment(this.formattedValue, this.dateFormat).format(this.originalDateFormat))
+      this.$emit("input", moments.ToDateMoment(this.formattedValue, this.dateFormat).format(this.originalDateFormat))
     },
   },
 }

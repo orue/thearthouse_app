@@ -36,11 +36,7 @@
 <script>
 import PressCard from "~/components/frontEnd/press/PressCard"
 import { mapState, mapGetters } from "vuex"
-import moment from "moment"
-
-function formatDate(date) {
-  return moment(date, "YYYY-MM-DD HH:mm:ss").format("LL")
-}
+import moments from "@/mixins/moments"
 
 export default {
   components: { PressCard },
@@ -58,7 +54,7 @@ export default {
         return state.frontEnd.exhibitions.exhibitions.map((e) => {
           return {
             ...e,
-            eventDates: `${formatDate(e.eventStartDate)} - ${formatDate(e.eventEndDate)}`,
+            eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
             url: `/exhibitions/${e.slug}`,
           }
         })

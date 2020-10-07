@@ -53,7 +53,7 @@
 <script>
 import PressCard from "~/components/frontEnd/press/PressCard"
 import { mapState } from "vuex"
-import moment from "moment"
+import moments from "@/mixins/moments"
 
 export default {
   components: { PressCard },
@@ -78,7 +78,7 @@ export default {
     ...mapState({
       publishedPress: (state) =>
         state.frontEnd.press.items.map((i) => {
-          return { ...i, eventDates: moment(i.eventDate, "YYYY-MM-DD HH:mm:ss").format("LL") }
+          return { ...i, eventDates: moments.formatDate(i.eventDate) }
         }),
       pagination: (state) => state.frontEnd.press.pagination,
     }),
