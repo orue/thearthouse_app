@@ -1,7 +1,7 @@
 <template>
   <div>
     <div>Deadline: {{ deadline }}</div>
-    <div>Current Time: {{ currentTime }}</div>
+    <div v-show="!expired">Remaining Time: {{ remainingTime }}</div>
     <div>Expired: {{ expired }}</div>
   </div>
 </template>
@@ -12,12 +12,12 @@ import moment from "moment"
 
 export default {
   props: {
-    deadline: { type: Date, required: false, default: undefined },
+    deadline: { type: Object, required: false, default: undefined }, // type: moment
     secondsToComplete: { type: Number, required: false, default: undefined },
   },
   data() {
     return {
-      currentTime: null,
+      remainingTime: null,
       speed: 1000,
       expired: null,
     }
@@ -39,7 +39,7 @@ export default {
       let days = Math.floor(t / (1000 * 60 * 60 * 24))
       if (t > 0) {
         this.expired = false
-        this.currentTime = {
+        this.remainingTime = {
           total: t,
           days: days,
           hours: hours,
@@ -48,8 +48,9 @@ export default {
         }
         setTimeout(this.countdown, this.speed)
       } else {
+        this.$emit("Expired")
         this.expired = true
-        this.currentTime = {
+        this.remainingTime = {
           total: 0,
           days: 0,
           hours: 0,
