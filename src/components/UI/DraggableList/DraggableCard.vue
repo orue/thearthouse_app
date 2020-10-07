@@ -13,7 +13,6 @@
           v-model="object.orderId"
           size="sm"
           type="number"
-          :no-wheel="true"
           @focus="selectOrderInput"
           @blur="updateOrder"
           @keydown.enter.prevent="updateOrder"
