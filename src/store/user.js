@@ -47,6 +47,14 @@ export const actions = {
       Promise.reject(error)
     }
   },
+  async fetchCart({ commit }, user) {
+    try {
+      const reservation = await this.$axios.get(`/users/${state.user.id}/cart`)
+      commit("reserveItem", reservation.data)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
 }
 
 export const mutations = {
