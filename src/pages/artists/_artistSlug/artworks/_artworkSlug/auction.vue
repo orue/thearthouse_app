@@ -109,7 +109,6 @@
 
 <script>
 import { mapState } from "vuex"
-import rtdb from "@/plugins/rtdb"
 
 export default {
   name: "Artwork",
@@ -166,9 +165,8 @@ export default {
     },
   },
   async created() {
-    const auctionUrl = `auctions/${this.auctionId}/artworks/${this.artwork.id}`
-    const bidsUrl = auctionUrl + "/bids"
-    const currentBidIdUrl = auctionUrl + "/currentBidId"
+    const bidsUrl = this.bidInfoUrl + "/bids"
+    const currentBidIdUrl = this.bidInfoUrl + "/currentBidId"
 
     this.$fireDb.ref(bidsUrl).on(
       "child_added",
