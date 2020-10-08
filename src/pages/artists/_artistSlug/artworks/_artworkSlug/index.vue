@@ -203,7 +203,7 @@
 <script>
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
-import Auction from "@/components/frontEnd/auctions/Auction.vue"
+import Auction from "@/components/frontEnd/artworks/Auction.vue"
 
 export default {
   name: "Artwork",
