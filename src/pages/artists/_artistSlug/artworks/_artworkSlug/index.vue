@@ -136,25 +136,29 @@
                     Local pickup is available
                   </span>
                 </li>
-                <li class="price">
-                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
-                </li>
               </ul>
 
-              <div class="buy-checkbox-btn">
-                <div class="item">
-                  <div v-if="artwork.buyNowFlag === 'Buy Now' && artwork.price > 0">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
-                      <span>Buy now</span>
-                    </b-button>
-                  </div>
-                  <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
-                  </div>
-                  <div v-else>
-                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
-                      <span>{{ artwork.salesFlag }}</span>
-                    </b-button>
+              <div v-if="showAuction">
+                <Auction :artwork="artwork" :user="user" />
+              </div>
+              <div v-else>
+                <div class="buy-checkbox-btn">
+                  <div class="item">
+                    <div v-if="showBuyNow">
+                      <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
+
+                      <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                        <span>Buy now</span>
+                      </b-button>
+                    </div>
+                    <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
+                      <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                    </div>
+                    <div v-else>
+                      <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                        <span>{{ artwork.salesFlag }}</span>
+                      </b-button>
+                    </div>
                   </div>
                 </div>
 
@@ -199,10 +203,11 @@
 <script>
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
+import Auction from "@/components/frontEnd/auctions/Auction.vue"
 
 export default {
   name: "Artwork",
-  components: { EventCard },
+  components: { EventCard, Auction },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
@@ -256,6 +261,12 @@ export default {
     dimensionsCm() {
       return `${(this.artwork.width * 2.54).toFixed(2)}
        x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
+    },
+    showAuction() {
+      return this.artwork.auction && this.artwork.startingBid > 0
+    },
+    showBuyNow() {
+      return !this.showAuction && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
     },
   },
   methods: {
