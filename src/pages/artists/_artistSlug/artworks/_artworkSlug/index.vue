@@ -136,14 +136,17 @@
                     Local pickup is available
                   </span>
                 </li>
-                <li class="price">
-                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
-                </li>
               </ul>
 
+              <div v-if="showAuction">
+                <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
+                <hr />
+              </div>
               <div class="buy-checkbox-btn">
                 <div class="item">
-                  <div v-if="artwork.buyNowFlag === 'Buy Now' && artwork.price > 0">
+                  <div v-if="showBuyNow">
+                    <span v-show="artwork.price" class="new-price">Buy Now Price: ${{ artwork.price }}</span>
+
                     <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
                     </b-button>
@@ -199,10 +202,11 @@
 <script>
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
+import Auction from "@/components/frontEnd/artworks/Auction.vue"
 
 export default {
   name: "Artwork",
-  components: { EventCard },
+  components: { EventCard, Auction },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
@@ -256,6 +260,12 @@ export default {
     dimensionsCm() {
       return `${(this.artwork.width * 2.54).toFixed(2)}
        x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
+    },
+    showAuction() {
+      return this.artwork.auction && this.artwork.startingBid > 0
+    },
+    showBuyNow() {
+      return this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
     },
   },
   methods: {
