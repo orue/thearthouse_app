@@ -74,13 +74,16 @@ export default {
       } else return 0
     },
     minimumBid() {
-      return this.currentBid ? this.currentBid + 1 : this.artwork.startingBid
+      return this.currentBid.bid ? this.currentBid.bid + 1 : this.artwork.startingBid
     },
     minimumBidPlaceholderText() {
       return `Enter ${this.minimumBid} or higher`
     },
     endDate() {
       return moments.ToDateTimeMoment(this.artwork.auction.eventEndDate)
+    },
+    wonAuction() {
+      return this.expired && this.user.id === this.currentBid.userId
     },
   },
   async created() {
