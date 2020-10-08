@@ -1,34 +1,56 @@
 <template>
-  <div class="">
-    <div v-show="showBidHistory" class="bid-history">
-      <h4>Bid History</h4>
-      <ul>
-        <li v-for="(oldBid, key) in bids" :key="key">
-          ${{ oldBid.bid }}
-          @
-          {{ oldBid.bidTime | formatDateTime }}
-        </li>
-      </ul>
-    </div>
-
-    <hr />
-    <div v-show="artwork.startingBid" class="new-price">Starting Bid: ${{ artwork.startingBid }}</div>
-    <div v-show="currentBid" class="new-price">Current Bid: ${{ currentBid }}</div>
-    <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
-
-    <div class="buy-checkbox-btn">
-      <div class="item">
-        <b-button block class="btn btn-warning rounded-0 text-white" @click="placeBid">
-          <span>Place Bid</span>
-        </b-button>
+  <div>
+    <client-only>
+      <Timer :deadline="endDate" @TimerExpired="AuctionExpired" />
+      <hr />
+      <div v-show="showBidHistory" class="bid-history">
+        <h4>Bid History</h4>
+        <ul>
+          <li v-for="(oldBid, key) in bids" :key="key">
+            ${{ oldBid.bid }}
+            @
+            {{ oldBid.bidTime | formatDateTime }}
+          </li>
+        </ul>
+        <hr />
       </div>
-    </div>
+
+      <div v-show="!expired">
+        <div v-show="artwork.startingBid" class="new-price">Starting Bid: ${{ artwork.startingBid }}</div>
+        <div v-show="currentBid" class="new-price">Current Bid: ${{ currentBid }}</div>
+        <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
+
+        <div class="buy-checkbox-btn">
+          <div class="item">
+            <b-button block class="btn btn-warning rounded-0 text-white" @click="placeBid">
+              <span>Place Bid</span>
+            </b-button>
+          </div>
+        </div>
+      </div>
+      <div v-show="expired">
+        <div v-show="artwork.startingBid" class="new-price">Starting Bid: ${{ artwork.startingBid }}</div>
+        <div v-show="currentBid" class="new-price">Final Bid: ${{ currentBid }}</div>
+
+        <div class="buy-checkbox-btn">
+          <div class="item">
+            <b-button block class="btn btn-warning rounded-0 text-white" disabled>
+              <span>Auction has ended</span>
+            </b-button>
+          </div>
+        </div>
+      </div>
+    </client-only>
   </div>
 </template>
 
 <script>
+import Timer from "@/components/shared/Timer.vue"
+import moments from "@/mixins/moments"
+
 export default {
-  name: "Artwork",
+  name: "ArtworkAuction",
+  components: { Timer },
   props: {
     artwork: { type: Object, required: true },
     user: { type: Object, required: true },
@@ -39,6 +61,7 @@ export default {
       bids: {},
       currentBidId: undefined,
       bid: undefined,
+      expired: undefined,
     }
   },
   computed: {
@@ -55,6 +78,9 @@ export default {
     },
     minimumBidPlaceholderText() {
       return `Enter ${this.minimumBid} or higher`
+    },
+    endDate() {
+      return moments.ToDateTimeMoment(this.artwork.auction.eventEndDate)
     },
   },
   async created() {
@@ -97,6 +123,9 @@ export default {
       } catch (error) {
         this.$snotify.error(error)
       }
+    },
+    AuctionExpired(expired) {
+      this.expired = expired
     },
   },
 }

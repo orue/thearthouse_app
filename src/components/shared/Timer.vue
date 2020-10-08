@@ -1,8 +1,10 @@
 <template>
   <div>
-    <div>Deadline: {{ deadline }}</div>
-    <div v-show="!expired">Remaining Time: {{ remainingTime }}</div>
-    <div>Expired: {{ expired }}</div>
+    <client-only>
+      <div>Deadline: {{ deadline }}</div>
+      <div v-show="!expired">Remaining Time: {{ remainingTime }}</div>
+      <div>Expired: {{ expired }}</div>
+    </client-only>
   </div>
 </template>
 
@@ -28,6 +30,7 @@ export default {
     if (!this.deadline) {
       this.deadline = moments.ToDateTimeMoment(new Date()).add(this.secondsToComplete, "seconds")
     }
+    this.$emit("TimerExpired", false)
     setTimeout(this.countdown, 1)
   },
   methods: {
@@ -48,7 +51,7 @@ export default {
         }
         setTimeout(this.countdown, this.speed)
       } else {
-        this.$emit("Expired")
+        this.$emit("TimerExpired", true)
         this.expired = true
         this.remainingTime = {
           total: 0,

@@ -139,7 +139,7 @@
               </ul>
 
               <div v-if="showAuction">
-                <Auction :artwork="artwork" :user="user" :show-bid-history="true" />
+                <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
                 <hr />
               </div>
               <div class="buy-checkbox-btn">
