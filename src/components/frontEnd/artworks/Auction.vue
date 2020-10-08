@@ -1,5 +1,5 @@
 <template>
-  <div class="product-details-content mx-4 pl-2">
+  <div class="">
     <div v-show="showBidHistory" class="bid-history">
       <h4>Bid History</h4>
       <ul>

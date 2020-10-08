@@ -139,26 +139,25 @@
               </ul>
 
               <div v-if="showAuction">
-                <Auction :artwork="artwork" :user="user" />
+                <Auction :artwork="artwork" :user="user" :show-bid-history="true" />
+                <hr />
               </div>
-              <div v-else>
-                <div class="buy-checkbox-btn">
-                  <div class="item">
-                    <div v-if="showBuyNow">
-                      <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
+              <div class="buy-checkbox-btn">
+                <div class="item">
+                  <div v-if="showBuyNow">
+                    <span v-show="artwork.price" class="new-price">Buy Now Price: ${{ artwork.price }}</span>
 
-                      <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
-                        <span>Buy now</span>
-                      </b-button>
-                    </div>
-                    <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
-                      <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
-                    </div>
-                    <div v-else>
-                      <b-button block disabled class="btn btn-warning rounded-0 text-white">
-                        <span>{{ artwork.salesFlag }}</span>
-                      </b-button>
-                    </div>
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                  </div>
+                  <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else>
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
                   </div>
                 </div>
 
@@ -266,7 +265,7 @@ export default {
       return this.artwork.auction && this.artwork.startingBid > 0
     },
     showBuyNow() {
-      return !this.showAuction && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+      return this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
     },
   },
   methods: {
