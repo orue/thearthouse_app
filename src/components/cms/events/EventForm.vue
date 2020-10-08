@@ -173,8 +173,8 @@ export default {
     async onSave() {
       this.saving = true
       try {
-        this.editedEvent.eventStartDate = moments.ToDateMoment(this.eventDates[0])
-        this.editedEvent.eventEndDate = moments.ToDateMoment(this.eventDates[1])
+        this.editedEvent.eventStartDate = this.eventDates[0]
+        this.editedEvent.eventEndDate = this.eventDates[1]
         this.$store.dispatch(this.editAction, this.editedEvent)
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")

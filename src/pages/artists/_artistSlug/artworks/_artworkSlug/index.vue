@@ -154,7 +154,7 @@
                   <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
-                  <div v-else>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
                     <b-button block disabled class="btn btn-warning rounded-0 text-white">
                       <span>{{ artwork.salesFlag }}</span>
                     </b-button>
