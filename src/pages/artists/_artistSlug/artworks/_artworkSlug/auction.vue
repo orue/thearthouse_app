@@ -77,7 +77,7 @@
             <div class="product-details-content mx-4 pl-2">
               <ul>
                 <li v-for="(oldBid, key) in bids" :key="key">
-                  {{ oldBid.bid }}
+                  ${{ oldBid.bid }}
                   @
                   {{ oldBid.bidTime | formatDateTime }}
                 </li>
@@ -110,7 +110,6 @@
 <script>
 import { mapState } from "vuex"
 import rtdb from "@/plugins/rtdb"
-const url = `auctions/XaKmBYnGO8wg4VEqHPgF/artworks/uJzOhWgCPJPWciYAEXLf`
 
 export default {
   name: "Artwork",
@@ -120,11 +119,11 @@ export default {
   data: function () {
     return {
       index: null,
-      bidInfo: {},
+      bids: {},
+      currentBidId: undefined,
       bid: undefined,
     }
   },
-  firebase: { bidInfo: rtdb.ref(url) },
   computed: {
     ...mapState({
       artwork: (state) => {
@@ -154,22 +153,46 @@ export default {
         return []
       }
     },
-    bids() {
-      return this.bidInfo.bids
-    },
     currentBid() {
-      if (this.bidInfo.currentBidId) {
-        return Number(this.bidInfo.bids[this.bidInfo.currentBidId].bid)
+      if (this.currentBidId) {
+        return Number(this.bids[this.currentBidId].bid)
       } else return 0
     },
     minimumBid() {
-      if (this.bidInfo.currentBidId) {
-        return Number(this.bidInfo.bids[this.bidInfo.currentBidId].bid) + 1
-      } else return this.artwork.startingBid || 1
+      return this.currentBid ? this.currentBid + 1 : 0
     },
     minimumBidPlaceholderText() {
       return `Enter ${this.minimumBid} or higher`
     },
+  },
+  async created() {
+    const auctionUrl = `auctions/${this.auctionId}/artworks/${this.artwork.id}`
+    const bidsUrl = auctionUrl + "/bids"
+    const currentBidIdUrl = auctionUrl + "/currentBidId"
+
+    this.$fireDb.ref(bidsUrl).on(
+      "child_added",
+      (snapshot, previousKey) => {
+        this.bids[snapshot.key] = snapshot.val()
+      },
+      (error) => {
+        console.error(error)
+      }
+    )
+
+    this.$fireDb.ref(currentBidIdUrl).on(
+      "value",
+      (snapshot, previousKey) => {
+        this.currentBidId = snapshot.val()
+      },
+      (error) => {
+        console.error(error)
+      }
+    )
+
+    const doc = await this.$fireDb.ref(currentBidIdUrl).once("value")
+    const currentBidId = await doc.val()
+    this.currentBidId = currentBidId
   },
   methods: {
     onImgClick(index) {
@@ -182,10 +205,10 @@ export default {
         } else {
           const bid = await this.$store.dispatch("frontEnd/artworks/placeBid", {
             auctionId: this.auctionId,
-            userId: this.user.id,
             bid: this.bid,
           })
-          console.log(bid)
+          this.$snotify.success(`You are now the high bidder at $${this.bid}`)
+          this.bid = undefined
         }
       } catch (error) {
         this.$snotify.error(error)
