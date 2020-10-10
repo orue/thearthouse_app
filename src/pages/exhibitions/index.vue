@@ -15,8 +15,20 @@
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
-          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-6 col-md-6">
-            <PressCard :item="item" />
+          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-4 col-md-4">
+            <EventCard :item="item" />
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-4 col-md-4">
+            <EventCard :item="item" />
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-2 col-md-2">
+            <EventCard :item="item" />
           </div>
         </div>
       </div>
@@ -34,12 +46,12 @@
 </template>
 
 <script>
-import PressCard from "~/components/frontEnd/press/PressCard"
+import EventCard from "~/components/frontEnd/event/EventCard"
 import { mapState, mapGetters } from "vuex"
 import moments from "@/mixins/moments"
 
 export default {
-  components: { PressCard },
+  components: { EventCard },
 
   async fetch({ store, query }) {
     const filter = {}
