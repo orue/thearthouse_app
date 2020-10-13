@@ -23,6 +23,6 @@ export default {
     return moment(date).format("YYYYMMDDHHmmSS")
   },
   formatDate(date, dateTimeFormat = _dateTimeFormat) {
-    return moment(date, dateTimeFormat).format("LL")
+    return moment(date, dateTimeFormat).format("ll")
   },
 }

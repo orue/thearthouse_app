@@ -15,11 +15,11 @@
         </nuxt-link>
       </h3>
       <span class="date"><i class="fas fa-calendar" /> {{ item.eventDates }}</span>
-      <br />
+      <!-- <br />
       <p>{{ item.preview }}</p>
       <nuxt-link :to="item.url" class="read-more-btn">
         Read More
-      </nuxt-link>
+      </nuxt-link> -->
     </div>
   </div>
 </template>

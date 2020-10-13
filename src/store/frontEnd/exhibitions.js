@@ -1,4 +1,5 @@
 import Vue from "vue"
+import moments from "@/mixins/moments"
 
 export const state = () => ({
   exhibition: {},
@@ -52,18 +53,48 @@ export const mutations = {
 
 export const getters = {
   allExhibitions(state) {
-    return state.exhibitions
+    return state.exhibitions.map((e) => {
+      return {
+        ...e,
+        eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
+        url: `/exhibitions/${e.slug}`,
+      }
+    })
   },
   pastExhibitions(state) {
     const currentDate = Date.now()
-    return state.exhibitions.filter((e) => currentDate > e.eventEndDate)
+    return state.exhibitions
+      .filter((e) => currentDate > e.eventEndDate)
+      .map((e) => {
+        return {
+          ...e,
+          eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
+          url: `/exhibitions/${e.slug}`,
+        }
+      })
   },
   currentExhibitions(state) {
     const currentDate = Date.now()
-    return state.exhibitions.filter((e) => e.eventStartDate <= currentDate && currentDate <= e.eventEndDate)
+    return state.exhibitions
+      .filter((e) => e.eventStartDate <= currentDate && currentDate <= e.eventEndDate)
+      .map((e) => {
+        return {
+          ...e,
+          eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
+          url: `/exhibitions/${e.slug}`,
+        }
+      })
   },
   upcomingExhibitions(state) {
     const currentDate = Date.now()
-    return state.exhibitions.filter((e) => e.eventStartDate > currentDate)
+    return state.exhibitions
+      .filter((e) => e.eventStartDate > currentDate)
+      .map((e) => {
+        return {
+          ...e,
+          eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
+          url: `/exhibitions/${e.slug}`,
+        }
+      })
   },
 }

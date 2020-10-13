@@ -14,31 +14,33 @@
     </div>
     <section class="news-area ptb-60">
       <div class="container">
+        <div class="section-title">
+          <h2><span class="dot" />Current Exhibitions</h2>
+        </div>
         <div class="row">
-          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-4 col-md-4">
+          <div v-for="item in allExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :item="item" />
           </div>
         </div>
-        <hr />
+        <div class="pt-5">
+          <div class="section-title">
+            <h2><span class="dot" /> Upcoming Exhibitions</h2>
+          </div>
+        </div>
         <div class="row">
-          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-4 col-md-4">
+          <div v-for="item in allExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :item="item" />
           </div>
         </div>
-        <hr />
-        <div class="row">
-          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-2 col-md-2">
-            <EventCard :item="item" />
+        <div class="pt-5">
+          <div class="section-title">
+            <h2><span class="dot" /> Past Exibitions</h2>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="subscribe-area ptb-60">
-      <div class="container">
-        <div class="paginationContainer justify-content-center">
-          <h5>
-            <a href="/exhibitions/archive">VIEW ARCHIVE LIST</a>
-          </h5>
+        <div class="row">
+          <div v-for="item in allExhibitions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+            <EventCard :item="item" />
+          </div>
         </div>
       </div>
     </section>
@@ -61,18 +63,12 @@ export default {
   },
 
   computed: {
-    ...mapState({
-      publishedExhibitions: (state) => {
-        return state.frontEnd.exhibitions.exhibitions.map((e) => {
-          return {
-            ...e,
-            eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
-            url: `/exhibitions/${e.slug}`,
-          }
-        })
-      },
-    }),
-    ...mapGetters("frontEnd/exhibitions", ["currentExhibitions", "pastExhibitions", "upcom"]),
+    ...mapGetters("frontEnd/exhibitions", [
+      "allExhibitions",
+      "currentExhibitions",
+      "pastExhibitions",
+      "upcomingExhibitions",
+    ]),
   },
   head: {
     title: "Exhibitions - The Art House Gallery",
