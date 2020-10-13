@@ -61,40 +61,16 @@ export const getters = {
       }
     })
   },
-  pastExhibitions(state) {
+  pastExhibitions(state, getters) {
     const currentDate = Date.now()
-    return state.exhibitions
-      .filter((e) => currentDate > e.eventEndDate)
-      .map((e) => {
-        return {
-          ...e,
-          eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
-          url: `/exhibitions/${e.slug}`,
-        }
-      })
+    return getters.allExhibitions.filter((e) => currentDate > e.eventEndDate)
   },
-  currentExhibitions(state) {
+  currentExhibitions(state, getters) {
     const currentDate = Date.now()
-    return state.exhibitions
-      .filter((e) => e.eventStartDate <= currentDate && currentDate <= e.eventEndDate)
-      .map((e) => {
-        return {
-          ...e,
-          eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
-          url: `/exhibitions/${e.slug}`,
-        }
-      })
+    return getters.allExhibitions.filter((e) => e.eventStartDate <= currentDate && currentDate <= e.eventEndDate)
   },
-  upcomingExhibitions(state) {
+  upcomingExhibitions(state, getters) {
     const currentDate = Date.now()
-    return state.exhibitions
-      .filter((e) => e.eventStartDate > currentDate)
-      .map((e) => {
-        return {
-          ...e,
-          eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
-          url: `/exhibitions/${e.slug}`,
-        }
-      })
+    return getters.allExhibitions.filter((e) => e.eventStartDate > currentDate)
   },
 }
