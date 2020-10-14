@@ -4557,24 +4557,24 @@ News Area CSS
       letter-spacing: 1px;
     }
   }
-  &:hover,
-  &:focus {
-    .blog-image {
-      a {
-        img {
-          transform: scale(1.2);
-        }
-      }
-      .post-tag {
-        top: 50px;
+  // &:hover,
+  // &:focus {
+  //   .blog-image {
+  //     a {
+  //       img {
+  //         transform: scale(1.2);
+  //       }
+  //     }
+  //     .post-tag {
+  //       top: 50px;
 
-        a {
-          background: $black-color;
-          color: $white-color;
-        }
-      }
-    }
-  }
+  //       a {
+  //         background: $black-color;
+  //         color: $white-color;
+  //       }
+  //     }
+  //   }
+  // }
 }
 .single-blog-post-box {
   margin-bottom: 30px;

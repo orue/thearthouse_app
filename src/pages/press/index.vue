@@ -15,7 +15,7 @@
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
-          <div v-for="item in publishedPress" :key="item.id" class="col-lg-6 col-md-6">
+          <div v-for="item in publishedPress" :key="item.id" class="col-lg-6 col-md-6 d-flex align-items-stretc">
             <PressCard :item="item" />
           </div>
         </div>
