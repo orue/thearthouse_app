@@ -19,6 +19,6 @@ Vue.filter("formatYear", (date) => {
 })
 
 Vue.filter("zeroPad", (num) => {
-  if (num) return num.toString().padStart(2, "0")
-  else return ""
+  if (num === undefined) return ""
+  else return num.toString().padStart(2, "0")
 })

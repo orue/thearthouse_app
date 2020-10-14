@@ -14,7 +14,7 @@
           {{ event.title }}
         </nuxt-link>
       </h3>
-      <div v-show="showEventDates">
+      <div>
         <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
       </div>
       <div v-show="showAuctionTimer">
@@ -45,9 +45,6 @@ export default {
     eventEndDate() {
       return moments.ToDateTimeMoment(this.event.eventEndDate)
     },
-    showEventDates() {
-      return this.eventType === "exhibition"
-    },
     showAuctionTimer() {
       return this.eventType === "auction" && this.eventEndDate > Date.now()
     },
@@ -69,12 +66,6 @@ export default {
 }
 .auction-timer .deadline {
   display: none;
-}
-.auction-timer .remaining-time .remaining-time-hours {
-  font-size: 20px;
-}
-.auction-timer .remaining-time .remaining-time-hours .remaining-time-hours-value {
-  font-weight: bold;
 }
 .auction-timer .remaining-time .remaining-time-label {
   display: none;
