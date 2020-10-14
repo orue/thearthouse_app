@@ -14,9 +14,32 @@
     </div>
     <section class="news-area ptb-60">
       <div class="container">
+        <div class="section-title">
+          <h2><span class="dot" />Current Auctions</h2>
+        </div>
         <div class="row">
-          <div v-for="auction in allAuctions" :key="auction.id" class="col-lg-6 col-md-6">
-            <EventCard :event="auction" event-type="auction" />
+          <div v-for="item in allAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+            <EventCard :event="item" event-type="auction" />
+          </div>
+        </div>
+        <div class="pt-5">
+          <div class="section-title">
+            <h2><span class="dot" /> Upcoming Auctions</h2>
+          </div>
+        </div>
+        <div class="row">
+          <div v-for="item in allAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+            <EventCard :event="item" event-type="auction" />
+          </div>
+        </div>
+        <div class="pt-5">
+          <div class="section-title">
+            <h2><span class="dot" /> Past Exibitions</h2>
+          </div>
+        </div>
+        <div class="row">
+          <div v-for="item in allAuctions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+            <EventCard :event="item" event-type="auction" />
           </div>
         </div>
       </div>
@@ -40,7 +63,7 @@ export default {
   },
 
   computed: {
-    ...mapGetters("frontEnd/auctions", ["currentAuctions", "pastAuctions", "upcomingAuctions", "allAuctions"]),
+    ...mapGetters("frontEnd/auctions", ["allAuctions", "currentAuctions", "pastAuctions", "upcomingAuctions"]),
   },
   head: {
     title: "Auctions - The Art House Gallery",
