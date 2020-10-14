@@ -1,23 +1,29 @@
 <template>
   <div class="single-blog-post">
     <div class="blog-image">
-      <nuxt-link :to="item.url">
-        <img :src="item.featureImageUrl" :alt="item.title" />
+      <nuxt-link :to="event.url">
+        <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
     </div>
     <div class="blog-post-content">
       <div class="post-tag">
-        <span>{{ item.category }}</span>
+        <span>{{ event.category }}</span>
       </div>
       <h3>
-        <nuxt-link :to="item.url">
-          {{ item.title }}
+        <nuxt-link :to="event.url">
+          {{ event.title }}
         </nuxt-link>
       </h3>
-      <span class="date"><i class="fas fa-calendar" /> {{ item.eventDates }}</span>
+      <div>
+        <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
+      </div>
+      <div v-show="showAuctionTimer">
+        <Timer :deadline="eventEndDate" />
+      </div>
+
       <!-- <br />
-      <p>{{ item.preview }}</p>
-      <nuxt-link :to="item.url" class="read-more-btn">
+      <p>{{ event.preview }}</p>
+      <nuxt-link :to="event.url" class="read-more-btn">
         Read More
       </nuxt-link> -->
     </div>
@@ -25,9 +31,23 @@
 </template>
 
 <script>
+import Timer from "@/components/shared/Timer"
+import moments from "@/mixins/moments"
+
 export default {
+  name: "EventCard",
+  components: { Timer },
   props: {
-    item: { required: true, type: Object },
+    event: { required: true, type: Object },
+    eventType: { required: true, type: String },
+  },
+  computed: {
+    eventEndDate() {
+      return moments.ToDateTimeMoment(this.event.eventEndDate)
+    },
+    showAuctionTimer() {
+      return this.eventType === "auction" && this.eventEndDate > Date.now()
+    },
   },
 }
 </script>
@@ -40,5 +60,20 @@ export default {
   position: relative;
   overflow: hidden;
   /* height: 280px; */
+}
+.auction-timer .expired {
+  display: none;
+}
+.auction-timer .deadline {
+  display: none;
+}
+.auction-timer .remaining-time .remaining-time-label {
+  display: none;
+}
+.auction-timer .remaining-time .remaining-time-value {
+  float: left;
+}
+.auction-timer .remaining-time .remaining-time-delimiter {
+  float: left;
 }
 </style>
