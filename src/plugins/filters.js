@@ -17,3 +17,8 @@ Vue.filter("formatYear", (date) => {
   if (date) return moment(date, dateTimeFormat).format("YYYY")
   else return ""
 })
+
+Vue.filter("zeroPad", (num) => {
+  if (num) return num.toString().padStart(2, "0")
+  else return ""
+})

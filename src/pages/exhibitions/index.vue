@@ -19,7 +19,7 @@
         </div>
         <div class="row">
           <div v-for="item in allExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
-            <EventCard :event="item" :event-type="exhibition" />
+            <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
         <div class="pt-5">
@@ -29,7 +29,7 @@
         </div>
         <div class="row">
           <div v-for="item in allExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
-            <EventCard :event="item" :event-type="exhibition" />
+            <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
         <div class="pt-5">
@@ -39,7 +39,7 @@
         </div>
         <div class="row">
           <div v-for="item in allExhibitions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
-            <EventCard :event="item" :event-type="exhibition" />
+            <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
       </div>

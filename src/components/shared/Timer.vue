@@ -1,9 +1,36 @@
 <template>
-  <div>
+  <div class="auction-timer">
     <client-only>
-      <div>Deadline: {{ deadline }}</div>
-      <div v-show="!expired">Remaining Time: {{ remainingTime }}</div>
-      <div>Expired: {{ expired }}</div>
+      <div class="deadline">Deadline: {{ deadline }}</div>
+      <div v-show="!expired" class="remaining-time">
+        <div v-if="remainingTime" class="remaining-time-days">
+          <span class="remaining-time-label remaining-time-days-label"> days: </span>
+          <span class="remaining-time-value remaining-time-days-value"> {{ remainingTime.days }} </span>
+          <span class="remaining-time-delimiter remaining-time-days-delimiter"> : </span>
+        </div>
+        <div v-if="remainingTime" class="remaining-time-hours">
+          <span class="remaining-time-label remaining-time-hours-label"> hours: </span>
+          <span class="remaining-time-value remaining-time-hours-value">
+            {{ remainingTime.hours | zeroPad }}
+          </span>
+          <span class="remaining-time-delimiter remaining-time-hours-delimiter"> : </span>
+        </div>
+        <div v-if="remainingTime" class="remaining-time-minutes">
+          <span class="remaining-time-label remaining-time-minutes-label"> minutes: </span>
+          <span class="remaining-time-value remaining-time-minutes-value">
+            {{ remainingTime.minutes | zeroPad }}
+          </span>
+          <span class="remaining-time-delimiter remaining-time-minutes-delimiter"> : </span>
+        </div>
+        <div v-if="remainingTime" class="remaining-time-seconds">
+          <span class="remaining-time-label remaining-time-seconds-label"> seconds: </span>
+          <span class="remaining-time-value remaining-time-seconds-value">
+            {{ remainingTime.seconds | zeroPad }}
+          </span>
+          <!-- <span class="remaining-time-delimiter remaining-time-seconds-delimiter"> : </span> -->
+        </div>
+      </div>
+      <div class="expired">Expired: {{ expired }}</div>
     </client-only>
   </div>
 </template>
@@ -43,7 +70,6 @@ export default {
       if (t > 0) {
         this.expired = false
         this.remainingTime = {
-          total: t,
           days: days,
           hours: hours,
           minutes: minutes,
@@ -54,7 +80,6 @@ export default {
         this.$emit("TimerExpired", true)
         this.expired = true
         this.remainingTime = {
-          total: 0,
           days: 0,
           hours: 0,
           minutes: 0,

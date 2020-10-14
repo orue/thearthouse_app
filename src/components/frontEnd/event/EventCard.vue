@@ -14,7 +14,12 @@
           {{ event.title }}
         </nuxt-link>
       </h3>
-      <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
+      <div v-show="showEventDates">
+        <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
+      </div>
+      <div v-show="showAuctionTimer">
+        <Timer :deadline="eventEndDate" />
+      </div>
 
       <!-- <br />
       <p>{{ event.preview }}</p>
@@ -27,11 +32,25 @@
 
 <script>
 import Timer from "@/components/shared/Timer"
+import moments from "@/mixins/moments"
 
 export default {
+  name: "EventCard",
+  components: { Timer },
   props: {
     event: { required: true, type: Object },
     eventType: { required: true, type: String },
+  },
+  computed: {
+    eventEndDate() {
+      return moments.ToDateTimeMoment(this.event.eventEndDate)
+    },
+    showEventDates() {
+      return this.eventType === "exhibition"
+    },
+    showAuctionTimer() {
+      return this.eventType === "auction" && this.eventEndDate > Date.now()
+    },
   },
 }
 </script>
@@ -44,5 +63,26 @@ export default {
   position: relative;
   overflow: hidden;
   /* height: 280px; */
+}
+.auction-timer .expired {
+  display: none;
+}
+.auction-timer .deadline {
+  display: none;
+}
+.auction-timer .remaining-time .remaining-time-hours {
+  font-size: 20px;
+}
+.auction-timer .remaining-time .remaining-time-hours .remaining-time-hours-value {
+  font-weight: bold;
+}
+.auction-timer .remaining-time .remaining-time-label {
+  display: none;
+}
+.auction-timer .remaining-time .remaining-time-value {
+  float: left;
+}
+.auction-timer .remaining-time .remaining-time-delimiter {
+  float: left;
 }
 </style>

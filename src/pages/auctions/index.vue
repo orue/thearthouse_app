@@ -16,7 +16,7 @@
       <div class="container">
         <div class="row">
           <div v-for="auction in allAuctions" :key="auction.id" class="col-lg-6 col-md-6">
-            <EventCard :event="auction" :event-type="auction" />
+            <EventCard :event="auction" event-type="auction" />
           </div>
         </div>
       </div>
