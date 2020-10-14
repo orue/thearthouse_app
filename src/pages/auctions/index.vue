@@ -15,8 +15,8 @@
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
-          <div v-for="item in allAuctions" :key="item.id" class="col-lg-6 col-md-6">
-            <EventCard :item="item" />
+          <div v-for="auction in allAuctions" :key="auction.id" class="col-lg-6 col-md-6">
+            <EventCard :event="auction" :event-type="auction" />
           </div>
         </div>
       </div>

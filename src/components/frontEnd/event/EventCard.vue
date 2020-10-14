@@ -1,23 +1,24 @@
 <template>
   <div class="single-blog-post">
     <div class="blog-image">
-      <nuxt-link :to="item.url">
-        <img :src="item.featureImageUrl" :alt="item.title" />
+      <nuxt-link :to="event.url">
+        <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
     </div>
     <div class="blog-post-content">
       <div class="post-tag">
-        <span>{{ item.category }}</span>
+        <span>{{ event.category }}</span>
       </div>
       <h3>
-        <nuxt-link :to="item.url">
-          {{ item.title }}
+        <nuxt-link :to="event.url">
+          {{ event.title }}
         </nuxt-link>
       </h3>
-      <span class="date"><i class="fas fa-calendar" /> {{ item.eventDates }}</span>
+      <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
+
       <!-- <br />
-      <p>{{ item.preview }}</p>
-      <nuxt-link :to="item.url" class="read-more-btn">
+      <p>{{ event.preview }}</p>
+      <nuxt-link :to="event.url" class="read-more-btn">
         Read More
       </nuxt-link> -->
     </div>
@@ -25,9 +26,12 @@
 </template>
 
 <script>
+import Timer from "@/components/shared/Timer"
+
 export default {
   props: {
-    item: { required: true, type: Object },
+    event: { required: true, type: Object },
+    eventType: { required: true, type: String },
   },
 }
 </script>
