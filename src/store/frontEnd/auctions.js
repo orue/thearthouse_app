@@ -57,7 +57,7 @@ export const getters = {
       return {
         ...e,
         eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
-        url: `/exhibitions/${e.slug}`,
+        url: `/auctions/${e.slug}`,
       }
     })
   },
