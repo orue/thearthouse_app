@@ -17,45 +17,51 @@
         </ul>
       </div>
     </div>
-    <section class="blog-details-area ptb-60">
+
+    <section class="products-details-area ptb-60">
       <div class="container">
-        <div class="col-lg-12 col-md-12 auction-title">
-          <h2>{{ auction.title }}</h2>
-          <p>{{ auction.subtitle }}</p>
-          <p>{{ auction.venue }}: {{ auction.eventStartDate | formatDate }} - {{ auction.eventEndDate | formatDate }}</p>
-        </div>
+        <div class="row" oncontextmenu="return false">
+          <div class="col-lg-6 col-md-6">
+            <div class="products-page-gallery">
+              <div class="product-page-gallery-main">
+                <img :src="auction.featureImageUrl" :alt="auction.title" />
+              </div>
+            </div>
+            <div class="row b-flex justify-content-around p-2">
+              <a href="#" class="p-2" @click="followAuction"><i class="ti-heart" /> {{ followAuctionMethod }} </a>
+              <a href="#" class="p-2"><i class="ti-share" /> Share</a>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+            <div class="product-details-content mx-4 pl-2">
+              <div class="pb-5">
+                <h2 class="pb-3 text-primary">{{ auction.title }}</h2>
+                <h4>{{ auction.subtitle }}</h4>
+              </div>
 
-        <div class="row">
-          <div class="col-md-4">
-            <div class="col-lg-12 col-md-12">
-              <img :src="auction.featureImageUrl" :alt="auction.title" class="img-thumbnail" />
+              <ul class="product-info">
+                <li>
+                  <span>{{ auction.eventStartDate | formatDate }} - {{ auction.eventEndDate | formatDate }}</span>
+                </li>
+                <li>
+                  <!-- <span><h5 class="text-primary pt-4">Description:</h5></span> -->
+                  <div class="text-overflow-bio overflow-auto">
+                    <p class="text-justify" v-html="auction.body" />
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div class="col-md-8">
-            <h5 class="artist-details">Description</h5>
-            <div class="text-overflow-bio overflow-auto">
-              <p class="text-justify" v-html="auction.body" />
+          <div class="container-fluid p-5">
+            <div class="row artwork-list">
+              <ArtworkCardGroup
+                :artworks="auction.artworks"
+                :artist-name="''"
+                :show-price="true"
+                :image-field-name="'thumbUrl_265x'"
+              />
             </div>
-            <div class="social-btn">
-              <b-button class="btn btn-warning rounded-0 text-white" @click="followAuction">
-                <span>{{ followAuctionMethod }}</span>
-              </b-button>
-              <b-button class="btn btn-warning rounded-0 text-white">
-                <span><i class="fas fa-share-alt" /> Share</span>
-              </b-button>
-            </div>
-          </div>
-        </div>
-        <hr />
-        <div class="container-fluid">
-          <div class="row artwork-list">
-            <ArtworkCardGroup
-              :artworks="auction.artworks"
-              :artist-name="''"
-              :show-price="true"
-              :image-field-name="'thumbUrl_265x'"
-            />
           </div>
         </div>
       </div>
@@ -83,10 +89,10 @@ export default {
       },
     }),
     userIsFollowing() {
-      return this.user.savedAuctionSlugs && this.user.savedAuctionSlugs.includes(this.auction.slug)
+      return this.user.savedEventUrls && this.user.savedEventUrls.includes(this.auction.url)
     },
     followAuctionMethod() {
-      if (this.isUserFavorite) {
+      if (this.userIsFollowing) {
         return "Saved!"
       } else {
         return "Save"
@@ -98,8 +104,9 @@ export default {
       if (!this.user.id) {
         this.$router.push("/login")
       } else {
-        this.$store.dispatch("user/followAuction", {
-          auctionSlug: this.auction.slug,
+        this.$store.dispatch("user/followEvent", {
+          eventType: "auction",
+          eventUrl: this.auction.url,
           follow: !this.userIsFollowing,
         })
       }
@@ -113,19 +120,11 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.auction-title {
-  color: var(--primary);
-  padding-bottom: 35px;
-}
 .social-btn {
   padding-top: 2rem;
   float: left;
 }
 
-h5,
-.artist-details {
-  color: var(--primary);
-}
 .text-overflow-bio {
   padding: 5px;
   height: 165px;
@@ -150,5 +149,11 @@ h5,
     -moz-column-count: 3;
     column-count: 4;
   }
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  background: transparent;
 }
 </style>
