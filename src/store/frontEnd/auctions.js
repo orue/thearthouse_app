@@ -47,7 +47,7 @@ export const mutations = {
   },
 
   setAuction(state, auction) {
-    state.auction = auction
+    state.auction = { ...auction, url: `/auctions/${auction.slug}` }
   },
 }
 
