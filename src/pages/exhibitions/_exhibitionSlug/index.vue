@@ -34,17 +34,17 @@
           </div>
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
-              <div class="artwork-title">
-                <h2>{{ exhibition.title }}</h2>
+              <div class="pb-5">
+                <h2 class="pb-3 text-primary">{{ exhibition.title }}</h2>
                 <h4>{{ exhibition.subtitle }}</h4>
               </div>
-              <hr />
+
               <ul class="product-info">
                 <li>
                   <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
                 </li>
                 <li>
-                  <span><h5 class="artist-details pt-4">Description</h5></span>
+                  <span><h5 class="text-primary pt-4">Description:</h5></span>
                   <div class="text-overflow-bio overflow-auto">
                     <p class="text-justify" v-html="exhibition.body" />
                   </div>
@@ -119,19 +119,11 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.exhibition-title {
-  color: var(--primary);
-  padding-bottom: 35px;
-}
 .social-btn {
   padding-top: 2rem;
   float: left;
 }
 
-h5,
-.artist-details {
-  color: var(--primary);
-}
 .text-overflow-bio {
   padding: 5px;
   height: 165px;
