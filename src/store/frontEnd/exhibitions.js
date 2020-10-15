@@ -47,7 +47,7 @@ export const mutations = {
   },
 
   setExhibition(state, exhibition) {
-    state.exhibition = exhibition
+    state.exhibition = { ...exhibition, url: `/exhibitions/${exhibition.slug}` }
   },
 }
 

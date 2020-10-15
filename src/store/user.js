@@ -12,6 +12,7 @@ export const actions = {
       Promise.reject(error)
     }
   },
+
   async followArtist({ commit, state }, { artistSlug, follow }) {
     try {
       const payload = {}
@@ -19,6 +20,18 @@ export const actions = {
       await this.$axios.patch(`/users/${state.user.id}/artists/follow`, payload)
       if (follow) commit("followArtist", artistSlug)
       else commit("unfollowArtist", artistSlug)
+    } catch (error) {
+      Promise.reject(error)
+    }
+  },
+  async followEvent({ commit, state }, { eventType, eventUrl, follow }) {
+    try {
+      const payload = {}
+      payload[eventUrl] = follow
+
+      await this.$axios.patch(`/users/${state.user.id}/events/follow`, payload)
+      if (follow) commit("followEvent", { eventType, eventUrl })
+      else commit("unfollowEvent", { eventType, eventUrl })
     } catch (error) {
       Promise.reject(error)
     }
@@ -59,6 +72,10 @@ export const actions = {
   },
 }
 
+function getEventListName(eventType) {
+  return `savedEventUrls`
+}
+
 export const mutations = {
   setUser(state, user) {
     state.user = user
@@ -70,6 +87,16 @@ export const mutations = {
   unfollowArtist(state, artistSlug) {
     if (!state.user.savedArtistSlugs) state.user.savedArtistSlugs = []
     state.user.savedArtistSlugs = state.user.savedArtistSlugs.filter((a) => a !== artistSlug)
+  },
+  followEvent(state, { eventType, eventUrl }) {
+    const eventListName = getEventListName(eventType)
+    if (!state.user[eventListName]) state.user[eventListName] = []
+    state.user[eventListName].push(eventUrl)
+  },
+  unfollowEvent(state, { eventType, eventUrl }) {
+    const eventListName = getEventListName(eventType)
+    if (!state.user[eventListName]) state.user[eventListName] = []
+    state.user[eventListName] = state.user[eventListName].filter((a) => a !== eventUrl)
   },
   saveArtwork(state, artworkUrl) {
     if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []

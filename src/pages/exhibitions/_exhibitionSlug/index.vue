@@ -44,7 +44,7 @@
                   <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
                 </li>
                 <li>
-                  <span><h5 class="text-primary pt-4">Description:</h5></span>
+                  <!-- <span><h5 class="text-primary pt-4">Description:</h5></span> -->
                   <div class="text-overflow-bio overflow-auto">
                     <p class="text-justify" v-html="exhibition.body" />
                   </div>
@@ -89,10 +89,10 @@ export default {
       },
     }),
     userIsFollowing() {
-      return this.user.savedExhibitionSlugs && this.user.savedExhibitionSlugs.includes(this.exhibition.slug)
+      return this.user.savedEventUrls && this.user.savedEventUrls.includes(this.exhibition.url)
     },
     followExhibitionMethod() {
-      if (this.isUserFavorite) {
+      if (this.userIsFollowing) {
         return "Saved!"
       } else {
         return "Save"
@@ -104,8 +104,9 @@ export default {
       if (!this.user.id) {
         this.$router.push("/login")
       } else {
-        this.$store.dispatch("user/followExhibition", {
-          exhibitionSlug: this.exhibition.slug,
+        this.$store.dispatch("user/followEvent", {
+          eventType: "exhibition",
+          eventUrl: this.exhibition.url,
           follow: !this.userIsFollowing,
         })
       }
