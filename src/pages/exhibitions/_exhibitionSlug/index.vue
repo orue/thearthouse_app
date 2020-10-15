@@ -27,40 +27,33 @@
                 <img :src="exhibition.featureImageUrl" :alt="exhibition.title" />
               </div>
             </div>
+            <div class="row b-flex justify-content-around p-2">
+              <a href="#" class="p-2" @click="followExhibition"><i class="ti-heart" /> {{ followExhibitionMethod }} </a>
+              <a href="#" class="p-2"><i class="ti-share" /> Share</a>
+            </div>
           </div>
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
-              <div class="artwork-title">
-                <h2>{{ exhibition.title }}</h2>
+              <div class="pb-5">
+                <h2 class="pb-3 text-primary">{{ exhibition.title }}</h2>
+                <h4>{{ exhibition.subtitle }}</h4>
               </div>
+
+              <ul class="product-info">
+                <li>
+                  <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
+                </li>
+                <li>
+                  <span><h5 class="text-primary pt-4">Description:</h5></span>
+                  <div class="text-overflow-bio overflow-auto">
+                    <p class="text-justify" v-html="exhibition.body" />
+                  </div>
+                </li>
+              </ul>
             </div>
-          </div>
-          <div class="col-lg-12 col-md-12 exhibition-title">
-            <p>{{ exhibition.subtitle }}</p>
-            <p>
-              {{ exhibition.venue }}: {{ exhibition.eventStartDate | formatDate }} -
-              {{ exhibition.eventEndDate | formatDate }}
-            </p>
           </div>
 
-          <div class="row">
-            <div class="col-md-8">
-              <h5 class="artist-details">Description</h5>
-              <div class="text-overflow-bio overflow-auto">
-                <p class="text-justify" v-html="exhibition.body" />
-              </div>
-              <div class="social-btn">
-                <b-button class="btn btn-warning rounded-0 text-white" @click="followExhibition">
-                  <span>{{ followExhibitionMethod }}</span>
-                </b-button>
-                <b-button class="btn btn-warning rounded-0 text-white">
-                  <span><i class="fas fa-share-alt" /> Share</span>
-                </b-button>
-              </div>
-            </div>
-          </div>
-          <hr />
-          <div class="container-fluid">
+          <div class="container-fluid p-5">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="exhibition.artworks"
@@ -126,19 +119,11 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.exhibition-title {
-  color: var(--primary);
-  padding-bottom: 35px;
-}
 .social-btn {
   padding-top: 2rem;
   float: left;
 }
 
-h5,
-.artist-details {
-  color: var(--primary);
-}
 .text-overflow-bio {
   padding: 5px;
   height: 165px;
@@ -163,5 +148,11 @@ h5,
     -moz-column-count: 3;
     column-count: 4;
   }
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  background: transparent;
 }
 </style>
