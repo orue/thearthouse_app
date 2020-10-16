@@ -91,4 +91,20 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.auction-timer .expired {
+  display: none;
+}
+.auction-timer .deadline {
+  display: none;
+}
+.auction-timer .remaining-time .remaining-time-label {
+  display: none;
+}
+.auction-timer .remaining-time .remaining-time-value {
+  float: left;
+}
+.auction-timer .remaining-time .remaining-time-delimiter {
+  float: left;
+}
+</style>
