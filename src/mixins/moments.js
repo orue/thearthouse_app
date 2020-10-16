@@ -25,4 +25,8 @@ export default {
   formatDate(date, dateTimeFormat = _dateTimeFormat) {
     return moment(date, dateTimeFormat).format("ll")
   },
+  zeroPad(num) {
+    if (num === undefined) return ""
+    else return num.toString().padStart(2, "0")
+  },
 }

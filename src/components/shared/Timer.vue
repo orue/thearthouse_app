@@ -3,32 +3,7 @@
     <client-only>
       <div class="deadline">Deadline: {{ deadline }}</div>
       <div v-show="!expired" class="remaining-time">
-        <div v-if="remainingTime" class="remaining-time-days">
-          <span class="remaining-time-label remaining-time-days-label"> days: </span>
-          <span class="remaining-time-value remaining-time-days-value"> {{ remainingTime.days }} </span>
-          <span class="remaining-time-delimiter remaining-time-days-delimiter"> : </span>
-        </div>
-        <div v-if="remainingTime" class="remaining-time-hours">
-          <span class="remaining-time-label remaining-time-hours-label"> hours: </span>
-          <span class="remaining-time-value remaining-time-hours-value">
-            {{ remainingTime.hours | zeroPad }}
-          </span>
-          <span class="remaining-time-delimiter remaining-time-hours-delimiter"> : </span>
-        </div>
-        <div v-if="remainingTime" class="remaining-time-minutes">
-          <span class="remaining-time-label remaining-time-minutes-label"> minutes: </span>
-          <span class="remaining-time-value remaining-time-minutes-value">
-            {{ remainingTime.minutes | zeroPad }}
-          </span>
-          <span class="remaining-time-delimiter remaining-time-minutes-delimiter"> : </span>
-        </div>
-        <div v-if="remainingTime" class="remaining-time-seconds">
-          <span class="remaining-time-label remaining-time-seconds-label"> seconds: </span>
-          <span class="remaining-time-value remaining-time-seconds-value">
-            {{ remainingTime.seconds | zeroPad }}
-          </span>
-          <!-- <span class="remaining-time-delimiter remaining-time-seconds-delimiter"> : </span> -->
-        </div>
+        {{ displayTime }}
       </div>
       <div class="expired">Expired: {{ expired }}</div>
     </client-only>
@@ -50,6 +25,25 @@ export default {
       speed: 1000,
       expired: null,
     }
+  },
+  computed: {
+    displayDays() {
+      return moments.zeroPad(this.remainingTime.days)
+    },
+    displayHours() {
+      return moments.zeroPad(this.remainingTime.hours)
+    },
+    displayMinutes() {
+      return moments.zeroPad(this.remainingTime.minutes)
+    },
+    displaySeconds() {
+      return moments.zeroPad(this.remainingTime.seconds)
+    },
+    displayTime() {
+      if (!this.remainingTime) return ""
+      if (this.displayDays > 1) return `Ends in ${this.displayDays} days`
+      else return `Ends in ${this.displayHours}:${this.displayMinutes}:${this.displaySeconds}`
+    },
   },
   mounted() {
     if (!this.deadline && !this.secondsToComplete) throw new Error("Specify deadline or secondsToComplete")
