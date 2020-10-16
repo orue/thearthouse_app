@@ -2,11 +2,11 @@
   <div class="single-blog-post">
     <div class="blog-image">
       <nuxt-link :to="event.url">
-        <img :src="event.featureImageUrl" :alt="event.title" />
-        <h2>
-          <Timer v-show="showAuctionTimer" :deadline="eventEndDate" class="carousel-caption text-primary px-2" />
-        </h2>
+        <img :src="event.featureImageUrl" :alt="event.title" overlay />
       </nuxt-link>
+      <div class="time-card">
+        <Timer v-show="showAuctionTimer" :deadline="eventEndDate" />
+      </div>
     </div>
 
     <div class="blog-post-content">
@@ -65,10 +65,23 @@ export default {
   position: relative;
   text-align: center;
 }
-.centered {
+.timer-title {
+  background: #222;
+}
+
+.time-card {
+  color: var(--primary);
+  background: #222;
+  margin-bottom: 1.2rem;
+  text-transform: capitalize;
+  // font-size: 0.9rem;
+  font-weight: 500;
+  padding-top: 7px;
+  padding-right: 20px;
+  padding-bottom: 7px;
+  padding-left: 20px;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  left: 0;
+  top: 180px;
 }
 </style>
