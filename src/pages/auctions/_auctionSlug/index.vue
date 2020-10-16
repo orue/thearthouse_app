@@ -50,6 +50,7 @@
                   </div>
                 </li>
               </ul>
+              <Timer :deadline="auction.eventEndDate" />
             </div>
           </div>
 
@@ -72,10 +73,11 @@
 <script>
 import { mapState } from "vuex"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
+import Timer from "@/components/shared/Timer"
 
 export default {
   name: "Auction",
-  components: { ArtworkCardGroup },
+  components: { ArtworkCardGroup, Timer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/auctions/fetchAuctionBySlug", params.auctionSlug)
   },

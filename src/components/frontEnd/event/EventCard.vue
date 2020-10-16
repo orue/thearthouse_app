@@ -2,7 +2,10 @@
   <div class="single-blog-post">
     <div class="blog-image">
       <nuxt-link :to="event.url">
-        <img :src="event.featureImageUrl" :alt="event.title" overlay />
+        <img :src="event.featureImageUrl" :alt="event.title" />
+        <h2>
+          <Timer v-show="showAuctionTimer" :deadline="event.eventEndDate" class="carousel-caption text-primary px-2" />
+        </h2>
       </nuxt-link>
       <div class="time-card">
         <Timer v-show="showAuctionTimer" :deadline="eventEndDate" />
