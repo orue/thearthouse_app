@@ -11,6 +11,7 @@ export const actions = {
   async fetchExhibitions({ commit, state }, filter) {
     const params = {
       ...filter,
+      published: 1,
     }
 
     await this.$axios
