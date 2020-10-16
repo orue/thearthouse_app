@@ -4,7 +4,7 @@
       <nuxt-link :to="event.url">
         <img :src="event.featureImageUrl" :alt="event.title" />
         <h2>
-          <Timer v-show="showAuctionTimer" :deadline="eventEndDate" class="carousel-caption text-primary px-2" />
+          <Timer v-show="showAuctionTimer" :deadline="event.eventEndDate" class="carousel-caption text-primary px-2" />
         </h2>
       </nuxt-link>
     </div>

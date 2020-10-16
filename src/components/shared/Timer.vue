@@ -16,7 +16,7 @@ import moments from "@/mixins/moments"
 
 export default {
   props: {
-    deadline: { type: Object, required: false, default: undefined }, // type: moment
+    deadline: { type: String, required: false, default: undefined }, // type: moment
     secondsToComplete: { type: Number, required: false, default: undefined },
   },
   data() {
@@ -27,6 +27,13 @@ export default {
     }
   },
   computed: {
+    timerEndTime() {
+      if (this.deadline) {
+        return moments.ToDateTimeMoment(this.deadline)
+      } else {
+        return moments.ToDateTimeMoment(new Date()).add(this.secondsToComplete, "seconds")
+      }
+    },
     displayDays() {
       return moments.zeroPad(this.remainingTime.days)
     },
@@ -42,21 +49,19 @@ export default {
     displayTime() {
       if (!this.remainingTime) return ""
       if (this.displayDays > 1) return `Ends in ${this.displayDays} days`
+      else if (this.expired) return "This auction has ended"
       else return `Ends in ${this.displayHours}:${this.displayMinutes}:${this.displaySeconds}`
     },
   },
   mounted() {
     if (!this.deadline && !this.secondsToComplete) throw new Error("Specify deadline or secondsToComplete")
     if (this.deadline && this.secondsToComplete) throw new Error("Specify only one - deadline or secondsToComplete")
-    if (!this.deadline) {
-      this.deadline = moments.ToDateTimeMoment(new Date()).add(this.secondsToComplete, "seconds")
-    }
     this.$emit("TimerExpired", false)
     setTimeout(this.countdown, 1)
   },
   methods: {
     countdown() {
-      let t = Date.parse(this.deadline) - Date.parse(new Date())
+      let t = Date.parse(this.timerEndTime) - Date.parse(new Date())
       let seconds = Math.floor((t / 1000) % 60)
       let minutes = Math.floor((t / 1000 / 60) % 60)
       let hours = Math.floor((t / (1000 * 60 * 60)) % 24)
