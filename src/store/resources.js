@@ -108,4 +108,7 @@ export const getters = {
   about(state) {
     return state.settings.about
   },
+  galleryContactInfo(state) {
+    return state.settings.galleryContactInfo
+  },
 }
