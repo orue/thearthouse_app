@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Timer :deadline="event.eventEndDate" />
+    <Timer v-show="timerLabelPrefix" :deadline="event.eventEndDate" :label-prefix="timerLabelPrefix" />
     <span>
       <b-img :src="event.thumbUrl" rounded="0" />
       {{ label }}
@@ -11,6 +11,7 @@
 
 <script>
 import Timer from "@/components/shared/Timer.vue"
+import moments from "@/mixins/moments"
 
 export default {
   name: "EventCard",
@@ -21,7 +22,18 @@ export default {
   },
   computed: {
     label() {
-      return `Currently in an ${this.eventType}: `
+      if (this.event.eventStartDate <= this.currentTime && this.event.eventEndDate > this.currentTime)
+        return `Currently in an ${this.eventType}: `
+      else if (this.event.eventStartDate > this.currentTime) return `In an upcoming ${this.eventType}: `
+      else return ""
+    },
+    timerLabelPrefix() {
+      if (this.event.eventStartDate <= this.currentTime && this.event.eventEndDate > this.currentTime) return "Ends in "
+      else if (this.event.eventStartDate > this.currentTime) return "Starts in "
+      else return ""
+    },
+    currentTime() {
+      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
     },
   },
 }
