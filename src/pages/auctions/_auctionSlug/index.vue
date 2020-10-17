@@ -35,12 +35,12 @@
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <div class="pb-5">
-                <h2 class="pb-3 text-primary">{{ auction.title }}</h2>
+                <h2 class="pb-2 text-primary">{{ auction.title }}</h2>
                 <h4>{{ auction.subtitle }}</h4>
               </div>
 
               <ul class="product-info">
-                <li>
+                <li class="pb-4">
                   <span>{{ auction.eventStartDate | formatDate }} - {{ auction.eventEndDate | formatDate }}</span>
                 </li>
                 <li>
