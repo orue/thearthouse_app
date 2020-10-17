@@ -18,7 +18,7 @@
           <h2><span class="dot" />Current Auctions</h2>
         </div>
         <div class="row">
-          <div v-for="item in allAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+          <div v-for="item in currentAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :event="item" event-type="auction" />
           </div>
         </div>
@@ -28,7 +28,7 @@
           </div>
         </div>
         <div class="row">
-          <div v-for="item in allAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+          <div v-for="item in upcomingAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :event="item" event-type="auction" />
           </div>
         </div>
@@ -38,7 +38,7 @@
           </div>
         </div>
         <div class="row">
-          <div v-for="item in allAuctions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+          <div v-for="item in pastAuctions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
             <EventCard :event="item" event-type="auction" />
           </div>
         </div>

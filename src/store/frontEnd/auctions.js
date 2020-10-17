@@ -52,6 +52,10 @@ export const mutations = {
   },
 }
 
+function getCurrentTime() {
+  return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+}
+
 export const getters = {
   allAuctions(state) {
     return state.auctions.map((e) => {
@@ -63,15 +67,15 @@ export const getters = {
     })
   },
   pastAuctions(state, getters) {
-    const currentDate = Date.now()
-    return getters.allAuctions.filter((e) => currentDate > e.eventEndDate)
+    const currentTime = getCurrentTime()
+    return getters.allAuctions.filter((e) => currentTime > e.eventEndDate)
   },
   currentAuctions(state, getters) {
-    const currentDate = Date.now()
-    return getters.allAuctions.filter((e) => e.eventStartDate <= currentDate && currentDate <= e.eventEndDate)
+    const currentTime = getCurrentTime()
+    return getters.allAuctions.filter((e) => e.eventStartDate <= currentTime && currentTime <= e.eventEndDate)
   },
   upcomingAuctions(state, getters) {
-    const currentDate = Date.now()
-    return getters.allAuctions.filter((e) => e.eventStartDate > currentDate)
+    const currentTime = getCurrentTime()
+    return getters.allAuctions.filter((e) => e.eventStartDate > currentTime)
   },
 }
