@@ -1,7 +1,7 @@
 <template>
   <div>
     <client-only>
-      <Timer :deadline="endDate" @TimerExpired="AuctionExpired" />
+      <Timer :deadline="artwork.auction.eventEndDate" @TimerExpired="AuctionExpired" />
       <hr />
       <div v-show="showBidHistory" class="bid-history">
         <h4>Bid History</h4>
@@ -78,9 +78,6 @@ export default {
     },
     minimumBidPlaceholderText() {
       return `Enter ${this.minimumBid} or higher`
-    },
-    endDate() {
-      return moments.ToDateTimeMoment(this.artwork.auction.eventEndDate)
     },
     wonAuction() {
       return this.expired && this.user.id === this.currentBid.userId

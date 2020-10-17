@@ -110,7 +110,7 @@
                 <li v-if="artwork.exhibition">
                   <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
                 </li>
-                <li v-if="artwork.auction">
+                <li v-if="showAuction">
                   <EventCard event-type="auction" :event="artwork.auction || {}" />
                 </li>
               </ul>
@@ -151,7 +151,7 @@
                       <span>Buy now</span>
                     </b-button>
                   </div>
-                  <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
@@ -203,6 +203,7 @@
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import Auction from "@/components/frontEnd/artworks/Auction.vue"
+import moments from "@/mixins/moments"
 
 export default {
   name: "Artwork",
@@ -262,7 +263,14 @@ export default {
        x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
     },
     showAuction() {
-      return this.artwork.auction && this.artwork.startingBid > 0
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate <= currentTime &&
+        this.artwork.auction.eventEndDate >= currentTime
+      )
     },
     showBuyNow() {
       return this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
