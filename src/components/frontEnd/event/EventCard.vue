@@ -3,11 +3,8 @@
     <div class="blog-image">
       <nuxt-link :to="event.url">
         <img :src="event.featureImageUrl" :alt="event.title" />
-        <h2>
-          <Timer v-show="showAuctionTimer" :deadline="event.eventEndDate" class="carousel-caption text-primary px-2" />
-        </h2>
       </nuxt-link>
-      <div class="time-card">
+      <div v-show="showAuctionTimer" class="time-card">
         <Timer v-show="showAuctionTimer" :deadline="eventEndDate" />
       </div>
     </div>
@@ -24,12 +21,6 @@
       <div>
         <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
       </div>
-
-      <!-- <br />
-      <p>{{ event.preview }}</p>
-      <nuxt-link :to="event.url" class="read-more-btn">
-        Read More
-      </nuxt-link> -->
     </div>
   </div>
 </template>
