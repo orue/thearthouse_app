@@ -5,7 +5,7 @@
         <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
       <div v-show="showAuctionTimer" class="time-card">
-        <Timer v-show="showAuctionTimer" :deadline="eventEndDate" />
+        <Timer v-show="showAuctionTimer" :deadline="event.eventEndDate" />
       </div>
     </div>
 
