@@ -14,31 +14,31 @@
     </div>
     <section class="news-area ptb-60">
       <div class="container">
-        <div class="section-title">
+        <div v-show="currentAuctions.length > 0" class="section-title">
           <h2><span class="dot" />Current Auctions</h2>
         </div>
         <div class="row">
-          <div v-for="item in allAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+          <div v-for="item in currentAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :event="item" event-type="auction" />
           </div>
         </div>
         <div class="pt-5">
-          <div class="section-title">
+          <div v-show="upcomingAuctions.length > 0" class="section-title">
             <h2><span class="dot" /> Upcoming Auctions</h2>
           </div>
         </div>
         <div class="row">
-          <div v-for="item in allAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+          <div v-for="item in upcomingAuctions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :event="item" event-type="auction" />
           </div>
         </div>
         <div class="pt-5">
-          <div class="section-title">
+          <div v-show="pastAuctions.length > 0" class="section-title">
             <h2><span class="dot" /> Past Exibitions</h2>
           </div>
         </div>
         <div class="row">
-          <div v-for="item in allAuctions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+          <div v-for="item in pastAuctions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
             <EventCard :event="item" event-type="auction" />
           </div>
         </div>

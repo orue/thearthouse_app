@@ -18,6 +18,7 @@ export default {
   props: {
     deadline: { type: String, required: false, default: undefined }, // type: moment
     secondsToComplete: { type: Number, required: false, default: undefined },
+    labelPrefix: { type: String, required: false, default: "" },
   },
   data() {
     return {
@@ -48,9 +49,9 @@ export default {
     },
     displayTime() {
       if (!this.remainingTime) return ""
-      if (this.displayDays > 1) return `Ends in ${this.displayDays} days`
+      if (this.displayDays > 1) return `${this.labelPrefix} ${this.displayDays} days`
       else if (this.expired) return "This auction has ended"
-      else return `Ends in ${this.displayHours}:${this.displayMinutes}:${this.displaySeconds}`
+      else return `${this.labelPrefix} ${this.displayHours}:${this.displayMinutes}:${this.displaySeconds}`
     },
   },
   mounted() {
