@@ -41,10 +41,10 @@ export const mutations = {
   setAuctions(state, auctions) {
     state.auctionCount = auctions.count
     state.auctions = auctions.auctions
-    state.auctions.forEach((e) => {
-      e.eventStartDate = new Date(e.eventStartDate)
-      e.eventEndDate = new Date(e.eventEndDate)
-    })
+    // state.auctions.forEach((e) => {
+    //   e.eventStartDate = new Date(e.eventStartDate)
+    //   e.eventEndDate = new Date(e.eventEndDate)
+    // })
   },
 
   setAuction(state, auction) {
