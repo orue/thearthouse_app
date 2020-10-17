@@ -110,7 +110,7 @@
                 <li v-if="artwork.exhibition">
                   <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
                 </li>
-                <li v-if="showAuction">
+                <li v-if="showCurrentAuction || showUpcomingAuction">
                   <EventCard event-type="auction" :event="artwork.auction || {}" />
                 </li>
               </ul>
@@ -138,7 +138,7 @@
                 </li>
               </ul>
 
-              <div v-if="showAuction">
+              <div v-if="showCurrentAuction">
                 <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
                 <hr />
               </div>
@@ -262,7 +262,7 @@ export default {
       return `${(this.artwork.width * 2.54).toFixed(2)}
        x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
     },
-    showAuction() {
+    showCurrentAuction() {
       const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
       return (
         this.artwork.auction &&
@@ -270,6 +270,15 @@ export default {
         this.artwork.salesFlag !== "Sold" &&
         this.artwork.auction.eventStartDate <= currentTime &&
         this.artwork.auction.eventEndDate >= currentTime
+      )
+    },
+    showUpcomingAuction() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate > currentTime
       )
     },
     showBuyNow() {

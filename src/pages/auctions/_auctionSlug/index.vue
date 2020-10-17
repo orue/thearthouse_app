@@ -50,7 +50,8 @@
                   </div>
                 </li>
               </ul>
-              <Timer :deadline="auction.eventEndDate" />
+              <Timer v-show="showAuctionTimer" :deadline="auction.eventEndDate" label-prefix="Ends in " />
+              <Timer v-show="showUpcomingAuction" :deadline="auction.eventStartDate" label-prefix="Starts in " />
             </div>
           </div>
 
@@ -74,6 +75,7 @@
 import { mapState } from "vuex"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import Timer from "@/components/shared/Timer"
+import moments from "@/mixins/moments"
 
 export default {
   name: "Auction",
@@ -99,6 +101,15 @@ export default {
       } else {
         return "Save"
       }
+    },
+    currentTime() {
+      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+    },
+    showAuctionTimer() {
+      return this.auction.eventStartDate <= this.currentTime && this.auction.eventEndDate > this.currentTime
+    },
+    showUpcomingAuction() {
+      return this.auction.eventStartDate > this.currentTime
     },
   },
   methods: {

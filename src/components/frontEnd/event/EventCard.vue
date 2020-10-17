@@ -56,9 +56,6 @@ export default {
     showUpcomingAuction() {
       return this.eventType === "auction" && this.event.eventStartDate > this.currentTime
     },
-    upcomingAuctionTime() {
-      return moments.ToDateTimeMoment(this.event.eventStartDate)
-    },
   },
 }
 </script>
