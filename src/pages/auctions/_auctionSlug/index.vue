@@ -34,8 +34,13 @@
           </div>
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
-              <div class="pb-5">
-                <h2 class="pb-2 text-primary">{{ auction.title }}</h2>
+              <h4 class="text-primary">
+                <Timer v-show="showAuctionTimer" :deadline="auction.eventEndDate" label-prefix="Ends in " />
+                <Timer v-show="showUpcomingAuction" :deadline="auction.eventStartDate" label-prefix="Starts in " />
+              </h4>
+              <div class="artwork-tile">
+                <h2>{{ auction.title }}</h2>
+                <hr />
                 <h4>{{ auction.subtitle }}</h4>
               </div>
 
@@ -50,8 +55,6 @@
                   </div>
                 </li>
               </ul>
-              <Timer v-show="showAuctionTimer" :deadline="auction.eventEndDate" label-prefix="Ends in " />
-              <Timer v-show="showUpcomingAuction" :deadline="auction.eventStartDate" label-prefix="Starts in " />
             </div>
           </div>
 
