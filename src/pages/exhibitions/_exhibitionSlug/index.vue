@@ -34,8 +34,13 @@
           </div>
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
-              <div class="pb-5">
-                <h2 class="pb-2 text-primary">{{ exhibition.title }}</h2>
+              <!-- <h4 class="text-primary">
+                <Timer v-show="showExhibitionTimer" :deadline="exhibition.eventEndDate" label-prefix="Ends in " />
+                <Timer v-show="showUpcomingExhibition" :deadline="exhibition.eventStartDate" label-prefix="Starts in " />
+              </h4> -->
+              <div class="artwork-tile">
+                <h2>{{ exhibition.title }}</h2>
+                <hr />
                 <h4>{{ exhibition.subtitle }}</h4>
               </div>
 
@@ -72,10 +77,12 @@
 <script>
 import { mapState } from "vuex"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
+import Timer from "@/components/shared/Timer"
+import moments from "@/mixins/moments"
 
 export default {
   name: "Exhibition",
-  components: { ArtworkCardGroup },
+  components: { ArtworkCardGroup, Timer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
   },
@@ -97,6 +104,15 @@ export default {
       } else {
         return "Save"
       }
+    },
+    currentTime() {
+      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+    },
+    showExhibitionTimer() {
+      return this.exhibition.eventStartDate <= this.currentTime && this.exhibition.eventEndDate > this.currentTime
+    },
+    showUpcomingExhibition() {
+      return this.exhibition.eventStartDate > this.currentTime
     },
   },
   methods: {
