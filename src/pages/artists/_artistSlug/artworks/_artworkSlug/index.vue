@@ -156,7 +156,13 @@
             </div>
           </div>
           <div class="col-lg-12 col-md-12 mt-3 pt-4">
-            <b-tabs content-class="mt-1" class="tab-minimal tab-minimal-success" nav-wrapper-class="w-10" justified small>
+            <b-tabs
+              content-class="mt-1"
+              class="tab-minimal tab-minimal-success pb-3"
+              nav-wrapper-class="w-10"
+              justified
+              small
+            >
               <b-tab active>
                 <template slot="title">
                   <span class="text-primary"><i class="ti-brush" />About the Work</span>
@@ -176,8 +182,10 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <div class="row b-flex justify-content-center">
-              <span class="pl-2"> Other Artworks for {{ artist.name }}</span>
+            <div class="row b-flex">
+              <h4 class="pb-2">
+                Other Artworks by <span class="text-primary">{{ artist.name }}</span>
+              </h4>
               <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
             </div>
           </div>
