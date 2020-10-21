@@ -177,8 +177,8 @@
               </b-tab>
             </b-tabs>
             <div class="row b-flex justify-content-center">
-              <nuxt-link :to="artist.url"> <i class="ti-back-left" />All Artworks for: </nuxt-link
-              ><span class="pl-2"> {{ artist.name }}</span>
+              <span class="pl-2"> Other Artworks for {{ artist.name }}</span>
+              <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
             </div>
           </div>
         </div>
@@ -192,11 +192,13 @@ import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import Auction from "@/components/frontEnd/artworks/Auction.vue"
 import moments from "@/mixins/moments"
+import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, Auction },
+  components: { EventCard, Auction, ArtworkCardGroup },
   async fetch({ store, params }) {
+    await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
   data: function () {
@@ -206,6 +208,9 @@ export default {
   },
   computed: {
     ...mapState({
+      artist: (state) => {
+        return { ...state.frontEnd.artists.artist, url: `/artists/${state.frontEnd.artists.artist.slug}` }
+      },
       artwork: (state) => {
         const artwork = { ...state.frontEnd.artworks.artwork }
         return artwork
@@ -214,6 +219,9 @@ export default {
         return state.user.user
       },
     }),
+    otherArtworks() {
+      return this.artist.artworks.filter((a) => a.id !== this.artwork.id).slice(0, 10)
+    },
     isUserFavorite() {
       return this.user.savedArtworkUrls && this.user.savedArtworkUrls.includes(this.artworkUrl)
     },
@@ -226,9 +234,6 @@ export default {
     },
     artworkUrl() {
       return `/artists/${this.artist.slug}/artworks/${this.artwork.slug}`
-    },
-    artist() {
-      return { name: this.artwork.artist.name, slug: this.artwork.artist.slug, url: `/artists/${this.artwork.artist.slug}` }
     },
     previewUrl() {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
