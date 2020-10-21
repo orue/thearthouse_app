@@ -14,31 +14,31 @@
     </div>
     <section class="news-area ptb-60">
       <div class="container">
-        <div class="section-title">
+        <div v-show="currentExhibitions.length > 0" class="section-title">
           <h2><span class="dot" />Current Exhibitions</h2>
         </div>
         <div class="row">
-          <div v-for="item in allExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+          <div v-for="item in currentExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
         <div class="pt-5">
-          <div class="section-title">
+          <div v-show="upcomingExhibitions.length > 0" class="section-title">
             <h2><span class="dot" /> Upcoming Exhibitions</h2>
           </div>
         </div>
         <div class="row">
-          <div v-for="item in allExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+          <div v-for="item in upcomingExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
             <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
         <div class="pt-5">
-          <div class="section-title">
+          <div v-show="pastExhibitions.length > 0" class="section-title">
             <h2><span class="dot" /> Past Exibitions</h2>
           </div>
         </div>
         <div class="row">
-          <div v-for="item in allExhibitions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+          <div v-for="item in pastExhibitions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
             <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
