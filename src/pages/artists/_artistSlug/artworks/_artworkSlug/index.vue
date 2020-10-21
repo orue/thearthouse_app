@@ -30,6 +30,10 @@
     <!-- Start Artwork Details Area -->
     <section class="products-details-area ptb-60">
       <div class="container">
+        <div v-if="artwork.exhibition" class="section-title">
+          <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
+        </div>
+
         <div class="row" oncontextmenu="return false">
           <client-only>
             <CoolLightBox
@@ -107,9 +111,6 @@
                 <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
-                <li v-if="artwork.exhibition">
-                  <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
-                </li>
                 <li v-if="showCurrentAuction || showUpcomingAuction">
                   <EventCard event-type="auction" :event="artwork.auction || {}" />
                 </li>
@@ -124,14 +125,6 @@
                   <span v-show="artwork.shippingType">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.internationalShipping">
-                    International Shipping: ${{ artwork.internationalShipping }}
-                  </span>
-                </li>
-                <li>
-                  <span v-show="artwork.domesticShipping">Domestic Shipping: ${{ artwork.domesticShipping }}</span>
-                </li>
-                <li>
                   <span v-show="artwork.allowLocalPickup">
                     Local pickup is available
                   </span>
@@ -142,11 +135,10 @@
                 <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
                 <hr />
               </div>
-              <div class="buy-checkbox-btn">
+              <span v-show="artwork.price" class="new-price py-2">Price: ${{ artwork.price }}</span>
+              <div class="buy-checkbox-btn my-5 pt-5">
                 <div class="item">
                   <div v-if="showBuyNow">
-                    <span v-show="artwork.price" class="new-price">Buy Now Price: ${{ artwork.price }}</span>
-
                     <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
                     </b-button>
@@ -159,10 +151,6 @@
                       <span>{{ artwork.salesFlag }}</span>
                     </b-button>
                   </div>
-                </div>
-
-                <div v-show="artwork.price" class="item">
-                  <span>Have a question? Read our FAQs or contact us.</span>
                 </div>
               </div>
             </div>
