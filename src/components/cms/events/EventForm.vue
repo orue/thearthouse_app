@@ -45,6 +45,18 @@
                         </client-only>
                       </b-form-group>
 
+                      <b-form-group horizontal label="Submission Deadline">
+                        <client-only>
+                          <date-picker
+                            v-model="editedEvent.submissionDeadline"
+                            value-type="format"
+                            placeholder="Select Date"
+                            class="from-control"
+                            :format="dateFormat"
+                          />
+                        </client-only>
+                      </b-form-group>
+
                       <b-form-group horizontal label="Publish">
                         <b-form-checkbox id="switch" v-model="editedEvent.published" variant="success" switch />
                       </b-form-group>
@@ -165,6 +177,7 @@ export default {
   created() {
     if (this.event.eventStartDate) this.eventDates[0] = moments.ToString(this.event.eventStartDate)
     if (this.event.eventEndDate) this.eventDates[1] = moments.ToString(this.event.eventEndDate)
+    if (this.event.submissionDeadline) this.event.submissionDeadline = moments.ToString(this.event.submissionDeadline)
     this.editedEvent.artworks = this.editedEvent.artworks.map((a) => {
       return { ...a, label: `${a.title} by ${a.artistName}` }
     })
