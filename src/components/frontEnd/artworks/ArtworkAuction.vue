@@ -58,7 +58,7 @@ export default {
     currentBid() {
       if (this.currentBidId) {
         return Number(this.bids[this.currentBidId].bid)
-      } else return this.artwork.startingBid
+      } else return Number(this.artwork.startingBid)
     },
     minimumBid() {
       return this.currentBid ? this.currentBid + 1 : this.artwork.startingBid
@@ -108,7 +108,6 @@ export default {
           this.bid = undefined
         }
       } catch (error) {
-        debugger
         this.$snotify.error(error)
       }
     },
