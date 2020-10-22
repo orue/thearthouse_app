@@ -53,7 +53,7 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'artwork'"
-                :record-identifier="data.item.title"
+                :record-identifier="data.item.title || ''"
                 :edit-method="`/cms/artists/${data.item.artist.slug}/artworks/${data.item.slug}/edit`"
                 :delete-method="`cms/artworks/deleteArtwork`"
                 :fetch-method="'cms/artworks/fetchArtworks'"

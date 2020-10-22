@@ -1,6 +1,7 @@
 <template>
   <div>
     <client-only>
+      <Timer :deadline="artwork.auction.eventEndDate" label-prefix="Time left:" @TimerExpired="AuctionExpired" />
       <div v-show="!expired">
         <div v-show="currentBid" class="new-price">Current bid: ${{ currentBid }}</div>
         <div class="row">
@@ -34,10 +35,11 @@
 
 <script>
 import moments from "@/mixins/moments"
+import Timer from "@/components/shared/Timer"
 
 export default {
   name: "ArtworkAuction",
-
+  components: { Timer },
   props: {
     artwork: { type: Object, required: true },
     user: { type: Object, required: true },
@@ -58,10 +60,10 @@ export default {
     currentBid() {
       if (this.currentBidId) {
         return Number(this.bids[this.currentBidId].bid)
-      } else return this.artwork.startingBid
+      } else return Number(this.artwork.startingBid)
     },
     minimumBid() {
-      return this.currentBid.bid ? this.currentBid.bid + 1 : this.artwork.startingBid
+      return this.currentBid ? this.currentBid + 1 : this.artwork.startingBid
     },
     minimumBidPlaceholderText() {
       return `Enter $${this.minimumBid}  or higher`

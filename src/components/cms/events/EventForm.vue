@@ -45,7 +45,7 @@
                         </client-only>
                       </b-form-group>
 
-                      <b-form-group horizontal label="Submission Deadline">
+                      <b-form-group v-show="eventType === 'exhibitions'" horizontal label="Submission Deadline">
                         <client-only>
                           <date-picker
                             v-model="editedEvent.submissionDeadline"
