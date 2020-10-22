@@ -140,12 +140,13 @@
               </ul>
               <div v-if="showCurrentAuction" class="pt-2">
                 <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
+                <hr />
               </div>
-              <div v-if="showCurrentAuction" class="row my-5 pt-1">
+              <div v-if="showCurrentAuction" class="row my-5 py-1">
                 <div class="col-md-6 pt-3">
                   <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
                 </div>
-                <div class="col-md-6 item pt-2">
+                <div class="col-md-6 item pt-1">
                   <div v-if="showBuyNow">
                     <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
