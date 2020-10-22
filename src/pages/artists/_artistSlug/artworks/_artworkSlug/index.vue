@@ -38,7 +38,7 @@
         </div>
       </div>
     </div>
-    <section class="products-details-area ptb-60">
+    <section class="products-details-area ptb-65">
       <div class="container">
         <div class="row" oncontextmenu="return false">
           <client-only>
