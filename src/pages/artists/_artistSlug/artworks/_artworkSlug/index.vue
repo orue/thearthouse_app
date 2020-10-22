@@ -182,11 +182,13 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <div class="row b-flex">
-              <h4 class="pb-2">
-                Other Artworks by <span class="text-primary">{{ artist.name }}</span>
-              </h4>
-              <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
+            <div class="container-fluid">
+              <div class="row b-flex">
+                <h5 class="card-title pb-2 pl-4">
+                  Other Artworks by <span class="text-primary">{{ artist.name }}</span>
+                </h5>
+                <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
+              </div>
             </div>
           </div>
         </div>
