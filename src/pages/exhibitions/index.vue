@@ -34,7 +34,7 @@
         </div>
         <div class="pt-5">
           <div v-show="pastExhibitions.length > 0" class="section-title">
-            <h2><span class="dot" /> Past Exibitions</h2>
+            <h2><span class="dot" /> Past Exhibitions</h2>
           </div>
         </div>
         <div class="row">
