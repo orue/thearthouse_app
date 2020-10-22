@@ -213,9 +213,7 @@
             </b-tabs>
             <div class="container-fluid">
               <div class="row b-flex">
-                <h5 class="card-title pb-4 pl-4">
-                  Other Artworks
-                </h5>
+                <h5 class="card-title pb-4 pl-4">Other Artworks by {{ artist.name }}</h5>
                 <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
               </div>
             </div>
