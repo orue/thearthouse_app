@@ -98,8 +98,8 @@
 
             <div class="container-fluid">
               <div class="row b-flex">
-                <h5 class="card-title pb-2 pl-4">
-                  All Artworks by <span class="text-primary">{{ artist.name }}</span>
+                <h5 class="card-title pb-4 pl-4">
+                  All Artworks by
                 </h5>
                 <ArtworkCardGroup
                   :artworks="artist.artworks"

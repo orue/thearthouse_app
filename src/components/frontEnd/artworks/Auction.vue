@@ -3,13 +3,17 @@
     <client-only>
       <div v-show="!expired">
         <div v-show="currentBid" class="new-price">Current bid: ${{ currentBid }}</div>
-        <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
+        <div class="row">
+          <div class="col-md-6 pt-4">
+            <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
+          </div>
 
-        <div class="buy-checkbox-btn">
-          <div class="item">
-            <b-button block class="btn btn-warning rounded-0 text-white" @click="placeBid">
-              <span>Place Bid</span>
-            </b-button>
+          <div class="buy-checkbox-btn col-md-6">
+            <div class="item">
+              <b-button block class="btn btn-warning rounded-0 text-white" @click="placeBid">
+                <span>Place Bid</span>
+              </b-button>
+            </div>
           </div>
         </div>
       </div>

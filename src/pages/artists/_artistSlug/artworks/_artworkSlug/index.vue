@@ -121,27 +121,51 @@
               <hr />
 
               <ul class="product-info">
-                <li v-show="artwork.price">
+                <li v-show="artwork.price && !showCurrentAuction">
                   <span>Ships from: {{ artwork.location }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.shippingType">Shipping: {{ artwork.shippingType }}</span>
+                  <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.allowLocalPickup">
+                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction">
                     Local pickup is available
                   </span>
                 </li>
               </ul>
-
-              <div v-if="showCurrentAuction">
-                <Timer :deadline="artwork.auction.eventEndDate" @TimerExpired="AuctionExpired" />
+              <ul class="product-info">
+                <li v-if="showCurrentAuction">
+                  <Timer :deadline="artwork.auction.eventEndDate" label-prefix="Time left:" @TimerExpired="AuctionExpired" />
+                </li>
+              </ul>
+              <div v-if="showCurrentAuction" class="pt-2">
                 <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
-                <hr />
               </div>
-              <span v-show="artwork.price" class="new-price py-2">Price: ${{ artwork.price }}</span>
-              <div class="buy-checkbox-btn my-5 pt-5">
-                <div class="item">
+              <div v-if="showCurrentAuction" class="row my-5 pt-1">
+                <div class="col-md-6 pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="col-md-6 item pt-2">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
+                  </div>
+                </div>
+              </div>
+              <div v-if="!showCurrentAuction" class="my-5 pt-1">
+                <div class="pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="item pt-2">
                   <div v-if="showBuyNow">
                     <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
@@ -188,8 +212,8 @@
             </b-tabs>
             <div class="container-fluid">
               <div class="row b-flex">
-                <h5 class="card-title pb-2 pl-4">
-                  Other Artworks by <span class="text-primary">{{ artist.name }}</span>
+                <h5 class="card-title pb-4 pl-4">
+                  Other Artworks
                 </h5>
                 <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
               </div>
