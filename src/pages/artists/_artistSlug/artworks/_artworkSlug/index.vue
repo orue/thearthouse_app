@@ -28,12 +28,18 @@
     <!-- End Page Title Area -->
 
     <!-- Start Artwork Details Area -->
-    <section class="products-details-area ptb-60">
-      <div class="container">
-        <div v-if="artwork.exhibition" class="section-title">
+    <div class="container">
+      <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
+        <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
+          <EventCard event-type="auction" :event="artwork.auction || {}" />
+        </div>
+        <div v-if="artwork.exhibition" class="col-md-6 product-info">
           <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
         </div>
-
+      </div>
+    </div>
+    <section class="products-details-area ptb-60">
+      <div class="container">
         <div class="row" oncontextmenu="return false">
           <client-only>
             <CoolLightBox
@@ -85,9 +91,9 @@
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <nuxt-link :to="artist.url">
-                <h4>
+                <h3>
                   {{ artist.name }}
-                </h4>
+                </h3>
               </nuxt-link>
               <br />
               <div class="artwork-title">
@@ -111,33 +117,55 @@
                 <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
-                <li v-if="showCurrentAuction || showUpcomingAuction">
-                  <EventCard event-type="auction" :event="artwork.auction || {}" />
-                </li>
               </ul>
               <hr />
 
               <ul class="product-info">
-                <li v-show="artwork.price">
+                <li v-show="artwork.price && !showCurrentAuction">
                   <span>Ships from: {{ artwork.location }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.shippingType">Shipping: {{ artwork.shippingType }}</span>
+                  <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.allowLocalPickup">
+                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction">
                     Local pickup is available
                   </span>
                 </li>
               </ul>
-
-              <div v-if="showCurrentAuction">
+              <ul class="product-info">
+                <li v-if="showCurrentAuction">
+                  <Timer :deadline="artwork.auction.eventEndDate" label-prefix="Time left:" @TimerExpired="AuctionExpired" />
+                </li>
+              </ul>
+              <div v-if="showCurrentAuction" class="pt-2">
                 <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
-                <hr />
               </div>
-              <span v-show="artwork.price" class="new-price py-2">Price: ${{ artwork.price }}</span>
-              <div class="buy-checkbox-btn my-5 pt-5">
-                <div class="item">
+              <div v-if="showCurrentAuction" class="row my-5 pt-1">
+                <div class="col-md-6 pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="col-md-6 item pt-2">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
+                  </div>
+                </div>
+              </div>
+              <div v-if="!showCurrentAuction" class="my-5 pt-1">
+                <div class="pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="item pt-2">
                   <div v-if="showBuyNow">
                     <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
@@ -156,7 +184,13 @@
             </div>
           </div>
           <div class="col-lg-12 col-md-12 mt-3 pt-4">
-            <b-tabs content-class="mt-1" class="tab-minimal tab-minimal-success" nav-wrapper-class="w-10" justified small>
+            <b-tabs
+              content-class="mt-1"
+              class="tab-minimal tab-minimal-success pb-3"
+              nav-wrapper-class="w-10"
+              justified
+              small
+            >
               <b-tab active>
                 <template slot="title">
                   <span class="text-primary"><i class="ti-brush" />About the Work</span>
@@ -176,9 +210,13 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <div class="row b-flex justify-content-center">
-              <span class="pl-2"> Other Artworks for {{ artist.name }}</span>
-              <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
+            <div class="container-fluid">
+              <div class="row b-flex">
+                <h5 class="card-title pb-4 pl-4">
+                  Other Artworks
+                </h5>
+                <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
+              </div>
             </div>
           </div>
         </div>
@@ -191,12 +229,13 @@
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import Auction from "@/components/frontEnd/artworks/Auction.vue"
+import Timer from "@/components/shared/Timer.vue"
 import moments from "@/mixins/moments"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, Auction, ArtworkCardGroup },
+  components: { EventCard, Auction, Timer, ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)

@@ -1,11 +1,13 @@
 <template>
-  <div>
-    <Timer v-show="timerLabelPrefix" :deadline="event.eventEndDate" :label-prefix="timerLabelPrefix" />
-    <span>
-      <b-img :src="event.thumbUrl" rounded="0" />
-      {{ label }}
-      <nuxt-link :to="event.url"> {{ event.title }}</nuxt-link>
-    </span>
+  <div class="product-details-content mx-4 pl-2">
+    <ul class="product-info">
+      <li>
+        <b-img :src="event.thumbUrl" rounded="0" />
+        {{ label }}
+        <nuxt-link :to="event.url" class="text-primary"> {{ event.title }}</nuxt-link>
+        <!-- <Timer v-show="timerLabelPrefix" :deadline="event.eventEndDate" :label-prefix="timerLabelPrefix" /> -->
+      </li>
+    </ul>
   </div>
 </template>
 

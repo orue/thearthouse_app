@@ -35,7 +35,7 @@
               </div>
 
               <div class="col-md-8">
-                <h5 class="artist-details">Bio</h5>
+                <h5 class="artist-details text-primary">Bio</h5>
                 <div class="text-overflow-bio overflow-auto">
                   <p class="text-justify" v-html="artist.bio" />
                 </div>
@@ -95,15 +95,12 @@
                 </b-tabs>
               </div>
             </div>
-            <hr />
+
             <div class="container-fluid">
-              <div class="row artwork-list">
-                <div class="col-md-8">
-                  <div class="col-lg-12 col-md-12">
-                    <h5>Artworks</h5>
-                  </div>
-                </div>
-                <hr />
+              <div class="row b-flex">
+                <h5 class="card-title pb-4 pl-4">
+                  All Artworks by
+                </h5>
                 <ArtworkCardGroup
                   :artworks="artist.artworks"
                   :artist-name="artist.name"
@@ -180,10 +177,6 @@ export default {
   float: left;
 }
 
-h5,
-.artist-details {
-  color: var(--primary);
-}
 .text-overflow-bio {
   padding: 5px;
   height: 165px;
