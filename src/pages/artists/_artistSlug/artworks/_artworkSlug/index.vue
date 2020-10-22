@@ -133,11 +133,6 @@
                   </span>
                 </li>
               </ul>
-              <ul class="product-info">
-                <li v-if="showCurrentAuction">
-                  <Timer :deadline="artwork.auction.eventEndDate" label-prefix="Time left:" @TimerExpired="AuctionExpired" />
-                </li>
-              </ul>
               <div v-if="showCurrentAuction" class="pt-2">
                 <ArtworkAuction :artwork="artwork" :user="user" :show-bid-history="false" />
                 <hr />
