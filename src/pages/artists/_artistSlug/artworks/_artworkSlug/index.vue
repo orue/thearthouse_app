@@ -28,12 +28,18 @@
     <!-- End Page Title Area -->
 
     <!-- Start Artwork Details Area -->
-    <section class="products-details-area ptb-60">
-      <div class="container">
-        <div v-if="artwork.exhibition" class="section-title">
+    <div class="container">
+      <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
+        <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
+          <EventCard event-type="auction" :event="artwork.auction || {}" />
+        </div>
+        <div v-if="artwork.exhibition" class="col-md-6 product-info">
           <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
         </div>
-
+      </div>
+    </div>
+    <section class="products-details-area ptb-60">
+      <div class="container">
         <div class="row" oncontextmenu="return false">
           <client-only>
             <CoolLightBox
@@ -85,9 +91,9 @@
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <nuxt-link :to="artist.url">
-                <h4>
+                <h3>
                   {{ artist.name }}
-                </h4>
+                </h3>
               </nuxt-link>
               <br />
               <div class="artwork-title">
@@ -111,9 +117,6 @@
                 <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
-                <li v-if="showCurrentAuction || showUpcomingAuction">
-                  <EventCard event-type="auction" :event="artwork.auction || {}" />
-                </li>
               </ul>
               <hr />
 
@@ -132,6 +135,7 @@
               </ul>
 
               <div v-if="showCurrentAuction">
+                <Timer :deadline="artwork.auction.eventEndDate" @TimerExpired="AuctionExpired" />
                 <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
                 <hr />
               </div>
@@ -201,12 +205,13 @@
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import Auction from "@/components/frontEnd/artworks/Auction.vue"
+import Timer from "@/components/shared/Timer.vue"
 import moments from "@/mixins/moments"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, Auction, ArtworkCardGroup },
+  components: { EventCard, Auction, Timer, ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)

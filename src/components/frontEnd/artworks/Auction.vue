@@ -1,23 +1,8 @@
 <template>
   <div>
     <client-only>
-      <Timer :deadline="artwork.auction.eventEndDate" @TimerExpired="AuctionExpired" />
-      <hr />
-      <div v-show="showBidHistory" class="bid-history">
-        <h4>Bid History</h4>
-        <ul>
-          <li v-for="(oldBid, key) in bids" :key="key">
-            ${{ oldBid.bid }}
-            @
-            {{ oldBid.bidTime | formatDateTime }}
-          </li>
-        </ul>
-        <hr />
-      </div>
-
       <div v-show="!expired">
-        <div v-show="artwork.startingBid" class="new-price">Starting Bid: ${{ artwork.startingBid }}</div>
-        <div v-show="currentBid" class="new-price">Current Bid: ${{ currentBid }}</div>
+        <div v-show="currentBid" class="new-price">Current bid: ${{ currentBid }}</div>
         <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
 
         <div class="buy-checkbox-btn">
@@ -29,8 +14,7 @@
         </div>
       </div>
       <div v-show="expired">
-        <div v-show="artwork.startingBid" class="new-price">Starting Bid: ${{ artwork.startingBid }}</div>
-        <div v-show="currentBid" class="new-price">Final Bid: ${{ currentBid }}</div>
+        <div v-show="currentBid" class="new-price">Final bid: ${{ currentBid }}</div>
 
         <div class="buy-checkbox-btn">
           <div class="item">
@@ -45,12 +29,11 @@
 </template>
 
 <script>
-import Timer from "@/components/shared/Timer.vue"
 import moments from "@/mixins/moments"
 
 export default {
   name: "ArtworkAuction",
-  components: { Timer },
+
   props: {
     artwork: { type: Object, required: true },
     user: { type: Object, required: true },
@@ -71,13 +54,13 @@ export default {
     currentBid() {
       if (this.currentBidId) {
         return Number(this.bids[this.currentBidId].bid)
-      } else return 0
+      } else return this.artwork.startingBid
     },
     minimumBid() {
       return this.currentBid.bid ? this.currentBid.bid + 1 : this.artwork.startingBid
     },
     minimumBidPlaceholderText() {
-      return `Enter ${this.minimumBid} or higher`
+      return `Enter $${this.minimumBid}  or higher`
     },
     wonAuction() {
       return this.expired && this.user.id === this.currentBid.userId
