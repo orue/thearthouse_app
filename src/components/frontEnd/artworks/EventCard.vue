@@ -46,4 +46,8 @@ img {
   width: 45px;
   height: 45px;
 }
+
+.product-details-content .product-info {
+  margin-top: 10px;
+}
 </style>

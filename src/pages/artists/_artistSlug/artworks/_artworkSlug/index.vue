@@ -38,7 +38,7 @@
         </div>
       </div>
     </div>
-    <section class="products-details-area ptb-65">
+    <section class="products-details-area ptb-60">
       <div class="container">
         <div class="row" oncontextmenu="return false">
           <client-only>
@@ -390,5 +390,9 @@ a {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.ptb-60 {
+  padding-top: 45px;
 }
 </style>
