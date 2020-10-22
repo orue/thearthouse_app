@@ -61,7 +61,7 @@ export default {
       } else return this.artwork.startingBid
     },
     minimumBid() {
-      return this.currentBid.bid ? this.currentBid.bid + 1 : this.artwork.startingBid
+      return this.currentBid ? this.currentBid + 1 : this.artwork.startingBid
     },
     minimumBidPlaceholderText() {
       return `Enter $${this.minimumBid}  or higher`
@@ -108,6 +108,7 @@ export default {
           this.bid = undefined
         }
       } catch (error) {
+        debugger
         this.$snotify.error(error)
       }
     },

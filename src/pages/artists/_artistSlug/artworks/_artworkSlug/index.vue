@@ -139,7 +139,7 @@
                 </li>
               </ul>
               <div v-if="showCurrentAuction" class="pt-2">
-                <Auction :artwork="artwork" :user="user" :show-bid-history="false" />
+                <ArtworkAuction :artwork="artwork" :user="user" :show-bid-history="false" />
                 <hr />
               </div>
               <div v-if="showCurrentAuction" class="row my-5 py-1">
@@ -229,14 +229,14 @@
 <script>
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
-import Auction from "@/components/frontEnd/artworks/Auction.vue"
+import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
 import Timer from "@/components/shared/Timer.vue"
 import moments from "@/mixins/moments"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, Auction, Timer, ArtworkCardGroup },
+  components: { EventCard, ArtworkAuction, Timer, ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
