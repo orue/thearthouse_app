@@ -65,15 +65,13 @@ export const actions = {
       })
   },
 
-  editExhibition({ commit, state }, editedExhibition) {
-    this.$axios
-      .patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
-      .then((res) => {
-        commit("setExhibition", { ...editedExhibition })
-      })
-      .catch((error) => {
-        throw error
-      })
+  async editExhibition({ commit }, editedExhibition) {
+    try {
+      await this.$axios.patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
+      commit("setExhibition", { ...editedExhibition })
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
   async deleteExhibition({ commit }, deletedExhibition) {
     try {

@@ -65,15 +65,13 @@ export const actions = {
       })
   },
 
-  editAuction({ commit, state }, editedAuction) {
-    this.$axios
-      .patch(`/auctions/${editedAuction.id}`, editedAuction)
-      .then((res) => {
-        commit("setAuction", { ...editedAuction })
-      })
-      .catch((error) => {
-        throw error
-      })
+  async editAuction({ commit }, editedAuction) {
+    try {
+      await this.$axios.patch(`/exhibitions/${editedAuction.id}`, editedAuction)
+      commit("setAuction", { ...editedAuction })
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
   async deleteAuction({ commit }, deletedAuction) {
     try {
