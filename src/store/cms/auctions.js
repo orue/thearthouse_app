@@ -75,8 +75,13 @@ export const actions = {
         throw error
       })
   },
-  async deleteAuction({ commit }, deleteAuction) {
-    await this.$axios.$delete(`/auctions/${deleteAuction.id}`)
+  async deleteAuction({ commit }, deletedAuction) {
+    try {
+      await this.$axios.$delete(`/auctions/${deletedAuction.id}`)
+      commit("removeAuction", deletedAuction)
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
@@ -119,6 +124,10 @@ export const mutations = {
 
   addAuction(state, auction) {
     state.auctions.push(auction)
+  },
+
+  removeAuction(state, auction) {
+    state.auctions = state.auctions.filter((a) => a.id !== auction.id)
   },
 
   setArtworkData(state, artworkData) {
