@@ -385,4 +385,8 @@ a {
   background-repeat: no-repeat;
   background-position: center;
 }
+
+.ptb-60 {
+  padding-top: 45px;
+}
 </style>
