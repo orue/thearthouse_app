@@ -50,8 +50,9 @@ export const actions = {
       return state.editedPressItem
     })
   },
-  deletePressItem({ commit }, deletePressItem) {
-    return this.$axios.$delete(`/press/${deletePressItem.id}`)
+  async deletePressItem({ commit }, deletedPressItem) {
+    await this.$axios.$delete(`/press/${deletedPressItem.id}`)
+    commit("removePressItem", deletedPressItem)
   },
   async createThumbnails({ commit, state }, { imageUrl }) {
     try {
@@ -100,8 +101,8 @@ export const mutations = {
     state.items.push(pressItem)
   },
 
-  setThumbUrl(state, thumbUrl) {
-    state.pressItem.thumbUrl = thumbUrl
+  removePressItem(state, pressItem) {
+    state.items = state.items.filter((i) => i.id !== pressItem.id)
   },
 
   setPageNum(state, newPage) {

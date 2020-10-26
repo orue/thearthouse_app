@@ -90,6 +90,7 @@ import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
 import DatePicker from "@/components/UI/DatePicker"
 import { mapGetters } from "vuex"
+import moments from "@/mixins/moments"
 
 export default {
   layout: "dashboard",
@@ -143,6 +144,9 @@ export default {
       return `press/${this.editedPress.id}`
     },
     ...mapGetters("resources", ["pressCategories"]),
+  },
+  created() {
+    if (this.editedPress.eventDate) this.editedPress.eventDate = moments.ToDateTimeString(this.editedPress.eventDate)
   },
   methods: {
     onSave() {
