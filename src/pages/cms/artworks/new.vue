@@ -18,7 +18,13 @@ export default {
   components: { ArtworkForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/artworks/addArtwork", { title: "", artist: { slug: "", name: "" }, images: [] })
+    await store.dispatch("cms/artworks/addArtwork", {
+      title: "",
+      artist: { slug: "", name: "" },
+      images: [],
+      isEditioned: false,
+      isFramed: false,
+    })
   },
 
   computed: {

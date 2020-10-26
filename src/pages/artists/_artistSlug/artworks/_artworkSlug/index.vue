@@ -28,6 +28,16 @@
     <!-- End Page Title Area -->
 
     <!-- Start Artwork Details Area -->
+    <div class="container">
+      <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
+        <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
+          <EventCard event-type="auction" :event="artwork.auction || {}" />
+        </div>
+        <div v-if="artwork.exhibition" class="col-md-6 product-info">
+          <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
+        </div>
+      </div>
+    </div>
     <section class="products-details-area ptb-60">
       <div class="container">
         <div class="row" oncontextmenu="return false">
@@ -81,9 +91,9 @@
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <nuxt-link :to="artist.url">
-                <h4>
+                <h3>
                   {{ artist.name }}
-                </h4>
+                </h3>
               </nuxt-link>
               <br />
               <div class="artwork-title">
@@ -107,63 +117,76 @@
                 <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
-                <li v-if="artwork.exhibition">
-                  <EventCard event-type="exhibition" :event="artwork.exhibition" />
-                </li>
-                <li v-if="artwork.auction">
-                  <EventCard event-type="auction" :event="artwork.auction" />
-                </li>
               </ul>
               <hr />
 
               <ul class="product-info">
-                <li v-show="artwork.price">
+                <li v-show="artwork.price && !showCurrentAuction">
                   <span>Ships from: {{ artwork.location }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.shippingType">Shipping: {{ artwork.shippingType }}</span>
+                  <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.internationalShipping">
-                    International Shipping: ${{ artwork.internationalShipping }}
-                  </span>
-                </li>
-                <li>
-                  <span v-show="artwork.domesticShipping">Domestic Shipping: ${{ artwork.domesticShipping }}</span>
-                </li>
-                <li>
-                  <span v-show="artwork.allowLocalPickup">
+                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction">
                     Local pickup is available
                   </span>
                 </li>
-                <li class="price">
-                  <span v-show="artwork.price" class="new-price">${{ artwork.price }}</span>
-                </li>
               </ul>
-
-              <div class="buy-checkbox-btn">
-                <div class="item">
-                  <div v-if="artwork.buyNowFlag === 'Buy Now'">
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Buy now</span></b-button>
+              <div v-if="showCurrentAuction" class="pt-2">
+                <ArtworkAuction :artwork="artwork" :user="user" :show-bid-history="false" />
+                <hr />
+              </div>
+              <div v-if="showCurrentAuction" class="row my-5 py-1">
+                <div class="col-md-6 pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="col-md-6 item pt-1">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
                   </div>
-                  <div v-else-if="artwork.buyNowFlag === 'Contact Gallery'">
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
-                  <div v-else>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
                     <b-button block disabled class="btn btn-warning rounded-0 text-white">
                       <span>{{ artwork.salesFlag }}</span>
                     </b-button>
                   </div>
                 </div>
-
-                <div v-show="artwork.price" class="item">
-                  <span>Have a question? Read our FAQs or contact us.</span>
+              </div>
+              <div v-if="!showCurrentAuction" class="my-5 pt-1">
+                <div class="pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="item pt-2">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
           <div class="col-lg-12 col-md-12 mt-3 pt-4">
-            <b-tabs content-class="mt-1" class="tab-minimal tab-minimal-success" nav-wrapper-class="w-10" justified small>
+            <b-tabs
+              content-class="mt-1"
+              class="tab-minimal tab-minimal-success pb-3"
+              nav-wrapper-class="w-10"
+              justified
+              small
+            >
               <b-tab active>
                 <template slot="title">
                   <span class="text-primary"><i class="ti-brush" />About the Work</span>
@@ -183,9 +206,11 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <div class="row b-flex justify-content-center">
-              <nuxt-link :to="artist.url"> <i class="ti-back-left" />All Artworks for: </nuxt-link
-              ><span class="pl-2"> {{ artist.name }}</span>
+            <div class="container-fluid">
+              <div class="row b-flex">
+                <h5 class="card-title pb-4 pl-4">Other Artworks by {{ artist.name }}</h5>
+                <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
+              </div>
             </div>
           </div>
         </div>
@@ -197,11 +222,16 @@
 <script>
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
+import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
+import Timer from "@/components/shared/Timer.vue"
+import moments from "@/mixins/moments"
+import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard },
+  components: { EventCard, ArtworkAuction, Timer, ArtworkCardGroup },
   async fetch({ store, params }) {
+    await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
   data: function () {
@@ -211,14 +241,20 @@ export default {
   },
   computed: {
     ...mapState({
+      artist: (state) => {
+        return { ...state.frontEnd.artists.artist, url: `/artists/${state.frontEnd.artists.artist.slug}` }
+      },
       artwork: (state) => {
-        const artwork = state.frontEnd.artworks.artwork
-        return { ...artwork }
+        const artwork = { ...state.frontEnd.artworks.artwork }
+        return artwork
       },
       user: (state) => {
         return state.user.user
       },
     }),
+    otherArtworks() {
+      return this.artist.artworks.filter((a) => a.id !== this.artwork.id).slice(0, 10)
+    },
     isUserFavorite() {
       return this.user.savedArtworkUrls && this.user.savedArtworkUrls.includes(this.artworkUrl)
     },
@@ -231,9 +267,6 @@ export default {
     },
     artworkUrl() {
       return `/artists/${this.artist.slug}/artworks/${this.artwork.slug}`
-    },
-    artist() {
-      return { name: this.artwork.artist.name, slug: this.artwork.artist.slug, url: `/artists/${this.artwork.artist.slug}` }
     },
     previewUrl() {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
@@ -255,6 +288,28 @@ export default {
       return `${(this.artwork.width * 2.54).toFixed(2)}
        x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
     },
+    showCurrentAuction() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate <= currentTime &&
+        this.artwork.auction.eventEndDate >= currentTime
+      )
+    },
+    showUpcomingAuction() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate > currentTime
+      )
+    },
+    showBuyNow() {
+      return this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+    },
   },
   methods: {
     onImgClick(index) {
@@ -265,6 +320,19 @@ export default {
         this.$router.push("/login")
       } else {
         this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
+      }
+    },
+    async buyNow() {
+      try {
+        if (!this.user.id) {
+          this.$router.push("/login")
+        } else {
+          const reservation = await this.$store.dispatch("frontEnd/artworks/addToCart", { userId: this.user.id })
+          this.$store.commit("user/reserveItem", reservation)
+          this.$router.push("/checkout")
+        }
+      } catch (error) {
+        this.$snotify.error(error)
       }
     },
   },
@@ -316,5 +384,9 @@ a {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.ptb-60 {
+  padding-top: 45px;
 }
 </style>

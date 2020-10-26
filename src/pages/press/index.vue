@@ -15,7 +15,7 @@
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
-          <div v-for="item in publishedPress" :key="item.id" class="col-lg-6 col-md-6">
+          <div v-for="item in publishedPress" :key="item.id" class="col-lg-6 col-md-6 d-flex align-items-stretc">
             <PressCard :item="item" />
           </div>
         </div>
@@ -48,6 +48,7 @@
 <script>
 import PressCard from "~/components/frontEnd/press/PressCard"
 import { mapState } from "vuex"
+import moments from "@/mixins/moments"
 
 export default {
   components: { PressCard },
@@ -71,7 +72,7 @@ export default {
     ...mapState({
       publishedPress: (state) => {
         return state.frontEnd.press.items.map((i) => {
-          return { ...i, url: `/press/${i.slug}` }
+          return { ...i, eventDates: moments.formatDate(i.eventDate), url: `/press/${i.slug}` }
         })
       },
 

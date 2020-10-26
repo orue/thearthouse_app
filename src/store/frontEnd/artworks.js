@@ -60,6 +60,33 @@ export const actions = {
       })
   },
 
+  async addToCart({ commit, state }, { userId }) {
+    try {
+      const reservationResponse = await this.$axios.post(
+        `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/addToCart`
+      )
+      const reservation = reservationResponse.data
+      commit("addToCart", userId)
+      return reservation
+    } catch (error) {
+      return Promise.reject(error.response.data)
+    }
+  },
+
+  async placeBid({ commit, state }, { auctionId, bid }) {
+    try {
+      const payload = { auctionId, bid }
+      const bidResponse = await this.$axios.post(
+        `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/bid`,
+        payload
+      )
+      const bidData = bidResponse.data
+      return bidData
+    } catch (error) {
+      return Promise.reject(error.response.data)
+    }
+  },
+
   async saveImageOnWall(ctx, { artworkImageOnScreen, wallImage, targetImageUrl }) {
     try {
       // note: these multipliers should be the same, otherwise the aspect ratio would be messed up
@@ -115,5 +142,12 @@ export const mutations = {
 
   setWall(state, wall) {
     state.wall = wall
+  },
+
+  addToCart(state, userId) {
+    if (state.artwork.cartUserId) {
+      throw new Error("This artwork is already pending purchase")
+    }
+    state.artwork.cartUserId = userId
   },
 }

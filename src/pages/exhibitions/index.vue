@@ -14,19 +14,33 @@
     </div>
     <section class="news-area ptb-60">
       <div class="container">
+        <div v-show="currentExhibitions.length > 0" class="section-title">
+          <h2><span class="dot" />Current Exhibitions</h2>
+        </div>
         <div class="row">
-          <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-6 col-md-6">
-            <PressCard :item="item" />
+          <div v-for="item in currentExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+            <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
-      </div>
-    </section>
-    <section class="subscribe-area ptb-60">
-      <div class="container">
-        <div class="paginationContainer justify-content-center">
-          <h5>
-            <a href="/exhibitions/archive">VIEW ARCHIVE LIST</a>
-          </h5>
+        <div class="pt-5">
+          <div v-show="upcomingExhibitions.length > 0" class="section-title">
+            <h2><span class="dot" /> Upcoming Exhibitions</h2>
+          </div>
+        </div>
+        <div class="row">
+          <div v-for="item in upcomingExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
+            <EventCard :event="item" event-type="exhibition" />
+          </div>
+        </div>
+        <div class="pt-5">
+          <div v-show="pastExhibitions.length > 0" class="section-title">
+            <h2><span class="dot" /> Past Exhibitions</h2>
+          </div>
+        </div>
+        <div class="row">
+          <div v-for="item in pastExhibitions" :key="item.id" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+            <EventCard :event="item" event-type="exhibition" />
+          </div>
         </div>
       </div>
     </section>
@@ -34,11 +48,12 @@
 </template>
 
 <script>
-import PressCard from "~/components/frontEnd/press/PressCard"
+import EventCard from "~/components/frontEnd/event/EventCard"
 import { mapState, mapGetters } from "vuex"
+import moments from "@/mixins/moments"
 
 export default {
-  components: { PressCard },
+  components: { EventCard },
 
   async fetch({ store, query }) {
     const filter = {}
@@ -48,14 +63,12 @@ export default {
   },
 
   computed: {
-    ...mapState({
-      publishedExhibitions: (state) => {
-        return state.frontEnd.exhibitions.exhibitions.map((e) => {
-          return { ...e, url: `/exhibitions/${e.slug}` }
-        })
-      },
-    }),
-    ...mapGetters("frontEnd/exhibitions", ["currentExhibitions", "pastExhibitions", "upcom"]),
+    ...mapGetters("frontEnd/exhibitions", [
+      "allExhibitions",
+      "currentExhibitions",
+      "pastExhibitions",
+      "upcomingExhibitions",
+    ]),
   },
   head: {
     title: "Exhibitions - The Art House Gallery",

@@ -85,6 +85,10 @@ export const actions = {
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
       newImage.orderId = state.artwork.images.length + 1
+
+      const addImageUrl = `/artists/${state.artistSlug}/artworks/${state.artwork.id}/addImage`
+      this.$axios.patch(addImageUrl, newImage)
+
       commit("addImage", newImage)
 
       return newImage
@@ -96,12 +100,12 @@ export const actions = {
   async createCoverImageThumbnail({ commit, state }, { fileName, imageUrl, uncroppedImageUrl }) {
     try {
       const coverImageUrl = await ResizeImage(imageUrl, 270, 270, this.$axios, true, true, "coverImageUrl")
-
       commit("setCoverImage", { coverImageUrl: coverImageUrl.coverImageUrl, fileName, uncroppedImageUrl })
       const coverImage = state.artwork.images.find((i) => i.fileName === fileName)
 
       const url = `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/coverImage`
       await this.$axios.$patch(url, coverImage)
+
       return coverImage
     } catch (error) {
       return Promise.reject(error)

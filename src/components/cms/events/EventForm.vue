@@ -45,6 +45,18 @@
                         </client-only>
                       </b-form-group>
 
+                      <b-form-group v-show="eventType === 'exhibitions'" horizontal label="Submission Deadline">
+                        <client-only>
+                          <date-picker
+                            v-model="editedEvent.submissionDeadline"
+                            value-type="format"
+                            placeholder="Select Date"
+                            class="from-control"
+                            :format="dateFormat"
+                          />
+                        </client-only>
+                      </b-form-group>
+
                       <b-form-group horizontal label="Publish">
                         <b-form-checkbox id="switch" v-model="editedEvent.published" variant="success" switch />
                       </b-form-group>
@@ -110,7 +122,7 @@ import CKEditor from "@/components/UI/CKEditor"
 import DraggableList from "@/components/UI/DraggableList"
 
 import { mapGetters } from "vuex"
-const moment = require("moment")
+const moments = require("@/mixins/moments").default
 
 export default {
   layout: "dashboard",
@@ -159,12 +171,13 @@ export default {
       return `${this.eventType}/${this.editedEvent.id}`
     },
     dateFormat() {
-      return "MM-DD-YYYY"
+      return moments.dateFormat
     },
   },
   created() {
-    if (this.event.eventStartDate) this.eventDates[0] = moment(this.event.eventStartDate).format(this.dateFormat)
-    if (this.event.eventEndDate) this.eventDates[1] = moment(this.event.eventEndDate).format(this.dateFormat)
+    if (this.event.eventStartDate) this.eventDates[0] = moments.ToString(this.event.eventStartDate)
+    if (this.event.eventEndDate) this.eventDates[1] = moments.ToString(this.event.eventEndDate)
+    if (this.event.submissionDeadline) this.event.submissionDeadline = moments.ToString(this.event.submissionDeadline)
     this.editedEvent.artworks = this.editedEvent.artworks.map((a) => {
       return { ...a, label: `${a.title} by ${a.artistName}` }
     })
@@ -173,8 +186,8 @@ export default {
     async onSave() {
       this.saving = true
       try {
-        this.editedEvent.eventStartDate = moment(this.eventDates[0], this.dateFormat)
-        this.editedEvent.eventEndDate = moment(this.eventDates[1], this.dateFormat)
+        this.editedEvent.eventStartDate = this.eventDates[0]
+        this.editedEvent.eventEndDate = this.eventDates[1]
         this.$store.dispatch(this.editAction, this.editedEvent)
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")

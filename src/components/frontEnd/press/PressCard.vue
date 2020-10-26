@@ -14,7 +14,7 @@
           {{ item.title }}
         </nuxt-link>
       </h3>
-      <span class="date"><i class="fas fa-calendar" /> {{ item.eventDate | formatDate }}</span>
+      <span class="date"><i class="fas fa-calendar" /> {{ item.eventDates }}</span>
       <br />
       <p>{{ item.preview }}</p>
       <nuxt-link :to="item.url" class="read-more-btn">
@@ -27,10 +27,7 @@
 <script>
 export default {
   props: {
-    item: {
-      required: true,
-      type: Object,
-    },
+    item: { required: true, type: Object },
   },
 }
 </script>

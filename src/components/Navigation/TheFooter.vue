@@ -6,12 +6,14 @@
           <div class="single-footer-widget">
             <h3>The Art House Gallery</h3>
             <ul class="quick-links">
-              <li>Rebecca Gray, Gallery Owner</li>
+              <li>{{ galleryContactInfo.name }}</li>
+              <li>{{ address1 }}</li>
+              <li v-show="address2">{{ address2 }}</li>
               <li>
-                <i class="fas fa-phone" /><a href="#"><span>(312)914-1596</span></a>
-              </li>
-              <li>
-                <i class="far fa-envelope" /><a href="#"><span>Rebecca@thearthouse.us</span></a>
+                <i class="far fa-envelope" />
+                <a href="#">
+                  <span>{{ galleryContactInfo.email }}</span>
+                </a>
               </li>
             </ul>
           </div>
@@ -88,11 +90,24 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
+
 export default {
   data() {
     return { email: "" }
   },
   computed: {
+    ...mapGetters("resources", ["galleryContactInfo"]),
+    addresses() {
+      return this.galleryContactInfo.address.split("\n")
+    },
+    address1() {
+      return this.addresses[0]
+    },
+    address2() {
+      if (this.addresses.length > 1) return this.addresses[1]
+      else return ""
+    },
     currentYear: function () {
       return new Date().getFullYear()
     },

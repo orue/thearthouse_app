@@ -27,11 +27,14 @@
                       <h6>Gallery Contact</h6>
                     </div>
                     <div class="col-sm-6">
+                      <b-form-group>
+                        <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
+                        <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
+                        <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
+                      </b-form-group>
+                      <hr />
                       <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />
-                      <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
                       <InputControl v-model="editedContactInfo.phone" :title="'Gallery Phone Number'" />
-                      <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
-                      <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
                     </div>
                   </div>
                 </b-tab>

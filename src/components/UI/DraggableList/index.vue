@@ -21,6 +21,7 @@
           :label-field-name="labelFieldName"
           :allow-edit-label="allowEditLabel"
           @removeAt="RemoveObject(object)"
+          @updateOrder="UpdateOrder(object)"
         />
       </draggable>
     </div>
@@ -93,6 +94,14 @@ export default {
       this.editedObjectArray = this.editedObjectArray.filter((a) => {
         return a[this.imageFieldName] !== objectToRemove[this.imageFieldName]
       })
+    },
+    UpdateOrder(object) {
+      this.earlierObjects = this.editedObjectArray.filter((o) => o.orderId < object.orderId)
+      this.laterObjects = this.editedObjectArray.filter((o) => o.orderId >= object.orderId && o.url !== object.url)
+      this.laterObjects.forEach((o) => {
+        o.orderId = o.orderId + 1
+      })
+      this.editedObjectArray = [].concat(this.earlierObjects, object, this.laterObjects)
     },
   },
 }

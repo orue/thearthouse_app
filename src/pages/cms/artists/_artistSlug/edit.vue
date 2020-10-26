@@ -1,5 +1,5 @@
 <template>
-  <ArtistForm :title="'Edit Artist'" :artist="artist" @canceled="onArtistCanceled" />
+  <ArtistForm :title="'Edit Artist'" :artist="artist" @cancelEdit="onArtistCanceled" />
 </template>
 
 <script>

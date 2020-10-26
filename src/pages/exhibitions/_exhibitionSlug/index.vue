@@ -17,47 +17,56 @@
         </ul>
       </div>
     </div>
-    <section class="blog-details-area ptb-60">
+
+    <section class="products-details-area ptb-60">
       <div class="container">
-        <div class="col-lg-12 col-md-12 exhibition-title">
-          <h2>{{ exhibition.title }}</h2>
-          <p>{{ exhibition.subtitle }}</p>
-          <p>
-            {{ exhibition.venue }}: {{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}
-          </p>
-        </div>
+        <div class="row" oncontextmenu="return false">
+          <div class="col-lg-6 col-md-6">
+            <div class="products-page-gallery">
+              <div class="product-page-gallery-main">
+                <img :src="exhibition.featureImageUrl" :alt="exhibition.title" />
+              </div>
+            </div>
+            <div class="row b-flex justify-content-around p-2">
+              <a href="#" class="p-2" @click="followExhibition"><i class="ti-heart" /> {{ followExhibitionMethod }} </a>
+              <a href="#" class="p-2"><i class="ti-share" /> Share</a>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+            <div class="product-details-content mx-4 pl-2">
+              <!-- <h4 class="text-primary">
+                <Timer v-show="showExhibitionTimer" :deadline="exhibition.eventEndDate" label-prefix="Ends in " />
+                <Timer v-show="showUpcomingExhibition" :deadline="exhibition.eventStartDate" label-prefix="Starts in " />
+              </h4> -->
+              <div class="artwork-tile">
+                <h2>{{ exhibition.title }}</h2>
+                <hr />
+                <h4>{{ exhibition.subtitle }}</h4>
+              </div>
 
-        <div class="row">
-          <div class="col-md-4">
-            <div class="col-lg-12 col-md-12">
-              <img :src="exhibition.featureImageUrl" :alt="exhibition.title" class="img-thumbnail" />
+              <ul class="product-info">
+                <li class="pb-4">
+                  <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
+                </li>
+                <li>
+                  <!-- <span><h5 class="text-primary pt-4">Description:</h5></span> -->
+                  <div class="text-overflow-bio overflow-auto">
+                    <p class="text-justify" v-html="exhibition.body" />
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div class="col-md-8">
-            <h5 class="artist-details">Description</h5>
-            <div class="text-overflow-bio overflow-auto">
-              <p class="text-justify" v-html="exhibition.body" />
+          <div class="container-fluid p-5">
+            <div class="row artwork-list">
+              <ArtworkCardGroup
+                :artworks="exhibition.artworks"
+                :artist-name="''"
+                :show-price="true"
+                :image-field-name="'thumbUrl_265x'"
+              />
             </div>
-            <div class="social-btn">
-              <b-button class="btn btn-warning rounded-0 text-white" @click="followExhibition">
-                <span>{{ followExhibitionMethod }}</span>
-              </b-button>
-              <b-button class="btn btn-warning rounded-0 text-white">
-                <span><i class="fas fa-share-alt" /> Share</span>
-              </b-button>
-            </div>
-          </div>
-        </div>
-        <hr />
-        <div class="container-fluid">
-          <div class="row artwork-list">
-            <ArtworkCardGroup
-              :artworks="exhibition.artworks"
-              :artist-name="''"
-              :show-price="true"
-              :image-field-name="'thumbUrl_265x'"
-            />
           </div>
         </div>
       </div>
@@ -68,10 +77,12 @@
 <script>
 import { mapState } from "vuex"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
+import Timer from "@/components/shared/Timer"
+import moments from "@/mixins/moments"
 
 export default {
   name: "Exhibition",
-  components: { ArtworkCardGroup },
+  components: { ArtworkCardGroup, Timer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
   },
@@ -85,14 +96,23 @@ export default {
       },
     }),
     userIsFollowing() {
-      return this.user.savedExhibitionSlugs && this.user.savedExhibitionSlugs.includes(this.exhibition.slug)
+      return this.user.savedEventUrls && this.user.savedEventUrls.includes(this.exhibition.url)
     },
     followExhibitionMethod() {
-      if (this.isUserFavorite) {
+      if (this.userIsFollowing) {
         return "Saved!"
       } else {
         return "Save"
       }
+    },
+    currentTime() {
+      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+    },
+    showExhibitionTimer() {
+      return this.exhibition.eventStartDate <= this.currentTime && this.exhibition.eventEndDate > this.currentTime
+    },
+    showUpcomingExhibition() {
+      return this.exhibition.eventStartDate > this.currentTime
     },
   },
   methods: {
@@ -100,8 +120,9 @@ export default {
       if (!this.user.id) {
         this.$router.push("/login")
       } else {
-        this.$store.dispatch("user/followExhibition", {
-          exhibitionSlug: this.exhibition.slug,
+        this.$store.dispatch("user/followEvent", {
+          eventType: "exhibition",
+          eventUrl: this.exhibition.url,
           follow: !this.userIsFollowing,
         })
       }
@@ -115,19 +136,11 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.exhibition-title {
-  color: var(--primary);
-  padding-bottom: 35px;
-}
 .social-btn {
   padding-top: 2rem;
   float: left;
 }
 
-h5,
-.artist-details {
-  color: var(--primary);
-}
 .text-overflow-bio {
   padding: 5px;
   height: 165px;
@@ -152,5 +165,11 @@ h5,
     -moz-column-count: 3;
     column-count: 4;
   }
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  background: transparent;
 }
 </style>

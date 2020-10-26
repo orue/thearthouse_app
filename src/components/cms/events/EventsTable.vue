@@ -34,7 +34,7 @@
               <CMSRowButtons
                 :record="data.item"
                 :record-type="'exhibition'"
-                :record-identifier="data.item.title"
+                :record-identifier="data.item.title || ''"
                 :edit-method="`/cms/${eventType}/${data.item.slug}/edit`"
                 :delete-method="deleteMethod"
                 :fetch-method="fetchMethod"
