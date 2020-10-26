@@ -1,5 +1,3 @@
-import Vue from "vue"
-
 export const state = () => ({
   items: [],
   pressItem: {},
@@ -56,13 +54,13 @@ export const actions = {
   },
   async createThumbnails({ commit, state }, { imageUrl }) {
     try {
-      const cmsResizeResponse = await this.$axios.post("/images/resize", {
+      const thumbResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
         height: 90,
         width: 120,
         overwrite: true,
       })
-      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
+      const thumbUrl = thumbResizeResponse.data.imageUrl
 
       const featureResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
@@ -72,7 +70,7 @@ export const actions = {
       })
       const featureImageUrl = featureResizeResponse.data.imageUrl
 
-      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
+      const editPayload = { thumbUrl, featureImageUrl, imageUrl }
       await this.$axios.$patch(`/press/${state.pressItem.id}`, editPayload)
       commit("setImageUrls", editPayload)
       return editPayload
@@ -92,8 +90,9 @@ export const mutations = {
   },
 
   setImageUrls(state, payload) {
+    console.log("setImageUrls")
     state.pressItem.featureImageUrl = payload.featureImageUrl
-    state.pressItem.cmsThumbUrl = payload.cmsThumbUrl
+    state.pressItem.thumbUrl = payload.thumbUrl
     state.pressItem.imageUrl = payload.imageUrl
   },
 
