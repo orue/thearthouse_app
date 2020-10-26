@@ -98,7 +98,7 @@ export const actions = {
         overwrite: true,
       })
       const featureImageUrl = featureResizeResponse.data.imageUrl
-      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
+      const editPayload = { cmsThumbUrl, featureImageUrl, imageUrl }
       await this.$axios.$patch(`/auctions/${state.auction.id}`, editPayload)
       commit("setImageUrls", editPayload)
 

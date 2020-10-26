@@ -9,7 +9,7 @@
             </h3>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedEvent.thumbUrl" class="exhibition-img-profile" />
+                <b-img :src="editedEvent.cmsThumbUrl" class="exhibition-img-profile" />
               </div>
               <div class="exhibition-title">
                 <p class="mt-3 mt-lg-0">Event Dates: {{ eventDates[0] }} - {{ eventDates[1] }}</p>
@@ -202,14 +202,14 @@ export default {
     onCancelNew() {
       this.$emit("cancelNew", this.editedEvent)
     },
-    updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
+    updateSelectedFileUrl: function ({ imageUrl, cmsThumbUrl, featureImageUrl }) {
       this.editedEvent.imageUrl = ""
-      this.editedEvent.thumbUrl = ""
+      this.editedEvent.cmsThumbUrl = ""
       this.editedEvent.featureImageUrl = ""
 
       this.$nextTick(() => {
         this.editedEvent.imageUrl = imageUrl
-        this.editedEvent.thumbUrl = thumbUrl
+        this.editedEvent.cmsThumbUrl = cmsThumbUrl
         this.editedEvent.featureImageUrl = featureImageUrl
       })
     },
@@ -225,6 +225,7 @@ export default {
 .exhibition-img-profile {
   width: 130px;
   height: 130px;
+  object-fit: contain;
 }
 .exhibition-title {
   padding: 0 0 0 1rem;
