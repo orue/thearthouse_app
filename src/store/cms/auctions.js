@@ -67,7 +67,7 @@ export const actions = {
 
   async editAuction({ commit }, editedAuction) {
     try {
-      await this.$axios.patch(`/exhibitions/${editedAuction.id}`, editedAuction)
+      await this.$axios.patch(`/auctions/${editedAuction.id}`, editedAuction)
       commit("setAuction", { ...editedAuction })
     } catch (error) {
       return Promise.reject(error)
