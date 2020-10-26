@@ -89,7 +89,7 @@ export const actions = {
         width: 120,
         overwrite: true,
       })
-      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
+      const thumbUrl = cmsResizeResponse.data.imageUrl
 
       const featureResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
@@ -98,7 +98,7 @@ export const actions = {
         overwrite: true,
       })
       const featureImageUrl = featureResizeResponse.data.imageUrl
-      const editPayload = { cmsThumbUrl, featureImageUrl, imageUrl }
+      const editPayload = { thumbUrl, featureImageUrl, imageUrl }
       await this.$axios.$patch(`/auctions/${state.auction.id}`, editPayload)
       commit("setImageUrls", editPayload)
 
@@ -134,7 +134,7 @@ export const mutations = {
 
   setImageUrls(state, payload) {
     state.auction.featureImageUrl = payload.featureImageUrl
-    state.auction.cmsThumbUrl = payload.cmsThumbUrl
+    state.auction.thumbUrl = payload.thumbUrl
     state.auction.imageUrl = payload.imageUrl
   },
 
