@@ -9,7 +9,7 @@
             </h3>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img :src="editedEvent.thumbUrl" class="exhibition-img-profile" />
+                <b-img :key="editedEvent.thumbUrl" :src="editedEvent.thumbUrl" class="exhibition-img-profile" />
               </div>
               <div class="exhibition-title">
                 <p class="mt-3 mt-lg-0">Event Dates: {{ eventDates[0] }} - {{ eventDates[1] }}</p>
@@ -159,6 +159,7 @@ export default {
             title: "",
             published: false,
             body: "",
+            thumbUrl: "",
           },
       aspectRatio: 8 / 6,
       eventDates: [null, null],
@@ -207,7 +208,7 @@ export default {
       this.editedEvent.thumbUrl = ""
       this.editedEvent.featureImageUrl = ""
 
-      this.$nextTick(() => {
+      this.$nextTick().then(() => {
         this.editedEvent.imageUrl = imageUrl
         this.editedEvent.thumbUrl = thumbUrl
         this.editedEvent.featureImageUrl = featureImageUrl

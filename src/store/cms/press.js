@@ -90,7 +90,6 @@ export const mutations = {
   },
 
   setImageUrls(state, payload) {
-    console.log("setImageUrls")
     state.pressItem.featureImageUrl = payload.featureImageUrl
     state.pressItem.thumbUrl = payload.thumbUrl
     state.pressItem.imageUrl = payload.imageUrl

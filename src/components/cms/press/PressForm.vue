@@ -169,7 +169,6 @@ export default {
       this.$emit("cancelNew", this.editedPress)
     },
     updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
-      console.log("updateSelectedFileUrl")
       this.editedPress.imageUrl = imageUrl
       this.editedPress.thumbUrl = thumbUrl
       this.editedPress.featureImageUrl = featureImageUrl
