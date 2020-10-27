@@ -118,5 +118,6 @@ a:visited {
   width: 80px;
   height: 80px;
   border-radius: 100%;
+  object-fit: contain;
 }
 </style>

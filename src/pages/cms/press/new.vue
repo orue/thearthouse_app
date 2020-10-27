@@ -18,7 +18,7 @@ export default {
   components: { PressForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/press/addPressItem", {})
+    await store.dispatch("cms/press/addPressItem", { thumbUrl: "" })
   },
 
   computed: {
