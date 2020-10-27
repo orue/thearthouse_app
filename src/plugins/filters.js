@@ -4,12 +4,14 @@ import moments from "@/mixins/moments"
 const dateTimeFormat = moments.data().dateTimeFormat
 
 Vue.filter("formatDate", (date) => {
-  if (date) return moment(date, dateTimeFormat).format("LL")
+  if (date === "Invalid date") return ""
+  else if (date) return moment(date, dateTimeFormat).format("LL")
   else return ""
 })
 
 Vue.filter("formatDateTime", (date) => {
-  if (date) return moment(date, dateTimeFormat).format(dateTimeFormat)
+  if (date === "Invalid date") return ""
+  else if (date) return moment(date, dateTimeFormat).format(dateTimeFormat)
   else return ""
 })
 

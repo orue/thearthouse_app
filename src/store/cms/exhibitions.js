@@ -65,18 +65,21 @@ export const actions = {
       })
   },
 
-  editExhibition({ commit, state }, editedExhibition) {
-    this.$axios
-      .patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
-      .then((res) => {
-        commit("setExhibition", { ...editedExhibition })
-      })
-      .catch((error) => {
-        throw error
-      })
+  async editExhibition({ commit }, editedExhibition) {
+    try {
+      await this.$axios.patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
+      commit("setExhibition", { ...editedExhibition })
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
-  async deleteExhibition({ commit }, deleteExhibition) {
-    await this.$axios.$delete(`/exhibitions/${deleteExhibition.id}`)
+  async deleteExhibition({ commit }, deletedExhibition) {
+    try {
+      await this.$axios.$delete(`/exhibitions/${deletedExhibition.id}`)
+      commit("removeExhibition", deletedExhibition)
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
@@ -86,7 +89,7 @@ export const actions = {
         width: 120,
         overwrite: true,
       })
-      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
+      const thumbUrl = cmsResizeResponse.data.imageUrl
 
       const featureResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
@@ -95,7 +98,7 @@ export const actions = {
         overwrite: true,
       })
       const featureImageUrl = featureResizeResponse.data.imageUrl
-      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
+      const editPayload = { thumbUrl, featureImageUrl, imageUrl }
       await this.$axios.$patch(`/exhibitions/${state.exhibition.id}`, editPayload)
       commit("setImageUrls", editPayload)
 
@@ -121,13 +124,17 @@ export const mutations = {
     state.exhibitions.push(exhibition)
   },
 
+  removeExhibition(state, exhibition) {
+    state.exhibitions = state.exhibitions.filter((a) => a.id !== exhibition.id)
+  },
+
   setArtworkData(state, artworkData) {
     state.artworkData = artworkData
   },
 
   setImageUrls(state, payload) {
     state.exhibition.featureImageUrl = payload.featureImageUrl
-    state.exhibition.cmsThumbUrl = payload.cmsThumbUrl
+    state.exhibition.thumbUrl = payload.thumbUrl
     state.exhibition.imageUrl = payload.imageUrl
   },
 

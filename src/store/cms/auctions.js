@@ -65,18 +65,21 @@ export const actions = {
       })
   },
 
-  editAuction({ commit, state }, editedAuction) {
-    this.$axios
-      .patch(`/auctions/${editedAuction.id}`, editedAuction)
-      .then((res) => {
-        commit("setAuction", { ...editedAuction })
-      })
-      .catch((error) => {
-        throw error
-      })
+  async editAuction({ commit }, editedAuction) {
+    try {
+      await this.$axios.patch(`/auctions/${editedAuction.id}`, editedAuction)
+      commit("setAuction", { ...editedAuction })
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
-  async deleteAuction({ commit }, deleteAuction) {
-    await this.$axios.$delete(`/auctions/${deleteAuction.id}`)
+  async deleteAuction({ commit }, deletedAuction) {
+    try {
+      await this.$axios.$delete(`/auctions/${deletedAuction.id}`)
+      commit("removeAuction", deletedAuction)
+    } catch (error) {
+      return Promise.reject(error)
+    }
   },
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
@@ -86,7 +89,7 @@ export const actions = {
         width: 120,
         overwrite: true,
       })
-      const cmsThumbUrl = cmsResizeResponse.data.imageUrl
+      const thumbUrl = cmsResizeResponse.data.imageUrl
 
       const featureResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,
@@ -95,7 +98,7 @@ export const actions = {
         overwrite: true,
       })
       const featureImageUrl = featureResizeResponse.data.imageUrl
-      const editPayload = { thumbUrl: cmsThumbUrl, featureImageUrl: featureImageUrl, imageUrl: imageUrl }
+      const editPayload = { thumbUrl, featureImageUrl, imageUrl }
       await this.$axios.$patch(`/auctions/${state.auction.id}`, editPayload)
       commit("setImageUrls", editPayload)
 
@@ -121,13 +124,17 @@ export const mutations = {
     state.auctions.push(auction)
   },
 
+  removeAuction(state, auction) {
+    state.auctions = state.auctions.filter((a) => a.id !== auction.id)
+  },
+
   setArtworkData(state, artworkData) {
     state.artworkData = artworkData
   },
 
   setImageUrls(state, payload) {
     state.auction.featureImageUrl = payload.featureImageUrl
-    state.auction.cmsThumbUrl = payload.cmsThumbUrl
+    state.auction.thumbUrl = payload.thumbUrl
     state.auction.imageUrl = payload.imageUrl
   },
 

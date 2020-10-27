@@ -22,7 +22,7 @@ export default {
   components: { EventForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/auctions/addAuction", {})
+    await store.dispatch("cms/auctions/addAuction", { thumbUrl: "" })
     await store.dispatch("cms/auctions/fetchAllArtworkData")
   },
 

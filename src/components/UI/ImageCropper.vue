@@ -196,10 +196,9 @@ export default {
                 })
                 .then((image) => {
                   if (self.serverImageUrl !== fullImageUrl) {
-                    self.serverImageUrl = image.uncroppedImageUrl
+                    self.serverImageUrl = fullImageUrl
                     self.localFileUrl = ""
                   }
-                  self.$emit("fileUploaded", image)
                   self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,
@@ -207,6 +206,7 @@ export default {
                     closeOnClick: false,
                     pauseOnHover: true,
                   })
+                  self.$emit("fileUploaded", image)
                 })
                 .catch((err) => {
                   console.error(err.message)

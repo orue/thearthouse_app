@@ -91,9 +91,9 @@
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <nuxt-link :to="artist.url">
-                <h3>
+                <h2>
                   {{ artist.name }}
-                </h3>
+                </h2>
               </nuxt-link>
               <br />
               <div class="artwork-title">
@@ -208,7 +208,14 @@
             </b-tabs>
             <div class="container-fluid">
               <div class="row b-flex">
-                <h5 class="card-title pb-4 pl-4">Other Artworks by {{ artist.name }}</h5>
+                <div class="card-title pb-4 pl-4">
+                  <h5 class="d-flex justify-content-between">
+                    Other Artworks by
+                    <nuxt-link :to="artist.url" class="pl-2">
+                      {{ artist.name }}
+                    </nuxt-link>
+                  </h5>
+                </div>
                 <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
               </div>
             </div>
@@ -223,13 +230,13 @@
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
-import Timer from "@/components/shared/Timer.vue"
+
 import moments from "@/mixins/moments"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, ArtworkAuction, Timer, ArtworkCardGroup },
+  components: { EventCard, ArtworkAuction, ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)

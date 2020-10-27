@@ -9,7 +9,7 @@
             </h3>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedPress.thumbUrl" class="press-img-profile" />
+                <b-img :src="editedPress.thumbUrl" class="press-img-profile" />
               </div>
               <div class="press-title">
                 <p class="mt-3 mt-lg-0">Event Date: {{ editedPress.eventDate | formatDate }}</p>
@@ -55,7 +55,7 @@
                     <b-form-group horizontal label="Set featured image">
                       <ImageCropper
                         class="cropper"
-                        :original-server-image-url="editedPress.imageUrl"
+                        :original-server-image-url="press.imageUrl"
                         :aspect-ratio="aspectRatio"
                         :target-folder="imageFolder"
                         :cover-image-action="'cms/press/createThumbnails'"
@@ -90,6 +90,7 @@ import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
 import DatePicker from "@/components/UI/DatePicker"
 import { mapGetters } from "vuex"
+import moments from "@/mixins/moments"
 
 export default {
   layout: "dashboard",
@@ -144,6 +145,9 @@ export default {
     },
     ...mapGetters("resources", ["pressCategories"]),
   },
+  created() {
+    if (this.editedPress.eventDate) this.editedPress.eventDate = moments.ToDateTimeString(this.editedPress.eventDate)
+  },
   methods: {
     onSave() {
       this.saving = true
@@ -165,15 +169,9 @@ export default {
       this.$emit("cancelNew", this.editedPress)
     },
     updateSelectedFileUrl: function ({ imageUrl, thumbUrl, featureImageUrl }) {
-      this.editedPress.imageUrl = ""
-      this.editedPress.thumbUrl = ""
-      this.editedPress.featureImageUrl = ""
-
-      this.$nextTick(() => {
-        this.editedPress.imageUrl = imageUrl
-        this.editedPress.thumbUrl = thumbUrl
-        this.editedPress.featureImageUrl = featureImageUrl
-      })
+      this.editedPress.imageUrl = imageUrl
+      this.editedPress.thumbUrl = thumbUrl
+      this.editedPress.featureImageUrl = featureImageUrl
     },
   },
 }
@@ -185,8 +183,9 @@ export default {
 }
 
 .press-img-profile {
-  width: 130px;
-  height: 130px;
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
 }
 .press-title {
   padding: 0 0 0 1rem;
