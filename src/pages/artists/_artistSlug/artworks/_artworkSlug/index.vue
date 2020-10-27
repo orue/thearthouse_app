@@ -223,13 +223,13 @@
 import { mapState } from "vuex"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
-import Timer from "@/components/shared/Timer.vue"
+
 import moments from "@/mixins/moments"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, ArtworkAuction, Timer, ArtworkCardGroup },
+  components: { EventCard, ArtworkAuction, ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
