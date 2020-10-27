@@ -17,29 +17,34 @@
         </ul>
       </div>
     </div>
-
+    <div class="container">
+      <div class="row product-details-content-fluid">
+        <div class="col-md-12 product-info text-center mt-3">
+          <h4 class="text-danger">
+            <Timer v-show="showAuctionTimer" :deadline="auction.eventEndDate" label-prefix="Ends in " />
+            <Timer v-show="showUpcomingAuction" :deadline="auction.eventStartDate" label-prefix="Starts in " />
+          </h4>
+        </div>
+      </div>
+    </div>
     <section class="products-details-area ptb-60">
       <div class="container">
         <div class="row" oncontextmenu="return false">
-          <div class="col-lg-6 col-md-6">
-            <div class="products-page-gallery">
-              <div class="product-page-gallery-main">
-                <img :src="auction.featureImageUrl" :alt="auction.title" />
-              </div>
+          <div class="col-md-4">
+            <div class="col-lg-12 col-md-12">
+              <img :src="auction.featureImageUrl" :alt="auction.title" class="img-thumbnail" />
             </div>
             <div class="row b-flex justify-content-around p-2">
               <a href="#" class="p-2" @click="followAuction"><i class="ti-heart" /> {{ followAuctionMethod }} </a>
               <a href="#" class="p-2"><i class="ti-share" /> Share</a>
             </div>
           </div>
-          <div class="col-lg-6 col-md-6">
+          <div class="col-md-8">
             <div class="product-details-content mx-4 pl-2">
-              <h4 class="text-primary">
-                <Timer v-show="showAuctionTimer" :deadline="auction.eventEndDate" label-prefix="Ends in " />
-                <Timer v-show="showUpcomingAuction" :deadline="auction.eventStartDate" label-prefix="Starts in " />
-              </h4>
               <div class="artwork-tile">
-                <h2>{{ auction.title }}</h2>
+                <h2 class="text-primary">
+                  {{ auction.title }}
+                </h2>
                 <hr />
                 <h4>{{ auction.subtitle }}</h4>
               </div>
@@ -49,7 +54,6 @@
                   <span>{{ auction.eventStartDate | formatDate }} - {{ auction.eventEndDate | formatDate }}</span>
                 </li>
                 <li>
-                  <!-- <span><h5 class="text-primary pt-4">Description:</h5></span> -->
                   <div class="text-overflow-bio overflow-auto">
                     <p class="text-justify" v-html="auction.body" />
                   </div>
@@ -57,8 +61,7 @@
               </ul>
             </div>
           </div>
-
-          <div class="container-fluid p-5">
+          <div class="container-fluid p-4">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="auction.artworks"
@@ -171,5 +174,9 @@ a {
   color: var(--primary);
   text-decoration: none;
   background: transparent;
+}
+
+.ptb-60 {
+  padding-top: 45px;
 }
 </style>
