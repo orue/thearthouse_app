@@ -26,14 +26,10 @@ export const actions = {
   },
 
   async fetchExhibitionBySlug({ commit }, slug) {
-    await this.$axios
-      .get(`/exhibitions/${slug}`)
-      .then((res) => {
-        const exhibition = res.data
-        commit("setExhibition", exhibition)
-        return state.exhibition
-      })
-      .catch((error) => Promise.reject(error))
+    const res = await this.$axios.get(`/exhibitions/${slug}`)
+    const exhibition = res.data
+    commit("setExhibition", exhibition)
+    return exhibition
   },
 }
 
@@ -73,5 +69,8 @@ export const getters = {
   upcomingExhibitions(state, getters) {
     const currentDate = Date.now()
     return getters.allExhibitions.filter((e) => e.eventStartDate > currentDate)
+  },
+  isPublished(state) {
+    return state.exhibition.isPublished
   },
 }
