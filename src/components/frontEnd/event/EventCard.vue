@@ -5,10 +5,10 @@
         <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
       <div v-show="showAuctionTimer" class="time-card">
-        <Timer v-show="showAuctionTimer" :deadline="event.eventEndDate" label-prefix="Ends in " />
+        <Timer v-show="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
       </div>
       <div v-show="showUpcomingAuction" class="time-card">
-        <Timer v-show="showUpcomingAuction" :deadline="event.eventStartDate" label-prefix="Starts in " />
+        <Timer v-show="showUpcomingAuction" :deadline="eventStartDate" label-prefix="Starts in " />
       </div>
     </div>
 
@@ -43,8 +43,11 @@ export default {
     currentTime() {
       return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
     },
+    eventStartDate() {
+      return moments.ToString(this.event.eventStartDate, "YYYY-MM-DD HH:mm:ss")
+    },
     eventEndDate() {
-      return moments.ToDateTimeMoment(this.event.eventEndDate)
+      return moments.ToString(this.event.eventEndDate, "YYYY-MM-DD HH:mm:ss")
     },
     showAuctionTimer() {
       return (
