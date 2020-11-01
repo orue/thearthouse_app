@@ -78,7 +78,7 @@ export default {
     ...mapState({
       publishedPress: (state) =>
         state.frontEnd.press.items.map((i) => {
-          return { ...i, eventDates: moments.formatDate(i.eventDate) }
+          return { ...i, eventDates: moments.formatDate(i.eventDate), url: `/press/${i.slug}` }
         }),
       pagination: (state) => state.frontEnd.press.pagination,
     }),
