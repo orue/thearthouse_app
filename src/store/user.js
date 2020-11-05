@@ -1,6 +1,6 @@
 export const state = () => ({
   user: {},
-  reservation: {},
+  order: {},
 })
 
 export const actions = {
@@ -64,8 +64,8 @@ export const actions = {
     if (!state.user) return Promise.reject("no state.user")
 
     try {
-      const reservation = await this.$axios.get(`/users/${state.user.id}/cart`)
-      commit("reserveItem", reservation.data)
+      const order = await this.$axios.get(`/users/${state.user.id}/cart`)
+      commit("reserveItem", order.data)
     } catch (error) {
       return Promise.reject(error)
     }
@@ -106,8 +106,8 @@ export const mutations = {
     if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
     state.user.savedArtworkUrls = state.user.savedArtworkUrls.filter((a) => a != artworkUrl)
   },
-  async reserveItem(state, reservation) {
-    state.reservation = reservation
+  async reserveItem(state, order) {
+    state.order = order
   },
 }
 

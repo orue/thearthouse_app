@@ -60,14 +60,14 @@ export const actions = {
       })
   },
 
-  async addToCart({ commit, state }, { userId }) {
+  async order({ commit, state }, { userId }) {
     try {
-      const reservationResponse = await this.$axios.post(
-        `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/addToCart`
+      const orderResponse = await this.$axios.post(
+        `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/order`
       )
-      const reservation = reservationResponse.data
-      commit("addToCart", userId)
-      return reservation
+      const order = orderResponse.data
+      commit("order", userId)
+      return order
     } catch (error) {
       return Promise.reject(error.response.data)
     }
@@ -144,7 +144,7 @@ export const mutations = {
     state.wall = wall
   },
 
-  addToCart(state, userId) {
+  order(state, userId) {
     if (state.artwork.cartUserId) {
       throw new Error("This artwork is already pending purchase")
     }
