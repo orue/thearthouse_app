@@ -1,9 +1,9 @@
 <template>
   <div>
-    <div>Reservation: {{ reservation.id }}</div>
-    <div>Artwork: {{ reservation.artworkUrl }}</div>
-    <div>User: {{ reservation.userId }}</div>
-    <Timer :deadline="expirationDate" />
+    <div>Reservation: {{ order.id }}</div>
+    <div>Artwork: {{ order.artworkUrl }}</div>
+    <div>User: {{ order.userId }}</div>
+    <Timer :deadline="order.dateExpired" />
   </div>
 </template>
 
@@ -30,20 +30,20 @@ export default {
       artwork: (state) => {
         return state.frontEnd.artworks.artwork
       },
-      reservation: (state) => {
-        return state.user && state.user.reservation && state.user.reservation.id ? state.user.reservation : {}
+      order: (state) => {
+        return state.user && state.user.order && state.user.order.id ? state.user.order : {}
       },
       user: (state) => {
         return state.user ? state.user.user : {}
       },
     }),
     expirationDate() {
-      return moments.ToDateTimeMoment(this.reservation.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
+      return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
   },
   mounted() {
-    if (IsEmptyObject(this.reservation)) {
-      // reservation won't be populated on page refresh or direct link
+    if (IsEmptyObject(this.order)) {
+      // order won't be populated on page refresh or direct link
       this.$store.dispatch("user/fetchCart")
     }
   },
