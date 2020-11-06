@@ -20,108 +20,146 @@
             </div>
           </div>
         </div>
-
-        <form>
-          <div class="row">
-            <div class="col-lg-6 col-md-12">
-              <div class="billing-details">
-                <h3 class="title">Billing Details</h3>
-
-                <div class="row">
-                  <div class="col-lg-12 col-md-6">
-                    <div class="form-group">
-                      <label>Full Name <span class="required">*</span></label>
-                      <input id="fullName" type="text" class="form-control" />
-                    </div>
-                  </div>
-
-                  <div class="col-lg-12 col-md-6">
-                    <div class="form-group">
-                      <label>Address <span class="required">*</span></label>
-                      <input id="address" type="text" class="form-control" />
-                    </div>
-                  </div>
-
-                  <div class="col-lg-12 col-md-6">
-                    <div class="form-group">
-                      <label>Town / City <span class="required">*</span></label>
-                      <input id="city" type="text" class="form-control" />
-                    </div>
-                  </div>
-
-                  <div class="col-lg-6 col-md-6">
-                    <div class="form-group">
-                      <label>Email Address <span class="required">*</span></label>
-                      <input id="email" type="email" class="form-control" />
-                    </div>
-                  </div>
-
-                  <div class="col-lg-6 col-md-6">
-                    <div class="form-group">
-                      <label>Phone <span class="required">*</span></label>
-                      <input id="phone" type="text" class="form-control" />
-                    </div>
-                  </div>
+        <div class="row">
+          <div class="col-md-4 order-md-2 mb-4">
+            <ul class="list-group mb-3 sticky-top">
+              <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div>
+                  <h6 class="my-0">Artwork name</h6>
+                  <small class="text-muted">Artists</small>
+                  <small class="text-muted">Artwork thumbnail</small>
+                  <small class="text-muted">Artwork description</small>
+                </div>
+                <span class="text-muted">$120</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div>
+                  <h6 class="my-0">Shipping</h6>
+                  <small class="text-muted">Shipping Information</small>
+                </div>
+                <span class="text-muted">$50</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div>
+                  <h6 class="my-0">Tax</h6>
+                  <small class="text-muted">Tax description</small>
+                </div>
+                <span class="text-muted">$5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between bg-light">
+                <div class="text-primary">
+                  <h6 class="my-0">Promo code</h6>
+                  <small>EXAMPLECODE</small>
+                </div>
+                <span class="text-primary">-$5</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span>Total (USD)</span>
+                <strong>$170</strong>
+              </li>
+            </ul>
+            <form class="card p-2">
+              <div class="input-group">
+                <input type="text" class="form-control" placeholder="Promo code" />
+                <div class="input-group-append">
+                  <button type="submit" class="btn btn-secondary">Redeem</button>
                 </div>
               </div>
-            </div>
-            <div class="col-lg-6 col-md-12">
-              <div class="order-details">
-                <h3 class="title">Your Order</h3>
-                <div class="order-table table-responsive">
-                  <table class="table table-bordered">
-                    <thead>
-                      <tr>
-                        <th scope="col">Product Name</th>
-                        <th scope="col">Total</th>
-                      </tr>
-                    </thead>
-
-                    <tbody>
-                      <tr v-for="(cart, i) in cart" :key="i">
-                        <td class="product-name">
-                          <a href="#">{{ cart.name }}</a>
-                        </td>
-
-                        <td class="product-total">
-                          <span class="subtotal-amount">${{ cart.price * cart.quantity }}</span>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td class="order-subtotal">
-                          <span>Cart Subtotal</span>
-                        </td>
-
-                        <td class="order-subtotal-price">
-                          <span class="order-subtotal-amount">${{ cartTotal }}</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="order-shipping">
-                          <span>Shipping</span>
-                        </td>
-
-                        <td class="shipping-price">
-                          <span>$10.00</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td class="total-price">
-                          <span>Order Total</span>
-                        </td>
-
-                        <td class="product-subtotal">
-                          <span class="subtotal-amount">${{ parseFloat(cartTotal + 10).toFixed(2) }}</span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
+            </form>
           </div>
-        </form>
+          <div class="col-md-8 order-md-1">
+            <h4 class="mb-3">Shipping</h4>
+            <form class="needs-validation" novalidate="">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="firstName">First name</label>
+                  <input id="firstName" type="text" class="form-control" placeholder="" value="" required="" />
+                  <div class="invalid-feedback">Valid first name is required.</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="lastName">Last name</label>
+                  <input id="lastName" type="text" class="form-control" placeholder="" value="" required="" />
+                  <div class="invalid-feedback">Valid last name is required.</div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="email">Email</label>
+                <input id="email" type="email" class="form-control" placeholder="you@example.com" />
+                <div class="invalid-feedback">Please enter a valid email address for shipping updates.</div>
+              </div>
+              <div class="mb-3">
+                <label for="address">Address</label>
+                <input id="address" type="text" class="form-control" placeholder="1234 Main St" required="" />
+                <div class="invalid-feedback">Please enter your shipping address.</div>
+              </div>
+              <div class="mb-3">
+                <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
+                <input id="address2" type="text" class="form-control" placeholder="Apartment or suite" />
+              </div>
+              <div class="row">
+                <div class="col-md-5 mb-3">
+                  <label for="country">Country</label>
+                  <select id="country" class="custom-select d-block w-100" required="">
+                    <option value="">Choose...</option>
+                    <option>United States</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a valid country.</div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <label for="state">State, province, or region</label>
+                  <input id="state" type="text" class="form-control" placeholder="" required="" />
+                  <div class="invalid-feedback">Please provide a valid state.</div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <label for="zip">Postal code</label>
+                  <input id="zip" type="text" class="form-control" placeholder="" required="" />
+                  <div class="invalid-feedback">Zip code required.</div>
+                </div>
+              </div>
+              <hr class="mb-4" />
+              <!-- <div class="custom-control custom-checkbox">
+                <input id="same-address" type="checkbox" class="custom-control-input" />
+                <label class="custom-control-label" for="same-address"
+                  >Shipping address is the same as my billing address</label
+                >
+              </div>
+              <div class="custom-control custom-checkbox">
+                <input id="save-info" type="checkbox" class="custom-control-input" />
+                <label class="custom-control-label" for="save-info">Save this information for next time</label>
+              </div> -->
+              <hr class="mb-4" />
+              <h4 class="mb-3">Payment</h4>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="cc-name">Name on card</label>
+                  <input id="cc-name" type="text" class="form-control" placeholder="" required="" />
+                  <small class="text-muted">Full name as displayed on card</small>
+                  <div class="invalid-feedback">Name on card is required</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="cc-number">Credit card number</label>
+                  <input id="cc-number" type="text" class="form-control" placeholder="" required="" />
+                  <div class="invalid-feedback">Credit card number is required</div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3 mb-3">
+                  <label for="cc-expiration">Expiration</label>
+                  <input id="cc-expiration" type="text" class="form-control" placeholder="" required="" />
+                  <div class="invalid-feedback">Expiration date required</div>
+                </div>
+                <div class="col-md-3 mb-3">
+                  <label for="cc-cvv">CVV</label>
+                  <input id="cc-cvv" type="text" class="form-control" placeholder="" required="" />
+                  <div class="invalid-feedback">Security code required</div>
+                </div>
+              </div>
+              <hr class="mb-4" />
+              <button class="btn btn-primary btn-lg btn-block" type="submit">Continue to checkout</button>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
     <div>Reservation: {{ order.id }}</div>
