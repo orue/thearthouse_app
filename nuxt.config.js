@@ -14,6 +14,7 @@ module.exports = {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
     rootUrl: env.rootUrl,
+    stripeConfig: env.stripeConfig,
   },
   head: {
     title: "The Art House Gallery",
@@ -50,6 +51,7 @@ module.exports = {
         href: "https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/4.4.95/css/materialdesignicons.min.css",
       },
     ],
+    script: [{ src: "https://js.stripe.com/v3/" }],
   },
 
   /*

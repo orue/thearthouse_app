@@ -195,6 +195,16 @@ export default {
       order: (state) => {
         return state.user && state.user.order && state.user.order.id ? state.user.order : {}
       },
+      checkoutSession: (state) => {
+        return state.user && state.user.checkoutSession
+          ? state.user.checkoutSession.data
+          : {
+              id: "cs_test_nlQdFzJZQQXxQ1sWDXPFPHPuRNCYcuNmlHEdSRZq7XcAZA0nkIqxTFW1",
+              payment_intent: "pi_1Hkd8UAtjmY2tv1fdOsffcFU",
+              cancel_url: "https://thearthouse-webapp.web.app/checkout/cancel",
+              success_url: "https://thearthouse-webapp.web.app/checkout/success",
+            }
+      },
       user: (state) => {
         return state.user ? state.user.user : {}
       },
@@ -208,6 +218,10 @@ export default {
       // order won't be populated on page refresh or direct link
       this.$store.dispatch("user/fetchCart")
     }
+
+    const stripeConfig = process.env.stripeConfig
+    const stripe = window.Stripe
+    console.log({ stripe })
   },
 }
 </script>
