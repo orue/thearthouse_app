@@ -66,7 +66,7 @@ export const actions = {
         `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/order`
       )
       const order = orderResponse.data
-      commit("order", userId)
+      commit("order", { order, userId })
       return order
     } catch (error) {
       return Promise.reject(error.response.data)
@@ -144,10 +144,11 @@ export const mutations = {
     state.wall = wall
   },
 
-  order(state, userId) {
+  order(state, { order, userId }) {
     if (state.artwork.cartUserId) {
       throw new Error("This artwork is already pending purchase")
     }
+    state.artwork.order = order
     state.artwork.cartUserId = userId
   },
 }

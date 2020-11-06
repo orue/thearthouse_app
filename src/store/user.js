@@ -1,6 +1,7 @@
 export const state = () => ({
   user: {},
   order: {},
+  stripeMeta: {},
 })
 
 export const actions = {
@@ -70,6 +71,18 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+  async order({ commit, state }, { order }) {
+    try {
+      if (state.user && state.user.id !== order.userId) return Promise.reject("not authorized")
+
+      const orderId = order.id
+      const client_secret = await this.$axios.post(`/users/${state.user.id}/stripe/createCheckoutSession`, { orderId })
+      commit("setStripeMeta", { checkoutSession: { client_secret } })
+    } catch (error) {
+      console.error({ source: "user.order", error })
+      return Promise.reject(error.message)
+    }
+  },
 }
 
 function getEventListName(eventType) {
@@ -108,6 +121,9 @@ export const mutations = {
   },
   async reserveItem(state, order) {
     state.order = order
+  },
+  async setStripeMeta(state, stripeMeta) {
+    state.stripeMeta = stripeMeta
   },
 }
 

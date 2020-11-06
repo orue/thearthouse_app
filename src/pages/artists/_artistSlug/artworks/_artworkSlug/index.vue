@@ -333,6 +333,8 @@ export default {
       try {
         // todo:  if you can buy without logging in, need to generate a unique id to reserve for this anonymous user
         const order = await this.$store.dispatch("frontEnd/artworks/order", { userId: this.user.id })
+        const checkoutSession = await this.$store.dispatch("user/order", { order })
+
         this.$store.commit("user/reserveItem", order)
         this.$router.push("/checkout")
       } catch (error) {
