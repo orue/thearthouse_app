@@ -14,61 +14,40 @@
     </div>
     <section class="login-area ptb-60">
       <div class="container">
-        <div class="signup-content">
-          <div class="section-title">
-            <h2><span class="dot" /> Welcome back!</h2>
+        <div class="row">
+          <div class="col-12">
+            <div class="row">
+              <div class="col-lg-4">
+                <div class="py-4">
+                  <div>
+                    <h4 class="mt-3 mt-lg-0">My Account</h4>
+                  </div>
+                  </div>
+                  <b-form>
+                    <b-input-group size="sm" prepend="First Name">
+                      <b-form-input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
+                    </b-input-group>
+                    <b-input-group size="sm" prepend="Last Name" class="mt-3">
+                      <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
+                    </b-input-group>
+                  </b-form>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="d-lg-flex justify-content-between">
+                  <div>
+                    <h4 class="mt-3 mt-lg-0">My Account</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-
-          <b-form class="login-form">
-            <b-form-group label="First Name">
-              <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
-            </b-form-group>
-            <b-form-group label="Last Name">
-              <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
-            </b-form-group>
-
-            <span>
-              {{ `Email address: ${email}` }}
-              <b-button v-b-modal.modal-prevent-closing>Change Email</b-button>
-            </span>
-            <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
-
-            <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
-            <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
-
-            <b-form-group label="Following Artists">
-              <ul>
-                <li v-for="artist in editedUser.savedArtists" :key="artist">
-                  {{ artist }}
-                </li>
-              </ul>
-            </b-form-group>
-
-            <b-form-group label="Favorite Artworks">
-              <ul v-show="editedUser.savedArtworks">
-                <li v-for="artwork in editedUser.savedArtworks" :key="artwork">
-                  {{ artwork }}
-                </li>
-                <ul />
-              </ul>
-              <ul v-show="!editedUser.favoriteArtworks">
-                <li>All artworks that you favorite will appear here.</li>
-              </ul>
-            </b-form-group>
-
-            <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
-              Update Preferences
-            </button>
-            <b-button class="btn btn-error" @click.prevent="deleteAccount">
-              <span>Delete Account</span>
-            </b-button>
-          </b-form>
         </div>
-      </div>
+      </section>
+</div>
     </section>
   </div>
 </template>
-
 <script>
 import { mapGetters, mapState } from "vuex"
 import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
