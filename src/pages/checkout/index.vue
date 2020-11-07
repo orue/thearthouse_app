@@ -158,13 +158,15 @@
               <div ref="card" class="mb-4" />
 
               <hr class="mb-4" />
-              <button class="btn btn-primary btn-lg btn-block" type="submit">Continue to checkout</button>
+              <button class="btn btn-primary btn-lg btn-block" type="submit" @click="submitPayment">
+                Continue to checkout
+              </button>
             </form>
           </div>
         </div>
       </div>
     </section>
-    <div>Reservation: {{ order.id }}</div>
+    <div>Order: {{ order.id }}</div>
     <div>Artwork: {{ order.artworkUrl }}</div>
     <div>User: {{ order.userId }}</div>
     <!-- <Timer :deadline="order.dateExpired" /> -->
@@ -187,6 +189,7 @@ export default {
       speed: 1000,
       secondsToComplete: 300,
       expired: null,
+      card: null,
     }
   },
   computed: {
@@ -196,16 +199,6 @@ export default {
       },
       order: (state) => {
         return state.user && state.user.order && state.user.order.id ? state.user.order : {}
-      },
-      checkoutSession: (state) => {
-        return state.user && state.user.checkoutSession
-          ? state.user.checkoutSession.data
-          : {
-              id: "cs_test_nlQdFzJZQQXxQ1sWDXPFPHPuRNCYcuNmlHEdSRZq7XcAZA0nkIqxTFW1",
-              payment_intent: "pi_1Hkd8UAtjmY2tv1fdOsffcFU",
-              cancel_url: "https://thearthouse-webapp.web.app/checkout/cancel",
-              success_url: "https://thearthouse-webapp.web.app/checkout/success",
-            }
       },
       user: (state) => {
         return state.user ? state.user.user : {}
@@ -222,8 +215,20 @@ export default {
     }
 
     const elements = this.$stripe.elements()
-    const card = elements.create("card", { value: { postalCode: "94110" } })
-    card.mount(this.$refs.card)
+    this.card = elements.create("card", { value: { postalCode: "94110" } })
+    this.card.mount(this.$refs.card)
+  },
+  methods: {
+    async submitPayment() {
+      await this.$stripe.confirmCardPayment(this.order.paymentIntentSecret, {
+        payment_method: {
+          card: this.card,
+          billing_details: {
+            name: "Testing 123",
+          },
+        },
+      })
+    },
   },
 }
 </script>

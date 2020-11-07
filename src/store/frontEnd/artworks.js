@@ -69,6 +69,7 @@ export const actions = {
       commit("order", { order, userId })
       return order
     } catch (error) {
+      console.error(error)
       return Promise.reject(error.response.data)
     }
   },
@@ -145,9 +146,9 @@ export const mutations = {
   },
 
   order(state, { order, userId }) {
-    if (state.artwork.cartUserId) {
-      throw new Error("This artwork is already pending purchase")
-    }
+    // if (state.artwork.cartUserId) {
+    //   throw new Error("This artwork is already pending purchase")
+    // }
     state.artwork.order = order
     state.artwork.cartUserId = userId
   },
