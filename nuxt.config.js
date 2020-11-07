@@ -51,7 +51,6 @@ module.exports = {
         href: "https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/4.4.95/css/materialdesignicons.min.css",
       },
     ],
-    script: [{ src: "https://js.stripe.com/v3/" }],
   },
 
   /*
@@ -97,6 +96,12 @@ module.exports = {
     // Doc: https://axios.nuxtjs.org/usage
     "@nuxtjs/axios",
     "@nuxtjs/firebase",
+    [
+      "nuxt-stripe-module",
+      {
+        publishableKey: env.stripeConfig.publicKey,
+      },
+    ],
   ],
 
   //Nuxt-Fire Module Options

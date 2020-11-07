@@ -137,7 +137,7 @@
                   <small class="text-muted">Full name as displayed on card</small>
                   <div class="invalid-feedback">Name on card is required</div>
                 </div>
-                <div class="col-md-6 mb-3">
+                <!-- <div class="col-md-6 mb-3">
                   <label for="cc-number">Credit card number</label>
                   <input id="cc-number" type="text" class="form-control" placeholder="" required="" />
                   <div class="invalid-feedback">Credit card number is required</div>
@@ -153,8 +153,10 @@
                   <label for="cc-cvv">CVV</label>
                   <input id="cc-cvv" type="text" class="form-control" placeholder="" required="" />
                   <div class="invalid-feedback">Security code required</div>
-                </div>
+                </div> -->
               </div>
+              <div ref="card" class="mb-4" />
+
               <hr class="mb-4" />
               <button class="btn btn-primary btn-lg btn-block" type="submit">Continue to checkout</button>
             </form>
@@ -219,9 +221,9 @@ export default {
       this.$store.dispatch("user/fetchCart")
     }
 
-    const stripeConfig = process.env.stripeConfig
-    const stripe = window.Stripe
-    console.log({ stripe })
+    const elements = this.$stripe.elements()
+    const card = elements.create("card", { value: { postalCode: "94110" } })
+    card.mount(this.$refs.card)
   },
 }
 </script>
