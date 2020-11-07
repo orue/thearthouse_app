@@ -197,13 +197,16 @@ export default {
       artwork: (state) => {
         return state.frontEnd.artworks.artwork
       },
-      order: (state) => {
-        return state.user && state.user.order && state.user.order.id ? state.user.order : {}
-      },
       user: (state) => {
         return state.user ? state.user.user : {}
       },
     }),
+    order() {
+      return this.artwork.order || {}
+    },
+    paymentIntentSecret() {
+      return this.order.paymentIntentSecret || ""
+    },
     expirationDate() {
       return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
@@ -220,7 +223,7 @@ export default {
   },
   methods: {
     async submitPayment() {
-      await this.$stripe.confirmCardPayment(this.order.paymentIntentSecret, {
+      await this.$stripe.confirmCardPayment(this.paymentIntentSecret, {
         payment_method: {
           card: this.card,
           billing_details: {
