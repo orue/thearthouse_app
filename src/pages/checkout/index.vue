@@ -12,7 +12,7 @@
     <!-- Start Checkout Area -->
     <section class="checkout-area ptb-60">
       <div class="container">
-        <div class="row">
+        <div v-show="!loggedIn" class="row">
           <div class="col-lg-12 col-ms-12">
             <div class="user-actions">
               <i class="fas fa-sign-in-alt" />
@@ -205,6 +205,9 @@ export default {
         return state.user.order || {}
       },
     }),
+    loggedIn() {
+      return this.user !== {}
+    },
     order() {
       return this.artwork.order || this.userOrder || {}
     },
