@@ -1,13 +1,15 @@
 export const state = () => ({
   user: {},
   order: {},
+  checkoutSession: {},
 })
 
 export const actions = {
-  async fetchUser({ commit, state }, userId) {
+  async fetchUser({ commit, dispatch }, userId) {
     try {
-      const response = await this.$axios.get(`/users/${userId}`)
-      commit("setUser", response.data)
+      const userResponse = await this.$axios.get(`/users/${userId}`)
+      commit("setUser", userResponse.data)
+      await dispatch("fetchCart", userId)
     } catch (error) {
       Promise.reject(error)
     }
@@ -61,13 +63,25 @@ export const actions = {
     }
   },
   async fetchCart({ commit, state }) {
-    if (!state.user) return Promise.reject("no state.user")
+    if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
 
     try {
       const order = await this.$axios.get(`/users/${state.user.id}/cart`)
       commit("reserveItem", order.data)
     } catch (error) {
       return Promise.reject(error)
+    }
+  },
+  async order({ commit, state }, { order }) {
+    try {
+      if (state.user && state.user.id !== order.userId) return Promise.reject("not authorized")
+
+      const orderId = order.id
+      const checkoutSession = await this.$axios.post(`/users/${state.user.id}/stripe/createCheckoutSession`, { orderId })
+      commit("setCheckoutSession", checkoutSession)
+    } catch (error) {
+      console.error({ source: "user.order", error })
+      return Promise.reject(error.message)
     }
   },
 }
@@ -109,6 +123,9 @@ export const mutations = {
   async reserveItem(state, order) {
     state.order = order
   },
+  async setCheckoutSession(state, checkoutSession) {
+    state.checkoutSession = checkoutSession
+  },
 }
 
 export const getters = {
@@ -123,5 +140,8 @@ export const getters = {
   },
   savedArtworkUrls(state) {
     return state.user.savedArtworkUrls
+  },
+  itemsInCart(state) {
+    return state.order.artworkUrl ? 1 : 0
   },
 }

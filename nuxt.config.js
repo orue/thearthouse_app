@@ -14,6 +14,7 @@ module.exports = {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
     rootUrl: env.rootUrl,
+    stripeConfig: env.stripeConfig,
   },
   head: {
     title: "The Art House Gallery",
@@ -95,6 +96,12 @@ module.exports = {
     // Doc: https://axios.nuxtjs.org/usage
     "@nuxtjs/axios",
     "@nuxtjs/firebase",
+    [
+      "nuxt-stripe-module",
+      {
+        publishableKey: env.stripeConfig.publicKey,
+      },
+    ],
   ],
 
   //Nuxt-Fire Module Options

@@ -332,8 +332,9 @@ export default {
     async buyNow() {
       try {
         // todo:  if you can buy without logging in, need to generate a unique id to reserve for this anonymous user
-        const order = await this.$store.dispatch("frontEnd/artworks/order", { userId: this.user.id })
-        this.$store.commit("user/reserveItem", order)
+        const { order, paymentIntent } = await this.$store.dispatch("frontEnd/artworks/order", { userId: this.user.id })
+
+        this.$store.commit("user/reserveItem", { order, paymentIntent })
         this.$router.push("/checkout")
       } catch (error) {
         this.$snotify.error(error)

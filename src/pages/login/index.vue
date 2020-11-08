@@ -161,16 +161,21 @@ export default {
     },
 
     forgotPassword() {
-      this.$store
-        .dispatch("auth/sendPasswordReset")
-        .then((result) => {
-          this.$snotify.success("Email sent!  Please check your email for a link to reset your password.", {
-            duration: 3000,
+      if (this.form.email) {
+        // console.log(this.$v.form.email.$invalid)
+        this.$store
+          .dispatch("auth/sendPasswordReset", this.form)
+          .then((result) => {
+            this.$snotify.success("Email sent!  Please check your email for a link to reset your password.", {
+              duration: 3000,
+            })
           })
-        })
-        .catch((err) => {
-          this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
-        })
+          .catch((err) => {
+            this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+          })
+      } else {
+        this.$snotify.error("Please enter a valid email")
+      }
     },
   },
 }
