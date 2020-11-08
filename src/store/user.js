@@ -62,7 +62,7 @@ export const actions = {
     }
   },
   async fetchCart({ commit, state }) {
-    if (!state.user) return Promise.reject("no state.user")
+    if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
 
     try {
       const order = await this.$axios.get(`/users/${state.user.id}/cart`)

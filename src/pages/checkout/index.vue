@@ -195,14 +195,18 @@ export default {
   computed: {
     ...mapState({
       artwork: (state) => {
-        return state.frontEnd.artworks.artwork
+        if (state.frontEnd.artworks) return state.frontEnd.artworks.artwork || {}
+        else return {}
       },
       user: (state) => {
         return state.user ? state.user.user : {}
       },
+      userOrder: (state) => {
+        return state.user.order || {}
+      },
     }),
     order() {
-      return this.artwork.order || {}
+      return this.artwork.order || this.userOrder || {}
     },
     paymentIntentSecret() {
       return this.order.paymentIntentSecret || ""
@@ -211,12 +215,13 @@ export default {
       return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
   },
-  mounted() {
-    if (IsEmptyObject(this.order)) {
+  async middleware({ store, redirect, params }) {
+    if (IsEmptyObject(store.state.user)) {
       // order won't be populated on page refresh or direct link
-      this.$store.dispatch("user/fetchCart")
+      await store.dispatch("user/fetchCart")
     }
-
+  },
+  async mounted() {
     const elements = this.$stripe.elements()
     this.card = elements.create("card", { value: { postalCode: "94110" } })
     this.card.mount(this.$refs.card)
