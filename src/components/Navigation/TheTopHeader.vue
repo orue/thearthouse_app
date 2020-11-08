@@ -38,6 +38,27 @@
                 CMS
               </nuxt-link>
             </li>
+            <li class="nav-item dropdown">
+              <template slot="button-content">
+                <span
+                  id="profileDropdown"
+                  class="nav-link dropdown-toggle"
+                  href="javascript:void(0);"
+                  data-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <div class="nav-profile-img">
+                    <img src="https://via.placeholder.com/36X36" alt="image" />
+                  </div>
+                </span>
+              </template>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="#">Action</a>
+                <a class="dropdown-item" href="#">Another action</a>
+                <div class="dropdown-divider" />
+                <a class="dropdown-item" href="#">Something else here</a>
+              </div>
+            </li>
           </ul>
         </div>
       </div>
