@@ -48,9 +48,9 @@
 
               <div class="others-option">
                 <div class="option-item">
-                  <nuxt-link to="#" @click.prevent="toggle">
-                    <!-- <i class="fas" style="font-size: 20px;">&#xf07a;</i>
-                    <span id="lblCartCount" class="badge badge-warning"> 0 </span> -->
+                  <nuxt-link to="/checkout" @click.prevent="toggle">
+                    <i class="fas" style="font-size: 20px;">&#xf07a;</i>
+                    <span id="lblCartCount" class="badge badge-warning"> {{ itemsInCart }} </span>
                   </nuxt-link>
                 </div>
               </div>
@@ -64,12 +64,15 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
+
 export default {
   data() {
     return {
       isSticky: false,
     }
   },
+  computed: { ...mapGetters("user", ["itemsInCart"]) },
   mounted() {
     const that = this
     window.addEventListener("scroll", () => {

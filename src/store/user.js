@@ -5,10 +5,11 @@ export const state = () => ({
 })
 
 export const actions = {
-  async fetchUser({ commit, state }, userId) {
+  async fetchUser({ commit, dispatch }, userId) {
     try {
-      const response = await this.$axios.get(`/users/${userId}`)
-      commit("setUser", response.data)
+      const userResponse = await this.$axios.get(`/users/${userId}`)
+      commit("setUser", userResponse.data)
+      await dispatch("fetchCart", userId)
     } catch (error) {
       Promise.reject(error)
     }
@@ -139,5 +140,8 @@ export const getters = {
   },
   savedArtworkUrls(state) {
     return state.user.savedArtworkUrls
+  },
+  itemsInCart(state) {
+    return state.order.artworkUrl ? 1 : 0
   },
 }
