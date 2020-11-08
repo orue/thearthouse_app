@@ -70,7 +70,4 @@ export const getters = {
     const currentDate = Date.now()
     return getters.allExhibitions.filter((e) => e.eventStartDate > currentDate)
   },
-  isPublished(state) {
-    return state.exhibition.isPublished
-  },
 }

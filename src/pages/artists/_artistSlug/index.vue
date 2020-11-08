@@ -132,8 +132,12 @@ import BehindTheScenes from "@/components/frontEnd/artists/BehindTheScenes.vue"
 export default {
   name: "Artist",
   components: { ArtworkCardGroup, BehindTheScenes },
-  async fetch({ store, params }) {
+  async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
+    const artist = store.state.frontEnd.artists.artist
+    if (artist && artist.published === false) {
+      return redirect("/artists")
+    }
   },
   computed: {
     ...mapState({
