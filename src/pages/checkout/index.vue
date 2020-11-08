@@ -12,7 +12,7 @@
     <!-- Start Checkout Area -->
     <section class="checkout-area ptb-60">
       <div class="container">
-        <div class="row">
+        <div v-show="!loggedIn" class="row">
           <div class="col-lg-12 col-ms-12">
             <div class="user-actions">
               <i class="fas fa-sign-in-alt" />
@@ -137,7 +137,7 @@
                   <small class="text-muted">Full name as displayed on card</small>
                   <div class="invalid-feedback">Name on card is required</div>
                 </div>
-                <div class="col-md-6 mb-3">
+                <!-- <div class="col-md-6 mb-3">
                   <label for="cc-number">Credit card number</label>
                   <input id="cc-number" type="text" class="form-control" placeholder="" required="" />
                   <div class="invalid-feedback">Credit card number is required</div>
@@ -153,16 +153,20 @@
                   <label for="cc-cvv">CVV</label>
                   <input id="cc-cvv" type="text" class="form-control" placeholder="" required="" />
                   <div class="invalid-feedback">Security code required</div>
-                </div>
+                </div> -->
               </div>
+              <div ref="card" class="mb-4" />
+
               <hr class="mb-4" />
-              <button class="btn btn-primary btn-lg btn-block" type="submit">Continue to checkout</button>
+              <button class="btn btn-primary btn-lg btn-block" type="submit" @click="submitPayment">
+                Continue to checkout
+              </button>
             </form>
           </div>
         </div>
       </div>
     </section>
-    <div>Reservation: {{ order.id }}</div>
+    <div>Order: {{ order.id }}</div>
     <div>Artwork: {{ order.artworkUrl }}</div>
     <div>User: {{ order.userId }}</div>
     <!-- <Timer :deadline="order.dateExpired" /> -->
@@ -185,29 +189,57 @@ export default {
       speed: 1000,
       secondsToComplete: 300,
       expired: null,
+      card: null,
     }
   },
   computed: {
     ...mapState({
       artwork: (state) => {
-        return state.frontEnd.artworks.artwork
-      },
-      order: (state) => {
-        return state.user && state.user.order && state.user.order.id ? state.user.order : {}
+        if (state.frontEnd.artworks) return state.frontEnd.artworks.artwork || {}
+        else return {}
       },
       user: (state) => {
         return state.user ? state.user.user : {}
       },
+      userOrder: (state) => {
+        return state.user.order || {}
+      },
     }),
+    loggedIn() {
+      return this.user !== {}
+    },
+    order() {
+      return this.artwork.order || this.userOrder || {}
+    },
+    paymentIntentSecret() {
+      return this.order.paymentIntentSecret || ""
+    },
     expirationDate() {
       return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
   },
-  mounted() {
-    if (IsEmptyObject(this.order)) {
+  async middleware({ store, redirect, params }) {
+    if (IsEmptyObject(store.state.user)) {
       // order won't be populated on page refresh or direct link
-      this.$store.dispatch("user/fetchCart")
+      await store.dispatch("user/fetchCart")
     }
+  },
+  async mounted() {
+    const elements = this.$stripe.elements()
+    this.card = elements.create("card", { value: { postalCode: "94110" } })
+    this.card.mount(this.$refs.card)
+  },
+  methods: {
+    async submitPayment() {
+      await this.$stripe.confirmCardPayment(this.paymentIntentSecret, {
+        payment_method: {
+          card: this.card,
+          billing_details: {
+            name: "Testing 123",
+          },
+        },
+      })
+    },
   },
 }
 </script>

@@ -78,9 +78,6 @@ import moments from "@/mixins/moments"
 export default {
   name: "Exhibition",
   components: { ArtworkCardGroup },
-  async fetch({ store, params }) {
-    await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
-  },
   computed: {
     ...mapState({
       exhibition: (state) => {
@@ -109,6 +106,13 @@ export default {
     showUpcomingExhibition() {
       return this.exhibition.eventStartDate > this.currentTime
     },
+  },
+  async middleware({ store, redirect, params }) {
+    await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
+    const exhibition = store.state.frontEnd.exhibitions.exhibition
+    if (exhibition && exhibition.published === false) {
+      return redirect("/exhibitions")
+    }
   },
   methods: {
     followExhibition() {

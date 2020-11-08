@@ -60,8 +60,9 @@
                     <template slot="title">
                       <span class="artist-details"> <i class="ti-tag" />Related Categories</span>
                     </template>
+
                     <div class="text-overflow overflow-auto">
-                      <p class="text-justify" v-html="artist.overview" />
+                      <p class="text-justify">{{ artist.artworkCategories }}</p>
                     </div>
                   </b-tab>
                   <b-tab lazy>
