@@ -25,10 +25,8 @@
             <ul class="list-group mb-3 sticky-top">
               <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
-                  <h6 class="my-0">Artwork name</h6>
-                  <small class="text-muted">Artists</small>
-                  <small class="text-muted">Artwork thumbnail</small>
-                  <small class="text-muted">Artwork description</small>
+                  <h6 class="my-0">{{ artwork.title }}</h6>
+                  <small class="text-muted">{{ artwork.artistName }}</small>
                 </div>
                 <span class="text-muted">{{ order.artworkPrice | formatCurrency }}</span>
               </li>
@@ -195,22 +193,18 @@ export default {
   },
   computed: {
     ...mapState({
-      artwork: (state) => {
-        if (state.frontEnd.artworks) return state.frontEnd.artworks.artwork || {}
-        else return {}
-      },
       user: (state) => {
         return state.user ? state.user.user : {}
       },
-      userOrder: (state) => {
+      order: (state) => {
         return state.user.order || {}
       },
     }),
+    artwork() {
+      return this.order.artwork || {}
+    },
     loggedIn() {
       return this.user.id !== undefined
-    },
-    order() {
-      return this.artwork.order || this.userOrder || {}
     },
     paymentIntentSecret() {
       return this.order.paymentIntentSecret || ""
