@@ -60,20 +60,6 @@ export const actions = {
       })
   },
 
-  async order({ commit, state }, { userId }) {
-    try {
-      const orderResponse = await this.$axios.post(
-        `/artists/${state.artwork.artist.slug}/artworks/${state.artwork.id}/order`
-      )
-      const order = orderResponse.data
-      commit("order", { order, userId })
-      return order
-    } catch (error) {
-      console.error(error)
-      return Promise.reject(error.response.data)
-    }
-  },
-
   async placeBid({ commit, state }, { auctionId, bid }) {
     try {
       const payload = { auctionId, bid }
@@ -143,13 +129,5 @@ export const mutations = {
 
   setWall(state, wall) {
     state.wall = wall
-  },
-
-  order(state, { order, userId }) {
-    // if (state.artwork.cartUserId) {
-    //   throw new Error("This artwork is already pending purchase")
-    // }
-    state.artwork.order = order
-    state.artwork.cartUserId = userId
   },
 }

@@ -23,3 +23,8 @@ Vue.filter("formatYear", (date) => {
 Vue.filter("zeroPad", (num) => {
   return moments.zeroPad(num)
 })
+
+Vue.filter("formatCurrency", (num) => {
+  if (num) return `$${Number(num).toFixed(2)}`
+  else return ""
+})
