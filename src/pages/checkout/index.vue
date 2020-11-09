@@ -206,7 +206,7 @@ export default {
       },
     }),
     loggedIn() {
-      return this.user !== {}
+      return this.user.id !== undefined
     },
     order() {
       return this.artwork.order || this.userOrder || {}
