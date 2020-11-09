@@ -86,8 +86,12 @@ import moments from "@/mixins/moments"
 export default {
   name: "Auction",
   components: { ArtworkCardGroup, Timer },
-  async fetch({ store, params }) {
+  async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/auctions/fetchAuctionBySlug", params.auctionSlug)
+    const auction = store.state.frontEnd.auctions.auction
+    if (auction && auction.published === false) {
+      return redirect("/auctions")
+    }
   },
   computed: {
     ...mapState({
