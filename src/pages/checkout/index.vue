@@ -30,32 +30,32 @@
                   <small class="text-muted">Artwork thumbnail</small>
                   <small class="text-muted">Artwork description</small>
                 </div>
-                <span class="text-muted">$120</span>
+                <span class="text-muted">{{ order.artworkPrice | formatCurrency }}</span>
               </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
                   <h6 class="my-0">Shipping</h6>
                   <small class="text-muted">Shipping Information</small>
                 </div>
-                <span class="text-muted">$50</span>
+                <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
               </li>
-              <li class="list-group-item d-flex justify-content-between lh-condensed">
+              <!-- <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
                   <h6 class="my-0">Tax</h6>
                   <small class="text-muted">Tax description</small>
                 </div>
                 <span class="text-muted">$5</span>
-              </li>
+              </li> -->
               <li class="list-group-item d-flex justify-content-between bg-light">
                 <div class="text-primary">
                   <h6 class="my-0">Promo code</h6>
-                  <small>EXAMPLECODE</small>
+                  <small>&nbsp;</small>
                 </div>
-                <span class="text-primary">-$5</span>
+                <span class="text-primary">{{ promoCodeDiscount | formatCurrency }}</span>
               </li>
               <li class="list-group-item d-flex justify-content-between">
                 <span>Total (USD)</span>
-                <strong>$170</strong>
+                <strong>{{ order.totalPrice | formatCurrency }}</strong>
               </li>
             </ul>
             <form class="card p-2">
@@ -188,6 +188,7 @@ export default {
       deadline: null,
       speed: 1000,
       secondsToComplete: 300,
+      promoCodeDiscount: null,
       expired: null,
       card: null,
     }
@@ -206,7 +207,7 @@ export default {
       },
     }),
     loggedIn() {
-      return this.user !== {}
+      return this.user.id !== undefined
     },
     order() {
       return this.artwork.order || this.userOrder || {}
@@ -230,15 +231,34 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
-    async submitPayment() {
-      await this.$stripe.confirmCardPayment(this.paymentIntentSecret, {
-        payment_method: {
-          card: this.card,
-          billing_details: {
-            name: "Testing 123",
+    submitPayment() {
+      const self = this
+      this.$stripe
+        .confirmCardPayment(this.paymentIntentSecret, {
+          payment_method: {
+            card: this.card,
+            billing_details: {
+              name: "Testing 123",
+            },
           },
-        },
-      })
+        })
+        .then(function (result) {
+          if (result.error) {
+            // Show error to your customer (e.g., insufficient funds)
+            console.error(result.error.message)
+            self.$snotify.error(result.error.message)
+          } else {
+            // The payment has been processed!
+            if (result.paymentIntent.status === "succeeded") {
+              self.$snotify.success("payment succeeded")
+              // Show a success message to your customer
+              // There's a risk of the customer closing the window before callback
+              // execution. Set up a webhook or plugin to listen for the
+              // payment_intent.succeeded event that handles any business critical
+              // post-payment actions.
+            }
+          }
+        })
     },
   },
 }
