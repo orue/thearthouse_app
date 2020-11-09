@@ -67,21 +67,23 @@ export const actions = {
 
     try {
       const order = await this.$axios.get(`/users/${state.user.id}/cart`)
-      commit("reserveItem", order.data)
+      commit("order", order.data)
     } catch (error) {
       return Promise.reject(error)
     }
   },
-  async order({ commit, state }, { order }) {
-    try {
-      if (state.user && state.user.id !== order.userId) return Promise.reject("not authorized")
 
-      const orderId = order.id
-      const checkoutSession = await this.$axios.post(`/users/${state.user.id}/stripe/createCheckoutSession`, { orderId })
-      commit("setCheckoutSession", checkoutSession)
+  async order({ commit, state }, { artwork }) {
+    try {
+      const url = `/artists/${artwork.artist.slug}/artworks/${artwork.id}/order`
+      const payload = { shippingMethod: "domesticShipping" }
+      const orderResponse = await this.$axios.post(url, payload)
+      const order = orderResponse.data
+      commit("order", order)
+      return order
     } catch (error) {
-      console.error({ source: "user.order", error })
-      return Promise.reject(error.message)
+      console.error(error)
+      return Promise.reject(error)
     }
   },
 }
@@ -120,11 +122,8 @@ export const mutations = {
     if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
     state.user.savedArtworkUrls = state.user.savedArtworkUrls.filter((a) => a != artworkUrl)
   },
-  async reserveItem(state, order) {
+  order(state, order) {
     state.order = order
-  },
-  async setCheckoutSession(state, checkoutSession) {
-    state.checkoutSession = checkoutSession
   },
 }
 
