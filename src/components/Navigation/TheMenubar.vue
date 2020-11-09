@@ -23,8 +23,8 @@
                 <li class="nav-item p-relative">
                   <nuxt-link to="/artists" class="nav-link">Artists <i class="fas fa-chevron-down" /></nuxt-link>
                   <ul class="dropdown-menu">
-                    <li v-for="artist in artists" :key="artist" class="nav-item">
-                      <nuxt-link to="/artists/stasi-bobo-ligon" class="nav-link">{{ artist }}</nuxt-link>
+                    <li v-for="artist in artists" :key="artist.name" class="nav-item">
+                      <nuxt-link :to="artist.url" class="nav-link">{{ artist.name }}</nuxt-link>
                     </li>
                   </ul>
                 </li>
@@ -87,12 +87,12 @@ export default {
     return {
       isSticky: false,
       artists: [
-        "Sarah Berman",
-        "Stasi Bobo-Ligon",
-        "Rebecca George",
-        "Ken Hogrefe",
-        "Daniel Martin Sullivan",
-        "Steven Tritt",
+        { name: "Sarah Berman", url: "/artists/sarah-berman" },
+        { name: "Stasi Bobo-Ligon", url: "/artists/stasi-bobo-ligon" },
+        { name: "Rebecca George", url: "/artists/rebecca-george" },
+        { name: "Ken Hogrefe", url: "/artists/ken-hogrefe" },
+        { name: "Daniel Martin Sullivan", url: "/artists/daniel-martin-sullivan" },
+        { name: "Steven Tritt", url: "/artists/steven-tritt" },
       ],
     }
   },
