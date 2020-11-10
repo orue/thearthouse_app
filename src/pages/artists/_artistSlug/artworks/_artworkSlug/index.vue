@@ -315,7 +315,7 @@ export default {
       )
     },
     showBuyNow() {
-      return this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+      return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
     },
   },
   methods: {
