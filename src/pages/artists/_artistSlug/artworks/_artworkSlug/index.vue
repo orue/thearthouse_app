@@ -335,7 +335,8 @@ export default {
         await this.$store.dispatch("user/order", { artwork: this.artwork })
         this.$router.push("/checkout")
       } catch (error) {
-        this.$snotify.error(error)
+        console.error(error.response)
+        this.$snotify.error(error.response.data)
       }
     },
   },
