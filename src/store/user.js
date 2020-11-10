@@ -1,7 +1,7 @@
 export const state = () => ({
   user: {},
   order: {},
-  checkoutSession: {},
+  orderResult: {},
 })
 
 export const actions = {
@@ -86,6 +86,21 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async completeOrder({ commit }, { stripeResult, order }) {
+    try {
+      const artwork = order.artwork
+      const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/completeOrder`
+      const payload = { order, stripeResult }
+      const orderResponse = await this.$axios.post(url, payload)
+      const orderResult = orderResponse.data
+      commit("completeOrder", orderResult)
+      return orderResult
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
 }
 
 function getEventListName(eventType) {
@@ -124,6 +139,9 @@ export const mutations = {
   },
   order(state, order) {
     state.order = order
+  },
+  completeOrder(state, orderResult) {
+    state.orderResult = orderResult
   },
 }
 

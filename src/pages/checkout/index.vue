@@ -72,7 +72,7 @@
           </div>
           <div class="col-md-8 order-md-1">
             <h4 class="mb-3">Shipping</h4>
-            <form class="needs-validation" novalidate="">
+            <form class="needs-validation" novalidate="" @submit.prevent="cancelCheckout">
               <div class="row">
                 <div class="col-md-6 mb-3">
                   <label for="firstName">First name</label>
@@ -162,7 +162,10 @@
 
               <hr class="mb-4" />
               <button class="btn btn-primary btn-lg btn-block" type="submit" @click="submitPayment">
-                Continue to checkout
+                Continue
+              </button>
+              <button class="btn btn-primary btn-lg btn-block" type="submit" @click="cancelCheckout">
+                Cancel
               </button>
             </form>
           </div>
@@ -217,6 +220,10 @@ export default {
     expirationDate() {
       return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
+    referrer() {
+      if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
+      else return "/artists"
+    },
   },
   async middleware({ store, redirect, params }) {
     if (IsEmptyObject(store.state.user)) {
@@ -230,6 +237,9 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
+    cancelCheckout() {
+      this.$router.push(this.referrer)
+    },
     submitPayment() {
       const self = this
       this.$stripe
@@ -249,7 +259,15 @@ export default {
           } else {
             // The payment has been processed!
             if (result.paymentIntent.status === "succeeded") {
-              self.$snotify.success("payment succeeded")
+              self.$store
+                .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
+                .then((_) => {
+                  self.$router.push("/checkout/success")
+                })
+                .catch((error) => {
+                  console.error({ error })
+                  self.$snotify.error(error)
+                })
               // Show a success message to your customer
               // There's a risk of the customer closing the window before callback
               // execution. Set up a webhook or plugin to listen for the

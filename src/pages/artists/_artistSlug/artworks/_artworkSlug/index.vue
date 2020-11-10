@@ -315,7 +315,7 @@ export default {
       )
     },
     showBuyNow() {
-      return this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+      return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
     },
   },
   methods: {
@@ -335,7 +335,8 @@ export default {
         await this.$store.dispatch("user/order", { artwork: this.artwork })
         this.$router.push("/checkout")
       } catch (error) {
-        this.$snotify.error(error)
+        console.error(error.response)
+        this.$snotify.error(error.response.data)
       }
     },
   },

@@ -9,7 +9,7 @@
             </h4>
             <b-table
               id="table-list"
-              :items="items"
+              :items="orders"
               responsive
               :per-page="perPage"
               :current-page="currentPage"
@@ -33,6 +33,8 @@
 </template>
 
 <script>
+import { mapGetters } from "vuex"
+
 export default {
   layout: "dashboard",
   data: function () {
@@ -45,15 +47,20 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "name", label: "", sortable: true },
-        { key: "action", lable: "", sortable: false },
+        { key: "id", label: "id", sortable: true },
+        { key: "dateCreated", sortable: true },
+        { key: "status", sortable: true },
+        { key: "action", label: "", sortable: false },
       ],
-      items: [],
     }
   },
+  async middleware({ store, redirect, params }) {
+    await store.dispatch("cms/dashboard/fetchOrders")
+  },
   computed: {
+    ...mapGetters("cms/dashboard", ["orders"]),
     rows() {
-      return this.items.length
+      return this.orders.length
     },
   },
 }
