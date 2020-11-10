@@ -262,7 +262,7 @@ export default {
               self.$store
                 .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
                 .then((_) => {
-                  self.$router.push("checkout/success")
+                  self.$router.push("/checkout/success")
                 })
                 .catch((error) => {
                   console.error({ error })
