@@ -11,7 +11,7 @@ import mapGetters from "vuex"
 export default {
   layout: "dashboard",
   async middleware({ store, redirect, params }) {
-    await store.dispatch("cms/dashboard/fetchOrderById", params._id)
+    await store.dispatch("cms/dashboard/fetchOrderById", { orderId: params._id })
   },
   computed: {
     ...mapGetters("cms/dashboard", ["order"]),

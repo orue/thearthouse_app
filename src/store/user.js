@@ -159,6 +159,9 @@ export const getters = {
     return state.user.savedArtworkUrls
   },
   itemsInCart(state) {
-    return state.order.artworkUrl ? 1 : 0
+    return state.order.artwork && state.order.artwork.id ? 1 : 0
+  },
+  orderResult(state) {
+    return state.orderResult
   },
 }

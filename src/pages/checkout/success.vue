@@ -21,14 +21,20 @@
 </template>
 
 <script>
-import mapGetters from "vuex"
+import { mapGetters } from "vuex"
 
 export default {
+  name: "Receipt",
   computed: {
     ...mapGetters("user", ["orderResult"]),
     artwork() {
       return this.orderResult.artwork
     },
+  },
+  head() {
+    return {
+      title: `Order Receipt - The Art House Gallery`,
+    }
   },
 }
 </script>
