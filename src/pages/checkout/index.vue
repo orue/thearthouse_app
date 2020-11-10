@@ -23,17 +23,22 @@
         <div class="row">
           <div class="col-md-4 order-md-2 mb-4">
             <ul class="list-group mb-3 sticky-top">
+              <li class="list-group-item d-flex justify-content-center lh-condensed">
+                <div>
+                  <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
+                  <h4 class="my-1 text-center">{{ artwork.title }}</h4>
+                  <h6 class="text-muted text-center">{{ artwork.artistName }}</h6>
+                </div>
+              </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
-                  <h6 class="my-0">{{ artwork.title }}</h6>
-                  <small class="text-muted">{{ artwork.artistName }}</small>
+                  <h6 class="my-0">Price</h6>
                 </div>
                 <span class="text-muted">{{ order.artworkPrice | formatCurrency }}</span>
               </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
                   <h6 class="my-0">Shipping</h6>
-                  <small class="text-muted">Shipping Information</small>
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
               </li>
