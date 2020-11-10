@@ -16,7 +16,15 @@
               :fields="fields"
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
-            />
+            >
+              <template v-slot:cell(id)="data">
+                <b-link @click="$router.push(`/cms/orders/${data.item.id}`)">
+                  <span class="title">
+                    {{ data.item.id }}
+                  </span>
+                </b-link>
+              </template>
+            </b-table>
             <b-pagination
               v-model="currentPage"
               :total-rows="rows"

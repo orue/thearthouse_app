@@ -104,7 +104,7 @@
                   <label for="country">Country</label>
                   <select id="country" class="custom-select d-block w-100" required="">
                     <option value="">Choose...</option>
-                    <option>United States</option>
+                    <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
                   </select>
                   <div class="invalid-feedback">Please select a valid country.</div>
                 </div>
@@ -175,28 +175,23 @@
     <div>Order: {{ order.id }}</div>
     <div>Artwork: {{ order.artworkUrl }}</div>
     <div>User: {{ order.userId }}</div>
-    <!-- <Timer :deadline="order.dateExpired" /> -->
   </div>
 </template>
 
 <script>
-import Timer from "@/components/shared/Timer"
 import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
+const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Timer },
   data() {
     return {
-      currentTime: null,
-      deadline: null,
-      speed: 1000,
-      secondsToComplete: 300,
       promoCodeDiscount: null,
       expired: null,
       card: null,
+      countries: countryData,
     }
   },
   computed: {

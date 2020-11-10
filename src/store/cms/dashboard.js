@@ -1,6 +1,7 @@
 export const state = () => ({
   metrics: {},
   orders: [],
+  order: {},
 })
 
 export const actions = {
@@ -24,6 +25,16 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
+  async fetchOrderById({ commit, state }, { orderId }) {
+    await this.$axios
+      .get(`/orders/${orderId}`)
+      .then((res) => {
+        const order = res.data
+        commit("setOrder", order)
+        return state.order
+      })
+      .catch((error) => Promise.reject(error))
+  },
 }
 
 export const mutations = {
@@ -33,6 +44,9 @@ export const mutations = {
   setOrders(state, orders) {
     state.orders = orders
   },
+  setOrder(state, order) {
+    state.order = order
+  },
 }
 
 export const getters = {
@@ -41,5 +55,8 @@ export const getters = {
   },
   orders(state) {
     return state.orders
+  },
+  order(state) {
+    return state.order
   },
 }
