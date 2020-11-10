@@ -86,6 +86,21 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async completeOrder({ commit }, { stripeResult, order }) {
+    try {
+      const artwork = order.artwork
+      const url = `/artists/${artwork.artist.slug}/artworks/${artwork.id}/completeOrder`
+      const payload = { order, stripeResult }
+      const orderResponse = await this.$axios.post(url, payload)
+      const order = orderResponse.data
+      commit("completeOrder", order)
+      return order
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
 }
 
 function getEventListName(eventType) {

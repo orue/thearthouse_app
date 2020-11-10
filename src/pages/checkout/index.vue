@@ -250,11 +250,12 @@ export default {
           if (result.error) {
             // Show error to your customer (e.g., insufficient funds)
             console.error(result.error.message)
-            self.$router.push("canceled")
+            self.$snotify.error(result.error.message)
           } else {
             // The payment has been processed!
             if (result.paymentIntent.status === "succeeded") {
-              self.$router.push("success")
+              self.$store.dispatch("user/completeOrder", { stripeResult: result, order: self.order })
+              self.$router.push("checkout/success")
               // Show a success message to your customer
               // There's a risk of the customer closing the window before callback
               // execution. Set up a webhook or plugin to listen for the
