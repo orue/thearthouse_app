@@ -31,11 +31,6 @@
         </div>
       </div>
       <div class="mb-3">
-        <label for="email">Email</label>
-        <input v-model="info.email" type="email" class="form-control" placeholder="you@example.com" @input="emitInput" />
-        <div class="invalid-feedback">Please enter a valid email address for shipping updates.</div>
-      </div>
-      <div class="mb-3">
         <label for="address">Address</label>
         <input
           v-model="info.address1"

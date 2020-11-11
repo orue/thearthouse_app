@@ -74,9 +74,10 @@
           <div class="col-md-8 order-md-1">
             <form-wizard color="var(--primary)" title="Checkout" subtitle="">
               <tab-content title="Shipping" icon="ti-truck">
-                <Address />
+                <Address v-model="shippingAddress" title="Shipping Address" />
               </tab-content>
               <tab-content title="Billing" icon="ti-credit-card">
+                <Address v-model="billingAddress" title="Billing Address" />
                 <div class="row">
                   <div class="col-md-6 mb-3">
                     <label for="cc-name">Name on card</label>
@@ -124,6 +125,8 @@ export default {
       card: null,
       countries: countryData,
       orderResult: null,
+      shippingAddress: {},
+      billingAddress: {},
     }
   },
   computed: {
