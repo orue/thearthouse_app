@@ -70,62 +70,13 @@
               </div>
             </form>
           </div>
+          <!-- Checkou form -->
           <div class="col-md-8 order-md-1">
-            <form-wizard color="var(--primary)">
-              <tab-content title="Shipping">
-                <div class="col-md-12 order-md-1">
-                  <h4 class="mb-3">Shipping</h4>
-                  <form class="needs-validation" novalidate="" @submit.prevent="cancelCheckout">
-                    <div class="row">
-                      <div class="col-md-6 mb-3">
-                        <label for="firstName">First name</label>
-                        <input id="firstName" type="text" class="form-control" placeholder="" value="" required="" />
-                        <div class="invalid-feedback">Valid first name is required.</div>
-                      </div>
-                      <div class="col-md-6 mb-3">
-                        <label for="lastName">Last name</label>
-                        <input id="lastName" type="text" class="form-control" placeholder="" value="" required="" />
-                        <div class="invalid-feedback">Valid last name is required.</div>
-                      </div>
-                    </div>
-                    <div class="mb-3">
-                      <label for="email">Email</label>
-                      <input id="email" type="email" class="form-control" placeholder="you@example.com" />
-                      <div class="invalid-feedback">Please enter a valid email address for shipping updates.</div>
-                    </div>
-                    <div class="mb-3">
-                      <label for="address">Address</label>
-                      <input id="address" type="text" class="form-control" placeholder="1234 Main St" required="" />
-                      <div class="invalid-feedback">Please enter your shipping address.</div>
-                    </div>
-                    <div class="mb-3">
-                      <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
-                      <input id="address2" type="text" class="form-control" placeholder="Apartment or suite" />
-                    </div>
-                    <div class="row">
-                      <div class="col-md-5 mb-3">
-                        <label for="country">Country</label>
-                        <select id="country" class="custom-select d-block w-100" required="">
-                          <option value="">Choose...</option>
-                          <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
-                        </select>
-                        <div class="invalid-feedback">Please select a valid country.</div>
-                      </div>
-                      <div class="col-md-4 mb-3">
-                        <label for="state">State, province, or region</label>
-                        <input id="state" type="text" class="form-control" placeholder="" required="" />
-                        <div class="invalid-feedback">Please provide a valid state.</div>
-                      </div>
-                      <div class="col-md-3 mb-3">
-                        <label for="zip">Postal code</label>
-                        <input id="zip" type="text" class="form-control" placeholder="" required="" />
-                        <div class="invalid-feedback">Zip code required.</div>
-                      </div>
-                    </div>
-                  </form>
-                </div>
+            <form-wizard color="var(--primary)" title="Checkout" subtitle="">
+              <tab-content title="Shipping" icon="ti-truck">
+                <Address />
               </tab-content>
-              <tab-content title="Billing">
+              <tab-content title="Billing" icon="ti-credit-card">
                 <div class="row">
                   <div class="col-md-6 mb-3">
                     <label for="cc-name">Name on card</label>
@@ -136,7 +87,7 @@
                 </div>
                 <div ref="card" class="mb-4" />
               </tab-content>
-              <tab-content title="Review">
+              <tab-content title="Review" icon="ti-check-box">
                 Review
               </tab-content>
               <tab-content title="Confirmation">
@@ -145,6 +96,7 @@
               </tab-content>
             </form-wizard>
           </div>
+          <!-- End checkou form -->
         </div>
       </div>
     </section>
@@ -159,10 +111,12 @@
 import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
+import Address from "@/components/UI/Address"
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
+  components: { Address },
   data() {
     return {
       promoCodeDiscount: null,
