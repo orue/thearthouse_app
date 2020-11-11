@@ -159,7 +159,7 @@
               </div>
               <div v-if="!showCurrentAuction" class="my-5 pt-1">
                 <div class="pt-3">
-                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                  <span v-show="artwork.price > 0" class="new-price">Price: ${{ artwork.price }}</span>
                 </div>
                 <div class="item pt-2">
                   <div v-if="showBuyNow">
