@@ -1,37 +1,66 @@
 <template>
   <div class="col-md-12 order-md-1">
-    <h4 class="mb-3">Shipping</h4>
+    <h4 class="mb-3">{{ title }}</h4>
     <form class="needs-validation" novalidate="" @submit.prevent="cancelCheckout">
       <div class="row">
         <div class="col-md-6 mb-3">
           <label for="firstName">First name</label>
-          <input v-model="firstName" type="text" class="form-control" placeholder="" value="" required="" />
+          <input
+            v-model="info.firstName"
+            type="text"
+            class="form-control"
+            placeholder=""
+            value=""
+            required=""
+            @input="emitInput"
+          />
           <div class="invalid-feedback">Valid first name is required.</div>
         </div>
         <div class="col-md-6 mb-3">
           <label for="lastName">Last name</label>
-          <input v-model="lastName" type="text" class="form-control" placeholder="" value="" required="" />
+          <input
+            v-model="info.lastName"
+            type="text"
+            class="form-control"
+            placeholder=""
+            value=""
+            required=""
+            @input="emitInput"
+          />
           <div class="invalid-feedback">Valid last name is required.</div>
         </div>
       </div>
       <div class="mb-3">
         <label for="email">Email</label>
-        <input v-model="email" type="email" class="form-control" placeholder="you@example.com" />
+        <input v-model="info.email" type="email" class="form-control" placeholder="you@example.com" @input="emitInput" />
         <div class="invalid-feedback">Please enter a valid email address for shipping updates.</div>
       </div>
       <div class="mb-3">
         <label for="address">Address</label>
-        <input v-model="address1" type="text" class="form-control" placeholder="1234 Main St" required="" />
+        <input
+          v-model="info.address1"
+          type="text"
+          class="form-control"
+          placeholder="1234 Main St"
+          required=""
+          @input="emitInput"
+        />
         <div class="invalid-feedback">Please enter your shipping address.</div>
       </div>
       <div class="mb-3">
         <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
-        <input v-model="address2" type="text" class="form-control" placeholder="Apartment or suite" />
+        <input
+          v-model="info.address2"
+          type="text"
+          class="form-control"
+          placeholder="Apartment or suite"
+          @input="emitInput"
+        />
       </div>
       <div class="row">
         <div class="col-md-5 mb-3">
           <label for="country">Country</label>
-          <select v-model="selectedCountry" class="custom-select d-block w-100" required="">
+          <select v-model="info.selectedCountry" class="custom-select d-block w-100" required="" @input="emitInput">
             <option value="">Choose...</option>
             <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
           </select>
@@ -39,12 +68,19 @@
         </div>
         <div class="col-md-4 mb-3">
           <label for="state">State, province, or region</label>
-          <input v-model="stateProvinceRegion" type="text" class="form-control" placeholder="" required="" />
+          <input
+            v-model="info.stateProvinceRegion"
+            type="text"
+            class="form-control"
+            placeholder=""
+            required=""
+            @input="emitInput"
+          />
           <div class="invalid-feedback">Please provide a valid state.</div>
         </div>
         <div class="col-md-3 mb-3">
           <label for="zip">Postal code</label>
-          <input v-model="postalCode" type="text" class="form-control" placeholder="" required="" />
+          <input v-model="info.postalCode" type="text" class="form-control" placeholder="" required="" @input="emitInput" />
           <div class="invalid-feedback">Zip code required.</div>
         </div>
       </div>
@@ -53,10 +89,19 @@
 </template>
 
 <script>
+const countryData = require("@/assets/countries.json")
+
 export default {
   name: "Address",
   props: {
-    initialInfo: {
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return "Shipping"
+      },
+    },
+    value: {
       type: Object,
       required: false,
       default() {
@@ -66,15 +111,29 @@ export default {
   },
   data() {
     return {
-      firstName: this.initialInfo.firstName || "",
-      lastName: this.initialInfo.lastName || "",
-      email: this.initialInfo.email || "",
-      address1: this.initialInfo.address1 || "",
-      address2: this.initialInfo.address2 || "",
-      selectedCountry: this.initialInfo.selectedCountry || "",
-      stateProvinceRegion: this.initialInfo.stateProvinceRegion || "",
-      postalCode: this.initialInfo.postalCode || "",
+      info: {
+        firstName: this.value.firstName || "",
+        lastName: this.value.lastName || "",
+        email: this.value.email || "",
+        address1: this.value.address1 || "",
+        address2: this.value.address2 || "",
+        selectedCountry: this.value.selectedCountry || "",
+        stateProvinceRegion: this.value.stateProvinceRegion || "",
+        postalCode: this.value.postalCode || "",
+      },
+      countries: countryData,
     }
+  },
+  // watch: {
+  //   info(newValue) {
+  //     console.log({ info: this.info })
+  //     this.$emit("input", this.info)
+  //   },
+  // },
+  methods: {
+    emitInput() {
+      this.$emit("input", this.info)
+    },
   },
 }
 </script>
