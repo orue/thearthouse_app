@@ -18,6 +18,19 @@ export default {
     state.user.token_expires = new Date(user.token_expires)
   },
 
+  setAnonymousUser(state, anonymousUser) {
+    const filteredUser = {
+      uid: anonymousUser.uid,
+      token: "",
+      token_expires: null,
+      name: null,
+      email: null,
+      emailVerified: null,
+      contentModerator: false,
+    }
+    state.user = filteredUser
+  },
+
   updateEmail(state, email) {
     state.user.email = email
   },

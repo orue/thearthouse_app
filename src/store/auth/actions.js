@@ -60,6 +60,20 @@ export default {
     return this.$fireAuth.sendPasswordResetEmail(form.email, actionCodeSettings)
   },
 
+  async signInAnonymously({ commit }) {
+    try {
+      const anonymousUser = (await this.$fireAuth.signInAnonymously()).user
+      console.log({ anonymousUser })
+      commit("setAnonymousUser", anonymousUser)
+
+      await this.dispatch("user/fetchUser", anonymousUser.uid)
+      console.log("user/fetchUser complete")
+    } catch (error) {
+      console.error({ error })
+      return Promise.reject(error.message)
+    }
+  },
+
   async createUser({ dispatch }, form) {
     try {
       const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
