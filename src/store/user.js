@@ -101,6 +101,18 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async contact({ commit, state }, { payload }) {
+    try {
+      const url = `/users/${state.user.id}/contact`
+      const contactResponse = await this.$axios.post(url, payload)
+      const contact = contactResponse.data
+      return contact
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
 }
 
 function getEventListName(eventType) {
