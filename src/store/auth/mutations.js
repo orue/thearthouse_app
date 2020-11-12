@@ -9,6 +9,7 @@ export default {
         email: null,
         emailVerified: false,
         contentModerator: false,
+        anonymous: null,
       },
     })
   },
@@ -16,6 +17,20 @@ export default {
   setUSER(state, user) {
     state.user = user
     state.user.token_expires = new Date(user.token_expires)
+  },
+
+  setAnonymousUser(state, anonymousUser) {
+    const filteredUser = {
+      uid: anonymousUser.uid,
+      token: "",
+      token_expires: null,
+      name: null,
+      email: null,
+      emailVerified: null,
+      contentModerator: false,
+      anonymous: true,
+    }
+    state.user = filteredUser
   },
 
   updateEmail(state, email) {
