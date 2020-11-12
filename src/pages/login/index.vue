@@ -117,6 +117,10 @@ export default {
       else return "/"
     },
   },
+  mounted() {
+    this.$fireAuth.signOut()
+    document.cookie = "__session=; path=/;"
+  },
   methods: {
     redirectAfterLogin() {
       const self = this

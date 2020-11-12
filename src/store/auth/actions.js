@@ -20,9 +20,9 @@ export default {
             email: authUser.email,
             emailVerified: authUser.emailVerified,
             contentModerator: contentModerator,
+            anonymous: authUser.isAnonymous,
           }
-
-          commit("setUSER", user)
+          dispatch("setUSER", user)
           this.dispatch("user/fetchUser", authUser.uid)
         })
         .catch((error) => {
@@ -58,6 +58,21 @@ export default {
       handleCodeInApp: false,
     }
     return this.$fireAuth.sendPasswordResetEmail(form.email, actionCodeSettings)
+  },
+
+  async signInAnonymously({ commit }) {
+    try {
+      const anonymousUser = (await this.$fireAuth.signInAnonymously()).user
+      console.log({ anonymousUser })
+      commit("setAnonymousUser", anonymousUser)
+      await this.$axios.post(`/users/${anonymousUser.uid}`, { anonymousUser: true })
+
+      await this.dispatch("user/fetchUser", anonymousUser.uid)
+      console.log("user/fetchUser complete")
+    } catch (error) {
+      console.error({ error })
+      return Promise.reject(error.message)
+    }
   },
 
   async createUser({ dispatch }, form) {

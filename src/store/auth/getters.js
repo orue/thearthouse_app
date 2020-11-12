@@ -1,7 +1,7 @@
 export default {
   isLoggedIn: (state) => {
     try {
-      return state.user !== null && state.user.uid !== null
+      return state.user !== null && state.user.uid !== null && state.user.anonymous === false
     } catch {
       return false
     }
