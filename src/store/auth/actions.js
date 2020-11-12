@@ -20,9 +20,9 @@ export default {
             email: authUser.email,
             emailVerified: authUser.emailVerified,
             contentModerator: contentModerator,
+            anonymous: authUser.isAnonymous,
           }
 
-          commit("setUSER", user)
           this.dispatch("user/fetchUser", authUser.uid)
         })
         .catch((error) => {
@@ -65,6 +65,7 @@ export default {
       const anonymousUser = (await this.$fireAuth.signInAnonymously()).user
       console.log({ anonymousUser })
       commit("setAnonymousUser", anonymousUser)
+      await this.$axios.post(`/users/${anonymousUser.uid}`, { anonymousUser: true })
 
       await this.dispatch("user/fetchUser", anonymousUser.uid)
       console.log("user/fetchUser complete")

@@ -9,6 +9,7 @@ export default {
         email: null,
         emailVerified: false,
         contentModerator: false,
+        anonymous: null,
       },
     })
   },
@@ -27,6 +28,7 @@ export default {
       email: null,
       emailVerified: null,
       contentModerator: false,
+      anonymous: true,
     }
     state.user = filteredUser
   },
