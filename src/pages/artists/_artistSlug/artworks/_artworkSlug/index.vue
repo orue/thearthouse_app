@@ -331,7 +331,10 @@ export default {
     },
     async buyNow() {
       try {
-        // todo:  if you can buy without logging in, need to generate a unique id to reserve for this anonymous user
+        // since you can buy without logging in, generate and store a unique id to reserve for this anonymous user
+        if (!this.user.id) {
+          await this.$store.dispatch("auth/signInAnonymously")
+        }
         await this.$store.dispatch("user/order", { artwork: this.artwork })
         this.$router.push("/checkout")
       } catch (error) {
