@@ -22,7 +22,7 @@ export default {
             contentModerator: contentModerator,
             anonymous: authUser.isAnonymous,
           }
-
+          dispatch("setUSER", user)
           this.dispatch("user/fetchUser", authUser.uid)
         })
         .catch((error) => {
