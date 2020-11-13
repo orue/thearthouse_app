@@ -33,7 +33,7 @@
 
           <div class="col-lg-7 col-md-12">
             <div class="contact-form">
-              <form id="contactForm">
+              <form id="contactForm" @submit.prevent="sendMessage">
                 <div class="row">
                   <div class="col-lg-12 col-md-12">
                     <div class="form-group">
@@ -72,7 +72,7 @@
 
                   <div class="col-lg-12 col-md-12">
                     <div class="form-group">
-                      <label>Phone Number <span v-show="!$v.form.phoneNumber.required">(required)*</span></label>
+                      <label>Phone Number</label>
                       <input
                         id="phone_number"
                         v-model="form.phoneNumber"
@@ -86,10 +86,10 @@
 
                   <div class="col-lg-12 col-md-12">
                     <div class="form-group">
-                      <label>Your Message <span v-show="!$v.form.message.required">(required)*</span></label>
+                      <label>Your Message <span v-show="!$v.form.body.required">(required)*</span></label>
                       <textarea
                         id="message"
-                        v-model="form.message"
+                        v-model="form.body"
                         name="message"
                         cols="30"
                         rows="8"
@@ -120,6 +120,7 @@
 </template>
 <script>
 import { required, email } from "vuelidate/lib/validators"
+// const nodemailer = require("nodemailer")
 
 export default {
   name: "Contact",
@@ -129,7 +130,7 @@ export default {
         name: "",
         email: "",
         phoneNumber: "",
-        message: "",
+        body: "",
       },
     }
   },
@@ -137,8 +138,7 @@ export default {
     form: {
       name: { required },
       email: { required, emailValidator: email },
-      phoneNumber: { required },
-      message: { required },
+      body: { required },
     },
   },
   computed: {
@@ -146,9 +146,16 @@ export default {
       return !this.$v.$invalid
     },
   },
+  mounted() {},
   methods: {
-    sendMessage() {
-      console.log({ message: this.message })
+    async sendMessage() {
+      try {
+        await this.$store.dispatch("user/contactGallery", this.form)
+        this.$snotify.success("Success!")
+      } catch (error) {
+        console.error(error)
+        this.$snotify.error("Error")
+      }
     },
   },
 }

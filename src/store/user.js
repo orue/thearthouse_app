@@ -102,10 +102,9 @@ export const actions = {
     }
   },
 
-  async contact({ commit, state }, { payload }) {
+  async contactGallery({ commit, state }, form) {
     try {
-      const url = `/users/${state.user.id}/contact`
-      const contactResponse = await this.$axios.post(url, payload)
+      const contactResponse = await this.$axios.post("/contactGallery", form)
       const contact = contactResponse.data
       return contact
     } catch (error) {
