@@ -24,10 +24,10 @@
           <div class="col-md-4 order-md-2 mb-4">
             <ul class="list-group mb-3 sticky-top">
               <li class="list-group-item d-flex justify-content-center lh-condensed">
-                <div>
-                  <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
-                  <h4 class="my-1 text-center">{{ artwork.title }}</h4>
-                  <h6 class="text-muted text-center">{{ artwork.artistName }}</h6>
+                <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
+                <div class="mt-2 pl-2">
+                  <h5 class="my-2 text-left text-primary">{{ artwork.title }}</h5>
+                  <h6 class="text-muted text-left">{{ artwork.artistName }}</h6>
                 </div>
               </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
@@ -70,31 +70,49 @@
               </div>
             </form>
           </div>
+
           <!-- Checkou form -->
           <div class="col-md-8 order-md-1">
-            <form-wizard color="var(--primary)" title="Checkout" subtitle="">
+            <form-wizard
+              color="var(--primary)"
+              title="Checkout"
+              subtitle=""
+              lazy="true"
+              next-button-text="Continue"
+              finish-button-text="Submit Order"
+            >
               <tab-content title="Shipping" icon="ti-truck">
-                <Address v-model="shippingAddress" title="Shipping Address" />
+                <div class="tabs-style">
+                  <Address v-model="shippingAddress" title="Shipping Information" />
+                </div>
               </tab-content>
               <tab-content title="Billing" icon="ti-credit-card">
-                <Address v-model="billingAddress" title="Billing Address" />
-                <div class="row">
-                  <div class="col-md-6 mb-3">
-                    <label for="cc-name">Name on card</label>
-                    <input id="cc-name" type="text" class="form-control" placeholder="" required="" />
-                    <small class="text-muted">Full name as displayed on card</small>
-                    <div class="invalid-feedback">Name on card is required</div>
+                <div class="tabs-style">
+                  <h4 class="mb-3">Payment Information</h4>
+                  <!-- <div ref="card" class="d-block my-3 form-control" /> -->
+
+                  <div class="form-group col-md-12 order-md-1">
+                    <label for="card">Credit or debit card</label>
+                    <div id="card" ref="card" class="form-control credit-card text-center" />
+                    <div id="card-errors" role="alert" />
                   </div>
+
+                  <div class="form-check">
+                    <input id="sameAddress" type="checkbox" class="form-check-input" />
+                    <label for="sameAddress">Billing and Shipping address are the same.</label>
+                  </div>
+                  <Address v-model="billingAddress" title="Billing Address" />
                 </div>
-                <div ref="card" class="mb-4" />
               </tab-content>
               <tab-content title="Review" icon="ti-check-box">
-                Review
+                <div class="tabs-style">
+                  Review
+                </div>
               </tab-content>
-              <tab-content title="Confirmation">
+              <!-- <tab-content title="Confirmation">
                 Order Receipt: {{ order.id }}
                 <p>{{ order }}</p>
-              </tab-content>
+              </tab-content> -->
             </form-wizard>
           </div>
           <!-- End checkou form -->
@@ -102,9 +120,9 @@
       </div>
     </section>
 
-    <div>Order: {{ order.id }}</div>
+    <!-- <div>Order: {{ order.id }}</div>
     <div>Artwork: {{ order.artworkUrl }}</div>
-    <div>User: {{ order.userId }}</div>
+    <div>User: {{ order.userId }}</div> -->
   </div>
 </template>
 
@@ -163,7 +181,22 @@ export default {
   },
   async mounted() {
     const elements = this.$stripe.elements()
-    this.card = elements.create("card", { value: { postalCode: "94110" } })
+    this.card = elements.create("card", {
+      iconStyle: "solid",
+      style: {
+        base: {
+          iconColor: "#df8023 ",
+          fontSize: "16px",
+          fontSmoothing: "antialiased",
+          fontWeight: 300,
+          fontFamily: "Roboto, sans-serif",
+          lineHeight: "1.429",
+          "::placeholder": {
+            color: "#686868",
+          },
+        },
+      },
+    })
     this.card.mount(this.$refs.card)
   },
   methods: {
@@ -211,4 +244,8 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.tabs-style {
+  min-height: 500px;
+}
+</style>
