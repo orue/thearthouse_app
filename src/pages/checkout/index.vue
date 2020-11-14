@@ -97,6 +97,12 @@
                     <div id="card-errors" role="alert" />
                   </div>
 
+                  <div class="form-group col-md-12 order-md-1">
+                    <label for="email">Email</label>
+                    <input v-model="email" type="email" class="form-control" placeholder="you@example.com" />
+                    <div class="invalid-feedback">Please enter a valid email address for shipping updates.</div>
+                  </div>
+
                   <div class="form-check">
                     <input
                       id="sameAddress"
