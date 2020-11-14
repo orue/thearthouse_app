@@ -39,7 +39,11 @@ export default {
   },
   methods: {
     emailChanged() {
-      this.$emit("input", this.email)
+      if (this.isValid) {
+        this.$emit("input", this.email)
+      } else {
+        this.$emit("invalidInput", this.email)
+      }
     },
   },
 }

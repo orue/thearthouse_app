@@ -249,6 +249,10 @@ export default {
           this.$snotify.error("Please complete billing address fields")
           return false
         }
+        if (this.email === "") {
+          this.$snotify.error("Please enter a valid email address")
+          return false
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
