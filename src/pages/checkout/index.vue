@@ -94,7 +94,7 @@
                   <div class="form-group col-md-12 order-md-1">
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
-                    <div id="card-errors" role="alert" />
+                    <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
 
                   <div class="form-group col-md-12 order-md-1">
@@ -159,6 +159,7 @@ export default {
       promoCodeDiscount: null,
       expired: null,
       card: null,
+      cardError: null,
       countries: countryData,
       orderResult: null,
       shippingAddress: {},
@@ -216,6 +217,16 @@ export default {
         },
       },
     })
+    this.card.on("change", function (event) {
+      var displayError = document.getElementById("card-errors")
+      if (event.error) {
+        console.error(event.error.message)
+        displayError.textContent = event.error.message
+      } else {
+        displayError.textContent = ""
+      }
+    })
+
     this.card.mount(this.$refs.card)
   },
   methods: {
@@ -233,10 +244,12 @@ export default {
     },
     checkBilling() {
       try {
-        console.log({ card: this.card })
-        debugger
+        if (document.getElementById("card-errors").textContent !== "") {
+          this.$snotify.error("Please complete required payment information")
+          return false
+        }
         if (!this.billingAddress.isValid) {
-          this.$snotify.error("Please complete required address fields")
+          this.$snotify.error("Please complete billing address fields")
           return false
         }
         return true
