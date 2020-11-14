@@ -96,12 +96,7 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
-
-                  <div class="form-group col-md-12 order-md-1">
-                    <label for="email">Email</label>
-                    <input v-model="email" type="email" class="form-control" placeholder="you@example.com" />
-                    <div class="invalid-feedback">Please enter a valid email address for shipping updates.</div>
-                  </div>
+                  <Email v-model="email" />
 
                   <div class="form-check">
                     <input
@@ -148,11 +143,13 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
+import Email from "@/components/UI/Email"
+
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address },
+  components: { Address, Email },
   data() {
     return {
       email: "",
