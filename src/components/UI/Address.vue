@@ -29,6 +29,7 @@
             value=""
             required=""
             @input="emitInput"
+            @blur="$v.form.lastName.$touch()"
           />
           <div v-if="$v.form.lastName.$error" class="hasError">Valid last name is required.</div>
         </div>
@@ -43,6 +44,7 @@
           placeholder="1234 Main St"
           required=""
           @input="emitInput"
+          @blur="$v.form.address1.$touch()"
         />
         <div v-if="$v.form.address1.$error" class="hasError">Please enter your shipping address.</div>
       </div>
@@ -66,6 +68,7 @@
             class="custom-select d-block w-100"
             required=""
             @input="emitInput"
+            @blur="$v.form.selectedCountry.$touch()"
           >
             <option value="">Choose...</option>
             <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
@@ -82,6 +85,7 @@
             placeholder=""
             required=""
             @input="emitInput"
+            @blur="$v.form.stateProvinceRegion.$touch()"
           />
           <div v-if="$v.form.stateProvinceRegion.$error" class="hasError">Please provide a valid state.</div>
         </div>
@@ -95,8 +99,12 @@
             placeholder=""
             required=""
             @input="emitInput"
+            @blur="$v.form.postalCode.$touch()"
           />
-          <div v-if="$v.form.postalCode.$error" class="hasError">Postal Code required.</div>
+          <div v-if="$v.form.postalCode.$error">
+            <span v-if="!$v.form.postalCode.required" class="hasError">Postal Code is required</span>
+            <span v-if="!$v.form.postalCode.integer" class="hasError">Must be a valid postal code</span>
+          </div>
         </div>
       </div>
     </form>
@@ -105,7 +113,7 @@
 
 <script>
 const countryData = require("@/assets/countries.json")
-import { required } from "vuelidate/lib/validators"
+import { required, integer } from "vuelidate/lib/validators"
 
 export default {
   name: "Address",
@@ -153,7 +161,7 @@ export default {
       address1: { required },
       selectedCountry: { required },
       stateProvinceRegion: { required },
-      postalCode: { required },
+      postalCode: { required, integer },
     },
   },
   isFormValid() {

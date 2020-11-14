@@ -233,6 +233,12 @@ export default {
     },
     checkBilling() {
       try {
+        console.log({ card: this.card })
+        debugger
+        if (!this.billingAddress.isValid) {
+          this.$snotify.error("Please complete required address fields")
+          return false
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
