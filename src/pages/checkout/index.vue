@@ -107,7 +107,7 @@
                     />
                     <label for="sameAddress">Billing and Shipping address are the same.</label>
                   </div>
-                  <Address :key="billingAddress" v-model="billingAddress" title="Billing Address" />
+                  <Address :key="billingAddress" v-model="billingAddress" :disabled="sameAddress" title="Billing Address" />
                 </div>
               </tab-content>
               <tab-content title="Review" icon="ti-check-box">

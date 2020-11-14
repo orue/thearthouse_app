@@ -7,6 +7,7 @@
           <label for="firstName">First name</label>
           <input
             v-model="info.firstName"
+            :disabled="disabled"
             type="text"
             class="form-control"
             placeholder=""
@@ -20,6 +21,7 @@
           <label for="lastName">Last name</label>
           <input
             v-model="info.lastName"
+            :disabled="disabled"
             type="text"
             class="form-control"
             placeholder=""
@@ -34,6 +36,7 @@
         <label for="address">Address</label>
         <input
           v-model="info.address1"
+          :disabled="disabled"
           type="text"
           class="form-control"
           placeholder="1234 Main St"
@@ -46,6 +49,7 @@
         <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
         <input
           v-model="info.address2"
+          :disabled="disabled"
           type="text"
           class="form-control"
           placeholder="Apartment or suite"
@@ -55,7 +59,13 @@
       <div class="row">
         <div class="col-md-5 mb-3">
           <label for="country">Country</label>
-          <select v-model="info.selectedCountry" class="custom-select d-block w-100" required="" @input="emitInput">
+          <select
+            v-model="info.selectedCountry"
+            :disabled="disabled"
+            class="custom-select d-block w-100"
+            required=""
+            @input="emitInput"
+          >
             <option value="">Choose...</option>
             <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
           </select>
@@ -65,6 +75,7 @@
           <label for="state">State, province, or region</label>
           <input
             v-model="info.stateProvinceRegion"
+            :disabled="disabled"
             type="text"
             class="form-control"
             placeholder=""
@@ -75,7 +86,15 @@
         </div>
         <div class="col-md-3 mb-3">
           <label for="zip">Postal code</label>
-          <input v-model="info.postalCode" type="text" class="form-control" placeholder="" required="" @input="emitInput" />
+          <input
+            v-model="info.postalCode"
+            :disabled="disabled"
+            type="text"
+            class="form-control"
+            placeholder=""
+            required=""
+            @input="emitInput"
+          />
           <div class="invalid-feedback">Zip code required.</div>
         </div>
       </div>
@@ -101,6 +120,13 @@ export default {
       required: false,
       default() {
         return {}
+      },
+    },
+    disabled: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
       },
     },
   },
