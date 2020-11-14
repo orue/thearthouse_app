@@ -77,7 +77,6 @@
               color="var(--primary)"
               title="Checkout"
               subtitle=""
-              lazy="true"
               next-button-text="Continue"
               finish-button-text="Submit Order"
               @on-complete="submitPayment"
@@ -122,7 +121,7 @@
                   />
                 </div>
               </tab-content>
-              <tab-content title="Review" icon="ti-check-box">
+              <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
                   Review
                 </div>
@@ -222,6 +221,10 @@ export default {
   methods: {
     checkShippingAddress() {
       try {
+        if (!this.shippingAddress.isValid) {
+          this.$snotify.error("Please complete required address fields")
+          return false
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -236,6 +239,15 @@ export default {
         return false
       }
     },
+    checkReview() {
+      try {
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+
     toggleSameAddress() {
       if (this.sameAddress) {
         this.billingAddress = { ...this.shippingAddress }
