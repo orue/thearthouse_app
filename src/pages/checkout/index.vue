@@ -98,10 +98,16 @@
                   </div>
 
                   <div class="form-check">
-                    <input id="sameAddress" type="checkbox" class="form-check-input" />
+                    <input
+                      id="sameAddress"
+                      v-model="sameAddress"
+                      type="checkbox"
+                      class="form-check-input"
+                      @change="toggleSameAddress"
+                    />
                     <label for="sameAddress">Billing and Shipping address are the same.</label>
                   </div>
-                  <Address v-model="billingAddress" title="Billing Address" />
+                  <Address :key="billingAddress" v-model="billingAddress" title="Billing Address" />
                 </div>
               </tab-content>
               <tab-content title="Review" icon="ti-check-box">
@@ -145,6 +151,7 @@ export default {
       orderResult: null,
       shippingAddress: {},
       billingAddress: {},
+      sameAddress: false,
     }
   },
   computed: {
@@ -200,6 +207,13 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
+    toggleSameAddress() {
+      if (this.sameAddress) {
+        this.billingAddress = { ...this.shippingAddress }
+      } else {
+        this.billingAddress = {}
+      }
+    },
     cancelCheckout() {
       this.$router.push(this.referrer)
     },
