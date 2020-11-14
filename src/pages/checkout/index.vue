@@ -71,7 +71,7 @@
             </form>
           </div>
 
-          <!-- Checkou form -->
+          <!-- Checkout form -->
           <div class="col-md-8 order-md-1">
             <form-wizard
               color="var(--primary)"
@@ -81,12 +81,12 @@
               next-button-text="Continue"
               finish-button-text="Submit Order"
             >
-              <tab-content title="Shipping" icon="ti-truck">
+              <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
                   <Address v-model="shippingAddress" title="Shipping Information" />
                 </div>
               </tab-content>
-              <tab-content title="Billing" icon="ti-credit-card">
+              <tab-content title="Billing" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
                   <h4 class="mb-3">Payment Information</h4>
                   <!-- <div ref="card" class="d-block my-3 form-control" /> -->
@@ -107,7 +107,7 @@
                     />
                     <label for="sameAddress">Billing and Shipping address are the same.</label>
                   </div>
-                  <Address :key="billingAddress" v-model="billingAddress" :disabled="sameAddress" title="Billing Address" />
+                  <Address v-model="billingAddress" :disabled="sameAddress" title="Billing Address" />
                 </div>
               </tab-content>
               <tab-content title="Review" icon="ti-check-box">
@@ -207,6 +207,22 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
+    checkShippingAddress() {
+      try {
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    checkBilling() {
+      try {
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
     toggleSameAddress() {
       if (this.sameAddress) {
         this.billingAddress = { ...this.shippingAddress }

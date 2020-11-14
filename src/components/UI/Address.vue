@@ -145,12 +145,6 @@ export default {
       countries: countryData,
     }
   },
-  // watch: {
-  //   info(newValue) {
-  //     console.log({ info: this.info })
-  //     this.$emit("input", this.info)
-  //   },
-  // },
   methods: {
     emitInput() {
       this.$emit("input", this.info)
