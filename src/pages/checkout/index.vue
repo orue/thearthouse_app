@@ -113,7 +113,12 @@
                     />
                     <label for="sameAddress">Billing and Shipping address are the same.</label>
                   </div>
-                  <Address v-model="billingAddress" :disabled="sameAddress" title="Billing Address" />
+                  <Address
+                    :key="billingAddress.address1"
+                    v-model="billingAddress"
+                    :disabled="sameAddress"
+                    title="Billing Address"
+                  />
                 </div>
               </tab-content>
               <tab-content title="Review" icon="ti-check-box">
@@ -150,6 +155,7 @@ export default {
   components: { Address },
   data() {
     return {
+      email: "",
       promoCodeDiscount: null,
       expired: null,
       card: null,
@@ -262,6 +268,7 @@ export default {
                 .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
                 .then((orderResult) => {
                   self.orderResult = orderResult
+                  self.$router.push("/checkout/success")
                 })
                 .catch((error) => {
                   console.error({ error })
