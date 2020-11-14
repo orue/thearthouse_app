@@ -80,6 +80,7 @@
               lazy="true"
               next-button-text="Continue"
               finish-button-text="Submit Order"
+              @on-complete="submitPayment"
             >
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
@@ -247,6 +248,7 @@ export default {
     },
     submitPayment() {
       const self = this
+      console.log("submitPayment")
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
