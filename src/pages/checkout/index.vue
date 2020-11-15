@@ -41,6 +41,7 @@
                   <h6 class="my-0">Shipping</h6>
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
+                <a href="#" class="text-muted" @click="emptyCart">remove from cart</a>
               </li>
               <!-- <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
@@ -227,6 +228,10 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
+    async emptyCart() {
+      await this.$store.dispatch("user/emptyCart")
+      this.$router.push("/")
+    },
     checkShippingAddress() {
       try {
         if (!this.shippingAddress.isValid) {
