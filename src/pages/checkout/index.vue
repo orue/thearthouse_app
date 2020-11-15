@@ -41,6 +41,7 @@
                   <h6 class="my-0">Shipping</h6>
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
+                <a v-show="order.id" href="#" class="text-muted" @click="emptyCart">remove from cart</a>
               </li>
               <!-- <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
@@ -71,22 +72,22 @@
             </form>
           </div>
 
-          <!-- Checkou form -->
+          <!-- Checkout form -->
           <div class="col-md-8 order-md-1">
             <form-wizard
               color="var(--primary)"
               title="Checkout"
               subtitle=""
-              lazy="true"
               next-button-text="Continue"
               finish-button-text="Submit Order"
+              @on-complete="submitPayment"
             >
-              <tab-content title="Shipping" icon="ti-truck">
+              <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
                   <Address v-model="shippingAddress" title="Shipping Information" />
                 </div>
               </tab-content>
-              <tab-content title="Billing" icon="ti-credit-card">
+              <tab-content title="Billing" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
                   <h4 class="mb-3">Payment Information</h4>
                   <!-- <div ref="card" class="d-block my-3 form-control" /> -->
@@ -94,17 +95,29 @@
                   <div class="form-group col-md-12 order-md-1">
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
-                    <div id="card-errors" role="alert" />
+                    <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
+                  <Email v-model="email" />
 
                   <div class="form-check">
-                    <input id="sameAddress" type="checkbox" class="form-check-input" />
+                    <input
+                      id="sameAddress"
+                      v-model="sameAddress"
+                      type="checkbox"
+                      class="form-check-input"
+                      @change="toggleSameAddress"
+                    />
                     <label for="sameAddress">Billing and Shipping address are the same.</label>
                   </div>
-                  <Address v-model="billingAddress" title="Billing Address" />
+                  <Address
+                    :key="billingAddress.address1"
+                    v-model="billingAddress"
+                    :disabled="sameAddress"
+                    title="Billing Address"
+                  />
                 </div>
               </tab-content>
-              <tab-content title="Review" icon="ti-check-box">
+              <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
                   Review
                 </div>
@@ -131,20 +144,25 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
+import Email from "@/components/UI/Email"
+
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address },
+  components: { Address, Email },
   data() {
     return {
+      email: "",
       promoCodeDiscount: null,
       expired: null,
       card: null,
+      cardError: null,
       countries: countryData,
       orderResult: null,
       shippingAddress: {},
       billingAddress: {},
+      sameAddress: false,
     }
   },
   computed: {
@@ -178,6 +196,10 @@ export default {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
     }
+    const itemsInCart = store.getters["user/itemsInCart"]
+    if (itemsInCart === 0) {
+      return redirect("/")
+    }
   },
   async mounted() {
     const elements = this.$stripe.elements()
@@ -197,14 +219,77 @@ export default {
         },
       },
     })
+    this.card.on("change", function (event) {
+      var displayError = document.getElementById("card-errors")
+      if (event.error) {
+        console.error(event.error.message)
+        displayError.textContent = event.error.message
+      } else {
+        displayError.textContent = ""
+      }
+    })
+
     this.card.mount(this.$refs.card)
   },
   methods: {
+    async emptyCart() {
+      await this.$store.dispatch("user/emptyCart")
+      this.$router.push("/")
+    },
+    checkShippingAddress() {
+      try {
+        if (!this.shippingAddress.isValid) {
+          this.$snotify.error("Please complete required address fields")
+          return false
+        }
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    checkBilling() {
+      try {
+        if (document.getElementById("card-errors").textContent !== "") {
+          this.$snotify.error("Please complete required payment information")
+          return false
+        }
+        if (!this.billingAddress.isValid) {
+          this.$snotify.error("Please complete billing address fields")
+          return false
+        }
+        if (this.email === "") {
+          this.$snotify.error("Please enter a valid email address")
+          return false
+        }
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    checkReview() {
+      try {
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+
+    toggleSameAddress() {
+      if (this.sameAddress) {
+        this.billingAddress = { ...this.shippingAddress }
+      } else {
+        this.billingAddress = {}
+      }
+    },
     cancelCheckout() {
       this.$router.push(this.referrer)
     },
     submitPayment() {
       const self = this
+      console.log("submitPayment")
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
@@ -226,6 +311,7 @@ export default {
                 .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
                 .then((orderResult) => {
                   self.orderResult = orderResult
+                  self.$router.push("/checkout/success")
                 })
                 .catch((error) => {
                   console.error({ error })

@@ -6,46 +6,53 @@
         <div class="col-md-6 mb-3">
           <label for="firstName">First name</label>
           <input
-            v-model="info.firstName"
+            v-model="form.firstName"
+            :disabled="disabled"
             type="text"
             class="form-control"
             placeholder=""
             value=""
             required=""
             @input="emitInput"
+            @blur="$v.form.firstName.$touch()"
           />
-          <div class="invalid-feedback">Valid first name is required.</div>
+          <div v-if="$v.form.firstName.$error" class="hasError">Valid first name is required.</div>
         </div>
         <div class="col-md-6 mb-3">
           <label for="lastName">Last name</label>
           <input
-            v-model="info.lastName"
+            v-model="form.lastName"
+            :disabled="disabled"
             type="text"
             class="form-control"
             placeholder=""
             value=""
             required=""
             @input="emitInput"
+            @blur="$v.form.lastName.$touch()"
           />
-          <div class="invalid-feedback">Valid last name is required.</div>
+          <div v-if="$v.form.lastName.$error" class="hasError">Valid last name is required.</div>
         </div>
       </div>
       <div class="mb-3">
         <label for="address">Address</label>
         <input
-          v-model="info.address1"
+          v-model="form.address1"
+          :disabled="disabled"
           type="text"
           class="form-control"
           placeholder="1234 Main St"
           required=""
           @input="emitInput"
+          @blur="$v.form.address1.$touch()"
         />
-        <div class="invalid-feedback">Please enter your shipping address.</div>
+        <div v-if="$v.form.address1.$error" class="hasError">Please enter your shipping address.</div>
       </div>
       <div class="mb-3">
         <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
         <input
-          v-model="info.address2"
+          v-model="form.address2"
+          :disabled="disabled"
           type="text"
           class="form-control"
           placeholder="Apartment or suite"
@@ -55,28 +62,49 @@
       <div class="row">
         <div class="col-md-5 mb-3">
           <label for="country">Country</label>
-          <select v-model="info.selectedCountry" class="custom-select d-block w-100" required="" @input="emitInput">
+          <select
+            v-model="form.selectedCountry"
+            :disabled="disabled"
+            class="custom-select d-block w-100"
+            required=""
+            @input="emitInput"
+            @blur="$v.form.selectedCountry.$touch()"
+          >
             <option value="">Choose...</option>
             <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
           </select>
-          <div class="invalid-feedback">Please select a valid country.</div>
+          <div v-if="$v.form.selectedCountry.$error" class="hasError">Please select a valid country.</div>
         </div>
         <div class="col-md-4 mb-3">
           <label for="state">State, province, or region</label>
           <input
-            v-model="info.stateProvinceRegion"
+            v-model="form.stateProvinceRegion"
+            :disabled="disabled"
             type="text"
             class="form-control"
             placeholder=""
             required=""
             @input="emitInput"
+            @blur="$v.form.stateProvinceRegion.$touch()"
           />
-          <div class="invalid-feedback">Please provide a valid state.</div>
+          <div v-if="$v.form.stateProvinceRegion.$error" class="hasError">Please provide a valid state.</div>
         </div>
         <div class="col-md-3 mb-3">
           <label for="zip">Postal code</label>
-          <input v-model="info.postalCode" type="text" class="form-control" placeholder="" required="" @input="emitInput" />
-          <div class="invalid-feedback">Zip code required.</div>
+          <input
+            v-model="form.postalCode"
+            :disabled="disabled"
+            type="text"
+            class="form-control"
+            placeholder=""
+            required=""
+            @input="emitInput"
+            @blur="$v.form.postalCode.$touch()"
+          />
+          <div v-if="$v.form.postalCode.$error">
+            <span v-if="!$v.form.postalCode.required" class="hasError">Postal Code is required</span>
+            <span v-if="!$v.form.postalCode.integer" class="hasError">Must be a valid postal code</span>
+          </div>
         </div>
       </div>
     </form>
@@ -85,6 +113,7 @@
 
 <script>
 const countryData = require("@/assets/countries.json")
+import { required, integer } from "vuelidate/lib/validators"
 
 export default {
   name: "Address",
@@ -103,13 +132,19 @@ export default {
         return {}
       },
     },
+    disabled: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
+      },
+    },
   },
   data() {
     return {
-      info: {
+      form: {
         firstName: this.value.firstName || "",
         lastName: this.value.lastName || "",
-        email: this.value.email || "",
         address1: this.value.address1 || "",
         address2: this.value.address2 || "",
         selectedCountry: this.value.selectedCountry || "",
@@ -119,18 +154,33 @@ export default {
       countries: countryData,
     }
   },
-  // watch: {
-  //   info(newValue) {
-  //     console.log({ info: this.info })
-  //     this.$emit("input", this.info)
-  //   },
-  // },
+  validations: {
+    form: {
+      firstName: { required },
+      lastName: { required },
+      address1: { required },
+      selectedCountry: { required },
+      stateProvinceRegion: { required },
+      postalCode: { required, integer },
+    },
+  },
+  isFormValid() {
+    return !this.$v.$invalid
+  },
   methods: {
     emitInput() {
-      this.$emit("input", this.info)
+      this.$emit("input", { ...this.form, isValid: !this.$v.$invalid })
     },
   },
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.hasError {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 80%;
+  color: #dc3545;
+}
+</style>
