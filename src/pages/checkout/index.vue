@@ -196,6 +196,10 @@ export default {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
     }
+    const itemsInCart = store.getters["user/itemsInCart"]
+    if (itemsInCart === 0) {
+      return redirect("/")
+    }
   },
   async mounted() {
     const elements = this.$stripe.elements()
