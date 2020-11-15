@@ -41,7 +41,7 @@
                   <h6 class="my-0">Shipping</h6>
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
-                <a href="#" class="text-muted" @click="emptyCart">remove from cart</a>
+                <a v-show="order.id" href="#" class="text-muted" @click="emptyCart">remove from cart</a>
               </li>
               <!-- <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
