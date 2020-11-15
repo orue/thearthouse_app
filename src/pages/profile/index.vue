@@ -17,14 +17,54 @@
         <div class="col-lg-12 col-md-12 artist-name mb-3">
           <h3>
             My Account:
-            <spam class="text-primary">
-              Carlos Orue
-              <!-- {{ fullName() }} -->
-            </spam>
+            <spam class="text-primary">Carlos Orue {{ editedUser.firstName }} {{ editedUser.lastName }} </spam>
           </h3>
         </div>
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
+          <b-tab>
+            <template slot="title">Account</template>
+            <h5 class="pb-3">Account Information</h5>
+            <div class="row">
+              <div class="col-md-6">
+                <h6>Contact Information</h6>
+                <p>
+                  Carlos Orue
+                </p>
+                <p>{{ editedUser.firstName }} {{ editedUser.lastName }}</p>
+                <p>
+                  {{ email }}
+                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a>
+                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Rest Password</a>
+                </p>
+              </div>
+            </div>
+            <hr />
+            <b-form>
+              <b-form-group label="First Name">
+                <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
+              </b-form-group>
+              <b-form-group label="Last Name">
+                <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
+              </b-form-group>
+
+              <span>
+                {{ `Email address: ${email}` }}
+                <b-button v-b-modal.modal-prevent-closing>Change Email</b-button>
+              </span>
+              <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
+
+              <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
+              <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
+
+              <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
+                Update Preferences
+              </button>
+              <b-button class="btn btn-error" @click.prevent="deleteAccount">
+                <span>Delete Account</span>
+              </b-button>
+            </b-form>
+          </b-tab>
           <b-tab actives>
             <template slot="title">Follows</template>
             <b-form class="login-form">
@@ -51,37 +91,13 @@
           </b-tab>
 
           <b-tab>
-            <template slot="title">Order History</template>
+            <template slot="title">My Orders</template>
           </b-tab>
           <b-tab>
             <template slot="title">Address Book</template>
           </b-tab>
           <b-tab>
-            <template slot="title">Settings</template>
-            <b-form class="login-form">
-              <b-form-group label="First Name">
-                <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
-              </b-form-group>
-              <b-form-group label="Last Name">
-                <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
-              </b-form-group>
-
-              <span>
-                {{ `Email address: ${email}` }}
-                <b-button v-b-modal.modal-prevent-closing>Change Email</b-button>
-              </span>
-              <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
-
-              <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
-              <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
-
-              <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
-                Update Preferences
-              </button>
-              <b-button class="btn btn-error" @click.prevent="deleteAccount">
-                <span>Delete Account</span>
-              </b-button>
-            </b-form>
+            <template slot="title">Notifications</template>
           </b-tab>
         </b-tabs>
       </div>
