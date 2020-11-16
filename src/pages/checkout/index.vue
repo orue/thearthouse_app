@@ -28,9 +28,9 @@
                 <div class="mt-2 pl-2">
                   <h5 class="my-2 text-left text-primary">{{ artwork.title }}</h5>
                   <h6 class="text-muted text-left">{{ artwork.artistName }}</h6>
-                  <a v-show="order.id" href="#" class="text-primary bottom" @click="emptyCart"
-                    ><i class="ti-trash" />Remove</a
-                  >
+                  <button size="sm" class="btn text-primary text-capitalize bottom p-3" @click="emptyCart">
+                    <i class="ti-trash" />Remove
+                  </button>
                 </div>
               </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
@@ -339,5 +339,6 @@ export default {
 .bottom {
   position: absolute;
   bottom: 0;
+  right: 0;
 }
 </style>
