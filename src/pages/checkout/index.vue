@@ -28,6 +28,9 @@
                 <div class="mt-2 pl-2">
                   <h5 class="my-2 text-left text-primary">{{ artwork.title }}</h5>
                   <h6 class="text-muted text-left">{{ artwork.artistName }}</h6>
+                  <a v-show="order.id" href="#" class="text-primary bottom" @click="emptyCart"
+                    ><i class="ti-trash" />Remove</a
+                  >
                 </div>
               </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
@@ -41,7 +44,6 @@
                   <h6 class="my-0">Shipping</h6>
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
-                <a v-show="order.id" href="#" class="text-muted" @click="emptyCart">remove from cart</a>
               </li>
               <!-- <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
@@ -333,5 +335,9 @@ export default {
 <style lang="scss" scoped>
 .tabs-style {
   min-height: 500px;
+}
+.bottom {
+  position: absolute;
+  bottom: 0;
 }
 </style>
