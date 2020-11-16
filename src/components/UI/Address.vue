@@ -4,66 +4,10 @@
       <h4 class="mb-3">{{ title }}</h4>
       <form class="needs-validation" novalidate="" @submit.prevent="cancelCheckout">
         <div class="row">
-          <div class="col-md-6 mb-3">
-            <label for="firstName">First name</label>
-            <input
-              v-model="form.firstName"
-              :disabled="disabled"
-              type="text"
-              class="form-control"
-              placeholder=""
-              value=""
-              required=""
-              @input="emitInput"
-              @blur="$v.form.firstName.$touch()"
-            />
-            <div v-if="$v.form.firstName.$error" class="hasError">Valid first name is required.</div>
-          </div>
-          <div class="col-md-6 mb-3">
-            <label for="lastName">Last name</label>
-            <input
-              v-model="form.lastName"
-              :disabled="disabled"
-              type="text"
-              class="form-control"
-              placeholder=""
-              value=""
-              required=""
-              @input="emitInput"
-              @blur="$v.form.lastName.$touch()"
-            />
-            <div v-if="$v.form.lastName.$error" class="hasError">Valid last name is required.</div>
-          </div>
-        </div>
-        <div class="mb-3">
-          <label for="address">Address</label>
-          <input
-            v-model="form.address1"
-            :disabled="disabled"
-            type="text"
-            class="form-control"
-            placeholder="1234 Main St"
-            required=""
-            @input="emitInput"
-            @blur="$v.form.address1.$touch()"
-          />
-          <div v-if="$v.form.address1.$error" class="hasError">Please enter your shipping address.</div>
-        </div>
-        <div class="mb-3">
-          <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
-          <input
-            v-model="form.address2"
-            :disabled="disabled"
-            type="text"
-            class="form-control"
-            placeholder="Apartment or suite"
-            @input="emitInput"
-          />
-        </div>
-        <div class="row">
-          <div class="col-md-5 mb-3">
+          <div class="col-md-12 mb-3">
             <label for="country">Country</label>
             <select
+              id="country"
               v-model="form.selectedCountry"
               :disabled="disabled"
               class="custom-select d-block w-100"
@@ -76,10 +20,101 @@
             </select>
             <div v-if="$v.form.selectedCountry.$error" class="hasError">Please select a valid country.</div>
           </div>
-          <div class="col-md-4 mb-3">
-            <label for="state">State, province, or region</label>
+          <div class="col-md-6 mb-3 pt-4">
+            <label for="firstName">First name</label>
             <b-form-input
+              id="firstName"
+              v-model="form.firstName"
+              :disabled="disabled"
+              type="text"
+              class="form-control"
+              name="firstName"
+              size="sm"
+              autocomplete="firstName"
+              placeholder=""
+              value=""
+              required=""
+              @input="emitInput"
+              @blur="$v.form.firstName.$touch()"
+            />
+            <div v-if="$v.form.firstName.$error" class="hasError">Valid first name is required.</div>
+          </div>
+          <div class="col-md-6 mb-3 pt-4">
+            <label for="lastName">Last name</label>
+            <b-form-input
+              id="lastName"
+              v-model="form.lastName"
+              :disabled="disabled"
+              type="text"
+              class="form-control"
+              name="lasttName"
+              size="sm"
+              autocomplete="lastName"
+              placeholder=""
+              value=""
+              required=""
+              @input="emitInput"
+              @blur="$v.form.lastName.$touch()"
+            />
+            <div v-if="$v.form.lastName.$error" class="hasError">Valid last name is required.</div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="address">Address</label>
+          <b-form-input
+            id="address"
+            v-model="form.address1"
+            :disabled="disabled"
+            type="text"
+            class="form-control"
+            name="address"
+            size="sm"
+            autocomplete="address"
+            placeholder="1234 Main St"
+            required=""
+            @input="emitInput"
+            @blur="$v.form.address1.$touch()"
+          />
+          <div v-if="$v.form.address1.$error" class="hasError">Please enter your shipping address.</div>
+        </div>
+        <div class="mb-3">
+          <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
+          <b-form-input
+            v-model="form.address2"
+            :disabled="disabled"
+            type="text"
+            size="sm"
+            class="form-control"
+            placeholder="Apartment or suite"
+            @input="emitInput"
+          />
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="City">City</label>
+            <b-form-input
+              id="city"
+              v-model="form.city"
+              autocomplete="city"
+              name="city"
+              :disabled="disabled"
+              size="sm"
+              type="text"
+              class="form-control"
+              placeholder=""
+              required=""
+              @input="emitInput"
+              @blur="$v.form.city.$touch()"
+            />
+            <div v-if="$v.form.stateProvinceRegion.$error" class="hasError">This is a required field.</div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <label for="state">State/Province</label>
+            <b-form-input
+              id="state"
               v-model="form.stateProvinceRegion"
+              name="state"
+              autocomplete="sate"
               :disabled="disabled"
               size="sm"
               type="text"
@@ -89,12 +124,15 @@
               @input="emitInput"
               @blur="$v.form.stateProvinceRegion.$touch()"
             />
-            <div v-if="$v.form.stateProvinceRegion.$error" class="hasError">Please provide a valid state.</div>
+            <div v-if="$v.form.stateProvinceRegion.$error" class="hasError">This is a required field.</div>
           </div>
           <div class="col-md-3 mb-3">
             <label for="zip">Postal code</label>
             <b-form-input
+              id="zip"
               v-model="form.postalCode"
+              name="zip"
+              autocomplete="zip"
               size="sm"
               :disabled="disabled"
               type="text"
@@ -105,7 +143,7 @@
               @blur="$v.form.postalCode.$touch()"
             />
             <div v-if="$v.form.postalCode.$error">
-              <span v-if="!$v.form.postalCode.required" class="hasError">Postal Code is required</span>
+              <span v-if="!$v.form.postalCode.required" class="hasError">This is a required field.</span>
               <span v-if="!$v.form.postalCode.integer" class="hasError">Must be a valid postal code</span>
             </div>
           </div>
@@ -151,6 +189,7 @@ export default {
         lastName: this.value.lastName || "",
         address1: this.value.address1 || "",
         address2: this.value.address2 || "",
+        city: this.value.city || "",
         selectedCountry: this.value.selectedCountry || "",
         stateProvinceRegion: this.value.stateProvinceRegion || "",
         postalCode: this.value.postalCode || "",
@@ -165,6 +204,7 @@ export default {
       address1: { required },
       selectedCountry: { required },
       stateProvinceRegion: { required },
+      city: { required },
       postalCode: { required, integer },
     },
   },
