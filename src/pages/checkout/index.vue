@@ -28,6 +28,9 @@
                 <div class="mt-2 pl-2">
                   <h5 class="my-2 text-left text-primary">{{ artwork.title }}</h5>
                   <h6 class="text-muted text-left">{{ artwork.artistName }}</h6>
+                  <button size="sm" class="btn text-primary text-capitalize bottom p-3" @click="emptyCart">
+                    <i class="ti-trash" />Remove
+                  </button>
                 </div>
               </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
@@ -41,7 +44,6 @@
                   <h6 class="my-0">Shipping</h6>
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
-                <a v-show="order.id" href="#" class="text-muted" @click="emptyCart">remove from cart</a>
               </li>
               <!-- <li class="list-group-item d-flex justify-content-between lh-condensed">
                 <div>
@@ -97,9 +99,9 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
-                  <Email v-model="email" />
+                  <!-- <Email v-model="email" /> -->
 
-                  <div class="form-check">
+                  <div class="form-check col-md-12 pl-5 my-4">
                     <input
                       id="sameAddress"
                       v-model="sameAddress"
@@ -110,6 +112,7 @@
                     <label for="sameAddress">Billing and Shipping address are the same.</label>
                   </div>
                   <Address
+                    v-show="!sameAddress"
                     :key="billingAddress.address1"
                     v-model="billingAddress"
                     :disabled="sameAddress"
@@ -119,7 +122,29 @@
               </tab-content>
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
-                  Review
+                  <h4 class="mb-3">Review Order</h4>
+                  <div class="row">
+                    <div class="col-md-4">
+                      <h5 class="mb-3 text-primary">Shipping To:</h5>
+                    </div>
+                    <div class="col-md-8 pb-3">
+                      <h6>
+                        {{ fullName }}
+                      </h6>
+                      <p class="text-muted">{{ shippingAddress.address1 }}</p>
+                      <p v-show="shippingAddress.address2" class="text-muted">{{ shippingAddress.address2 }}</p>
+                      <p class="text-muted">{{ location }}</p>
+                      <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
+                    </div>
+                    <div class="form-check col-md-12 pl-5 mt-5">
+                      <input id="agreement" type="checkbox" class="form-check-input" />
+                      <label for="agreement">I agree to the Terms and conditions.</label>
+                    </div>
+                    <div class="form-check col-md-12 pl-5">
+                      <input id="newsletter" type="checkbox" class="form-check-input" />
+                      <label for="newsletter">Sign Up Newsletter.</label>
+                    </div>
+                  </div>
                 </div>
               </tab-content>
               <!-- <tab-content title="Confirmation">
@@ -144,16 +169,14 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
-import Email from "@/components/UI/Email"
 
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address, Email },
+  components: { Address },
   data() {
     return {
-      email: "",
       promoCodeDiscount: null,
       expired: null,
       card: null,
@@ -174,6 +197,12 @@ export default {
         return state.user.order || {}
       },
     }),
+    fullName() {
+      return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
+    },
+    location() {
+      return `${this.shippingAddress.city} ${this.shippingAddress.stateProvinceRegion} ${this.shippingAddress.postalCode}`
+    },
     artwork() {
       return this.order.artwork || {}
     },
@@ -258,10 +287,6 @@ export default {
           this.$snotify.error("Please complete billing address fields")
           return false
         }
-        if (this.email === "") {
-          this.$snotify.error("Please enter a valid email address")
-          return false
-        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -332,6 +357,11 @@ export default {
 
 <style lang="scss" scoped>
 .tabs-style {
-  min-height: 500px;
+  min-height: 450px;
+}
+.bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
 }
 </style>
