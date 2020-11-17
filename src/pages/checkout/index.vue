@@ -99,9 +99,9 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
-                  <Email v-model="email" />
+                  <!-- <Email v-model="email" /> -->
 
-                  <div class="form-check">
+                  <div class="form-check col-md-12 pl-4 my-4">
                     <input
                       id="sameAddress"
                       v-model="sameAddress"
@@ -112,6 +112,7 @@
                     <label for="sameAddress">Billing and Shipping address are the same.</label>
                   </div>
                   <Address
+                    v-show="!sameAddress"
                     :key="billingAddress.address1"
                     v-model="billingAddress"
                     :disabled="sameAddress"
@@ -121,7 +122,8 @@
               </tab-content>
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
-                  Review
+                  <h4 class="mb-3">Review Order</h4>
+                  <h5 class="mb-3">Shipping Information</h5>
                 </div>
               </tab-content>
               <!-- <tab-content title="Confirmation">
@@ -146,16 +148,14 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
-import Email from "@/components/UI/Email"
 
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address, Email },
+  components: { Address },
   data() {
     return {
-      email: "",
       promoCodeDiscount: null,
       expired: null,
       card: null,
@@ -260,10 +260,6 @@ export default {
           this.$snotify.error("Please complete billing address fields")
           return false
         }
-        if (this.email === "") {
-          this.$snotify.error("Please enter a valid email address")
-          return false
-        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -334,7 +330,7 @@ export default {
 
 <style lang="scss" scoped>
 .tabs-style {
-  min-height: 500px;
+  min-height: 450px;
 }
 .bottom {
   position: absolute;
