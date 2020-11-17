@@ -101,7 +101,7 @@
                   </div>
                   <!-- <Email v-model="email" /> -->
 
-                  <div class="form-check col-md-12 pl-4 my-4">
+                  <div class="form-check col-md-12 pl-5 my-4">
                     <input
                       id="sameAddress"
                       v-model="sameAddress"
@@ -124,6 +124,7 @@
                 <div class="tabs-style">
                   <h4 class="mb-3">Review Order</h4>
                   <h5 class="mb-3">Shipping Information</h5>
+                  <div v-for="(value, index) in shippingAddress" :key="index" />
                 </div>
               </tab-content>
               <!-- <tab-content title="Confirmation">
