@@ -123,8 +123,28 @@
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
                   <h4 class="mb-3">Review Order</h4>
-                  <h5 class="mb-3">Shipping Information</h5>
-                  <div v-for="(value, index) in shippingAddress" :key="index" />
+                  <div class="row">
+                    <div class="col-md-4">
+                      <h5 class="mb-3 text-primary">Shipping To:</h5>
+                    </div>
+                    <div class="col-md-8 pb-3">
+                      <h6>
+                        {{ fullName }}
+                      </h6>
+                      <p class="text-muted">{{ shippingAddress.address1 }}</p>
+                      <p v-show="shippingAddress.address2" class="text-muted">{{ shippingAddress.address2 }}</p>
+                      <p class="text-muted">{{ location }}</p>
+                      <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
+                    </div>
+                    <div class="form-check col-md-12 pl-5 mt-5">
+                      <input id="agreement" type="checkbox" class="form-check-input" />
+                      <label for="agreement">I agree to the Terms and conditions.</label>
+                    </div>
+                    <div class="form-check col-md-12 pl-5">
+                      <input id="newsletter" type="checkbox" class="form-check-input" />
+                      <label for="newsletter">Sign Up Newsletter.</label>
+                    </div>
+                  </div>
                 </div>
               </tab-content>
               <!-- <tab-content title="Confirmation">
@@ -177,6 +197,12 @@ export default {
         return state.user.order || {}
       },
     }),
+    fullName() {
+      return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
+    },
+    location() {
+      return `${this.shippingAddress.city} ${this.shippingAddress.stateProvinceRegion} ${this.shippingAddress.postalCode}`
+    },
     artwork() {
       return this.order.artwork || {}
     },
