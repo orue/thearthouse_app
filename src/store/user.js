@@ -73,6 +73,18 @@ export const actions = {
     }
   },
 
+  async emptyCart({ commit, state }) {
+    if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
+
+    try {
+      await this.$axios.delete("/users/cart")
+      commit("order", {})
+      commit("completeOrder", {})
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
   async order({ commit, state }, { artwork }) {
     try {
       const url = `/artists/${artwork.artist.slug}/artworks/${artwork.id}/order`

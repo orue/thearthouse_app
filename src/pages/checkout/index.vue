@@ -24,10 +24,13 @@
           <div class="col-md-4 order-md-2 mb-4">
             <ul class="list-group mb-3 sticky-top">
               <li class="list-group-item d-flex justify-content-center lh-condensed">
-                <div>
-                  <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
-                  <h4 class="my-1 text-center">{{ artwork.title }}</h4>
-                  <h6 class="text-muted text-center">{{ artwork.artistName }}</h6>
+                <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
+                <div class="mt-2 pl-2">
+                  <h5 class="my-2 text-left text-primary">{{ artwork.title }}</h5>
+                  <h6 class="text-muted text-left">{{ artwork.artistName }}</h6>
+                  <button size="sm" class="btn text-primary text-capitalize bottom p-3" @click="emptyCart">
+                    <i class="ti-trash" />Remove
+                  </button>
                 </div>
               </li>
               <li class="list-group-item d-flex justify-content-between lh-condensed">
@@ -70,31 +73,84 @@
               </div>
             </form>
           </div>
-          <!-- Checkou form -->
+
+          <!-- Checkout form -->
           <div class="col-md-8 order-md-1">
-            <form-wizard color="var(--primary)" title="Checkout" subtitle="">
-              <tab-content title="Shipping" icon="ti-truck">
-                <Address v-model="shippingAddress" title="Shipping Address" />
+            <form-wizard
+              color="var(--primary)"
+              title="Checkout"
+              subtitle=""
+              next-button-text="Continue"
+              finish-button-text="Submit Order"
+              @on-complete="submitPayment"
+            >
+              <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
+                <div class="tabs-style">
+                  <Address v-model="shippingAddress" title="Shipping Information" />
+                </div>
               </tab-content>
-              <tab-content title="Billing" icon="ti-credit-card">
-                <Address v-model="billingAddress" title="Billing Address" />
-                <div class="row">
-                  <div class="col-md-6 mb-3">
-                    <label for="cc-name">Name on card</label>
-                    <input id="cc-name" type="text" class="form-control" placeholder="" required="" />
-                    <small class="text-muted">Full name as displayed on card</small>
-                    <div class="invalid-feedback">Name on card is required</div>
+              <tab-content title="Billing" icon="ti-credit-card" :before-change="checkBilling">
+                <div class="tabs-style">
+                  <h4 class="mb-3">Payment Information</h4>
+                  <!-- <div ref="card" class="d-block my-3 form-control" /> -->
+
+                  <div class="form-group col-md-12 order-md-1">
+                    <label for="card">Credit or debit card</label>
+                    <div id="card" ref="card" class="form-control credit-card text-center" />
+                    <div id="card-errors" role="alert">&nbsp;</div>
+                  </div>
+                  <!-- <Email v-model="email" /> -->
+
+                  <div class="form-check col-md-12 pl-5 my-4">
+                    <input
+                      id="sameAddress"
+                      v-model="sameAddress"
+                      type="checkbox"
+                      class="form-check-input"
+                      @change="toggleSameAddress"
+                    />
+                    <label for="sameAddress">Billing and Shipping address are the same.</label>
+                  </div>
+                  <Address
+                    v-show="!sameAddress"
+                    :key="billingAddress.address1"
+                    v-model="billingAddress"
+                    :disabled="sameAddress"
+                    title="Billing Address"
+                  />
+                </div>
+              </tab-content>
+              <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
+                <div class="tabs-style">
+                  <h4 class="mb-3">Review Order</h4>
+                  <div class="row">
+                    <div class="col-md-4">
+                      <h5 class="mb-3 text-primary">Shipping To:</h5>
+                    </div>
+                    <div class="col-md-8 pb-3">
+                      <h6>
+                        {{ fullName }}
+                      </h6>
+                      <p class="text-muted">{{ shippingAddress.address1 }}</p>
+                      <p v-show="shippingAddress.address2" class="text-muted">{{ shippingAddress.address2 }}</p>
+                      <p class="text-muted">{{ location }}</p>
+                      <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
+                    </div>
+                    <div class="form-check col-md-12 pl-5 mt-5">
+                      <input id="agreement" type="checkbox" class="form-check-input" />
+                      <label for="agreement">I agree to the Terms and conditions.</label>
+                    </div>
+                    <div class="form-check col-md-12 pl-5">
+                      <input id="newsletter" type="checkbox" class="form-check-input" />
+                      <label for="newsletter">Sign Up Newsletter.</label>
+                    </div>
                   </div>
                 </div>
-                <div ref="card" class="mb-4" />
               </tab-content>
-              <tab-content title="Review" icon="ti-check-box">
-                Review
-              </tab-content>
-              <tab-content title="Confirmation">
+              <!-- <tab-content title="Confirmation">
                 Order Receipt: {{ order.id }}
                 <p>{{ order }}</p>
-              </tab-content>
+              </tab-content> -->
             </form-wizard>
           </div>
           <!-- End checkou form -->
@@ -102,9 +158,9 @@
       </div>
     </section>
 
-    <div>Order: {{ order.id }}</div>
+    <!-- <div>Order: {{ order.id }}</div>
     <div>Artwork: {{ order.artworkUrl }}</div>
-    <div>User: {{ order.userId }}</div>
+    <div>User: {{ order.userId }}</div> -->
   </div>
 </template>
 
@@ -113,6 +169,7 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
+
 const countryData = require("@/assets/countries.json")
 
 export default {
@@ -123,10 +180,12 @@ export default {
       promoCodeDiscount: null,
       expired: null,
       card: null,
+      cardError: null,
       countries: countryData,
       orderResult: null,
       shippingAddress: {},
       billingAddress: {},
+      sameAddress: false,
     }
   },
   computed: {
@@ -138,6 +197,12 @@ export default {
         return state.user.order || {}
       },
     }),
+    fullName() {
+      return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
+    },
+    location() {
+      return `${this.shippingAddress.city} ${this.shippingAddress.stateProvinceRegion} ${this.shippingAddress.postalCode}`
+    },
     artwork() {
       return this.order.artwork || {}
     },
@@ -160,18 +225,96 @@ export default {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
     }
+    const itemsInCart = store.getters["user/itemsInCart"]
+    if (itemsInCart === 0) {
+      return redirect("/")
+    }
   },
   async mounted() {
     const elements = this.$stripe.elements()
-    this.card = elements.create("card", { value: { postalCode: "94110" } })
+    this.card = elements.create("card", {
+      iconStyle: "solid",
+      style: {
+        base: {
+          iconColor: "#df8023 ",
+          fontSize: "16px",
+          fontSmoothing: "antialiased",
+          fontWeight: 300,
+          fontFamily: "Roboto, sans-serif",
+          lineHeight: "1.429",
+          "::placeholder": {
+            color: "#686868",
+          },
+        },
+      },
+    })
+    this.card.on("change", function (event) {
+      var displayError = document.getElementById("card-errors")
+      if (event.error) {
+        console.error(event.error.message)
+        displayError.textContent = event.error.message
+      } else {
+        displayError.textContent = ""
+      }
+    })
+
     this.card.mount(this.$refs.card)
   },
   methods: {
+    async emptyCart() {
+      await this.$store.dispatch("user/emptyCart")
+      this.$router.push("/")
+    },
+    checkShippingAddress() {
+      try {
+        if (!this.shippingAddress.isValid) {
+          this.$snotify.error("Please complete required address fields")
+          return false
+        }
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    checkBilling() {
+      try {
+        if (document.getElementById("card-errors").textContent !== "") {
+          this.$snotify.error("Please complete required payment information")
+          return false
+        }
+        if (!this.billingAddress.isValid) {
+          this.$snotify.error("Please complete billing address fields")
+          return false
+        }
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    checkReview() {
+      try {
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+
+    toggleSameAddress() {
+      if (this.sameAddress) {
+        this.billingAddress = { ...this.shippingAddress }
+      } else {
+        this.billingAddress = {}
+      }
+    },
     cancelCheckout() {
       this.$router.push(this.referrer)
     },
     submitPayment() {
       const self = this
+      console.log("submitPayment")
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
@@ -193,6 +336,7 @@ export default {
                 .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
                 .then((orderResult) => {
                   self.orderResult = orderResult
+                  self.$router.push("/checkout/success")
                 })
                 .catch((error) => {
                   console.error({ error })
@@ -211,4 +355,13 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.tabs-style {
+  min-height: 450px;
+}
+.bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+</style>

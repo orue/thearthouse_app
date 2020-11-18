@@ -8,7 +8,12 @@
       @vdropzone-complete="afterComplete"
     />
     <hr />
-    <ArtworksImageSelector v-model="selectedImageUrl" :images="editedImages" @removeImage="removeImage" />
+    <ArtworksImageSelector
+      v-model="selectedImageUrl"
+      :images="editedImages"
+      :uploading="uploading"
+      @removeImage="removeImage"
+    />
   </b-form-group>
 </template>
 
@@ -63,6 +68,7 @@ export default {
       },
       editedImages: [],
       selectedImageUrl: "",
+      uploading: false,
     }
   },
   computed: {
@@ -96,6 +102,8 @@ export default {
       if (file.accepted === true) {
         const fileName = file.name
         try {
+          this.uploading = true
+          this.$emit("fileUploadStarted", newImage)
           const imagePath = `${this.targetFolder}/${file.name}`
           const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
@@ -107,8 +115,10 @@ export default {
 
           const newImage = { fileName, imageUrl: absoluteImagePath, ...thumbUrls }
           this.editedImages.push(newImage)
+          this.uploading = false
+          this.$emit("fileUploadFinished", newImage)
         } catch (error) {
-          this.$emit("uploadError", fileName)
+          this.$emit("fileUploadError", fileName)
           console.error(error)
         }
         this.$refs.dropzone.removeFile(file)

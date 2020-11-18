@@ -31,6 +31,7 @@
                         <InputControl v-model="editedContactInfo.name" :title="'Gallery Name'" />
                         <TextControl v-model="editedContactInfo.address" :title="'Gallery Address'" />
                         <InputControl v-model="editedContactInfo.email" :title="'Gallery Email Address'" />
+                        <InputControl v-model="editedContactInfo.secondaryEmail" :title="'Secondary Email Address'" />
                       </b-form-group>
                       <hr />
                       <InputControl v-model="editedContactInfo.owner" :title="'Gallery Owner'" />

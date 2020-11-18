@@ -27,6 +27,13 @@ export default {
         return ""
       },
     },
+    uploading: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
+      },
+    },
   },
   data() {
     return {
