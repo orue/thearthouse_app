@@ -158,14 +158,16 @@
                     <b-tab lazy>
                       <template slot="title"> <i class="ti-gallery" />Upload Images</template>
                       <div class="form-group row">
-                        <div class="col-sm-8">
+                        <div v-show="!uploadingFile" class="col-sm-8">
                           <ArtworksImageUploader
                             v-model="editedArtwork.images"
                             :title="'Upload Additional Images'"
                             :target-folder="imageFolder"
                             :dispatch-action="'cms/artworks/addImage'"
                             @selectedImage="updateSelectedImage"
-                            @uploadError="showUploadErrorMessage"
+                            @fileUploadStarted="fileUploadStarted"
+                            @fileUploadFinished="fileUploadFinished"
+                            @fileUploadError="showUploadErrorMessage"
                           />
                         </div>
                         <div class="col-sm-4">
@@ -200,7 +202,7 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
@@ -286,6 +288,7 @@ export default {
       coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
+      uploadingFile: false,
       currentCancelButton: this.cancelButton,
     }
   },
@@ -406,6 +409,14 @@ export default {
       this.coverImageUrl = image.coverImageUrl
       this.editedArtwork.coverImage = image.fileName
       this.editedArtwork.images = this.artworkImages
+    },
+    fileUploadStarted() {
+      console.log("fileUploadStarted")
+      this.uploadingFile = true
+    },
+    fileUploadFinished() {
+      console.log("fileUploadFinished")
+      this.uploadingFile = false
     },
     showUploadErrorMessage(fileName) {
       const errorMessage = `A network error occurred when uploading ${fileName}.`
