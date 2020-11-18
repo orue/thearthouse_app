@@ -151,7 +151,7 @@ export default {
     async sendMessage() {
       try {
         await this.$store.dispatch("user/contactGallery", this.form)
-        this.$snotify.success("Success!")
+        this.$snotify.success("Message Sent!")
       } catch (error) {
         console.error(error)
         this.$snotify.error("Error")
