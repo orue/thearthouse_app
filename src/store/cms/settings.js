@@ -69,7 +69,9 @@ export const getters = {
     return state.homePage
   },
   bannerImages(state) {
-    return state.homePage.bannerImages
+    return state.homePage.bannerImages.map((bannerImage) => {
+      return { ...bannerImage, url: bannerImage.imageUrl }
+    })
   },
   homePageTiles(state) {
     return state.homePage.tiles.map((t) => {
