@@ -158,7 +158,7 @@
                     <b-tab lazy>
                       <template slot="title"> <i class="ti-gallery" />Upload Images</template>
                       <div class="form-group row">
-                        <div v-show="!uploadingFile" class="col-sm-8">
+                        <div class="col-sm-8">
                           <ArtworksImageUploader
                             v-model="editedArtwork.images"
                             :title="'Upload Additional Images'"
@@ -202,7 +202,7 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
