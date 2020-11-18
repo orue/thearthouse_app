@@ -13,7 +13,7 @@
       >
         <DraggableCard
           v-for="(object, idx) in editedObjectArray"
-          :key="idx"
+          :key="object.orderId"
           :object="object"
           :idx="idx"
           class="list-group-item"
@@ -77,7 +77,7 @@ export default {
     },
   },
 
-  created() {
+  mounted() {
     this.editedObjectArray = this.value.map((o) => ({ ...o }))
     this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
   },
@@ -102,6 +102,7 @@ export default {
         o.orderId = o.orderId + 1
       })
       this.editedObjectArray = [].concat(this.earlierObjects, object, this.laterObjects)
+      this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
     },
   },
 }
