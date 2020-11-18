@@ -113,6 +113,17 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async contactGallery({ commit, state }, form) {
+    try {
+      const contactResponse = await this.$axios.post("/contactGallery", form)
+      const contact = contactResponse.data
+      return contact
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
 }
 
 function getEventListName(eventType) {
