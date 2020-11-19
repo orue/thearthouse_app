@@ -320,7 +320,9 @@ export default {
           payment_method: {
             card: this.card,
             billing_details: {
-              name: "Testing 123",
+              name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
+              email: this.email,
+              address: this.billingAddress,
             },
           },
         })
