@@ -28,6 +28,7 @@
           alt="image"
           height="278px"
           :image-alt="tile.title"
+          @click="$router.push(tile.url)"
         >
           <nuxt-link :to="tile.url">
             <b-card-title>{{ tile.title }} </b-card-title>
@@ -60,6 +61,10 @@ export default {
 .container {
   padding: 35px 0 55px 0;
   margin-bottom: 20px;
+}
+
+.card {
+  cursor: pointer;
 }
 
 .card .card-title {
