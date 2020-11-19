@@ -143,9 +143,10 @@
                 </div>
                 <div class="col-md-6 item pt-1">
                   <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                    <!-- <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
-                    </b-button>
+                    </b-button> -->
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
@@ -163,9 +164,10 @@
                 </div>
                 <div class="item pt-2">
                   <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                    <!-- <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
-                    </b-button>
+                    </b-button> -->
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
