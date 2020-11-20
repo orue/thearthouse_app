@@ -3,37 +3,12 @@
   <section class="category-boxes-area pt-60">
     <div class="container">
       <b-card-group deck>
-        <b-card
-          v-for="tile in row1Tiles"
-          :key="tile.columnId"
-          overlay
-          :img-src="tile.imageUrl"
-          alt="image"
-          height="278px"
-          :image-alt="tile.title"
-        >
-          <nuxt-link :to="tile.url">
-            <b-card-title>{{ tile.title }} </b-card-title>
-          </nuxt-link>
-        </b-card>
+        <HomePageTile v-for="tile in row1Tiles" :key="tile.columnId" :tile="tile" />
       </b-card-group>
     </div>
     <div class="container">
       <b-card-group deck>
-        <b-card
-          v-for="tile in row2Tiles"
-          :key="tile.columnId"
-          overlay
-          :img-src="tile.imageUrl"
-          alt="image"
-          height="278px"
-          :image-alt="tile.title"
-          @click="$router.push(tile.url)"
-        >
-          <nuxt-link :to="tile.url">
-            <b-card-title>{{ tile.title }} </b-card-title>
-          </nuxt-link>
-        </b-card>
+        <HomePageTile v-for="tile in row2Tiles" :key="tile.columnId" :tile="tile" />
       </b-card-group>
     </div>
   </section>
@@ -41,8 +16,11 @@
 </template>
 
 <script>
+import HomePageTile from "./HomePageTile"
+
 export default {
-  name: "Category",
+  name: "HomePageTiles",
+  components: { HomePageTile },
   props: {
     homePageTiles: { type: Array, required: true },
   },
