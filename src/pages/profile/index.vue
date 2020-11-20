@@ -14,61 +14,96 @@
     </div>
     <section class="login-area ptb-60">
       <div class="container">
-        <div class="signup-content">
-          <div class="section-title">
-            <h2><span class="dot" /> Welcome back!</h2>
-          </div>
-
-          <b-form class="login-form">
-            <b-form-group label="First Name">
-              <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
-            </b-form-group>
-            <b-form-group label="Last Name">
-              <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
-            </b-form-group>
-
-            <span>
-              {{ `Email address: ${email}` }}
-              <b-button v-b-modal.modal-prevent-closing>Change Email</b-button>
-            </span>
-            <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
-
-            <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
-            <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
-
-            <b-form-group label="Following Artists">
-              <ul>
-                <li v-for="artist in editedUser.savedArtists" :key="artist">
-                  {{ artist }}
-                </li>
-              </ul>
-            </b-form-group>
-
-            <b-form-group label="Favorite Artworks">
-              <ul v-show="editedUser.savedArtworks">
-                <li v-for="artwork in editedUser.savedArtworks" :key="artwork">
-                  {{ artwork }}
-                </li>
-                <ul />
-              </ul>
-              <ul v-show="!editedUser.favoriteArtworks">
-                <li>All artworks that you favorite will appear here.</li>
-              </ul>
-            </b-form-group>
-
-            <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
-              Update Preferences
-            </button>
-            <b-button class="btn btn-error" @click.prevent="deleteAccount">
-              <span>Delete Account</span>
-            </b-button>
-          </b-form>
+        <div class="col-lg-12 col-md-12 artist-name mb-3">
+          <h3>
+            My Account:
+            <spam class="text-primary">Carlos Orue {{ editedUser.firstName }} {{ editedUser.lastName }} </spam>
+          </h3>
         </div>
+
+        <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
+          <b-tab>
+            <template slot="title">Account</template>
+            <h5 class="pb-3">Account Information</h5>
+            <div class="row">
+              <div class="col-md-6">
+                <h6>Contact Information</h6>
+                <p>
+                  Carlos Orue
+                </p>
+                <p>{{ editedUser.firstName }} {{ editedUser.lastName }}</p>
+                <p>
+                  {{ email }}
+                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a>
+                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Rest Password</a>
+                </p>
+              </div>
+            </div>
+            <hr />
+            <b-form>
+              <b-form-group label="First Name">
+                <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
+              </b-form-group>
+              <b-form-group label="Last Name">
+                <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
+              </b-form-group>
+
+              <span>
+                {{ `Email address: ${email}` }}
+                <b-button v-b-modal.modal-prevent-closing>Change Email</b-button>
+              </span>
+              <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
+
+              <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
+              <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
+
+              <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
+                Update Preferences
+              </button>
+              <b-button class="btn btn-error" @click.prevent="deleteAccount">
+                <span>Delete Account</span>
+              </b-button>
+            </b-form>
+          </b-tab>
+          <b-tab actives>
+            <template slot="title">Follows</template>
+            <b-form class="login-form">
+              <b-form-group label="Following Artists">
+                <ul>
+                  <li v-for="artist in editedUser.savedArtists" :key="artist">
+                    {{ artist }}
+                  </li>
+                </ul>
+              </b-form-group>
+
+              <b-form-group label="Favorite Artworks">
+                <ul v-show="editedUser.savedArtworks">
+                  <li v-for="artwork in editedUser.savedArtworks" :key="artwork">
+                    {{ artwork }}
+                  </li>
+                  <ul />
+                </ul>
+                <ul v-show="!editedUser.favoriteArtworks">
+                  <li>All artworks that you favorite will appear here.</li>
+                </ul>
+              </b-form-group>
+            </b-form>
+          </b-tab>
+
+          <b-tab>
+            <template slot="title">My Orders</template>
+          </b-tab>
+          <b-tab>
+            <template slot="title">Address Book</template>
+          </b-tab>
+          <b-tab>
+            <template slot="title">Notifications</template>
+          </b-tab>
+        </b-tabs>
       </div>
     </section>
   </div>
 </template>
-
 <script>
 import { mapGetters, mapState } from "vuex"
 import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
@@ -87,6 +122,10 @@ export default {
         return { ...state.user.user, emailVerified: state.auth.user && state.auth.user.emailVerified }
       },
     }),
+    // TODO: Create a Full Name
+    // fullName() {
+    //   return this.user.firstName + " " + this.user.lastName
+    // },
     email() {
       if (this.user && this.user.email) {
         return this.user.email

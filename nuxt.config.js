@@ -14,6 +14,7 @@ module.exports = {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
     rootUrl: env.rootUrl,
+    stripeConfig: env.stripeConfig,
   },
   head: {
     title: "The Art House Gallery",
@@ -78,6 +79,7 @@ module.exports = {
     { src: "~/plugins/paginate.js", mode: "client", ssr: false },
     { src: "~/plugins/vueperslides", ssr: false },
     { src: "~/plugins/vue-cool-lightbox", ssr: false },
+    { src: "~/plugins/vue-form-wizard", ssr: false },
   ],
   router: {
     middleware: ["fire-auth"],
@@ -95,6 +97,12 @@ module.exports = {
     // Doc: https://axios.nuxtjs.org/usage
     "@nuxtjs/axios",
     "@nuxtjs/firebase",
+    [
+      "nuxt-stripe-module",
+      {
+        publishableKey: env.stripeConfig.publicKey,
+      },
+    ],
   ],
 
   //Nuxt-Fire Module Options

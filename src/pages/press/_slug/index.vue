@@ -50,8 +50,12 @@ import { mapState } from "vuex"
 
 export default {
   name: "ShowPressItem",
-  async fetch({ store, params }) {
+  async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/press/fetchPressItemBySlug", params.slug)
+    const pressItem = store.state.frontEnd.press.pressItem
+    if (pressItem && pressItem.published === false) {
+      return redirect("/press")
+    }
   },
   computed: {
     ...mapState({

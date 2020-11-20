@@ -165,7 +165,9 @@
                             :target-folder="imageFolder"
                             :dispatch-action="'cms/artworks/addImage'"
                             @selectedImage="updateSelectedImage"
-                            @uploadError="showUploadErrorMessage"
+                            @fileUploadStarted="fileUploadStarted"
+                            @fileUploadFinished="fileUploadFinished"
+                            @fileUploadError="showUploadErrorMessage"
                           />
                         </div>
                         <div class="col-sm-4">
@@ -286,6 +288,7 @@ export default {
       coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
+      uploadingFile: false,
       currentCancelButton: this.cancelButton,
     }
   },
@@ -406,6 +409,14 @@ export default {
       this.coverImageUrl = image.coverImageUrl
       this.editedArtwork.coverImage = image.fileName
       this.editedArtwork.images = this.artworkImages
+    },
+    fileUploadStarted() {
+      console.log("fileUploadStarted")
+      this.uploadingFile = true
+    },
+    fileUploadFinished() {
+      console.log("fileUploadFinished")
+      this.uploadingFile = false
     },
     showUploadErrorMessage(fileName) {
       const errorMessage = `A network error occurred when uploading ${fileName}.`

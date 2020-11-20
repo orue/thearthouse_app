@@ -16,4 +16,8 @@ module.exports = {
   apiBaseUrl: env.parsed.apiBaseUrl,
   fileBaseUrl: env.parsed.cloudStorageBaseUrl + env.parsed.storageBucket,
   rootUrl: env.parsed.rootUrl,
+  stripeConfig: {
+    secretKey: env.parsed.STRIPE_SECRET_KEY,
+    publicKey: env.parsed.STRIPE_PUBLIC_KEY,
+  },
 }

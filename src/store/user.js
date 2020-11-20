@@ -1,13 +1,15 @@
 export const state = () => ({
   user: {},
-  reservation: {},
+  order: {},
+  orderResult: {},
 })
 
 export const actions = {
-  async fetchUser({ commit, state }, userId) {
+  async fetchUser({ commit, dispatch }, userId) {
     try {
-      const response = await this.$axios.get(`/users/${userId}`)
-      commit("setUser", response.data)
+      const userResponse = await this.$axios.get(`/users/${userId}`)
+      commit("setUser", userResponse.data)
+      await dispatch("fetchCart", userId)
     } catch (error) {
       Promise.reject(error)
     }
@@ -61,12 +63,64 @@ export const actions = {
     }
   },
   async fetchCart({ commit, state }) {
-    if (!state.user) return Promise.reject("no state.user")
+    if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
 
     try {
-      const reservation = await this.$axios.get(`/users/${state.user.id}/cart`)
-      commit("reserveItem", reservation.data)
+      const order = await this.$axios.get(`/users/${state.user.id}/cart`)
+      commit("order", order.data)
     } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async emptyCart({ commit, state }) {
+    if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
+
+    try {
+      await this.$axios.delete("/users/cart")
+      commit("order", {})
+      commit("completeOrder", {})
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async order({ commit, state }, { artwork }) {
+    try {
+      const url = `/artists/${artwork.artist.slug}/artworks/${artwork.id}/order`
+      const payload = { shippingMethod: "domesticShipping" }
+      const orderResponse = await this.$axios.post(url, payload)
+      const order = orderResponse.data
+      commit("order", order)
+      return order
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
+
+  async completeOrder({ commit }, { stripeResult, order }) {
+    try {
+      const artwork = order.artwork
+      const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/completeOrder`
+      const payload = { order, stripeResult }
+      const orderResponse = await this.$axios.post(url, payload)
+      const orderResult = orderResponse.data
+      commit("completeOrder", orderResult)
+      return orderResult
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
+
+  async contactGallery({ commit, state }, form) {
+    try {
+      const contactResponse = await this.$axios.post("/contactGallery", form)
+      const contact = contactResponse.data
+      return contact
+    } catch (error) {
+      console.error(error)
       return Promise.reject(error)
     }
   },
@@ -106,8 +160,11 @@ export const mutations = {
     if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
     state.user.savedArtworkUrls = state.user.savedArtworkUrls.filter((a) => a != artworkUrl)
   },
-  async reserveItem(state, reservation) {
-    state.reservation = reservation
+  order(state, order) {
+    state.order = order
+  },
+  completeOrder(state, orderResult) {
+    state.orderResult = orderResult
   },
 }
 
@@ -123,5 +180,11 @@ export const getters = {
   },
   savedArtworkUrls(state) {
     return state.user.savedArtworkUrls
+  },
+  itemsInCart(state) {
+    return state.order.artwork && state.order.artwork.id ? 1 : 0
+  },
+  orderResult(state) {
+    return state.orderResult
   },
 }

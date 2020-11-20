@@ -143,9 +143,10 @@
                 </div>
                 <div class="col-md-6 item pt-1">
                   <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                    <!-- <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
-                    </b-button>
+                    </b-button> -->
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
@@ -159,13 +160,14 @@
               </div>
               <div v-if="!showCurrentAuction" class="my-5 pt-1">
                 <div class="pt-3">
-                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                  <span v-show="artwork.price > 0" class="new-price">Price: ${{ artwork.price }}</span>
                 </div>
                 <div class="item pt-2">
                   <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                    <!-- <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
-                    </b-button>
+                    </b-button> -->
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
@@ -315,7 +317,7 @@ export default {
       )
     },
     showBuyNow() {
-      return this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+      return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
     },
   },
   methods: {
@@ -331,15 +333,15 @@ export default {
     },
     async buyNow() {
       try {
+        // since you can buy without logging in, generate and store a unique id to reserve for this anonymous user
         if (!this.user.id) {
-          this.$router.push("/login")
-        } else {
-          const reservation = await this.$store.dispatch("frontEnd/artworks/addToCart", { userId: this.user.id })
-          this.$store.commit("user/reserveItem", reservation)
-          this.$router.push("/checkout")
+          await this.$store.dispatch("auth/signInAnonymously")
         }
+        await this.$store.dispatch("user/order", { artwork: this.artwork })
+        this.$router.push("/checkout")
       } catch (error) {
-        this.$snotify.error(error)
+        console.error(error.response)
+        this.$snotify.error(error.response.data)
       }
     },
   },
