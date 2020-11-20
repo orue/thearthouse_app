@@ -1,19 +1,19 @@
 <template>
   <div>
     <Banner :bg-images="homePageBannerImageUrls" />
-    <Category :home-page-tiles="homePageTiles" />
+    <HomePageTiles :home-page-tiles="homePageTiles" />
   </div>
 </template>
 
 <script>
 import Banner from "../components/Landing/Banner"
-import Category from "../components/Landing/Category"
+import HomePageTiles from "../components/Landing/HomePageTiles"
 
 import { mapGetters } from "vuex"
 export default {
   components: {
     Banner,
-    Category,
+    HomePageTiles,
   },
   computed: {
     ...mapGetters("resources", ["homePageBannerImageUrls"]),
