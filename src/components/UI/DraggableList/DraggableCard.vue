@@ -34,7 +34,7 @@
       </b-col>
       <b-col class="col-1">
         <div v-if="showEditModalButton">
-          <EditHomePageTileModal :tile="object" />
+          <b-button @click="showEditModal"> edit </b-button>
         </div>
       </b-col>
       <b-col class="col-1">
@@ -45,11 +45,8 @@
 </template>
 
 <script>
-import EditHomePageTileModal from "./EditHomePageTileModal.vue"
-
 export default {
   name: "DraggableCard",
-  components: { EditHomePageTileModal },
   props: {
     object: { type: Object, required: true },
     idx: { type: Number, required: true },
@@ -67,6 +64,9 @@ export default {
     }
   },
   methods: {
+    showEditModal() {
+      this.$emit("showEditModal")
+    },
     updateOrder() {
       this.$emit("updateOrder")
     },

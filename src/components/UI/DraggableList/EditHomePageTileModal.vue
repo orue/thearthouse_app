@@ -1,11 +1,9 @@
 <template>
   <div class="d-flex align-items-center p-3">
-    <b-button @click="showModal"> edit </b-button>
-
     <b-modal
       id="edit-tile"
       button-size="sm"
-      size="lg"
+      size="md"
       ok-title="Save Changes"
       hide-backdrop
       class="modal-xl"
@@ -38,6 +36,11 @@ export default {
     }
   },
   computed: {},
+  watch: {
+    tile() {
+      this.editedTile = { ...this.tile }
+    },
+  },
   methods: {
     showModal() {
       this.$bvModal.show("edit-tile")
@@ -52,16 +55,9 @@ export default {
       }
     },
     saveChanges() {
-      this.$emit(
-        "saveChanges",
-        this.newChoices.map((o) => {
-          return { ...o, label: `${o.title} by ${o.artistName}` }
-        })
-      )
-      const ImageCards = this.$refs.ArtworkModalCard
-      ImageCards.forEach((el) => {
-        el.selected = false
-      })
+      if (this.tile.title !== this.editedTile.title) {
+        this.$emit("saveChanges", this.editedTile)
+      }
     },
   },
 }

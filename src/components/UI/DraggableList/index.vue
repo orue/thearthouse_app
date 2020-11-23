@@ -23,6 +23,7 @@
           :show-edit-modal-button="showEditModalButton"
           @removeAt="RemoveObject(object)"
           @updateOrder="UpdateOrder(object)"
+          @showEditModal="ShowEditModal(object)"
         />
       </draggable>
     </div>
@@ -34,6 +35,7 @@
         @saveChanges="AddObjects"
       />
     </div>
+    <EditHomePageTileModal :tile="selectedCard" />
   </div>
 </template>
 
@@ -41,10 +43,11 @@
 import { mapGetters } from "vuex"
 import DraggableCard from "./DraggableCard.vue"
 import AddArtworksModal from "./AddArtworksModal.vue"
+import EditHomePageTileModal from "./EditHomePageTileModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { DraggableCard, AddArtworksModal },
+  components: { DraggableCard, AddArtworksModal, EditHomePageTileModal },
   props: {
     value: { type: Array, required: true },
     allArtworks: {
@@ -67,6 +70,7 @@ export default {
       enabled: true,
       editedObjectArray: [],
       dragging: false,
+      selectedCard: {},
     }
   },
 
@@ -85,6 +89,11 @@ export default {
   },
 
   methods: {
+    ShowEditModal(object) {
+      this.selectedCard = { ...object, key: object.orderId }
+      console.log(this.selectedCard)
+      this.$bvModal.show("edit-tile")
+    },
     AddObjects(artworks) {
       this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
