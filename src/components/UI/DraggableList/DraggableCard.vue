@@ -18,7 +18,7 @@
           @keydown.enter.prevent="updateOrder"
         />
       </b-col>
-      <b-col class="col-6">
+      <b-col class="col-5">
         <!-- <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge> -->
         <span class="title">
           <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
@@ -33,6 +33,11 @@
         </span>
       </b-col>
       <b-col class="col-1">
+        <div v-if="showEditModalButton">
+          <EditHomePageTileModal :tile="object" />
+        </div>
+      </b-col>
+      <b-col class="col-1">
         <i v-show="showRemoveButton" class="ti-close close-button" @click="removeAt" />
       </b-col>
     </b-row>
@@ -40,8 +45,11 @@
 </template>
 
 <script>
+import EditHomePageTileModal from "./EditHomePageTileModal.vue"
+
 export default {
   name: "DraggableCard",
+  components: { EditHomePageTileModal },
   props: {
     object: { type: Object, required: true },
     idx: { type: Number, required: true },
@@ -50,6 +58,7 @@ export default {
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: true },
+    showEditModalButton: { type: Boolean, required: false, default: false },
   },
   data() {
     return {

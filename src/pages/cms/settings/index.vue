@@ -75,6 +75,7 @@
                         :title="'Home Page Tile Order'"
                         :show-add-more-button="false"
                         :allow-edit-label="false"
+                        :show-edit-modal-button="true"
                       />
                     </b-tab>
                   </b-tabs>

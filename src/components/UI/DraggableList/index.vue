@@ -20,6 +20,7 @@
           :image-field-name="imageFieldName"
           :label-field-name="labelFieldName"
           :allow-edit-label="allowEditLabel"
+          :show-edit-modal-button="showEditModalButton"
           @removeAt="RemoveObject(object)"
           @updateOrder="UpdateOrder(object)"
         />
@@ -58,6 +59,7 @@ export default {
     title: { type: String, required: false, default: "" },
     showAddMoreButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: false, default: false },
+    showEditModalButton: { type: Boolean, required: false, default: false },
   },
 
   data() {
