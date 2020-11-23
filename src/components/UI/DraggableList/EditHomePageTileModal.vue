@@ -8,13 +8,20 @@
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
-      title="Artwork Selection"
+      title="Edit Home Page Tile"
       @ok="saveChanges"
       @hide="onModalHide"
     >
       <div>
         <InputControl v-model="editedTile.title" title="Title" />
         <InputControl v-model="editedTile.url" title="Target URL" />
+        <ImageCropper
+          title="Tile Image"
+          :original-server-image-url="tile.imageUrl"
+          :aspect-ratio="aspectRatio"
+          :target-folder="targetFolder"
+          cover-image-action="resources/loadTileImage"
+        />
       </div>
     </b-modal>
   </div>
@@ -33,6 +40,8 @@ export default {
   data() {
     return {
       editedTile: { ...this.tile },
+      aspectRatio: 1,
+      targetFolder: "resources/homePage/tiles",
     }
   },
   computed: {},
