@@ -20,7 +20,7 @@
           :original-server-image-url="tile.imageUrl"
           :aspect-ratio="aspectRatio"
           :target-folder="targetFolder"
-          cover-image-action="resources/loadTileImage"
+          cover-image-action="resources/updateHomePageTileImage"
         />
       </div>
     </b-modal>

@@ -91,7 +91,7 @@ export default {
   methods: {
     ShowEditModal(object) {
       this.selectedCard = { ...object, key: object.orderId }
-      console.log(this.selectedCard)
+      this.$store.dispatch("resources/selectHomePageTile", this.selectedCard)
       this.$bvModal.show("edit-tile")
     },
     AddObjects(artworks) {
