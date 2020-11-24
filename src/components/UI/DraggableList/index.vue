@@ -35,7 +35,7 @@
         @saveChanges="AddObjects"
       />
     </div>
-    <EditHomePageTileModal :tile="selectedCard" />
+    <EditHomePageTileModal :tile="selectedCard" @saveChanges="UpdateSelectedCard" />
   </div>
 </template>
 
@@ -114,6 +114,12 @@ export default {
       })
       this.editedObjectArray = [].concat(this.earlierObjects, object, this.laterObjects)
       this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
+    },
+    UpdateSelectedCard(card) {
+      this.selectedCard = card
+      this.editedObjectArray = this.editedObjectArray.filter((o) => o.id !== card.id)
+      this.editedObjectArray.push(card)
+      this.$store.dispatch("resources/updateHomePageTile", card)
     },
   },
 }
