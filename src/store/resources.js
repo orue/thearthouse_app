@@ -50,7 +50,7 @@ export const actions = {
 
   async updateHomePageTile({ commit, state }, tile) {
     try {
-      await this.$axios.post("resources/updateTile", tile)
+      await this.$axios.patch("resources/updateTile", tile)
     } catch (err) {
       return Promise.reject(err)
     }
