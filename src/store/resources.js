@@ -38,11 +38,11 @@ export const actions = {
     commit("selectHomePageTile", tile)
   },
 
-  async updateHomePageTileImage({ commit, state }, imageUrl) {
+  async updateHomePageTileImage({ commit, state }, { fileName, imageUrl }) {
     try {
-      const tile = state.selectedTile
+      const tile = { ...state.selectedTile }
       tile.imageUrl = imageUrl
-      await this.$axios.post("resources/updateTile", tile)
+      await this.$axios.patch("resources/updateTile", tile)
     } catch (err) {
       return Promise.reject(err)
     }
