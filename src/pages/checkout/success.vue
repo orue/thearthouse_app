@@ -12,7 +12,7 @@
     <!-- Start Receipt Area -->
     <section>
       <p>
-        Checkout Success!
+        Receipt
       </p>
       <p>Order details: {{ orderResult }}</p>
       <p>Artwork details: {{ artwork }}</p>
