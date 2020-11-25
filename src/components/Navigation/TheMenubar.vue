@@ -39,10 +39,18 @@
                     Auctions
                   </nuxt-link>
                 </li>
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                   <nuxt-link to="/press" class="nav-link">
                     Press
                   </nuxt-link>
+                </li> -->
+                <li class="nav-item p-relative">
+                  <nuxt-link to="/press" class="nav-link">Press <i class="fas fa-chevron-down" /></nuxt-link>
+                  <ul class="dropdown-menu">
+                    <li class="nav-item">
+                      <nuxt-link to="/press/archive" class="nav-link">Press Archive</nuxt-link>
+                    </li>
+                  </ul>
                 </li>
                 <li class="nav-item">
                   <nuxt-link to="/submissions" class="nav-link">
