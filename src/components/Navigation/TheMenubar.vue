@@ -14,12 +14,6 @@
 
             <b-collapse id="navbarSupportedContent" class="collapse navbar-collapse" is-nav>
               <ul class="navbar-nav">
-                <!-- <li class="nav-item">
-                  <nuxt-link to="/artists" class="nav-link">
-                    Artists
-                  </nuxt-link>
-                </li> -->
-
                 <li class="nav-item p-relative">
                   <nuxt-link to="/artists" class="nav-link">Artists <i class="fas fa-chevron-down" /></nuxt-link>
                   <ul class="dropdown-menu">
@@ -39,14 +33,12 @@
                     Auctions
                   </nuxt-link>
                 </li>
-                <!-- <li class="nav-item">
-                  <nuxt-link to="/press" class="nav-link">
-                    Press
-                  </nuxt-link>
-                </li> -->
                 <li class="nav-item p-relative">
                   <nuxt-link to="/press" class="nav-link">Press <i class="fas fa-chevron-down" /></nuxt-link>
                   <ul class="dropdown-menu">
+                    <li class="nav-item">
+                      <nuxt-link to="/press" class="nav-link">Current Press</nuxt-link>
+                    </li>
                     <li class="nav-item">
                       <nuxt-link to="/press/archive" class="nav-link">Press Archive</nuxt-link>
                     </li>
