@@ -31,6 +31,9 @@ export default {
       return this.orderResult.artwork
     },
   },
+  async middleware({ store, redirect, params }) {
+    await store.dispatch("user/fetchCompletedOrder")
+  },
   head() {
     return {
       title: `Order Receipt - The Art House Gallery`,
