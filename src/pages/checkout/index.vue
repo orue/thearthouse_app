@@ -182,7 +182,7 @@ export default {
       card: null,
       cardError: null,
       countries: countryData,
-      orderResult: null,
+      order: {},
       shippingAddress: {},
       billingAddress: {},
       sameAddress: false,
@@ -192,9 +192,6 @@ export default {
     ...mapState({
       user: (state) => {
         return state.user ? state.user.user : {}
-      },
-      order: (state) => {
-        return state.user.order || {}
       },
     }),
     fullName() {
@@ -229,6 +226,7 @@ export default {
     if (itemsInCart === 0) {
       return redirect("/")
     }
+    this.order = store.state.user.order
   },
   async mounted() {
     const elements = this.$stripe.elements()
@@ -336,8 +334,9 @@ export default {
             if (result.paymentIntent.status === "succeeded") {
               self.$store
                 .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
-                .then((orderResult) => {
-                  self.orderResult = orderResult
+                .then((completedOrder) => {
+                  // todo: if we're redirecting, we shouldn't need to set this.order
+                  self.order = completedOrder
                   self.$router.push("/checkout/success")
                 })
                 .catch((error) => {

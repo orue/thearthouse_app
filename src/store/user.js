@@ -1,7 +1,6 @@
 export const state = () => ({
   user: {},
   order: {},
-  orderResult: {},
 })
 
 export const actions = {
@@ -67,16 +66,7 @@ export const actions = {
 
     try {
       const order = await this.$axios.get(`/users/${state.user.id}/cart`)
-      commit("order", order.data)
-    } catch (error) {
-      return Promise.reject(error)
-    }
-  },
-  async fetchCompletedOrder({ commit, state }) {
-    try {
-      const order = require("./testCompletedOrder.json")
-      commit("order", order)
-      commit("completeOrder", order)
+      commit("setOrder", order.data)
     } catch (error) {
       return Promise.reject(error)
     }
@@ -87,8 +77,7 @@ export const actions = {
 
     try {
       await this.$axios.delete("/users/cart")
-      commit("order", {})
-      commit("completeOrder", {})
+      commit("setOrder", {})
     } catch (error) {
       return Promise.reject(error)
     }
@@ -100,7 +89,7 @@ export const actions = {
       const payload = { shippingMethod: "domesticShipping" }
       const orderResponse = await this.$axios.post(url, payload)
       const order = orderResponse.data
-      commit("order", order)
+      commit("setOrder", order)
       return order
     } catch (error) {
       console.error(error)
@@ -114,11 +103,21 @@ export const actions = {
       const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/completeOrder`
       const payload = { order, stripeResult }
       const orderResponse = await this.$axios.post(url, payload)
-      const orderResult = orderResponse.data
-      commit("completeOrder", orderResult)
-      return orderResult
+      const completedOrder = orderResponse.data
+      commit("setOrder", completedOrder)
+      return completedOrder
     } catch (error) {
       console.error(error)
+      return Promise.reject(error)
+    }
+  },
+
+  async fetchCompletedOrder({ commit, state }) {
+    try {
+      const order = require("./testCompletedOrder.json")
+      commit("order", order)
+      commit("completeOrder", order)
+    } catch (error) {
       return Promise.reject(error)
     }
   },
@@ -169,11 +168,8 @@ export const mutations = {
     if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
     state.user.savedArtworkUrls = state.user.savedArtworkUrls.filter((a) => a != artworkUrl)
   },
-  order(state, order) {
+  setOrder(state, order) {
     state.order = order
-  },
-  completeOrder(state, orderResult) {
-    state.orderResult = orderResult
   },
 }
 
@@ -193,7 +189,7 @@ export const getters = {
   itemsInCart(state) {
     return state.order.artwork && state.order.artwork.id ? 1 : 0
   },
-  orderResult(state) {
-    return state.orderResult || state.order || {}
+  order(state) {
+    return state.order
   },
 }
