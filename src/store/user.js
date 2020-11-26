@@ -72,6 +72,15 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+  async fetchCompletedOrder({ commit, state }) {
+    try {
+      const order = require("./testCompletedOrder.json")
+      commit("order", order)
+      commit("completeOrder", order)
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
 
   async emptyCart({ commit, state }) {
     if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
@@ -185,6 +194,6 @@ export const getters = {
     return state.order.artwork && state.order.artwork.id ? 1 : 0
   },
   orderResult(state) {
-    return state.orderResult
+    return state.orderResult || state.order || {}
   },
 }
