@@ -226,9 +226,10 @@ export default {
     if (itemsInCart === 0) {
       return redirect("/")
     }
-    this.order = store.state.user.order
   },
   async mounted() {
+    this.order = this.$store.state.user.order
+
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
       iconStyle: "solid",
