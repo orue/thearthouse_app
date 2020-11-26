@@ -137,7 +137,7 @@
                       <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" type="checkbox" class="form-check-input" />
+                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
                       <label for="agreement">I agree to the Terms and conditions.</label>
                     </div>
                     <div class="form-check col-md-12 pl-5">
@@ -186,6 +186,7 @@ export default {
       shippingAddress: {},
       billingAddress: {},
       sameAddress: false,
+      agreeToTerms: false,
     }
   },
   computed: {
@@ -267,7 +268,7 @@ export default {
     checkShippingAddress() {
       try {
         if (!this.shippingAddress.isValid) {
-          this.$snotify.error("Please complete required address fields")
+          this.$snotify.error("Please complete required address fields.")
           return false
         }
         return true
@@ -279,11 +280,11 @@ export default {
     checkBilling() {
       try {
         if (document.getElementById("card-errors").textContent !== "") {
-          this.$snotify.error("Please complete required payment information")
+          this.$snotify.error("Please complete required payment information.")
           return false
         }
         if (!this.billingAddress.isValid) {
-          this.$snotify.error("Please complete billing address fields")
+          this.$snotify.error("Please complete billing address fields.")
           return false
         }
         return true
@@ -294,6 +295,10 @@ export default {
     },
     checkReview() {
       try {
+        if (!this.agreeToTerms) {
+          this.$snotify.error("Please agree to the terms and conditions before continuing.")
+          return false
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -313,7 +318,7 @@ export default {
     },
     submitPayment() {
       const self = this
-      console.log("submitPayment")
+
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
