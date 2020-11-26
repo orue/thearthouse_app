@@ -185,7 +185,7 @@ export default {
       order: {},
       shippingAddress: {},
       billingAddress: {},
-      sameAddress: false,
+      sameAddress: true,
       agreeToTerms: false,
     }
   },
@@ -271,6 +271,7 @@ export default {
           this.$snotify.error("Please complete required address fields.")
           return false
         }
+        if (this.sameAddress) this.billingAddress = { ...this.shippingAddress }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
