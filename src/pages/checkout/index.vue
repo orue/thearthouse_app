@@ -140,10 +140,10 @@
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
                       <label for="agreement">I agree to the Terms and conditions.</label>
                     </div>
-                    <div class="form-check col-md-12 pl-5">
+                    <!-- <div class="form-check col-md-12 pl-5">
                       <input id="newsletter" type="checkbox" class="form-check-input" />
-                      <label for="newsletter">Sign Up Newsletter.</label>
-                    </div>
+                      <label for="newsletter">Sign up for our newsletter</label>
+                    </div> -->
                   </div>
                 </div>
               </tab-content>
@@ -218,8 +218,10 @@ export default {
       else return "/artists"
     },
   },
-  async middleware({ store, redirect, params }) {
-    if (IsEmptyObject(store.state.user)) {
+  async middleware({ store, redirect, params, query }) {
+    if (query.id) {
+      await store.dispatch("user/fetchOrder", query.id)
+    } else if (IsEmptyObject(store.state.user)) {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
     }
@@ -319,7 +321,6 @@ export default {
     },
     submitPayment() {
       const self = this
-
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
@@ -327,7 +328,7 @@ export default {
             billing_details: {
               name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
               email: this.email,
-              address: this.billingAddress,
+              // address: this.billingAddress,
             },
           },
         })
@@ -357,6 +358,10 @@ export default {
               // post-payment actions.
             }
           }
+        })
+        .catch((error) => {
+          console.error({ error })
+          self.$snotify.error(error)
         })
     },
   },
