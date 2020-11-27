@@ -15,8 +15,8 @@
         <div class="section-title">
           <h2><span class="dot" /> Thank you. Your order has been received</h2>
         </div>
-        <!-- <p>Order details: {{ order }}</p>
-        <p>Artwork details: {{ artwork }}</p> -->
+        <p>Order details: {{ order }}</p>
+        <p>Artwork details: {{ artwork }}</p>
       </div>
     </section>
   </div>
@@ -28,13 +28,13 @@ import { mapGetters } from "vuex"
 export default {
   name: "Receipt",
   computed: {
-    ...mapGetters("user", ["order"]),
+    ...mapGetters("orders", ["order"]),
     artwork() {
       return this.order.artwork
     },
   },
-  async middleware({ store, redirect, params }) {
-    await store.dispatch("user/fetchCompletedOrder")
+  async mounted() {
+    await this.$store.dispatch("orders/fetchCompletedOrder")
   },
   head() {
     return {

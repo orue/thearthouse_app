@@ -126,8 +126,7 @@ export const actions = {
   async fetchCompletedOrder({ commit, state }) {
     try {
       const order = require("./testCompletedOrder.json")
-      commit("order", order)
-      commit("completeOrder", order)
+      commit("setOrder", order)
     } catch (error) {
       return Promise.reject(error)
     }
