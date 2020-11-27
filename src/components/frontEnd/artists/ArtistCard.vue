@@ -1,8 +1,8 @@
 <template>
-  <div class="row">
+  <div class="row artist-card" @click="$router.push(artistUrl)">
     <div class="col-md-4 artist-info">
       <h3 class="card-title">
-        <nuxt-link :to="`/artists/${artist.slug}`"> {{ artist.name }} </nuxt-link>
+        <nuxt-link :to="artistUrl"> {{ artist.name }} </nuxt-link>
       </h3>
       <h5 class="artist-nationality">{{ artist.nationality }}, {{ artist.dateOfBirth | formatYear }}</h5>
       <h6>
@@ -48,10 +48,18 @@ export default {
   props: {
     artist: { type: Object, required: true },
   },
+  computed: {
+    artistUrl() {
+      return `/artists/${this.artist.slug}`
+    },
+  },
 }
 </script>
 
 <style lang="scss" scoped>
+.artist-card {
+  cursor: pointer;
+}
 .artist-info {
   padding-left: 30px;
 }
