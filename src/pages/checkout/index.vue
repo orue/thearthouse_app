@@ -137,13 +137,13 @@
                       <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" type="checkbox" class="form-check-input" />
+                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
                       <label for="agreement">I agree to the Terms and conditions.</label>
                     </div>
-                    <div class="form-check col-md-12 pl-5">
+                    <!-- <div class="form-check col-md-12 pl-5">
                       <input id="newsletter" type="checkbox" class="form-check-input" />
-                      <label for="newsletter">Sign Up Newsletter.</label>
-                    </div>
+                      <label for="newsletter">Sign up for our newsletter</label>
+                    </div> -->
                   </div>
                 </div>
               </tab-content>
@@ -182,19 +182,17 @@ export default {
       card: null,
       cardError: null,
       countries: countryData,
-      orderResult: null,
+      order: {},
       shippingAddress: {},
       billingAddress: {},
-      sameAddress: false,
+      sameAddress: true,
+      agreeToTerms: false,
     }
   },
   computed: {
     ...mapState({
       user: (state) => {
         return state.user ? state.user.user : {}
-      },
-      order: (state) => {
-        return state.user.order || {}
       },
     }),
     fullName() {
@@ -220,8 +218,10 @@ export default {
       else return "/artists"
     },
   },
-  async middleware({ store, redirect, params }) {
-    if (IsEmptyObject(store.state.user)) {
+  async middleware({ store, redirect, params, query }) {
+    if (query.id) {
+      await store.dispatch("user/fetchOrder", query.id)
+    } else if (IsEmptyObject(store.state.user)) {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
     }
@@ -231,6 +231,8 @@ export default {
     }
   },
   async mounted() {
+    this.order = this.$store.state.user.order
+
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
       iconStyle: "solid",
@@ -268,9 +270,10 @@ export default {
     checkShippingAddress() {
       try {
         if (!this.shippingAddress.isValid) {
-          this.$snotify.error("Please complete required address fields")
+          this.$snotify.error("Please complete required address fields.")
           return false
         }
+        if (this.sameAddress) this.billingAddress = { ...this.shippingAddress }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -280,11 +283,11 @@ export default {
     checkBilling() {
       try {
         if (document.getElementById("card-errors").textContent !== "") {
-          this.$snotify.error("Please complete required payment information")
+          this.$snotify.error("Please complete required payment information.")
           return false
         }
         if (!this.billingAddress.isValid) {
-          this.$snotify.error("Please complete billing address fields")
+          this.$snotify.error("Please complete billing address fields.")
           return false
         }
         return true
@@ -295,6 +298,10 @@ export default {
     },
     checkReview() {
       try {
+        if (!this.agreeToTerms) {
+          this.$snotify.error("Please agree to the terms and conditions before continuing.")
+          return false
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -314,7 +321,6 @@ export default {
     },
     submitPayment() {
       const self = this
-      console.log("submitPayment")
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
@@ -322,7 +328,7 @@ export default {
             billing_details: {
               name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
               email: this.email,
-              address: this.billingAddress,
+              // address: this.billingAddress,
             },
           },
         })
@@ -336,8 +342,9 @@ export default {
             if (result.paymentIntent.status === "succeeded") {
               self.$store
                 .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
-                .then((orderResult) => {
-                  self.orderResult = orderResult
+                .then((completedOrder) => {
+                  // todo: if we're redirecting, we shouldn't need to set this.order
+                  self.order = completedOrder
                   self.$router.push("/checkout/success")
                 })
                 .catch((error) => {
@@ -351,6 +358,10 @@ export default {
               // post-payment actions.
             }
           }
+        })
+        .catch((error) => {
+          console.error({ error })
+          self.$snotify.error(error)
         })
     },
   },
