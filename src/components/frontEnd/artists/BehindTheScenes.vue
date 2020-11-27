@@ -70,7 +70,7 @@
         </client-only>
       </div>
       <div class="col-md-6">
-        <ContactForm title="Contact this Artist" description="" :email-to="artist.email" />
+        <ContactForm title="Contact this Artist" description="" :artist-id="artist.id" />
       </div>
     </div>
   </div>

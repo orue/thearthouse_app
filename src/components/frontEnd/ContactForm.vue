@@ -117,7 +117,13 @@ export default {
   name: "Contact",
   props: {
     title: { type: String, required: true },
-    emailTo: { type: String, required: true },
+    artistId: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
     description: { type: String, required: true },
   },
   data() {
@@ -158,7 +164,7 @@ export default {
       try {
         await this.$store.dispatch("user/contactGallery", {
           form: this.form,
-          emailTo: this.emailTo,
+          artistId: this.artistId,
           sourcePage: this.sourcePage,
         })
         this.$snotify.success("Message Sent!")
