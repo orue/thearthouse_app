@@ -133,9 +133,9 @@ export const actions = {
     }
   },
 
-  async contactGallery({ commit, state }, form) {
+  async contactGallery({ commit, state }, { form, emailTo, sourcePage }) {
     try {
-      const contactResponse = await this.$axios.post("/contactGallery", form)
+      const contactResponse = await this.$axios.post("/contactGallery", { ...form, emailTo, sourcePage })
       const contact = contactResponse.data
       return contact
     } catch (error) {

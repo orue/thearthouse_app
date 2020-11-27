@@ -6,14 +6,14 @@
       </div>
 
       <div class="row">
-        <div class="col-lg-5 col-md-12">
+        <div v-show="description" class="col-lg-5 col-md-12">
           <div class="contact-info">
             <h3>{{ title }}</h3>
             <p>{{ description }}</p>
           </div>
         </div>
 
-        <div class="col-lg-7 col-md-12">
+        <div :class="formClass">
           <div class="contact-form">
             <form id="contactForm" @submit.prevent="sendMessage">
               <div class="row">
@@ -36,11 +36,13 @@
                   <div class="form-group">
                     <label
                       >Email
-                      <span v-show="!$v.form.email.required || !$v.form.email.emailValidator">(required)*</span></label
+                      <span v-show="!$v.form.emailFrom.required || !$v.form.emailFrom.emailValidator"
+                        >(required)*</span
+                      ></label
                     >
                     <input
                       id="email"
-                      v-model="form.email"
+                      v-model="form.emailFrom"
                       :disabled="messageSent"
                       type="email"
                       name="email"
@@ -48,9 +50,9 @@
                       placeholder="Enter your Email Address"
                     />
                   </div>
-                  <div v-if="$v.form.email.$error">
-                    <span v-if="!$v.form.email.required" class="hasError">Email is required</span>
-                    <span v-if="!$v.form.email.emailValidator" class="hasError">Email address is not valid</span>
+                  <div v-if="$v.form.emailFrom.$error">
+                    <span v-if="!$v.form.emailFrom.required" class="hasError">Email is required</span>
+                    <span v-if="!$v.form.emailFrom.emailValidator" class="hasError">Email address is not valid</span>
                   </div>
                 </div>
 
@@ -115,13 +117,14 @@ export default {
   name: "Contact",
   props: {
     title: { type: String, required: true },
+    emailTo: { type: String, required: true },
     description: { type: String, required: true },
   },
   data() {
     return {
       form: {
         name: "",
-        email: "",
+        emailFrom: "",
         phoneNumber: "",
         body: "",
       },
@@ -131,7 +134,7 @@ export default {
   validations: {
     form: {
       name: { required },
-      email: { required, emailValidator: email },
+      emailFrom: { required, emailValidator: email },
       body: { required },
     },
   },
@@ -139,12 +142,25 @@ export default {
     isFormValid() {
       return !this.$v.$invalid
     },
+    formClass() {
+      return this.description ? "col-lg-7 col-md-12" : "col-lg-12 col-md-12"
+    },
+    sourcePage() {
+      try {
+        return this.$nuxt.context.route.fullPath
+      } catch (error) {
+        return "n/a"
+      }
+    },
   },
-  mounted() {},
   methods: {
     async sendMessage() {
       try {
-        await this.$store.dispatch("user/contactGallery", this.form)
+        await this.$store.dispatch("user/contactGallery", {
+          form: this.form,
+          emailTo: this.emailTo,
+          sourcePage: this.sourcePage,
+        })
         this.$snotify.success("Message Sent!")
         this.messageSent = true
       } catch (error) {
