@@ -5,17 +5,19 @@
       <div class="container">
         <ul>
           <li><nuxt-link to="/">Home</nuxt-link></li>
-          <li>Your Order</li>
+          <li>Order details</li>
         </ul>
       </div>
     </div>
     <!-- Start Receipt Area -->
-    <section>
-      <p>
-        Checkout Success!
-      </p>
-      <p>Order details: {{ orderResult }}</p>
-      <p>Artwork details: {{ artwork }}</p>
+    <section class="contact-area ptb-60">
+      <div class="container">
+        <div class="section-title">
+          <h2><span class="dot" /> Thank you. Your order has been received</h2>
+        </div>
+        <!-- <p>Order details: {{ order }}</p>
+        <p>Artwork details: {{ artwork }}</p> -->
+      </div>
     </section>
   </div>
 </template>
@@ -26,10 +28,13 @@ import { mapGetters } from "vuex"
 export default {
   name: "Receipt",
   computed: {
-    ...mapGetters("user", ["orderResult"]),
+    ...mapGetters("user", ["order"]),
     artwork() {
-      return this.orderResult.artwork
+      return this.order.artwork
     },
+  },
+  async middleware({ store, redirect, params }) {
+    await store.dispatch("user/fetchCompletedOrder")
   },
   head() {
     return {
