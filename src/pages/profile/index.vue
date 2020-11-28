@@ -17,7 +17,7 @@
         <div class="col-lg-12 col-md-12 artist-name mb-3">
           <h3>
             My Account:
-            <spam class="text-primary">{{ editedUser.firstName }} {{ editedUser.lastName }} </spam>
+            <span class="text-primary">{{ editedUser.firstName }} {{ editedUser.lastName }} </span>
           </h3>
         </div>
 
@@ -67,7 +67,7 @@
             <b-form class="login-form">
               <b-form-group label="Following Artists">
                 <ul>
-                  <li v-for="artist in editedUser.savedArtists" :key="artist">
+                  <li v-for="artist in editedUser.savedArtists" :key="artist.id">
                     {{ artist }}
                   </li>
                 </ul>
@@ -75,7 +75,7 @@
 
               <b-form-group label="Favorite Artworks">
                 <ul v-show="editedUser.savedArtworks">
-                  <li v-for="artwork in editedUser.savedArtworks" :key="artwork">
+                  <li v-for="artwork in editedUser.savedArtworks" :key="artwork.id">
                     {{ artwork }}
                   </li>
                   <ul />
