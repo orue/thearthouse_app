@@ -17,7 +17,7 @@
         <div class="col-lg-12 col-md-12 artist-name mb-3">
           <h3>
             My Account:
-            <spam class="text-primary">Carlos Orue {{ editedUser.firstName }} {{ editedUser.lastName }} </spam>
+            <spam class="text-primary">{{ editedUser.firstName }} {{ editedUser.lastName }} </spam>
           </h3>
         </div>
 
@@ -28,9 +28,6 @@
             <div class="row">
               <div class="col-md-6">
                 <h6>Contact Information</h6>
-                <p>
-                  Carlos Orue
-                </p>
                 <p>{{ editedUser.firstName }} {{ editedUser.lastName }}</p>
                 <p>
                   {{ email }}
