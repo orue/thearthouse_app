@@ -14,26 +14,7 @@
         <div class="section-title">
           <h2><span class="dot" />Your order has been received</h2>
         </div>
-        <div class="row">
-          <div class="col-md-8">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th scope="col">Order Number</th>
-                  <th scope="col">Date</th>
-                  <th scope="col">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{{ order.id }}</td>
-                  <td>{{ order.datePaid | formatDateTime }}</td>
-                  <td>{{ order.totalPrice | formatCurrency }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <OrdersTable :order="order" />
         <OrderDetail :order="order" />
       </div>
     </section>
@@ -42,18 +23,17 @@
 
 <script>
 import { mapGetters } from "vuex"
-import OrderDetail from "@/components/frontEnd/OrderDetail.vue"
+import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
+import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
+
 export default {
   name: "Receipt",
-  components: { OrderDetail },
+  components: { OrderDetail, OrdersTable },
   computed: {
     ...mapGetters("orders", ["order"]),
-    artwork() {
-      return this.order.artwork || {}
-    },
   },
   async mounted() {
-    await this.$store.dispatch("orders/fetchCompletedOrder")
+    if (this.order.id === undefined) await this.$store.dispatch("orders/fetchCompletedOrder")
   },
   head() {
     return {
@@ -62,6 +42,3 @@ export default {
   },
 }
 </script>
-
-<style lang="scss" scoped />
-</template>
