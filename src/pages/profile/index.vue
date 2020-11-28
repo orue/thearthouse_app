@@ -32,7 +32,7 @@
                 <p>
                   {{ email }}
                   <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a>
-                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Rest Password</a>
+                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Reset Password</a>
                 </p>
               </div>
             </div>
