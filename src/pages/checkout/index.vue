@@ -99,7 +99,7 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
-                  <!-- <Email v-model="email" /> -->
+                  <Email v-model="email" />
 
                   <div class="form-check col-md-12 pl-5 my-4">
                     <input
@@ -169,12 +169,13 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
+import Email from "@/components/UI/Email"
 
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address },
+  components: { Address, Email },
   data() {
     return {
       promoCodeDiscount: null,
@@ -183,6 +184,7 @@ export default {
       cardError: null,
       countries: countryData,
       order: {},
+      email: "",
       shippingAddress: {},
       billingAddress: {},
       sameAddress: true,
@@ -195,6 +197,9 @@ export default {
         return state.user ? state.user.user : {}
       },
     }),
+    userEmail() {
+      return this.user.email || ""
+    },
     fullName() {
       return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
     },
@@ -232,6 +237,7 @@ export default {
   },
   async mounted() {
     this.order = this.$store.state.user.order
+    this.email = this.userEmail
 
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
@@ -325,6 +331,7 @@ export default {
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
             card: this.card,
+            receipt_email: this.email,
             billing_details: {
               name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
               email: this.email,

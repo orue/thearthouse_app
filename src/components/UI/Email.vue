@@ -37,6 +37,9 @@ export default {
       return !this.$v.$invalid
     },
   },
+  mounted() {
+    this.email = this.value
+  },
   methods: {
     emailChanged() {
       if (this.isValid) {
