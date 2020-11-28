@@ -52,13 +52,13 @@
                 </div>
                 <span class="text-muted">$5</span>
               </li> -->
-              <li class="list-group-item d-flex justify-content-between bg-light">
+              <!-- <li class="list-group-item d-flex justify-content-between bg-light">
                 <div class="text-primary">
                   <h6 class="my-0">Promo code</h6>
                   <small>&nbsp;</small>
                 </div>
                 <span class="text-primary">{{ promoCodeDiscount | formatCurrency }}</span>
-              </li>
+              </li> -->
               <li class="list-group-item d-flex justify-content-between">
                 <span>Total (USD)</span>
                 <strong>{{ order.totalPrice | formatCurrency }}</strong>
