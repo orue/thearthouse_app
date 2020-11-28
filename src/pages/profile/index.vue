@@ -139,8 +139,13 @@ export default {
   },
   methods: {
     async updatePreferences() {
-      await this.$store.dispatch("user/updateUser", this.editedUser)
-      this.$snotify.success("Preferences saved!", { duration: 3000 })
+      try {
+        await this.$store.dispatch("user/updateUser", this.editedUser)
+        this.$snotify.success("Preferences saved!", { duration: 3000 })
+      } catch (error) {
+        console.error(error)
+        this.$snotify.error(error, { duration: 3000 })
+      }
     },
     async verifyEmail() {
       this.$store.dispatch("auth/verifyEmail").then(() => {

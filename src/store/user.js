@@ -48,16 +48,17 @@ export const actions = {
       Promise.reject(error)
     }
   },
-  async updateUser({ commit, rootState }, user) {
+  async updateUser({ commit, state, rootState }, user) {
     try {
       const attributesToWrite = ["firstName", "lastName"]
-      const authUser = rootState["auth/user"]
+      const authUser = rootState.auth.user
       if (user.email !== authUser.email) {
         // todo: send an email verification link
       }
       const filteredUser = { firstName: user.firstName, lastName: user.lastName }
       await this.$axios.patch(`/users/${state.user.id}`, filteredUser)
     } catch (error) {
+      console.error(error.message)
       Promise.reject(error)
     }
   },
