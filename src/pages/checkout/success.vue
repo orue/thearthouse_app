@@ -14,7 +14,7 @@
         <div class="section-title">
           <h2><span class="dot" />Your order has been received</h2>
         </div>
-        <OrdersTable :order="order" />
+        <OrdersTable :orders="[order]" />
         <OrderDetail :order="order" />
       </div>
     </section>
