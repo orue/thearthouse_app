@@ -89,6 +89,13 @@
 
           <b-tab>
             <template slot="title">My Orders</template>
+            <div v-show="orders">
+              <OrdersTable :orders="orders" @SelectedRow="SelectOrder" />
+              <OrderDetail v-show="selectedOrder.id" :order="selectedOrder" />
+            </div>
+            <ul v-show="!orders">
+              <li>All of your completed orders will appear here.</li>
+            </ul>
           </b-tab>
           <b-tab>
             <template slot="title">Address Book</template>
@@ -104,13 +111,16 @@
 <script>
 import { mapGetters, mapState } from "vuex"
 import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
+import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
+import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
 
 export default {
   name: "Profile",
-  components: { ChangeEmailModal },
+  components: { ChangeEmailModal, OrdersTable, OrderDetail },
   data() {
     return {
-      editedUser: { savedArtists: [], savedArtworks: [] },
+      editedUser: { savedArtists: [], savedArtworks: [], orders: [] },
+      selectedOrder: {},
     }
   },
   computed: {
@@ -123,6 +133,9 @@ export default {
     // fullName() {
     //   return this.user.firstName + " " + this.user.lastName
     // },
+    orders() {
+      return this.user.orders || []
+    },
     email() {
       if (this.user && this.user.email) {
         return this.user.email
@@ -146,6 +159,9 @@ export default {
         console.error(error)
         this.$snotify.error(error, { duration: 3000 })
       }
+    },
+    SelectOrder(order) {
+      this.selectedOrder = order
     },
     async verifyEmail() {
       this.$store.dispatch("auth/verifyEmail").then(() => {
