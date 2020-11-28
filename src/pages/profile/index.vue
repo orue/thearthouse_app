@@ -17,7 +17,7 @@
         <div class="col-lg-12 col-md-12 artist-name mb-3">
           <h3>
             My Account:
-            <spam class="text-primary">Carlos Orue {{ editedUser.firstName }} {{ editedUser.lastName }} </spam>
+            <span class="text-primary">{{ editedUser.firstName }} {{ editedUser.lastName }} </span>
           </h3>
         </div>
 
@@ -28,14 +28,11 @@
             <div class="row">
               <div class="col-md-6">
                 <h6>Contact Information</h6>
-                <p>
-                  Carlos Orue
-                </p>
                 <p>{{ editedUser.firstName }} {{ editedUser.lastName }}</p>
                 <p>
                   {{ email }}
                   <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a>
-                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Rest Password</a>
+                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Reset Password</a>
                 </p>
               </div>
             </div>
@@ -70,7 +67,7 @@
             <b-form class="login-form">
               <b-form-group label="Following Artists">
                 <ul>
-                  <li v-for="artist in editedUser.savedArtists" :key="artist">
+                  <li v-for="artist in editedUser.savedArtists" :key="artist.id">
                     {{ artist }}
                   </li>
                 </ul>
@@ -78,7 +75,7 @@
 
               <b-form-group label="Favorite Artworks">
                 <ul v-show="editedUser.savedArtworks">
-                  <li v-for="artwork in editedUser.savedArtworks" :key="artwork">
+                  <li v-for="artwork in editedUser.savedArtworks" :key="artwork.id">
                     {{ artwork }}
                   </li>
                   <ul />
@@ -92,9 +89,31 @@
 
           <b-tab>
             <template slot="title">My Orders</template>
+            <div v-show="orders">
+              <OrdersTable :orders="orders" @SelectedRow="SelectOrder" />
+              <OrderDetail v-show="selectedOrder.id" :order="selectedOrder" />
+            </div>
+            <ul v-show="!orders">
+              <li>All of your completed orders will appear here.</li>
+            </ul>
           </b-tab>
           <b-tab>
             <template slot="title">Address Book</template>
+            <ul v-show="editedUser.addresses">
+              <li v-for="(address, idx) in editedUser.addresses" :key="idx">
+                <div class="col-md-8 pb-3">
+                  <p class="text-muted">{{ address.firstName }} {{ address.lastName }}</p>
+                  <p class="text-muted">{{ address.address1 }}</p>
+                  <p v-show="address.address2" class="text-muted">{{ address.address2 }}</p>
+                  <p class="text-muted">{{ address.city }} {{ address.stateProvinceRegion }} {{ address.postalCode }}</p>
+                  <p class="text-muted">{{ address.selectedCountry }}</p>
+                </div>
+              </li>
+              <ul />
+            </ul>
+            <ul v-show="!editedUser.addresses">
+              <li>Any saved addresses from previous orders will appear here.</li>
+            </ul>
           </b-tab>
           <b-tab>
             <template slot="title">Notifications</template>
@@ -107,13 +126,16 @@
 <script>
 import { mapGetters, mapState } from "vuex"
 import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
+import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
+import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
 
 export default {
   name: "Profile",
-  components: { ChangeEmailModal },
+  components: { ChangeEmailModal, OrdersTable, OrderDetail },
   data() {
     return {
-      editedUser: { savedArtists: [], savedArtworks: [] },
+      editedUser: { savedArtists: [], savedArtworks: [], orders: [] },
+      selectedOrder: {},
     }
   },
   computed: {
@@ -126,6 +148,9 @@ export default {
     // fullName() {
     //   return this.user.firstName + " " + this.user.lastName
     // },
+    orders() {
+      return this.user.orders || []
+    },
     email() {
       if (this.user && this.user.email) {
         return this.user.email
@@ -142,8 +167,16 @@ export default {
   },
   methods: {
     async updatePreferences() {
-      await this.$store.dispatch("user/updateUser", this.editedUser)
-      this.$snotify.success("Preferences saved!", { duration: 3000 })
+      try {
+        await this.$store.dispatch("user/updateUser", this.editedUser)
+        this.$snotify.success("Preferences saved!", { duration: 3000 })
+      } catch (error) {
+        console.error(error)
+        this.$snotify.error(error, { duration: 3000 })
+      }
+    },
+    SelectOrder(order) {
+      this.selectedOrder = order
     },
     async verifyEmail() {
       this.$store.dispatch("auth/verifyEmail").then(() => {

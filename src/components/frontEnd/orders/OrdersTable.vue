@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <div class="col-md-8">
+    <div class="col-md-10">
       <table class="table">
         <thead>
           <tr>
@@ -10,9 +10,9 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="order in orders" :key="order.id">
+          <tr v-for="order in orders" :key="order.id" @click="SelectRow(order)">
             <td>{{ order.id }}</td>
-            <td>{{ order.datePaid | formatDateTime }}</td>
+            <td>{{ order.dateCompleted || order.datePaid | formatDateTime }}</td>
             <td>{{ order.totalPrice | formatCurrency }}</td>
           </tr>
         </tbody>
@@ -26,6 +26,16 @@ export default {
   name: "OrdersTable",
   props: {
     orders: { type: Array, required: true },
+  },
+  data() {
+    return {
+      selectedRow: null,
+    }
+  },
+  methods: {
+    SelectRow(order) {
+      this.$emit("SelectedRow", order)
+    },
   },
 }
 </script>
