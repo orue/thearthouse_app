@@ -99,6 +99,21 @@
           </b-tab>
           <b-tab>
             <template slot="title">Address Book</template>
+            <ul v-show="editedUser.addresses">
+              <li v-for="(address, idx) in editedUser.addresses" :key="idx">
+                <div class="col-md-8 pb-3">
+                  <p class="text-muted">{{ address.firstName }} {{ address.lastName }}</p>
+                  <p class="text-muted">{{ address.address1 }}</p>
+                  <p v-show="address.address2" class="text-muted">{{ address.address2 }}</p>
+                  <p class="text-muted">{{ address.city }} {{ address.stateProvinceRegion }} {{ address.postalCode }}</p>
+                  <p class="text-muted">{{ address.selectedCountry }}</p>
+                </div>
+              </li>
+              <ul />
+            </ul>
+            <ul v-show="!editedUser.addresses">
+              <li>Any saved addresses from previous orders will appear here.</li>
+            </ul>
           </b-tab>
           <b-tab>
             <template slot="title">Notifications</template>
