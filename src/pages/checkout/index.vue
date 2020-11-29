@@ -156,7 +156,7 @@
               </tab-content> -->
             </form-wizard>
           </div>
-          <!-- End checkou form -->
+          <!-- End checkout form -->
         </div>
       </div>
     </section>
@@ -358,6 +358,7 @@ export default {
               state: this.shippingAddress.stateProvinceRegion,
             },
             name: `${this.shippingAddress.firstName} ${this.shippingAddress.lastName}`,
+            phone: this.phone,
           },
           receipt_email: this.email,
         })
@@ -375,6 +376,7 @@ export default {
                   order: self.order,
                   shippingAddress: self.shippingAddress,
                   billingAddress: self.billingAddress,
+                  phone: self.phone,
                 })
                 .then((completedOrder) => {
                   self.$store.dispatch("user/emptyCart")

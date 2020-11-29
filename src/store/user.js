@@ -109,10 +109,11 @@ export const actions = {
     }
   },
 
-  async completeOrder({ commit }, { stripeResult, order, shippingAddress, billingAddress }) {
+  async completeOrder({ commit }, { stripeResult, order, shippingAddress, billingAddress, phone }) {
     try {
       order.shippingAddress = shippingAddress
       order.billingAddress = billingAddress
+      order.phone = phone
       const artwork = order.artwork
       const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/completeOrder`
       const payload = { order, stripeResult }
