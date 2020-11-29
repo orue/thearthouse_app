@@ -334,7 +334,14 @@ export default {
             billing_details: {
               name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
               email: this.email,
-              // address: this.billingAddress,
+              address: {
+                line1: this.billingAddress.address1,
+                line2: this.billingAddress.address2,
+                city: this.billingAddress.city,
+                country: this.billingAddress.selectedCountry,
+                postal_code: this.billingAddress.postalCode,
+                state: this.billingAddress.stateProvinceRegion,
+              },
             },
           },
           shipping: {
