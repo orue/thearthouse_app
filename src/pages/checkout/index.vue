@@ -100,6 +100,7 @@
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
                   <Email v-model="email" />
+                  <Phone v-model="phone" />
 
                   <div class="form-check col-md-12 pl-5 my-4">
                     <input
@@ -170,12 +171,13 @@ import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
+import Phone from "@/components/UI/Phone"
 
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address, Email },
+  components: { Address, Email, Phone },
   data() {
     return {
       promoCodeDiscount: null,
@@ -185,6 +187,7 @@ export default {
       countries: countryData,
       order: {},
       email: "",
+      phone: "",
       shippingAddress: {},
       billingAddress: {},
       sameAddress: true,
