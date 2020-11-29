@@ -17,23 +17,40 @@
         <div class="col-lg-12 col-md-12 artist-name mb-3">
           <h3>
             My Account:
-            <span class="text-primary">{{ editedUser.firstName }} {{ editedUser.lastName }} </span>
+            <span class="text-primary">{{ fullName }} </span>
           </h3>
         </div>
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
           <b-tab>
             <template slot="title">Account</template>
-            <h5 class="pb-3">Account Information</h5>
+            <h4 class="pb-3">Account Information</h4>
             <div class="row">
               <div class="col-md-6">
                 <h6>Contact Information</h6>
-                <p>{{ editedUser.firstName }} {{ editedUser.lastName }}</p>
+                <p>{{ fullName }}</p>
                 <p>
                   {{ email }}
                   <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a>
                   <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Reset Password</a>
                 </p>
+              </div>
+              <div class="col-md-6">
+                <h6>Shipping Address</h6>
+                <ul v-show="editedUser.addresses">
+                  <li v-for="(address, idx) in editedUser.addresses" :key="idx">
+                    <div class="col-md-8 pb-3">
+                      <p class="text-muted">{{ address.firstName }} {{ address.lastName }}</p>
+                      <p class="text-muted">{{ address.address1 }}</p>
+                      <p v-show="address.address2" class="text-muted">{{ address.address2 }}</p>
+                      <p class="text-muted">{{ address.city }} {{ address.stateProvinceRegion }} {{ address.postalCode }}</p>
+                      <p class="text-muted">{{ address.selectedCountry }}</p>
+                    </div>
+                  </li>
+                </ul>
+                <ul v-show="!editedUser.addresses">
+                  <li>Any saved addresses from previous orders will appear here.</li>
+                </ul>
               </div>
             </div>
             <hr />
@@ -98,24 +115,6 @@
             </ul>
           </b-tab>
           <b-tab>
-            <template slot="title">Address Book</template>
-            <ul v-show="editedUser.addresses">
-              <li v-for="(address, idx) in editedUser.addresses" :key="idx">
-                <div class="col-md-8 pb-3">
-                  <p class="text-muted">{{ address.firstName }} {{ address.lastName }}</p>
-                  <p class="text-muted">{{ address.address1 }}</p>
-                  <p v-show="address.address2" class="text-muted">{{ address.address2 }}</p>
-                  <p class="text-muted">{{ address.city }} {{ address.stateProvinceRegion }} {{ address.postalCode }}</p>
-                  <p class="text-muted">{{ address.selectedCountry }}</p>
-                </div>
-              </li>
-              <ul />
-            </ul>
-            <ul v-show="!editedUser.addresses">
-              <li>Any saved addresses from previous orders will appear here.</li>
-            </ul>
-          </b-tab>
-          <b-tab>
             <template slot="title">Notifications</template>
           </b-tab>
         </b-tabs>
@@ -145,9 +144,9 @@ export default {
       },
     }),
     // TODO: Create a Full Name
-    // fullName() {
-    //   return this.user.firstName + " " + this.user.lastName
-    // },
+    fullName() {
+      return this.user.firstName + " " + this.user.lastName
+    },
     orders() {
       return this.user.orders || []
     },
