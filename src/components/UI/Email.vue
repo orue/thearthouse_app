@@ -37,6 +37,11 @@ export default {
       return !this.$v.$invalid
     },
   },
+  watch: {
+    value(newVal) {
+      this.email = this.value
+    },
+  },
   mounted() {
     this.email = this.value
   },
