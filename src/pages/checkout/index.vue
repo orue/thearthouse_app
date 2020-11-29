@@ -377,6 +377,7 @@ export default {
                   shippingAddress: self.shippingAddress,
                   billingAddress: self.billingAddress,
                   phone: self.phone,
+                  email: self.email,
                 })
                 .then((completedOrder) => {
                   self.$store.dispatch("user/emptyCart")

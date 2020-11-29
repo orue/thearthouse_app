@@ -1,0 +1,55 @@
+{
+  "id": "5ae4HsHSHRK0aqJGHrHd",
+  "status": 1,
+  "artwork": {
+    "id": "uJzOhWgCPJPWciYAEXLf",
+    "title": "HomerJ",
+    "artistName": "mr rebando",
+    "artistSlug": "mr-rebando",
+    "url": "/artists/mr-rebando/artworks/homerj",
+    "primaryImage": {
+      "cmsTableThumbUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/homer-simpson-03---beer_x80.png",
+      "thumbUrl_x180": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/Homer Simpson 03 - Beer.png",
+      "cmsFormThumbUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/homer-simpson-03---beer_x130.png",
+      "uncroppedImageUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/Homer Simpson 03 - Beer.png",
+      "thumbUrl_265x": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/Homer Simpson 03 - Beer.png",
+      "coverImageUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/homer-simpson-03---beer_cropped_20200918135315_270x270.png",
+      "imageUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/Homer Simpson 03 - Beer.png",
+      "fileName": "Homer Simpson 03 - Beer.png"
+    },
+    "thumbUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/artworks/uJzOhWgCPJPWciYAEXLf/homer-simpson-03---beer_x130.png",
+    "publishYear": "2020",
+    "domesticShipping": "12",
+    "internationalShipping": "12"
+  },
+  "artworkPrice": 2.5,
+  "shippingMethod": "domesticShipping",
+  "shippingPrice": 12,
+  "totalPrice": 14.5,
+  "userId": "3A7MCHT9oThxb9M8kmRIwTMQY8Y2",
+  "paymentIntentSecret": "pi_1Hsxb6AtjmY2tv1f9At6aP6q_secret_5TQKRgrn9oO5OUMOLuuYLpP2C",
+  "paymentIntentAmount": 1450,
+  "shippingAddress": {
+    "firstName": "Michael",
+    "lastName": "Reband",
+    "address1": "634 Ironwood Dr.",
+    "address2": "",
+    "city": "ELK GROVE VILLAGE",
+    "selectedCountry": "US",
+    "stateProvinceRegion": "ILLINOIS",
+    "postalCode": "60007",
+    "isValid": true
+  },
+  "billingAddress": {
+    "firstName": "Michael",
+    "lastName": "Reband",
+    "address1": "634 Ironwood Dr.",
+    "address2": "",
+    "city": "ELK GROVE VILLAGE",
+    "selectedCountry": "US",
+    "stateProvinceRegion": "ILLINOIS",
+    "postalCode": "60007",
+    "isValid": true
+  },
+  "phone": "(312) 731-8263"
+}
