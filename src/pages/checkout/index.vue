@@ -99,9 +99,11 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
-                  <Email v-model="email" />
-                  <Phone v-model="phone" />
 
+                  <Email v-model="email" />
+                  <div class="form-group col-md-12 order-md-1">
+                    <vue-phone-number-input v-model="phone" />
+                  </div>
                   <div class="form-check col-md-12 pl-5 my-4">
                     <input
                       id="sameAddress"
@@ -171,13 +173,12 @@ import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
-import Phone from "@/components/UI/Phone"
 
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address, Email, Phone },
+  components: { Address, Email },
   data() {
     return {
       promoCodeDiscount: null,
