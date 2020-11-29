@@ -373,9 +373,8 @@ export default {
                   billingAddress: self.billingAddress,
                 })
                 .then((completedOrder) => {
-                  // todo: if we're redirecting, we shouldn't need to set this.order
-                  self.order = completedOrder
-                  self.$router.push("/checkout/success")
+                  self.$store.dispatch("user/emptyCart")
+                  self.$router.push(`/checkout/success?orderId=${self.order.id}`)
                 })
                 .catch((error) => {
                   console.error({ error })
