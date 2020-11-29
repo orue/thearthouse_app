@@ -16,71 +16,65 @@
       <div class="container">
         <div class="col-lg-12 col-md-12 artist-name mb-3">
           <h3>
-            My Account:
-            <span class="text-primary">{{ fullName }} </span>
+            Your Account
           </h3>
         </div>
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
-          <b-tab>
+          <b-tab active>
             <template slot="title">Account</template>
             <h4 class="pb-3">Account Information</h4>
             <div class="row">
               <div class="col-md-6">
                 <h6>Contact Information</h6>
                 <p>{{ fullName }}</p>
-                <p>
-                  {{ email }}
-                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a>
-                  <a v-b-modal.modal-prevent-closing Class="text-primary py-1">Reset Password</a>
-                </p>
+                <p>{{ email }}<a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a></p>
+                <a Class="text-primary py-1">Reset Password</a>
+                <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
               </div>
               <div class="col-md-6">
                 <h6>Shipping Address</h6>
-                <ul v-show="editedUser.addresses">
-                  <li v-for="(address, idx) in editedUser.addresses" :key="idx">
-                    <div class="col-md-8 pb-3">
-                      <p class="text-muted">{{ address.firstName }} {{ address.lastName }}</p>
-                      <p class="text-muted">{{ address.address1 }}</p>
-                      <p v-show="address.address2" class="text-muted">{{ address.address2 }}</p>
-                      <p class="text-muted">{{ address.city }} {{ address.stateProvinceRegion }} {{ address.postalCode }}</p>
-                      <p class="text-muted">{{ address.selectedCountry }}</p>
-                    </div>
-                  </li>
-                </ul>
-                <ul v-show="!editedUser.addresses">
-                  <li>Any saved addresses from previous orders will appear here.</li>
-                </ul>
+                <div v-if="editedUser.address">
+                  <div>
+                    <p>{{ editedUser.address.firstName }} {{ editedUser.address.lastName }}</p>
+                    <p>{{ editedUser.address.address1 }}</p>
+                    <p v-show="editedUser.address.address2">{{ editedUser.address.address2 }}</p>
+                    <p>
+                      {{ editedUser.address.city }} {{ editedUser.address.stateProvinceRegion }}
+                      {{ editedUser.address.postalCode }}
+                    </p>
+                    <p>{{ editedUser.address.selectedCountry }}</p>
+                  </div>
+                </div>
+                <div v-else>
+                  <p>Any saved addresses from previous orders will appear here.</p>
+                </div>
               </div>
             </div>
-            <hr />
-            <b-form>
-              <b-form-group label="First Name">
+
+            <b-form class="mt-3">
+              <!-- <b-form-group label="First Name">
                 <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
               </b-form-group>
               <b-form-group label="Last Name">
                 <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
-              </b-form-group>
-
-              <span>
-                {{ `Email address: ${email}` }}
-                <b-button v-b-modal.modal-prevent-closing>Change Email</b-button>
-              </span>
-              <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
+              </b-form-group> -->
 
               <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
               <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
-
-              <button type="button" class="btn btn-success" @click.prevent="updatePreferences">
-                Update Preferences
-              </button>
-              <b-button class="btn btn-error" @click.prevent="deleteAccount">
-                <span>Delete Account</span>
-              </b-button>
+              <hr />
+              <div class="d-flex flex-row-reverse">
+                <b-button class="btn btn-danger mx-1" @click.prevent="deleteAccount">
+                  <span>Delete Account</span>
+                </b-button>
+                <button type="button" class="btn btn-primary mx-1" @click.prevent="updatePreferences">
+                  Update Preferences
+                </button>
+              </div>
             </b-form>
           </b-tab>
-          <b-tab active>
-            <template slot="title">Follows</template>
+          <b-tab>
+            <template slot="title">My Saved Items</template>
             <div>
               <h4 class="text-primary pb-2">Following Artists</h4>
               <div class="row">
@@ -112,7 +106,7 @@
             <hr />
 
             <div>
-              <h4 class="text-primary py-2">Following Artworks</h4>
+              <h4 class="text-primary py-2">Saved Artworks</h4>
               <div class="row">
                 <div
                   v-for="artwork in editedUser.savedArtworks"
@@ -127,10 +121,13 @@
                     </div>
                     <div class="blog-post-content">
                       <h5>
+                        {{ artwork.artistName }}
+                      </h5>
+                      <h3>
                         <nuxt-link :to="artwork.url">
                           {{ artwork.title }}
                         </nuxt-link>
-                      </h5>
+                      </h3>
                     </div>
                   </div>
                 </div>
@@ -151,9 +148,9 @@
               <li>All of your completed orders will appear here.</li>
             </ul>
           </b-tab>
-          <b-tab>
+          <!-- <b-tab>
             <template slot="title">Notifications</template>
-          </b-tab>
+          </b-tab> -->
         </b-tabs>
       </div>
     </section>
@@ -180,7 +177,6 @@ export default {
         return { ...state.user.user, emailVerified: state.auth.user && state.auth.user.emailVerified }
       },
     }),
-    // TODO: Create a Full Name
     fullName() {
       return this.user.firstName + " " + this.user.lastName
     },
@@ -263,4 +259,16 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.single-blog-post .blog-post-content h3 {
+  font-size: 16px;
+  font-weight: 400;
+}
+.single-blog-post .blog-post-content h3 a {
+  color: var(--primary);
+}
+a {
+  text-decoration: none;
+  background-color: transparent;
+}
+</style>
