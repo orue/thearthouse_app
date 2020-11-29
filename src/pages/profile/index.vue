@@ -22,21 +22,25 @@
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
-            <template slot="title">Account</template>
-            <h4 class="pb-3">Account Information</h4>
+            <template slot="title">My Account</template>
+            <h4 class="pb-3">Your <span class="text-primary">The Art House Gallery</span> Profile</h4>
+            <hr />
             <div class="row">
               <div class="col-md-6">
-                <h6>Contact Information</h6>
-                <p>{{ fullName }}</p>
-                <p>{{ email }}<a v-b-modal.modal-prevent-closing Class="text-primary py-1">Change Email</a></p>
-                <a Class="text-primary py-1">Reset Password</a>
+                <h5 class="pb-2">Contact Information</h5>
+                <h6 class="my-2">{{ fullName }}</h6>
+                <div class="pt-3">
+                  <span class="text-muted">{{ email }}</span>
+                  <a v-b-modal.modal-prevent-closing Class="text-primary">Change Email</a>
+                </div>
+                <a Class="text-primary pt-2">Reset Password</a>
                 <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
               </div>
               <div class="col-md-6">
-                <h6>Shipping Address</h6>
+                <h5 class="pb-2">Shipping Address</h5>
                 <div v-if="editedUser.address">
                   <div>
-                    <p>{{ editedUser.address.firstName }} {{ editedUser.address.lastName }}</p>
+                    <h6 class="my-2 text-muted">{{ editedUser.address.firstName }} {{ editedUser.address.lastName }}</h6>
                     <p>{{ editedUser.address.address1 }}</p>
                     <p v-show="editedUser.address.address2">{{ editedUser.address.address2 }}</p>
                     <p>
@@ -60,7 +64,7 @@
                 <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
               </b-form-group> -->
 
-              <b-form-group v-show="user && user.emailVerified" label="Email has been verified" />
+              <b-form-group v-show="user && user.emailVerified" class="text-muted" label="Email has been verified" />
               <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
               <hr />
               <div class="d-flex flex-row-reverse">
