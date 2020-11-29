@@ -64,14 +64,14 @@
                 <strong>{{ order.totalPrice | formatCurrency }}</strong>
               </li>
             </ul>
-            <form class="card p-2">
+            <!-- <form class="card p-2">
               <div class="input-group">
                 <input type="text" class="form-control" placeholder="Promo code" />
                 <div class="input-group-append">
                   <button type="submit" class="btn btn-secondary">Redeem</button>
                 </div>
               </div>
-            </form>
+            </form> -->
           </div>
 
           <!-- Checkout form -->
@@ -99,8 +99,11 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
-                  <!-- <Email v-model="email" /> -->
 
+                  <Email v-model="email" />
+                  <div class="form-group col-md-12 order-md-1">
+                    <vue-phone-number-input v-model="phone" />
+                  </div>
                   <div class="form-check col-md-12 pl-5 my-4">
                     <input
                       id="sameAddress"
@@ -153,7 +156,7 @@
               </tab-content> -->
             </form-wizard>
           </div>
-          <!-- End checkou form -->
+          <!-- End checkout form -->
         </div>
       </div>
     </section>
@@ -169,12 +172,13 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
+import Email from "@/components/UI/Email"
 
 const countryData = require("@/assets/countries.json")
 
 export default {
   name: "Checkout",
-  components: { Address },
+  components: { Address, Email },
   data() {
     return {
       promoCodeDiscount: null,
@@ -183,6 +187,8 @@ export default {
       cardError: null,
       countries: countryData,
       order: {},
+      email: "",
+      phone: "",
       shippingAddress: {},
       billingAddress: {},
       sameAddress: true,
@@ -195,6 +201,9 @@ export default {
         return state.user ? state.user.user : {}
       },
     }),
+    userEmail() {
+      return this.user.email || ""
+    },
     fullName() {
       return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
     },
@@ -232,6 +241,7 @@ export default {
   },
   async mounted() {
     this.order = this.$store.state.user.order
+    this.email = this.userEmail
 
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
@@ -328,9 +338,29 @@ export default {
             billing_details: {
               name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
               email: this.email,
-              // address: this.billingAddress,
+              address: {
+                line1: this.billingAddress.address1,
+                line2: this.billingAddress.address2,
+                city: this.billingAddress.city,
+                country: this.billingAddress.selectedCountry,
+                postal_code: this.billingAddress.postalCode,
+                state: this.billingAddress.stateProvinceRegion,
+              },
             },
           },
+          shipping: {
+            address: {
+              line1: this.shippingAddress.address1,
+              line2: this.shippingAddress.address2,
+              city: this.shippingAddress.city,
+              country: this.shippingAddress.selectedCountry,
+              postal_code: this.shippingAddress.postalCode,
+              state: this.shippingAddress.stateProvinceRegion,
+            },
+            name: `${this.shippingAddress.firstName} ${this.shippingAddress.lastName}`,
+            phone: this.phone,
+          },
+          receipt_email: this.email,
         })
         .then(function (result) {
           if (result.error) {
@@ -346,11 +376,12 @@ export default {
                   order: self.order,
                   shippingAddress: self.shippingAddress,
                   billingAddress: self.billingAddress,
+                  phone: self.phone,
+                  email: self.email,
                 })
                 .then((completedOrder) => {
-                  // todo: if we're redirecting, we shouldn't need to set this.order
-                  self.order = completedOrder
-                  self.$router.push("/checkout/success")
+                  self.$store.dispatch("user/emptyCart")
+                  self.$router.push(`/checkout/success?orderId=${self.order.id}`)
                 })
                 .catch((error) => {
                   console.error({ error })
