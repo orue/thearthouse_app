@@ -331,13 +331,24 @@ export default {
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
             card: this.card,
-            receipt_email: this.email,
             billing_details: {
               name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
               email: this.email,
               // address: this.billingAddress,
             },
           },
+          shipping: {
+            address: {
+              line1: this.shippingAddress.address1,
+              line2: this.shippingAddress.address2,
+              city: this.shippingAddress.city,
+              country: this.shippingAddress.selectedCountry,
+              postal_code: this.shippingAddress.postalCode,
+              state: this.shippingAddress.stateProvinceRegion,
+            },
+            name: `${this.shippingAddress.firstName} ${this.shippingAddress.lastName}`,
+          },
+          receipt_email: this.email,
         })
         .then(function (result) {
           if (result.error) {
