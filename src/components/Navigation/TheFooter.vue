@@ -59,7 +59,7 @@
             <li>
               <b-form @submit.prevent="subscribe">
                 <b-input
-                  id="email"
+                  id="footerEmail"
                   v-model="email"
                   type="email"
                   class="form-control"

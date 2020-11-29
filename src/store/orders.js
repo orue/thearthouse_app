@@ -4,8 +4,6 @@ export const state = () => ({
 
 export const actions = {
   async fetchOrder({ commit, state }, orderId) {
-    if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
-
     try {
       const order = await this.$axios.get(`/orders/${orderId}`)
       commit("setOrder", order.data)

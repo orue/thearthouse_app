@@ -37,8 +37,18 @@ export default {
   computed: {
     ...mapGetters("orders", ["order"]),
   },
+  async middleware({ store, redirect, params, query }) {
+    const orderId = query.orderId
+    await store.dispatch("orders/fetchOrder", orderId)
+  },
   async mounted() {
-    if (this.order.id === undefined) await this.$store.dispatch("orders/fetchCompletedOrder")
+    if (this.order.id === undefined) {
+      const itemsInCart = this.$store.getters["user/itemsInCart"]
+      if (itemsInCart > 0) {
+        this.$router.push("/checkout")
+      }
+      this.$router.push("/")
+    }
   },
   head() {
     return {
