@@ -79,29 +79,66 @@
               </b-button>
             </b-form>
           </b-tab>
-          <b-tab actives>
+          <b-tab active>
             <template slot="title">Follows</template>
-            <b-form class="login-form">
-              <b-form-group label="Following Artists">
-                <ul>
-                  <li v-for="artist in editedUser.savedArtists" :key="artist.id">
-                    {{ artist }}
-                  </li>
-                </ul>
-              </b-form-group>
+            <div>
+              <h4 class="text-primary pb-2">Following Artists</h4>
+              <div class="row">
+                <div
+                  v-for="artist in editedUser.savedArtists"
+                  :key="artist.id"
+                  class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                >
+                  <div class="single-blog-post">
+                    <div class="blog-image">
+                      <nuxt-link :to="artist.url">
+                        <img :src="artist.coverImageUrl" :alt="artist.name" />
+                      </nuxt-link>
+                    </div>
+                    <div class="blog-post-content">
+                      <h3 class="post-title">
+                        <nuxt-link :to="artist.url">
+                          {{ artist.name }}
+                        </nuxt-link>
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div v-show="!editedUser.savedArtists">
+              <p>All Artists that you favorite will appear here</p>
+            </div>
+            <hr />
 
-              <b-form-group label="Favorite Artworks">
-                <ul v-show="editedUser.savedArtworks">
-                  <li v-for="artwork in editedUser.savedArtworks" :key="artwork.id">
-                    {{ artwork }}
-                  </li>
-                  <ul />
-                </ul>
-                <ul v-show="!editedUser.favoriteArtworks">
-                  <li>All artworks that you favorite will appear here.</li>
-                </ul>
-              </b-form-group>
-            </b-form>
+            <div>
+              <h4 class="text-primary py-2">Following Artworks</h4>
+              <div class="row">
+                <div
+                  v-for="artwork in editedUser.savedArtworks"
+                  :key="artwork.id"
+                  class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                >
+                  <div class="single-blog-post">
+                    <div class="blog-image">
+                      <nuxt-link :to="artwork.url">
+                        <img :src="artwork.coverImageUrl" :alt="artwork.title" />
+                      </nuxt-link>
+                    </div>
+                    <div class="blog-post-content">
+                      <h5>
+                        <nuxt-link :to="artwork.url">
+                          {{ artwork.title }}
+                        </nuxt-link>
+                      </h5>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div v-show="!editedUser.savedArtworks">
+              <p>All artworks that you favorite will appear here.</p>
+            </div>
           </b-tab>
 
           <b-tab>
@@ -226,3 +263,4 @@ export default {
   },
 }
 </script>
+<style lang="scss" scoped></style>
