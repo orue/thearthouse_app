@@ -16,7 +16,7 @@
               @blur="$v.form.selectedCountry.$touch()"
             >
               <option value="">Choose...</option>
-              <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
+              <option v-for="country in countries" :key="country.name" :value="country.code"> {{ country.name }}</option>
             </select>
             <div v-if="$v.form.selectedCountry.$error" class="hasError">Please select a valid country.</div>
           </div>
