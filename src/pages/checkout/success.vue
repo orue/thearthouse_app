@@ -16,6 +16,11 @@
         </div>
         <OrdersTable :orders="[order]" />
         <OrderDetail :order="order" />
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <h4>Thank you</h4>
+          </div>
+        </div>
       </div>
     </section>
   </div>

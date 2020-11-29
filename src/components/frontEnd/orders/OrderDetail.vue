@@ -6,11 +6,11 @@
           <h4>Order Details</h4>
         </div>
       </div>
-      <div class="col-md-8 order-md-2 mb-4">
+      <div class="col-md-12 order-md-2 mb-4">
         <ul class="list-group mb-3 sticky-top">
           <li class="list-group-item d-flex lh-condensed">
             <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
-            <div class="mt-2 pl-2">
+            <div class="mt-5 pt-5 pl-4">
               <h5 class="my-2 text-left text-primary">{{ artwork.title }}</h5>
               <h6 class="text-muted text-left">{{ artwork.artistName }}</h6>
             </div>

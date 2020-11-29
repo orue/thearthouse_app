@@ -341,7 +341,12 @@ export default {
             // The payment has been processed!
             if (result.paymentIntent.status === "succeeded") {
               self.$store
-                .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
+                .dispatch("user/completeOrder", {
+                  stripeResult: result,
+                  order: self.order,
+                  shippingAddress: self.shippingAddress,
+                  billingAddress: self.billingAddress,
+                })
                 .then((completedOrder) => {
                   // todo: if we're redirecting, we shouldn't need to set this.order
                   self.order = completedOrder

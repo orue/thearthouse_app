@@ -48,16 +48,17 @@ export const actions = {
       Promise.reject(error)
     }
   },
-  async updateUser({ commit, rootState }, user) {
+  async updateUser({ commit, state, rootState }, user) {
     try {
       const attributesToWrite = ["firstName", "lastName"]
-      const authUser = rootState["auth/user"]
+      const authUser = rootState.auth.user
       if (user.email !== authUser.email) {
         // todo: send an email verification link
       }
       const filteredUser = { firstName: user.firstName, lastName: user.lastName }
       await this.$axios.patch(`/users/${state.user.id}`, filteredUser)
     } catch (error) {
+      console.error(error.message)
       Promise.reject(error)
     }
   },
@@ -108,8 +109,10 @@ export const actions = {
     }
   },
 
-  async completeOrder({ commit }, { stripeResult, order }) {
+  async completeOrder({ commit }, { stripeResult, order, shippingAddress, billingAddress }) {
     try {
+      order.shippingAddress = shippingAddress
+      order.billingAddress = billingAddress
       const artwork = order.artwork
       const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/completeOrder`
       const payload = { order, stripeResult }
