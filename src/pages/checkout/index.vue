@@ -105,7 +105,7 @@
                   <Email v-model="email" />
                   <client-only>
                     <div class="form-group col-md-12 order-md-1">
-                      <vue-phone-number-input v-model="phone" @update="phoneNumber = $event" />
+                      <vue-phone-number-input v-model="tempPhone" @update="phoneNumber = $event" />
                     </div>
                   </client-only>
                   <div class="form-check col-md-12 pl-5 my-4">
@@ -197,6 +197,7 @@ export default {
       sameAddress: true,
       agreeToTerms: false,
       phoneNumber: {},
+      tempPhone: "",
     }
   },
   computed: {
@@ -320,6 +321,10 @@ export default {
         }
         if (!this.billingAddress.isValid) {
           this.$snotify.error("Please complete billing address fields.")
+          return false
+        }
+        if (this.phoneNumber.isValid === false) {
+          this.$snotify.error("Please provide a phone number.")
           return false
         }
         return true
