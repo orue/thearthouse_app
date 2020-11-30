@@ -21,7 +21,9 @@
           <div class="col-lg-12 col-ms-12">
             <div class="user-actions">
               <i class="fas fa-sign-in-alt" />
-              <span>Returning customer? <nuxt-link to="/login">Click here to login</nuxt-link></span>
+              Submit your artwork for publication in this exhibition. In order to submit an application, please
+              <nuxt-link to="/login"> login </nuxt-link> or
+              <nuxt-link to="/signup"> create an account.</nuxt-link>
             </div>
           </div>
         </div>
@@ -51,23 +53,37 @@
           </div>
 
           <!-- Wizard start -->
-          <div class="col-md-8 order-md-1">
+          <div v-show="loggedIn" class="col-md-8 order-md-1">
             <form-wizard
               color="var(--primary)"
               title="Submission"
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="1"
+              :start-index="0"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
-                  <InputControl v-model="fullName" title="Name" />
+                  <p>Provide some basic information to display with your artwork.</p>
+
+                  <div class="form-group col-md-12 order-md-1">
+                    <b-form-input v-model="fullName" placeholder="Enter your Name" @keydown.enter.prevent="() => {}" />
+                  </div>
+
                   <Email v-model="email" />
+
                   <div class="form-group col-md-12 order-md-1">
                     <vue-phone-number-input v-model="phone" />
+                  </div>
+
+                  <div class="form-group col-md-12 order-md-1">
+                    <b-form-input
+                      v-model="artistUrl"
+                      placeholder="Enter your personal website"
+                      @keydown.enter.prevent="() => {}"
+                    />
                   </div>
                 </div>
               </tab-content>
@@ -75,7 +91,11 @@
               <tab-content title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
                 <div class="tabs-style">
                   <h4 class="mb-3">Your Artworks</h4>
-                  <h5>Add up to {{ allowedArtworks }} artworks:</h5>
+                  <h5>
+                    <strong>Add up to {{ allowedArtworks }} artworks:</strong>
+                    <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
+                  </h5>
+
                   <AddArtworkModal :enabled="remainingArtworks > 0" @saveChanges="AddArtwork" />
                 </div>
               </tab-content>
@@ -124,17 +144,17 @@
 <script>
 import { mapState } from "vuex"
 import Email from "@/components/UI/Email"
-import InputControl from "@/components/UI/InputControl"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { InputControl, Email, AddArtworkModal },
+  components: { Email, AddArtworkModal },
   data() {
     return {
       fullName: "",
       email: "",
       phone: "",
+      artistUrl: "",
       agreeToTerms: false,
       artworks: [],
       allowedArtworks: 3,
@@ -163,6 +183,39 @@ export default {
     if (exhibition && exhibition.published === false) {
       return redirect("/exhibitions")
     }
+  },
+  async mounted() {
+    this.order = this.$store.state.user.order
+    this.email = this.userEmail
+
+    const elements = this.$stripe.elements()
+    this.card = elements.create("card", {
+      iconStyle: "solid",
+      style: {
+        base: {
+          iconColor: "#df8023 ",
+          fontSize: "16px",
+          fontSmoothing: "antialiased",
+          fontWeight: 300,
+          fontFamily: "Roboto, sans-serif",
+          lineHeight: "1.429",
+          "::placeholder": {
+            color: "#686868",
+          },
+        },
+      },
+    })
+    this.card.on("change", function (event) {
+      var displayError = document.getElementById("card-errors")
+      if (event.error) {
+        console.error(event.error.message)
+        displayError.textContent = event.error.message
+      } else {
+        displayError.textContent = ""
+      }
+    })
+
+    this.card.mount(this.$refs.card)
   },
   methods: {
     AddArtwork(artwork) {
