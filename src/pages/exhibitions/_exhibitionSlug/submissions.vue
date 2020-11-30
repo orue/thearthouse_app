@@ -41,11 +41,11 @@
                 <div>
                   <h6 class="my-0">Submission Fee</h6>
                 </div>
-                <span class="text-muted">$99 for 3 artworks</span>
+                <span class="text-muted">{{ price | formatCurrency }} for {{ allowedArtworks }} artworks</span>
               </li>
               <li class="list-group-item d-flex justify-content-between">
                 <span>Total (USD)</span>
-                <strong>{{ "99" | formatCurrency }}</strong>
+                <strong>{{ price | formatCurrency }}</strong>
               </li>
             </ul>
           </div>
@@ -58,6 +58,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
+              :start-index="1"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -74,8 +75,8 @@
               <tab-content title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
                 <div class="tabs-style">
                   <h4 class="mb-3">Your Artworks</h4>
-                  <h5>Please enter the titles of up to 3 artworks:</h5>
-                  <AddArtworkModal @saveChanges="AddArtwork" />
+                  <h5>Add up to {{ allowedArtworks }} artworks:</h5>
+                  <AddArtworkModal :enabled="remainingArtworks > 0" @saveChanges="AddArtwork" />
                 </div>
               </tab-content>
               <!-- tab 3 - payment  -->
@@ -136,6 +137,8 @@ export default {
       phone: "",
       agreeToTerms: false,
       artworks: [],
+      allowedArtworks: 3,
+      price: 99,
     }
   },
   computed: {
@@ -145,6 +148,9 @@ export default {
       },
       user: (state) => {
         return state.user.user
+      },
+      remainingArtworks() {
+        return this.allowedArtworks - this.artworks.length
       },
     }),
     loggedIn() {

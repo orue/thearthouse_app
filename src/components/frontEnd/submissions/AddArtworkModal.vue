@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex align-items-center p-3">
-    <b-btn class="btn rounded-0" variant="primary" @click="showModal">
+    <b-btn class="btn rounded-0" variant="primary" :disabled="!enabled" @click="showModal">
       <span>Add Artwork&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
@@ -52,6 +52,15 @@ import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUpload
 export default {
   name: "AddArtwork",
   components: { ArtworksImageUploader },
+  props: {
+    enabled: {
+      type: Boolean,
+      required: true,
+      default() {
+        return true
+      },
+    },
+  },
   data() {
     return {
       title: "",
