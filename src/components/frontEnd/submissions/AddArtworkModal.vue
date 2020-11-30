@@ -6,10 +6,10 @@
     <b-modal
       id="add-artwork"
       button-size="sm"
-      size="lg"
+      size="xl"
       ok-title="Save Changes"
       hide-backdrop
-      class="modal-xl"
+      class="modal-lg"
       content-class="shadow"
       title="Add an Artwork"
       @ok="saveChanges"
