@@ -100,6 +100,17 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async addSubmission({ commit, state }, { exhibitionId, submission }) {
+    try {
+      await this.$axios.post(`/exhibitions/${exhibitionId}/submissions`)
+      commit("addSubmission", submission)
+      return submission
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
@@ -170,6 +181,11 @@ export const mutations = {
     if (!state.submission) state.submission = {}
     if (!state.submission.images) state.submission.images = []
     state.submission.images.push(image)
+  },
+
+  addSubmission(state, image) {
+    if (!state.submission) state.submission = {}
+    if (!state.submission.images) state.submission.images = []
   },
 }
 

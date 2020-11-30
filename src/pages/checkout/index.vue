@@ -45,13 +45,15 @@
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
               </li>
-              <li v-show="addSalesTax" class="list-group-item d-flex justify-content-between lh-condensed">
-                <div>
-                  <h6 class="my-0">Tax</h6>
-                  <small class="text-muted">Michigan Residents add a 6% tax</small>
-                </div>
-                <span class="text-muted">{{ (order.totalPrice * 0.06) | formatCurrency }}</span>
-              </li>
+              <div v-show="addSalesTax">
+                <li class="list-group-item d-flex justify-content-between lh-condensed">
+                  <div>
+                    <h6 class="my-0">Tax</h6>
+                    <small class="text-muted">Michigan Residents add a 6% tax</small>
+                  </div>
+                  <span class="text-muted">{{ (order.totalPrice * 0.06) | formatCurrency }}</span>
+                </li>
+              </div>
               <!-- <li class="list-group-item d-flex justify-content-between bg-light">
                 <div class="text-primary">
                   <h6 class="my-0">Promo code</h6>
@@ -234,12 +236,17 @@ export default {
       return this.phoneNumber.formattedNumber || ""
     },
     addSalesTax() {
-      const state = this.shippingAddress.stateProvinceRegion.toString().toLowerCase().trim()
-      return state === "mi" || state === "michigan"
+      if (this.shippingAddress && this.shippingAddress.stateProvinceRegion) {
+        const stateProvinceRegion = this.shippingAddress.stateProvinceRegion
+        const state = stateProvinceRegion.toLowerCase().trim()
+        return state === "mi" || state === "michigan"
+      } else return false
     },
     totalPriceWithTax() {
-      if (this.addSalesTax) return this.order.totalPrice * 1.06
-      else return this.order.totalPrice
+      if (this.order && this.order.totalPrice) {
+        if (this.addSalesTax) return this.order.totalPrice * 1.06
+        else return this.order.totalPrice
+      } else return 0
     },
   },
   async middleware({ store, redirect, params, query }) {
