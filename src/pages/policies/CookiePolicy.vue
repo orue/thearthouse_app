@@ -21,7 +21,7 @@
         <div class="row">
           <div class="col-md-12">
             <div class="contact-info">
-              Policy Information
+              <div v-html="cookiePolicy" />
             </div>
           </div>
         </div>
@@ -34,7 +34,7 @@
 import { mapGetters } from "vuex"
 export default {
   computed: {
-    ...mapGetters("resources", ["about"]),
+    ...mapGetters("resources", ["cookiePolicy"]),
   },
 }
 </script>
