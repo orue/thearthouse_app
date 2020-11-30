@@ -21,7 +21,7 @@
           </div>
         </div>
         <div class="row">
-          <div class="col-md-4 order-md-2 mb-4">
+          <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
             <ul class="list-group mb-3 sticky-top">
               <li class="list-group-item d-flex justify-content-center lh-condensed">
                 <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
@@ -77,8 +77,9 @@
           </div>
 
           <!-- Checkout form -->
-          <div class="col-md-8 order-md-1">
+          <div ref="checkoutWizardDiv" class="col-md-8 order-md-1" :disabled="checkingOut">
             <form-wizard
+              ref="checkoutFormWizard"
               color="var(--primary)"
               title="Checkout"
               subtitle=""
@@ -164,10 +165,6 @@
         </div>
       </div>
     </section>
-
-    <!-- <div>Order: {{ order.id }}</div>
-    <div>Artwork: {{ order.artworkUrl }}</div>
-    <div>User: {{ order.userId }}</div> -->
   </div>
 </template>
 
@@ -178,8 +175,6 @@ import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
 
-const countryData = require("@/assets/countries.json")
-
 export default {
   name: "Checkout",
   components: { Address, Email },
@@ -189,7 +184,6 @@ export default {
       expired: null,
       card: null,
       cardError: null,
-      countries: countryData,
       order: {},
       email: "",
       shippingAddress: {},
@@ -198,6 +192,7 @@ export default {
       agreeToTerms: false,
       phoneNumber: {},
       tempPhone: "",
+      checkingOut: false,
     }
   },
   computed: {
@@ -223,9 +218,6 @@ export default {
     },
     paymentIntentSecret() {
       return this.order.paymentIntentSecret || ""
-    },
-    expirationDate() {
-      return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
     referrer() {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
@@ -293,6 +285,7 @@ export default {
       }
     })
 
+    this.$refs.checkoutWizardDiv.style.cursor = "not-allowed"
     this.card.mount(this.$refs.card)
   },
   methods: {
@@ -357,6 +350,11 @@ export default {
       this.$router.push(this.referrer)
     },
     submitPayment() {
+      this.checkingOut = true
+      this.$refs.checkoutWizardDiv.style.opacity = 0.25
+      this.$refs.checkoutWizardDiv.style.cursor = "not-allowed"
+      this.$refs.rightSummary.style.opacity = 0.25
+
       const self = this
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
@@ -432,6 +430,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+#overlay {
+  opacity: 0.2;
+}
+
 .tabs-style {
   min-height: 450px;
 }
@@ -439,5 +441,22 @@ export default {
   position: absolute;
   bottom: 0;
   right: 0;
+}
+
+.circle-loader {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  position: relative;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 </style>
