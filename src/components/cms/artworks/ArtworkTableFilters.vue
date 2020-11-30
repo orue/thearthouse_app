@@ -1,61 +1,125 @@
 <template>
-  <div class="d-flex align-items-center p-3">
-    <b-btn class="btn rounded-0" variant="primary" @click="showModal">
-      <span>Add Artwork&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
+  <div>
+    <b-btn class="btn btn-success rounded-0 text-white" @click="$bvModal.show('modal-show-filters')">
+      <i class="fas fa-filter" />
+      <span>filters</span>
     </b-btn>
+
     <b-modal
-      id="add-artwork"
+      id="modal-show-filters"
+      header-bg-variant="success"
+      header-text-variant="light"
       button-size="sm"
-      size="lg"
-      ok-title="Save Changes"
+      ok-title="Apply"
+      ok-variant="success"
+      cancel-title="Clear All"
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
-      title="Add an Artwork"
-      @ok="saveChanges"
+      title="Filters"
+      @hide="onModalHide"
     >
-      <div>
-        <b-form-group horizontal label="Title">
-          <b-form-input
-            v-model="title"
-            placeholder="Title"
-            class="m-2 p-2 form-control"
-            label="filter by artist or artwork"
-            type="text"
-            @keydown.enter.prevent="() => {}"
+      <form ref="form" @submit.stop.prevent="handleNext">
+        <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
+        <hr />
+        <b-form-group label="Completed Artworks">
+          <b-form-checkbox-group
+            v-model="completedArtworksSelections"
+            label="Completed Artworks"
+            :options="completedArtworksOptions"
           />
         </b-form-group>
-
-        <b-form-group horizontal label="Description">
-          <b-form-textarea v-model="description" rows="5" />
+        <hr />
+        <b-form-group label="Published Artworks">
+          <b-form-checkbox-group
+            v-model="publishedArtworksSelections"
+            label="Published Artworks"
+            :options="publishedArtworksOptions"
+          />
         </b-form-group>
-      </div>
+        <hr />
+      </form>
     </b-modal>
   </div>
 </template>
 
 <script>
+import DropDown from "@/components/UI/DropDown"
+import { mapGetters } from "vuex"
+
 export default {
-  name: "AddArtwork",
-  components: {},
+  name: "ArtworkFilters",
+  components: { DropDown },
+  props: {
+    initialArtistSlug: { type: String, required: false, default: "" },
+    initialCompleted: { type: Boolean, required: false, default: undefined },
+    initialPublished: { type: Boolean, required: false, default: undefined },
+  },
   data() {
     return {
-      title: "",
-      description: "",
-      images: [],
+      artistName: this.initialArtistName,
+      artistFilter: "",
+      completedArtworksOptions: ["show completed", "show incompleted"],
+      completedArtworksSelections: [],
+      publishedArtworksOptions: ["show published", "show unpublished"],
+      publishedArtworksSelections: [],
     }
   },
+  computed: {
+    ...mapGetters({ artistNameSlugs: "cms/artists/artistNameSlugs", artistSlugNames: "cms/artists/artistSlugNames" }),
+    artistNames() {
+      return Object.keys(this.artistNameSlugs)
+    },
+    artistSlug() {
+      return this.artistNameSlugs[this.artistName]
+    },
+    completedArtworksFilter() {
+      if (this.completedArtworksSelections.length === 0 || this.completedArtworksSelections.length === 2) {
+        return undefined
+      } else if (this.completedArtworksSelections.includes("show completed")) return true
+      else return false
+    },
+    publishedArtworksFilter() {
+      if (this.publishedArtworksSelections.length === 0 || this.publishedArtworksSelections.length === 2) {
+        return undefined
+      } else if (this.publishedArtworksSelections.includes("show published")) return true
+      else return false
+    },
+  },
+  watch: {
+    artistFilter() {
+      this.changeFilter()
+    },
+    completedArtworksSelections() {
+      this.changeFilter()
+    },
+    publishedArtworksSelections() {
+      this.changeFilter()
+    },
+  },
+  mounted() {
+    if (this.initialArtistSlug) this.artistFilter = this.artistSlugNames[this.initialArtistSlug]
+  },
   methods: {
-    showModal() {
-      this.title = ""
-      this.$bvModal.show("add-artwork")
+    changeFilter() {
+      this.$emit("changeFilter", {
+        artistSlug: this.artistNameSlugs[this.artistFilter],
+        completed: this.completedArtworksFilter,
+        published: this.publishedArtworksFilter,
+      })
     },
-    closeModal() {
-      this.$emit("closeModal")
+    removeFilters() {
+      this.artistFilter = ""
+      this.completedArtworksSelections = []
+      this.publishedArtworksSelections = []
     },
-    saveChanges() {
-      this.$emit("saveChanges")
+    onModalHide(e) {
+      if (e.trigger === "cancel") {
+        this.removeFilters()
+      }
     },
   },
 }
 </script>
+
+<style lang="scss" scoped></style>
