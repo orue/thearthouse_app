@@ -157,8 +157,6 @@ export default {
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
-      allowedArtworks: 3,
-      price: 99,
     }
   },
   computed: {
@@ -175,6 +173,12 @@ export default {
     }),
     loggedIn() {
       return this.user.id !== undefined
+    },
+    allowedArtworks() {
+      return this.exhibition.submissionAllowedArtworks || 0
+    },
+    price() {
+      return this.exhibition.submissionFee || 0
     },
   },
   watch: {
