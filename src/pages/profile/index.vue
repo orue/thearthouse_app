@@ -73,12 +73,12 @@
               <div class="mt-5">
                 <hr />
                 <div class="d-flex flex-row-reverse">
-                  <b-button class="btn btn-danger mx-1" @click.prevent="deleteAccount">
+                  <!-- <b-button class="btn btn-danger mx-1" @click.prevent="deleteAccount">
                     <span>Delete Account</span>
-                  </b-button>
-                  <button type="button" class="btn btn-primary mx-1" @click.prevent="updatePreferences">
+                  </b-button> -->
+                  <!-- <button type="button" class="btn btn-primary mx-1" @click.prevent="updatePreferences">
                     Update Preferences
-                  </button>
+                  </button> -->
                 </div>
               </div>
             </b-form>
