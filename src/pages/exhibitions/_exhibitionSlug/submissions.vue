@@ -177,6 +177,12 @@ export default {
       return this.user.id !== undefined
     },
   },
+  watch: {
+    user() {
+      if (this.user.email && !this.email) this.email = this.user.email
+      if (this.user.phone && !this.phone) this.phone = this.user.phone
+    },
+  },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
     const exhibition = store.state.frontEnd.exhibitions.exhibition
@@ -185,8 +191,9 @@ export default {
     }
   },
   async mounted() {
-    this.order = this.$store.state.user.order
     this.email = this.userEmail
+    if (this.user.email && !this.email) this.email = this.user.email
+    if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
 
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
@@ -268,28 +275,12 @@ export default {
           payment_method: {
             card: this.card,
             billing_details: {
-              name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
+              name: `${this.fullName}`,
               email: this.email,
-              address: {
-                line1: this.billingAddress.address1,
-                line2: this.billingAddress.address2,
-                city: this.billingAddress.city,
-                country: this.billingAddress.selectedCountry,
-                postal_code: this.billingAddress.postalCode,
-                state: this.billingAddress.stateProvinceRegion,
-              },
             },
           },
           shipping: {
-            address: {
-              line1: this.shippingAddress.address1,
-              line2: this.shippingAddress.address2,
-              city: this.shippingAddress.city,
-              country: this.shippingAddress.selectedCountry,
-              postal_code: this.shippingAddress.postalCode,
-              state: this.shippingAddress.stateProvinceRegion,
-            },
-            name: `${this.shippingAddress.firstName} ${this.shippingAddress.lastName}`,
+            name: `${this.fullName}`,
             phone: this.phone,
           },
           receipt_email: this.email,
