@@ -101,9 +101,11 @@
                   </div>
 
                   <Email v-model="email" />
-                  <div class="form-group col-md-12 order-md-1">
-                    <vue-phone-number-input v-model="phone" />
-                  </div>
+                  <client-only>
+                    <div class="form-group col-md-12 order-md-1">
+                      <vue-phone-number-input v-model="phone" @update="phoneNumber = $event" />
+                    </div>
+                  </client-only>
                   <div class="form-check col-md-12 pl-5 my-4">
                     <input
                       id="sameAddress"
@@ -188,11 +190,11 @@ export default {
       countries: countryData,
       order: {},
       email: "",
-      phone: "",
       shippingAddress: {},
       billingAddress: {},
       sameAddress: true,
       agreeToTerms: false,
+      phoneNumber: {},
     }
   },
   computed: {
@@ -225,6 +227,11 @@ export default {
     referrer() {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
       else return "/artists"
+    },
+    phone() {
+      // available attributes for phone:
+      // nationalNumber, formatInternational, formatNational, e164, uri, formattedNumber
+      return this.phoneNumber.formattedNumber || ""
     },
   },
   async middleware({ store, redirect, params, query }) {

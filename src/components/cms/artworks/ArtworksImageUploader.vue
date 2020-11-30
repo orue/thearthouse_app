@@ -121,7 +121,6 @@ export default {
           this.$emit("fileUploadError", fileName)
           console.error(error)
         }
-        this.$refs.dropzone.removeFile(file)
       }
     },
     removeImage(urlToRemove) {

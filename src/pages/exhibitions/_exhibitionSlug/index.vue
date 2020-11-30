@@ -48,8 +48,12 @@
                   Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
                 </li>
                 <li v-show="exhibition.submissionDeadline" class="pb-3">
-                  For Artworks Submission <a href="#" class="text-primary">go here</a>
+                  For Artworks Submission
+                  <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions`" class="text-primary">
+                    <span>click here</span>
+                  </nuxt-link>
                 </li>
+
                 <li v-show="!exhibition.submissionDeadline" class="pt-4">
                   <div class="text-overflow-bio overflow-auto">
                     <p class="text-justify" v-html="exhibition.body" />
