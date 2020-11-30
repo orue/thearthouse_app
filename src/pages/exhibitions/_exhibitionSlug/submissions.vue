@@ -12,7 +12,6 @@
       </div>
     </div>
 
-    Exhibition Submissions:
     <!-- Start Checkout Area -->
     <section class="checkout-area ptb-60">
       <div class="container">
@@ -310,7 +309,7 @@ export default {
                 })
                 .then((completedOrder) => {
                   self.$store.dispatch("user/emptyCart")
-                  self.$router.push(`/checkout/success?orderId=${self.order.id}`)
+                  self.$router.push(`success?orderId=${self.order.id}`)
                 })
                 .catch((error) => {
                   console.error({ error })
