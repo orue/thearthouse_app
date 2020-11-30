@@ -181,6 +181,7 @@ export default {
     user() {
       if (this.user.email && !this.email) this.email = this.user.email
       if (this.user.phone && !this.phone) this.phone = this.user.phone
+      if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
     },
   },
   async middleware({ store, redirect, params }) {
@@ -192,6 +193,7 @@ export default {
   },
   async mounted() {
     this.email = this.userEmail
+    if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
     if (this.user.email && !this.email) this.email = this.user.email
     if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
 
