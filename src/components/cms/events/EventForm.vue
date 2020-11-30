@@ -44,8 +44,42 @@
                           />
                         </client-only>
                       </b-form-group>
+                    </div>
+                  </div>
+                  <div v-show="eventType === 'exhibitions'" class="form-group row">
+                    <div class="col-sm-2">
+                      <h6>Submissions</h6>
+                    </div>
+                    <div class="col-sm-6">
+                      <label>Submission Fee</label>
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>$</span>
+                          </b-input-group-text>
+                          <b-form-input
+                            v-model="editedEvent.submissionFee"
+                            placeholder="Fee"
+                            type="number"
+                            min="0"
+                            step="any"
+                          />
+                        </b-input-group>
+                      </b-form-group>
 
-                      <b-form-group v-show="eventType === 'exhibitions'" horizontal label="Submission Deadline">
+                      <label>Number of Allowed Artworks Per Submission</label>
+                      <b-form-group>
+                        <b-input-group>
+                          <b-form-input
+                            v-model="editedEvent.submissionAllowedArtworks"
+                            placeholder="Allowed Artworks"
+                            type="number"
+                            min="0"
+                          />
+                        </b-input-group>
+                      </b-form-group>
+
+                      <b-form-group horizontal label="Submission Deadline">
                         <client-only>
                           <date-picker
                             v-model="editedEvent.submissionDeadline"
@@ -56,12 +90,11 @@
                           />
                         </client-only>
                       </b-form-group>
-
-                      <b-form-group horizontal label="Publish">
-                        <b-form-checkbox id="switch" v-model="editedEvent.published" variant="success" switch />
-                      </b-form-group>
                     </div>
                   </div>
+                  <b-form-group horizontal label="Publish">
+                    <b-form-checkbox id="switch" v-model="editedEvent.published" variant="success" switch />
+                  </b-form-group>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-pencil-alt" />Content</template>
