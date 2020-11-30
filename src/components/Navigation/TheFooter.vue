@@ -11,9 +11,7 @@
               <li v-show="address2">{{ address2 }}</li>
               <li>
                 <i class="far fa-envelope" />
-                <a href="#">
-                  <span>{{ galleryContactInfo.email }}</span>
-                </a>
+                <a :href="'mailto:' + galleryContactInfo.email">Email Us</a>
               </li>
             </ul>
           </div>
