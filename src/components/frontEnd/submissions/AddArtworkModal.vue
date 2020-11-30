@@ -29,43 +29,58 @@
         <b-form-group horizontal label="Description">
           <b-form-textarea v-model="description" rows="5" />
         </b-form-group>
+
+        <div class="col-sm-8">
+          <ArtworksImageUploader
+            v-model="images"
+            :title="'Upload Images'"
+            :target-folder="imageFolder"
+            :dispatch-action="'cms/exhibitions/addSubmissionImage'"
+            @fileUploadStarted="fileUploadStarted"
+            @fileUploadFinished="fileUploadFinished"
+            @fileUploadError="showUploadErrorMessage"
+          />
+        </div>
       </div>
     </b-modal>
   </div>
 </template>
 
 <script>
+import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader.vue"
+
 export default {
   name: "AddArtwork",
-  components: {},
+  components: { ArtworksImageUploader },
   data() {
     return {
       title: "",
       description: "",
       images: [],
-      modalIsOpen: false,
+      imageFolder: "submissions",
     }
-  },
-  mounted() {
-    this.modalIsOpen = false
   },
   methods: {
     showModal() {
-      if (!this.modalIsOpen) {
-        this.title = ""
-        this.description = ""
-        this.images = []
-        this.$bvModal.show("add-artwork")
-        this.modalIsOpen = true
-      }
+      this.title = ""
+      this.description = ""
+      this.images = []
+      this.$bvModal.show("add-artwork")
     },
     closeModal() {
-      this.modalIsOpen = false
       this.$emit("closeModal")
     },
     saveChanges() {
-      this.modalIsOpen = false
       this.$emit("saveChanges", { title: this.title, description: this.description, images: this.images })
+    },
+    fileUploadStarted() {
+      console.log("fileUploadStarted")
+    },
+    fileUploadFinished() {
+      console.log("fileUploadFinished")
+    },
+    showUploadErrorMessage() {
+      console.log("showUploadErrorMessage")
     },
   },
 }
