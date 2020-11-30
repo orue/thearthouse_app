@@ -33,9 +33,10 @@
         <div class="col-sm-8">
           <ArtworksImageUploader
             v-model="images"
-            :title="'Upload Images'"
+            :title="'Upload Images (Up to 3 .jpg, .jpeg, or .png files, up to 30 MB)'"
             :target-folder="imageFolder"
             :dispatch-action="'cms/exhibitions/addSubmissionImage'"
+            :max-files="3"
             @fileUploadStarted="fileUploadStarted"
             @fileUploadFinished="fileUploadFinished"
             @fileUploadError="showUploadErrorMessage"
@@ -47,7 +48,7 @@
 </template>
 
 <script>
-import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader.vue"
+import ArtworksImageUploader from "@/components/frontEnd/submissions/ArtworksImageUploader.vue"
 
 export default {
   name: "AddArtwork",
