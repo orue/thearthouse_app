@@ -10,8 +10,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="order in orders" :key="order.id" @click="SelectRow(order)">
-            <td>{{ order.id }}</td>
+          <tr v-for="order in orders" :key="order.id">
+            <td class="text-primary selected" @click="SelectRow(order)">{{ order.id }}</td>
             <td>{{ order.dateCompleted || order.datePaid | formatDateTime }}</td>
             <td>{{ order.totalPrice | formatCurrency }}</td>
           </tr>
@@ -40,4 +40,8 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.selected {
+  cursor: pointer;
+}
+</style>
