@@ -77,7 +77,7 @@
           </div>
 
           <!-- Checkout form -->
-          <div ref="checkoutWizardDiv" class="col-md-8 order-md-1" :disabled="checkingOut">
+          <div ref="checkoutWizardDiv" class="col-md-8 order-md-1">
             <form-wizard
               ref="checkoutFormWizard"
               color="var(--primary)"
@@ -129,7 +129,7 @@
                 </div>
               </tab-content>
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
-                <div class="tabs-style">
+                <div ref="reviewDiv" class="tabs-style">
                   <h4 class="mb-3">Review Order</h4>
                   <div class="row">
                     <div class="col-md-4">
@@ -159,6 +159,15 @@
                 Order Receipt: {{ order.id }}
                 <p>{{ order }}</p>
               </tab-content> -->
+              <button
+                ref="finishButton"
+                slot="finish"
+                type="button"
+                class="wizard-btn"
+                style="background-color: var(--primary); border-color: var(--primary); color: white;"
+              >
+                Submit Order
+              </button>
             </form-wizard>
           </div>
           <!-- End checkout form -->
@@ -285,7 +294,6 @@ export default {
       }
     })
 
-    this.$refs.checkoutWizardDiv.style.cursor = "not-allowed"
     this.card.mount(this.$refs.card)
   },
   methods: {
@@ -353,7 +361,9 @@ export default {
       this.checkingOut = true
       this.$refs.checkoutWizardDiv.style.opacity = 0.25
       this.$refs.checkoutWizardDiv.style.cursor = "not-allowed"
+      this.$refs.reviewDiv.style.cursor = "not-allowed"
       this.$refs.rightSummary.style.opacity = 0.25
+      this.$refs.finishButton.disabled = true
 
       const self = this
       this.$stripe
