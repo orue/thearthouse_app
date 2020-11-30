@@ -16,24 +16,26 @@
       <div class="container">
         <div class="col-lg-12 col-md-12 artist-name mb-3">
           <h3>
-            Your Account
+            Account
           </h3>
         </div>
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
           <b-tab active>
             <template slot="title">My Account</template>
-            <h4 class="pb-3">Your <span class="text-primary">The Art House Gallery</span> Profile</h4>
-            <hr />
+
             <div class="row">
               <div class="col-md-6">
-                <h5 class="pb-2">Contact Information</h5>
-                <h6 class="my-2">{{ fullName }}</h6>
-                <div class="pt-3">
-                  <span class="text-muted">{{ email }}</span>
-                  <a v-b-modal.modal-prevent-closing Class="text-primary">Change Email</a>
+                <h4 class="pb-2">Contact Information</h4>
+                <h5 class="my-2">{{ fullName }}</h5>
+                <a Class="text-primary">Reset Password</a>
+                <h5 class="pt-4">Email Address</h5>
+                <div class="row">
+                  <div class="col-md-4">
+                    <span class="text-muted">{{ email }}</span>
+                  </div>
+                  <a v-b-modal.modal-prevent-closing Class="text-primary col-md-3">Change Email</a>
                 </div>
-                <a Class="text-primary pt-2">Reset Password</a>
                 <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
               </div>
               <div class="col-md-6">
@@ -53,27 +55,31 @@
                 <div v-else>
                   <p>Any saved addresses from previous orders will appear here.</p>
                 </div>
+                <h5 class="pt-4">Phone Number</h5>
+                <p>{{ editedUser.phone }}</p>
               </div>
             </div>
 
-            <b-form class="mt-3">
+            <b-form>
               <!-- <b-form-group label="First Name">
                 <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
               </b-form-group>
               <b-form-group label="Last Name">
                 <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
               </b-form-group> -->
-
               <b-form-group v-show="user && user.emailVerified" class="text-muted" label="Email has been verified" />
               <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
-              <hr />
-              <div class="d-flex flex-row-reverse">
-                <b-button class="btn btn-danger mx-1" @click.prevent="deleteAccount">
-                  <span>Delete Account</span>
-                </b-button>
-                <button type="button" class="btn btn-primary mx-1" @click.prevent="updatePreferences">
-                  Update Preferences
-                </button>
+
+              <div class="mt-5">
+                <hr />
+                <div class="d-flex flex-row-reverse">
+                  <b-button class="btn btn-danger mx-1" @click.prevent="deleteAccount">
+                    <span>Delete Account</span>
+                  </b-button>
+                  <button type="button" class="btn btn-primary mx-1" @click.prevent="updatePreferences">
+                    Update Preferences
+                  </button>
+                </div>
               </div>
             </b-form>
           </b-tab>
