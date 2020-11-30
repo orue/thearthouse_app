@@ -179,6 +179,9 @@ export default {
     price() {
       return this.exhibition.submissionFee || 0
     },
+    artistInfo() {
+      return { fullName: this.fullName, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
+    },
   },
   watch: {
     user() {
@@ -299,17 +302,13 @@ export default {
             // The payment has been processed!
             if (result.paymentIntent.status === "succeeded") {
               self.$store
-                .dispatch("user/completeOrder", {
+                .dispatch("cms/exhibitions/addSubmission", {
                   stripeResult: result,
-                  order: self.order,
-                  shippingAddress: self.shippingAddress,
-                  billingAddress: self.billingAddress,
-                  phone: self.phone,
-                  email: self.email,
+                  artistInfo: self.artistInfo,
+                  artworks: self.artworks,
                 })
                 .then((completedOrder) => {
-                  self.$store.dispatch("user/emptyCart")
-                  self.$router.push(`success?orderId=${self.order.id}`)
+                  self.$snotify.success("Success -- your submission has been received")
                 })
                 .catch((error) => {
                   console.error({ error })

@@ -21,7 +21,7 @@
           </div>
         </div>
         <div class="row">
-          <div class="col-md-4 order-md-2 mb-4">
+          <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
             <ul class="list-group mb-3 sticky-top">
               <li class="list-group-item d-flex justify-content-center lh-condensed">
                 <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
@@ -77,8 +77,9 @@
           </div>
 
           <!-- Checkout form -->
-          <div class="col-md-8 order-md-1">
+          <div ref="checkoutWizardDiv" class="col-md-8 order-md-1">
             <form-wizard
+              ref="checkoutFormWizard"
               color="var(--primary)"
               title="Checkout"
               subtitle=""
@@ -105,7 +106,7 @@
                   <Email v-model="email" />
                   <client-only>
                     <div class="form-group col-md-12 order-md-1">
-                      <vue-phone-number-input v-model="phone" @update="phoneNumber = $event" />
+                      <vue-phone-number-input v-model="tempPhone" @update="phoneNumber = $event" />
                     </div>
                   </client-only>
                   <div class="form-check col-md-12 pl-5 my-4">
@@ -128,7 +129,7 @@
                 </div>
               </tab-content>
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
-                <div class="tabs-style">
+                <div ref="reviewDiv" class="tabs-style">
                   <h4 class="mb-3">Review Order</h4>
                   <div class="row">
                     <div class="col-md-4">
@@ -158,16 +159,21 @@
                 Order Receipt: {{ order.id }}
                 <p>{{ order }}</p>
               </tab-content> -->
+              <button
+                ref="finishButton"
+                slot="finish"
+                type="button"
+                class="wizard-btn"
+                style="background-color: var(--primary); border-color: var(--primary); color: white;"
+              >
+                Submit Order
+              </button>
             </form-wizard>
           </div>
           <!-- End checkout form -->
         </div>
       </div>
     </section>
-
-    <!-- <div>Order: {{ order.id }}</div>
-    <div>Artwork: {{ order.artworkUrl }}</div>
-    <div>User: {{ order.userId }}</div> -->
   </div>
 </template>
 
@@ -178,8 +184,6 @@ import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
 
-const countryData = require("@/assets/countries.json")
-
 export default {
   name: "Checkout",
   components: { Address, Email },
@@ -189,7 +193,6 @@ export default {
       expired: null,
       card: null,
       cardError: null,
-      countries: countryData,
       order: {},
       email: "",
       shippingAddress: {},
@@ -197,6 +200,8 @@ export default {
       sameAddress: true,
       agreeToTerms: false,
       phoneNumber: {},
+      tempPhone: "",
+      checkingOut: false,
     }
   },
   computed: {
@@ -222,9 +227,6 @@ export default {
     },
     paymentIntentSecret() {
       return this.order.paymentIntentSecret || ""
-    },
-    expirationDate() {
-      return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
     },
     referrer() {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
@@ -322,6 +324,10 @@ export default {
           this.$snotify.error("Please complete billing address fields.")
           return false
         }
+        if (this.phoneNumber.isValid === false) {
+          this.$snotify.error("Please provide a phone number.")
+          return false
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -352,6 +358,13 @@ export default {
       this.$router.push(this.referrer)
     },
     submitPayment() {
+      this.checkingOut = true
+      this.$refs.checkoutWizardDiv.style.opacity = 0.25
+      this.$refs.checkoutWizardDiv.style.cursor = "not-allowed"
+      this.$refs.reviewDiv.style.cursor = "not-allowed"
+      this.$refs.rightSummary.style.opacity = 0.25
+      this.$refs.finishButton.disabled = true
+
       const self = this
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
@@ -427,6 +440,10 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+#overlay {
+  opacity: 0.2;
+}
+
 .tabs-style {
   min-height: 450px;
 }
@@ -434,5 +451,22 @@ export default {
   position: absolute;
   bottom: 0;
   right: 0;
+}
+
+.circle-loader {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  position: relative;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 </style>
