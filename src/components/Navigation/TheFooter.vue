@@ -87,7 +87,7 @@
     <cookie-law
       theme="dark-lime"
       message="We use cookies on our website. Your are free to manage this via your browser settings at anytime. To learn more about how we use the cookies see our cookies policy."
-      button-text="Accept"
+      button-text="I Accept"
       button-link-text="Cookies Policy"
       button-link="#"
     />
@@ -95,11 +95,9 @@
 </template>
 
 <script>
-import CookieLaw from "vue-cookie-law"
 import { mapGetters } from "vuex"
 
 export default {
-  components: { CookieLaw },
   data() {
     return { email: "" }
   },
