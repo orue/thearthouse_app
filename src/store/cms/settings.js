@@ -2,6 +2,7 @@ export const state = () => ({
   homePage: {},
   galleryContactInfo: {},
   about: "",
+  cookiePolicy: "",
 })
 
 export const actions = {
@@ -13,11 +14,14 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
-  async updateAll({ commit, state }, { about, bannerImages, galleryContactInfo, homePageTiles }) {
+  async updateAll({ commit, state }, { about, bannerImages, galleryContactInfo, homePageTiles, cookiePolicy }) {
     try {
       const payload = {}
       if (about && about !== state.about) {
         payload.about = about
+      }
+      if (cookiePolicy && cookiePolicy !== state.cookiePolicy) {
+        payload.cookiePolicy = cookiePolicy
       }
 
       if (bannerImages || homePageTiles) {
@@ -55,6 +59,7 @@ export const mutations = {
     state.homePage = payload.homePage
     state.galleryContactInfo = payload.galleryContactInfo
     state.about = payload.about
+    state.cookiePolicy = payload.cookiePolicy
   },
   setAbout(state, about) {
     state.about = about
@@ -83,5 +88,8 @@ export const getters = {
   },
   about(state) {
     return state.about
+  },
+  cookiePolicy(state) {
+    return state.cookiePolicy
   },
 }
