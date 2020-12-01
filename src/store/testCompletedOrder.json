@@ -1,0 +1,117 @@
+{
+  "shippingPrice": 50,
+  "dateExpired": {
+    "_seconds": 1605626427,
+    "_nanoseconds": 459000000
+  },
+  "datePaid": "2020-11-17T19:26:22+00:00",
+  "status": 2,
+  "totalPrice": 185,
+  "artworkPrice": 135,
+  "paymentIntent": {
+    "capture_method": "automatic",
+    "source": null,
+    "shipping": null,
+    "next_action": null,
+    "amount_received": 0,
+    "receipt_email": null,
+    "charges": {
+      "url": "/v1/charges?payment_intent=pi_1HoVu1AtjmY2tv1fr2Xyfbq4",
+      "data": [],
+      "total_count": 0,
+      "has_more": false,
+      "object": "list"
+    },
+    "application_fee_amount": null,
+    "transfer_group": null,
+    "confirmation_method": "automatic",
+    "client_secret": "pi_1HoVu1AtjmY2tv1fr2Xyfbq4_secret_9NxTuE1ywPrVFsDlUxENAqOgG",
+    "payment_method_options": {
+      "card": {
+        "installments": null,
+        "network": null,
+        "request_three_d_secure": "automatic"
+      }
+    },
+    "amount": 18500,
+    "currency": "usd",
+    "status": "requires_payment_method",
+    "payment_method_types": [
+      "card"
+    ],
+    "review": null,
+    "transfer_data": null,
+    "setup_future_usage": null,
+    "object": "payment_intent",
+    "canceled_at": null,
+    "on_behalf_of": null,
+    "statement_descriptor_suffix": null,
+    "invoice": null,
+    "customer": "cus_IPKZT2piqT2Uso",
+    "amount_capturable": 0,
+    "payment_method": null,
+    "created": 1605626129,
+    "application": null,
+    "statement_descriptor": null,
+    "livemode": false,
+    "description": null,
+    "last_payment_error": null,
+    "cancellation_reason": null,
+    "metadata": {},
+    "id": "pi_1HoVu1AtjmY2tv1fr2Xyfbq4"
+  },
+  "shippingMethod": "domesticShipping",
+  "id": "p7tGaq0AWm6vsERA6Ybl",
+  "artwork": {
+    "artistName": "Daniel Martin Sullivan",
+    "artistSlug": "daniel-martin-sullivan",
+    "domesticShipping": 50,
+    "thumbUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/dropbox/artists/Daniel Martin Sullivan/artworks/strange-times_x130.jpg",
+    "primaryImage": {
+      "thumbUrl_265x": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/dropbox/artists/Daniel Martin Sullivan/artworks/strange-times_x265.jpg",
+      "coverImageUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/dropbox/artists/Daniel Martin Sullivan/artworks/strange-times_270x270.jpg",
+      "fileName": "Strange Times.jpg",
+      "cmsTableThumbUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/dropbox/artists/Daniel Martin Sullivan/artworks/strange-times_x80.jpg",
+      "cmsFormThumbUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/dropbox/artists/Daniel Martin Sullivan/artworks/strange-times_x130.jpg",
+      "imageUrl": "https://storage.googleapis.com/thearthouse-webapp.appspot.com/dropbox/artists/Daniel Martin Sullivan/artworks/Strange Times.jpg"
+    },
+    "internationalShipping": 50,
+    "url": "/artists/daniel-martin-sullivan/artworks/strange-times",
+    "id": "U3CqS0dI37OYdCGHnQmL",
+    "publishYear": 2020,
+    "title": "Strange Times"
+  },
+  "userId": "JnJcwZIC2TOuYDfu3BXf6AGhcHJ2",
+  "paymentIntentAmount": 18500,
+  "dateCreated": {
+    "_seconds": 1605626127,
+    "_nanoseconds": 692000000
+  },
+  "stripeResult": {
+    "paymentIntent": {
+      "cancellation_reason": null,
+      "next_action": null,
+      "object": "payment_intent",
+      "source": null,
+      "receipt_email": null,
+      "created": 1605626129,
+      "last_payment_error": null,
+      "currency": "usd",
+      "capture_method": "automatic",
+      "setup_future_usage": null,
+      "status": "succeeded",
+      "payment_method": "pm_1HoZomAtjmY2tv1fOj44jSLU",
+      "shipping": null,
+      "id": "pi_1HoVu1AtjmY2tv1fr2Xyfbq4",
+      "client_secret": "pi_1HoVu1AtjmY2tv1fr2Xyfbq4_secret_9NxTuE1ywPrVFsDlUxENAqOgG",
+      "description": null,
+      "livemode": false,
+      "confirmation_method": "automatic",
+      "canceled_at": null,
+      "amount": 18500,
+      "payment_method_types": [
+        "card"
+      ]
+    }
+  }
+}

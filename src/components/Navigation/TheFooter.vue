@@ -11,9 +11,7 @@
               <li v-show="address2">{{ address2 }}</li>
               <li>
                 <i class="far fa-envelope" />
-                <a href="#">
-                  <span>{{ galleryContactInfo.email }}</span>
-                </a>
+                <a :href="'mailto:' + galleryContactInfo.email">Email Us</a>
               </li>
             </ul>
           </div>
@@ -59,7 +57,7 @@
             <li>
               <b-form @submit.prevent="subscribe">
                 <b-input
-                  id="email"
+                  id="footerEmail"
                   v-model="email"
                   type="email"
                   class="form-control"
@@ -86,6 +84,13 @@
         <vue-snotify />
       </client-only>
     </div>
+    <cookie-law
+      theme="dark-lime"
+      message="We use cookies on our website. Your are free to manage this via your browser settings at anytime. To learn more about how we use the cookies see our cookies policy."
+      button-text="I Accept"
+      button-link-text="Cookies Policy"
+      button-link="/policies/cookiepolicy"
+    />
   </footer>
 </template>
 

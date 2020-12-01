@@ -21,7 +21,7 @@
           </div>
         </div>
         <div class="row">
-          <div class="col-md-4 order-md-2 mb-4">
+          <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
             <ul class="list-group mb-3 sticky-top">
               <li class="list-group-item d-flex justify-content-center lh-condensed">
                 <b-img :src="artwork.thumbUrl" thumbnail rounded="0" />
@@ -45,38 +45,41 @@
                 </div>
                 <span class="text-muted">{{ order.shippingPrice | formatCurrency }}</span>
               </li>
-              <!-- <li class="list-group-item d-flex justify-content-between lh-condensed">
-                <div>
-                  <h6 class="my-0">Tax</h6>
-                  <small class="text-muted">Tax description</small>
-                </div>
-                <span class="text-muted">$5</span>
-              </li> -->
-              <li class="list-group-item d-flex justify-content-between bg-light">
+              <div v-show="addSalesTax">
+                <li class="list-group-item d-flex justify-content-between lh-condensed">
+                  <div>
+                    <h6 class="my-0">Tax</h6>
+                    <small class="text-muted">Michigan Residents add a 6% tax</small>
+                  </div>
+                  <span class="text-muted">{{ (order.totalPrice * 0.06) | formatCurrency }}</span>
+                </li>
+              </div>
+              <!-- <li class="list-group-item d-flex justify-content-between bg-light">
                 <div class="text-primary">
                   <h6 class="my-0">Promo code</h6>
                   <small>&nbsp;</small>
                 </div>
                 <span class="text-primary">{{ promoCodeDiscount | formatCurrency }}</span>
-              </li>
+              </li> -->
               <li class="list-group-item d-flex justify-content-between">
                 <span>Total (USD)</span>
-                <strong>{{ order.totalPrice | formatCurrency }}</strong>
+                <strong>{{ totalPriceWithTax | formatCurrency }}</strong>
               </li>
             </ul>
-            <form class="card p-2">
+            <!-- <form class="card p-2">
               <div class="input-group">
                 <input type="text" class="form-control" placeholder="Promo code" />
                 <div class="input-group-append">
                   <button type="submit" class="btn btn-secondary">Redeem</button>
                 </div>
               </div>
-            </form>
+            </form> -->
           </div>
 
           <!-- Checkout form -->
-          <div class="col-md-8 order-md-1">
+          <div ref="checkoutWizardDiv" class="col-md-8 order-md-1">
             <form-wizard
+              ref="checkoutFormWizard"
               color="var(--primary)"
               title="Checkout"
               subtitle=""
@@ -99,8 +102,13 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
-                  <!-- <Email v-model="email" /> -->
 
+                  <Email v-model="email" />
+                  <client-only>
+                    <div class="form-group col-md-12 order-md-1">
+                      <vue-phone-number-input v-model="tempPhone" @update="phoneNumber = $event" />
+                    </div>
+                  </client-only>
                   <div class="form-check col-md-12 pl-5 my-4">
                     <input
                       id="sameAddress"
@@ -121,7 +129,7 @@
                 </div>
               </tab-content>
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
-                <div class="tabs-style">
+                <div ref="reviewDiv" class="tabs-style">
                   <h4 class="mb-3">Review Order</h4>
                   <div class="row">
                     <div class="col-md-4">
@@ -137,13 +145,13 @@
                       <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" type="checkbox" class="form-check-input" />
+                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
                       <label for="agreement">I agree to the Terms and conditions.</label>
                     </div>
-                    <div class="form-check col-md-12 pl-5">
+                    <!-- <div class="form-check col-md-12 pl-5">
                       <input id="newsletter" type="checkbox" class="form-check-input" />
-                      <label for="newsletter">Sign Up Newsletter.</label>
-                    </div>
+                      <label for="newsletter">Sign up for our newsletter</label>
+                    </div> -->
                   </div>
                 </div>
               </tab-content>
@@ -151,16 +159,21 @@
                 Order Receipt: {{ order.id }}
                 <p>{{ order }}</p>
               </tab-content> -->
+              <button
+                ref="finishButton"
+                slot="finish"
+                type="button"
+                class="wizard-btn"
+                style="background-color: var(--primary); border-color: var(--primary); color: white;"
+              >
+                Submit Order
+              </button>
             </form-wizard>
           </div>
-          <!-- End checkou form -->
+          <!-- End checkout form -->
         </div>
       </div>
     </section>
-
-    <!-- <div>Order: {{ order.id }}</div>
-    <div>Artwork: {{ order.artworkUrl }}</div>
-    <div>User: {{ order.userId }}</div> -->
   </div>
 </template>
 
@@ -169,23 +182,26 @@ import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
-
-const countryData = require("@/assets/countries.json")
+import Email from "@/components/UI/Email"
 
 export default {
   name: "Checkout",
-  components: { Address },
+  components: { Address, Email },
   data() {
     return {
       promoCodeDiscount: null,
       expired: null,
       card: null,
       cardError: null,
-      countries: countryData,
-      orderResult: null,
+      order: {},
+      email: "",
       shippingAddress: {},
       billingAddress: {},
-      sameAddress: false,
+      sameAddress: true,
+      agreeToTerms: false,
+      phoneNumber: {},
+      tempPhone: "",
+      checkingOut: false,
     }
   },
   computed: {
@@ -193,10 +209,10 @@ export default {
       user: (state) => {
         return state.user ? state.user.user : {}
       },
-      order: (state) => {
-        return state.user.order || {}
-      },
     }),
+    userEmail() {
+      return this.user.email || ""
+    },
     fullName() {
       return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
     },
@@ -212,16 +228,33 @@ export default {
     paymentIntentSecret() {
       return this.order.paymentIntentSecret || ""
     },
-    expirationDate() {
-      return moments.ToDateTimeMoment(this.order.dateExpired, "YYYY-MM-DDTHH:mm:ss.sssZ")
-    },
     referrer() {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
       else return "/artists"
     },
+    phone() {
+      // available attributes for phone:
+      // nationalNumber, formatInternational, formatNational, e164, uri, formattedNumber
+      return this.phoneNumber.formattedNumber || ""
+    },
+    addSalesTax() {
+      if (this.shippingAddress && this.shippingAddress.stateProvinceRegion) {
+        const stateProvinceRegion = this.shippingAddress.stateProvinceRegion
+        const state = stateProvinceRegion.toLowerCase().trim()
+        return state === "mi" || state === "michigan"
+      } else return false
+    },
+    totalPriceWithTax() {
+      if (this.order && this.order.totalPrice) {
+        if (this.addSalesTax) return this.order.totalPrice * 1.06
+        else return this.order.totalPrice
+      } else return 0
+    },
   },
-  async middleware({ store, redirect, params }) {
-    if (IsEmptyObject(store.state.user)) {
+  async middleware({ store, redirect, params, query }) {
+    if (query.id) {
+      await store.dispatch("user/fetchOrder", query.id)
+    } else if (IsEmptyObject(store.state.user)) {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
     }
@@ -231,6 +264,9 @@ export default {
     }
   },
   async mounted() {
+    this.order = this.$store.state.user.order
+    this.email = this.userEmail
+
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
       iconStyle: "solid",
@@ -268,9 +304,10 @@ export default {
     checkShippingAddress() {
       try {
         if (!this.shippingAddress.isValid) {
-          this.$snotify.error("Please complete required address fields")
+          this.$snotify.error("Please complete required address fields.")
           return false
         }
+        if (this.sameAddress) this.billingAddress = { ...this.shippingAddress }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -280,11 +317,15 @@ export default {
     checkBilling() {
       try {
         if (document.getElementById("card-errors").textContent !== "") {
-          this.$snotify.error("Please complete required payment information")
+          this.$snotify.error("Please complete required payment information.")
           return false
         }
         if (!this.billingAddress.isValid) {
-          this.$snotify.error("Please complete billing address fields")
+          this.$snotify.error("Please complete billing address fields.")
+          return false
+        }
+        if (this.phoneNumber.isValid === false) {
+          this.$snotify.error("Please provide a phone number.")
           return false
         }
         return true
@@ -295,6 +336,10 @@ export default {
     },
     checkReview() {
       try {
+        if (!this.agreeToTerms) {
+          this.$snotify.error("Please agree to the terms and conditions before continuing.")
+          return false
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -313,8 +358,14 @@ export default {
       this.$router.push(this.referrer)
     },
     submitPayment() {
+      this.checkingOut = true
+      this.$refs.checkoutWizardDiv.style.opacity = 0.25
+      this.$refs.checkoutWizardDiv.style.cursor = "not-allowed"
+      this.$refs.reviewDiv.style.cursor = "not-allowed"
+      this.$refs.rightSummary.style.opacity = 0.25
+      this.$refs.finishButton.disabled = true
+
       const self = this
-      console.log("submitPayment")
       this.$stripe
         .confirmCardPayment(this.paymentIntentSecret, {
           payment_method: {
@@ -322,9 +373,29 @@ export default {
             billing_details: {
               name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
               email: this.email,
-              address: this.billingAddress,
+              address: {
+                line1: this.billingAddress.address1,
+                line2: this.billingAddress.address2,
+                city: this.billingAddress.city,
+                country: this.billingAddress.selectedCountry,
+                postal_code: this.billingAddress.postalCode,
+                state: this.billingAddress.stateProvinceRegion,
+              },
             },
           },
+          shipping: {
+            address: {
+              line1: this.shippingAddress.address1,
+              line2: this.shippingAddress.address2,
+              city: this.shippingAddress.city,
+              country: this.shippingAddress.selectedCountry,
+              postal_code: this.shippingAddress.postalCode,
+              state: this.shippingAddress.stateProvinceRegion,
+            },
+            name: `${this.shippingAddress.firstName} ${this.shippingAddress.lastName}`,
+            phone: this.phone,
+          },
+          receipt_email: this.email,
         })
         .then(function (result) {
           if (result.error) {
@@ -335,10 +406,17 @@ export default {
             // The payment has been processed!
             if (result.paymentIntent.status === "succeeded") {
               self.$store
-                .dispatch("user/completeOrder", { stripeResult: result, order: self.order })
-                .then((orderResult) => {
-                  self.orderResult = orderResult
-                  self.$router.push("/checkout/success")
+                .dispatch("user/completeOrder", {
+                  stripeResult: result,
+                  order: self.order,
+                  shippingAddress: self.shippingAddress,
+                  billingAddress: self.billingAddress,
+                  phone: self.phone,
+                  email: self.email,
+                })
+                .then((completedOrder) => {
+                  self.$store.dispatch("user/emptyCart")
+                  self.$router.push(`/checkout/success?orderId=${self.order.id}`)
                 })
                 .catch((error) => {
                   console.error({ error })
@@ -352,12 +430,20 @@ export default {
             }
           }
         })
+        .catch((error) => {
+          console.error({ error })
+          self.$snotify.error(error)
+        })
     },
   },
 }
 </script>
 
 <style lang="scss" scoped>
+#overlay {
+  opacity: 0.2;
+}
+
 .tabs-style {
   min-height: 450px;
 }
@@ -365,5 +451,22 @@ export default {
   position: absolute;
   bottom: 0;
   right: 0;
+}
+
+.circle-loader {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  position: relative;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 </style>

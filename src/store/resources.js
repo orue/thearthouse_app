@@ -108,6 +108,15 @@ export const getters = {
   about(state) {
     return state.settings.about
   },
+  cookiePolicy(state) {
+    return state.settings.cookiePolicy
+  },
+  termsOfUse(state) {
+    return state.settings.termsOfUse
+  },
+  privacyPolicy(state) {
+    return state.settings.privacyPolicy
+  },
   galleryContactInfo(state) {
     return state.settings.galleryContactInfo
   },

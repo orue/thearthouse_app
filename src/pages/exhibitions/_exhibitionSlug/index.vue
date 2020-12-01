@@ -41,10 +41,20 @@
               </div>
 
               <ul class="product-info">
-                <li class="pb-4">
+                <li class="pb-1">
                   <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
                 </li>
-                <li>
+                <li v-show="exhibition.submissionDeadline" class="pb-3">
+                  Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
+                </li>
+                <li v-show="exhibition.submissionDeadline" class="pb-3">
+                  For Artworks Submission
+                  <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions`" class="text-primary">
+                    <span>click here</span>
+                  </nuxt-link>
+                </li>
+
+                <li v-show="!exhibition.submissionDeadline" class="pt-4">
                   <div class="text-overflow-bio overflow-auto">
                     <p class="text-justify" v-html="exhibition.body" />
                   </div>
@@ -53,7 +63,7 @@
             </div>
           </div>
 
-          <div class="container-fluid p-4">
+          <div v-show="!exhibition.submissionDeadline" class="container-fluid p-4">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="exhibition.artworks"

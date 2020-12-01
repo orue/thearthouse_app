@@ -43,6 +43,18 @@
                   <template slot="title"> <i class="ti-pencil-alt" />About Us</template>
                   <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
                 </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />Cookie Policy</template>
+                  <CKEditor v-model="cookiePolicy" :body="cookiePolicy" :image-folder="resourceImageFolder" />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />Privacy Policy</template>
+                  <CKEditor v-model="privacyPolicy" :body="privacyPolicy" :image-folder="resourceImageFolder" />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />Terms of Use</template>
+                  <CKEditor v-model="termsOfUse" :body="termsOfUse" :image-folder="resourceImageFolder" />
+                </b-tab>
 
                 <b-tab>
                   <template slot="title"><i class="ti-gallery" />Home Page Images</template>
@@ -184,6 +196,9 @@ export default {
       artists: {},
       editedContactInfo: {},
       aboutContent: "",
+      cookiePolicy: "",
+      privacyPolicy: "",
+      termsOfUse: "",
       resourceImageFolder: "resources",
       bannerImages: [],
       homePageTiles: [],
@@ -198,6 +213,9 @@ export default {
 
     this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
     this.aboutContent = this.$store.getters["cms/settings/about"]
+    this.cookiePolicy = this.$store.getters["cms/settings/cookiePolicy"]
+    this.privacyPolicy = this.$store.getters["cms/settings/privacyPolicy"]
+    this.termsOfUse = this.$store.getters["cms/settings/termsOfUse"]
 
     this.press = this.cloneLists(this.$store.getters["resources/press"])
     this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
@@ -211,6 +229,9 @@ export default {
           bannerImages: this.bannerImages,
           homePageTiles: this.homePageTiles,
           about: this.aboutContent,
+          cookiePolicy: this.cookiePolicy,
+          privacyPolicy: this.privacyPolicy,
+          termsOfUse: this.termsOfUse,
           galleryContactInfo: this.editedContactInfo,
         })
         await this.patchLists("press", this.press)

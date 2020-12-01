@@ -7,7 +7,7 @@
           <div class="col-md-12 mb-3">
             <label for="country">Country</label>
             <select
-              id="country"
+              :id="`country${title}`"
               v-model="form.selectedCountry"
               :disabled="disabled"
               class="custom-select d-block w-100"
@@ -16,21 +16,21 @@
               @blur="$v.form.selectedCountry.$touch()"
             >
               <option value="">Choose...</option>
-              <option v-for="country in countries" :key="country.name"> {{ country.name }}</option>
+              <option v-for="country in countries" :key="country.name" :value="country.code"> {{ country.name }}</option>
             </select>
             <div v-if="$v.form.selectedCountry.$error" class="hasError">Please select a valid country.</div>
           </div>
           <div class="col-md-6 mb-3 pt-4">
             <label for="firstName">First name</label>
             <b-form-input
-              id="firstName"
+              :id="`firstName${title}`"
               v-model="form.firstName"
               :disabled="disabled"
               type="text"
               class="form-control"
               name="firstName"
               size="sm"
-              autocomplete="firstName"
+              autocomplete="given-name"
               placeholder=""
               value=""
               required=""
@@ -42,14 +42,14 @@
           <div class="col-md-6 mb-3 pt-4">
             <label for="lastName">Last name</label>
             <b-form-input
-              id="lastName"
+              :id="`lastName${title}`"
               v-model="form.lastName"
               :disabled="disabled"
               type="text"
               class="form-control"
               name="lasttName"
               size="sm"
-              autocomplete="lastName"
+              autocomplete="family-name"
               placeholder=""
               value=""
               required=""
@@ -62,14 +62,14 @@
         <div class="mb-3">
           <label for="address">Address</label>
           <b-form-input
-            id="address"
+            :id="`address${title}`"
             v-model="form.address1"
             :disabled="disabled"
             type="text"
             class="form-control"
             name="address"
             size="sm"
-            autocomplete="address"
+            autocomplete="address-line1"
             placeholder="1234 Main St"
             required=""
             @input="emitInput"
@@ -80,8 +80,10 @@
         <div class="mb-3">
           <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
           <b-form-input
+            :id="`address2${title}`"
             v-model="form.address2"
             :disabled="disabled"
+            autocomplete="address-line2"
             type="text"
             size="sm"
             class="form-control"
@@ -93,9 +95,9 @@
           <div class="col-md-6 mb-3">
             <label for="City">City</label>
             <b-form-input
-              id="city"
+              :id="`city${title}`"
               v-model="form.city"
-              autocomplete="city"
+              autocomplete="address-level2"
               name="city"
               :disabled="disabled"
               size="sm"
@@ -111,10 +113,10 @@
           <div class="col-md-3 mb-3">
             <label for="state">State/Province</label>
             <b-form-input
-              id="state"
+              :id="`state${title}`"
               v-model="form.stateProvinceRegion"
               name="state"
-              autocomplete="sate"
+              autocomplete="address-level1"
               :disabled="disabled"
               size="sm"
               type="text"
@@ -129,10 +131,10 @@
           <div class="col-md-3 mb-3">
             <label for="zip">Postal code</label>
             <b-form-input
-              id="zip"
+              :id="`zip${title}`"
               v-model="form.postalCode"
               name="zip"
-              autocomplete="zip"
+              autocomplete="postal-code"
               size="sm"
               :disabled="disabled"
               type="text"

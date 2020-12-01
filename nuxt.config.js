@@ -80,6 +80,8 @@ module.exports = {
     { src: "~/plugins/vueperslides", ssr: false },
     { src: "~/plugins/vue-cool-lightbox", ssr: false },
     { src: "~/plugins/vue-form-wizard", ssr: false },
+    { src: "~/plugins/vue-phone-number-input.js", ssr: false },
+    { src: "~/plugins/vue-cookie-law.js", ssr: false },
   ],
   router: {
     middleware: ["fire-auth"],
