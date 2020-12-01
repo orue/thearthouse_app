@@ -84,6 +84,14 @@
                       @keydown.enter.prevent="() => {}"
                     />
                   </div>
+                  <div class="form-group col-md-12 order-md-1">
+                    <b-form-file
+                      v-model="bioFile"
+                      placeholder="Upload your bio / cv..."
+                      drop-placeholder="Drop file here..."
+                    />
+                    <div v-show="bioFile" class="mt-3">Selected file: {{ bioFile ? bioFile.name : "" }}</div>
+                  </div>
                 </div>
               </tab-content>
               <!-- tab 2 - artwork(s)  -->
@@ -156,6 +164,7 @@ export default {
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
+      bioFile: null,
     }
   },
   computed: {
