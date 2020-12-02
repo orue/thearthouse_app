@@ -68,6 +68,12 @@
                 name="password"
               />
             </div>
+            <div class="form-check col-md-12 pl-3 my-3">
+              <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
+              <label for="agreement">
+                <div>I agree to The Art House Gallery's <a href="" class="text-primary">Privacy Policy</a></div>
+              </label>
+            </div>
 
             <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp">
               Signup
@@ -93,19 +99,25 @@ export default {
         fname: null,
         lname: null,
         password: null,
+        agreeToTerms: false,
       },
     }
   },
   methods: {
     async signUp() {
       try {
+        this.checkReview()
         await this.$store.dispatch("auth/createUser", this.form)
         this.$snotify.success("Please check your email for a link to verify your account.", {
           duration: 3000,
         })
       } catch (error) {
-        const errorJson = error.toJSON()
-        this.$snotify.error(errorJson.message, { duration: 3000 })
+        this.$snotify.error(error.message, { duration: 3000 })
+      }
+    },
+    checkReview() {
+      if (!this.agreeToTerms) {
+        throw new Error("Please agree to the terms and conditions before continuing.")
       }
     },
   },
