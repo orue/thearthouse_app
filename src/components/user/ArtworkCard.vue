@@ -8,7 +8,7 @@
       </div>
 
       <div class="blog-post-content">
-        <h5>
+        <h5 v-show="artwork.artistName">
           {{ artwork.artistName }}
         </h5>
 
@@ -29,4 +29,16 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.single-blog-post .blog-post-content h3 {
+  font-size: 16px;
+  font-weight: 400;
+}
+.single-blog-post .blog-post-content h3 a {
+  color: var(--primary);
+}
+a {
+  text-decoration: none;
+  background-color: transparent;
+}
+</style>

@@ -104,6 +104,11 @@
                   </h5>
 
                   <AddArtworkModal :enabled="remainingArtworks > 0" @saveChanges="AddArtwork" />
+                  <div class="row">
+                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+                      <ArtworkCard :artwork="artwork" />
+                    </div>
+                  </div>
                 </div>
               </tab-content>
               <!-- tab 3 - payment  -->
@@ -152,10 +157,10 @@
 import { mapState } from "vuex"
 import Email from "@/components/UI/Email"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
-
+import ArtworkCard from "@/components/user/ArtworkCard.vue"
 export default {
   name: "ExhibitionSubmissions",
-  components: { Email, AddArtworkModal },
+  components: { Email, AddArtworkModal, ArtworkCard },
   data() {
     return {
       fullName: "",
@@ -243,6 +248,9 @@ export default {
   },
   methods: {
     AddArtwork(artwork) {
+      artwork.coverImageUrl = artwork.images[0].imageUrl
+      artwork.artistName = ""
+      artwork.url = ""
       this.artworks.push(artwork)
     },
     checkArtistInfo() {
