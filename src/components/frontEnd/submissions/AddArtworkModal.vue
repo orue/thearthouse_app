@@ -27,6 +27,10 @@
         </b-form-group>
         <YearPicker v-model="publishYear" :title="'Year Published'" />
         <SizeForm v-model="size" />
+        <InputControl v-model="materials" :title="'Materials'" />
+        <SwitchControl v-model="isFramed" :title="'Is the artwork framed?'" />
+        <DropDown v-model="classification" :options="classifications" title="Classification" />
+        <SwitchControl v-model="isEditioned" :title="'Is this an editioned work?'" />
 
         <b-form-group horizontal label="Description">
           <b-form-textarea v-model="description" rows="5" />
@@ -53,10 +57,14 @@
 import ArtworksImageUploader from "@/components/frontEnd/submissions/ArtworksImageUploader.vue"
 import SizeForm from "@/components/cms/artworks/SizeForm.vue"
 import YearPicker from "@/components/UI/YearPicker"
+import InputControl from "@/components/UI/InputControl"
+import SwitchControl from "@/components/UI/SwitchControl"
+import DropDown from "@/components/UI/DropDown"
+import { mapGetters } from "vuex"
 
 export default {
   name: "AddArtwork",
-  components: { ArtworksImageUploader, YearPicker, SizeForm },
+  components: { ArtworksImageUploader, YearPicker, SizeForm, InputControl, SwitchControl, DropDown },
   props: {
     enabled: {
       type: Boolean,
@@ -73,8 +81,15 @@ export default {
       images: [],
       imageFolder: "submissions",
       publishYear: null,
+      materials: "",
       size: { height: null, width: null, depth: null },
+      isFramed: false,
+      classification: "",
+      isEditioned: false,
     }
+  },
+  computed: {
+    ...mapGetters({ classifications: "resources/classification" }),
   },
   methods: {
     showModal() {

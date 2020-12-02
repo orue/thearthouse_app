@@ -24,7 +24,13 @@ import { required, email } from "vuelidate/lib/validators"
 
 export default {
   props: {
-    value: { type: String, required: true },
+    value: {
+      type: String,
+      required: true,
+      default() {
+        return ""
+      },
+    },
     title: {
       type: String,
       required: false,
