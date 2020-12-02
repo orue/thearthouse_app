@@ -36,7 +36,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="3"
+              :start-index="0"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -47,7 +47,7 @@
                   <div class="form-group col-md-12 order-md-1">
                     <b-form-input v-model="fullName" placeholder="Enter your Name" @keydown.enter.prevent="() => {}" />
                   </div>
-
+                  <Address v-model="address" title="Address" />
                   <Email v-model="email" />
 
                   <div class="form-group col-md-12 order-md-1">
@@ -161,16 +161,18 @@
 
 <script>
 import { mapState } from "vuex"
-import Email from "@/components/UI/Email"
+import Email from "@/components/UI/Email.vue"
+import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/user/ArtworkCard.vue"
 export default {
   name: "ExhibitionSubmissions",
-  components: { Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
+  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
   data() {
     return {
       fullName: "",
+      address: {},
       email: "",
       phone: "",
       artistUrl: "",
