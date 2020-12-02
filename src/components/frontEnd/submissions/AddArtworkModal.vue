@@ -25,6 +25,8 @@
             @keydown.enter.prevent="() => {}"
           />
         </b-form-group>
+        <YearPicker v-model="publishYear" :title="'Year Published'" />
+        <SizeForm v-model="size" />
 
         <b-form-group horizontal label="Description">
           <b-form-textarea v-model="description" rows="5" />
@@ -49,10 +51,12 @@
 
 <script>
 import ArtworksImageUploader from "@/components/frontEnd/submissions/ArtworksImageUploader.vue"
+import SizeForm from "@/components/cms/artworks/SizeForm.vue"
+import YearPicker from "@/components/UI/YearPicker"
 
 export default {
   name: "AddArtwork",
-  components: { ArtworksImageUploader },
+  components: { ArtworksImageUploader, YearPicker, SizeForm },
   props: {
     enabled: {
       type: Boolean,
@@ -68,6 +72,8 @@ export default {
       description: "",
       images: [],
       imageFolder: "submissions",
+      publishYear: null,
+      size: { height: null, width: null, depth: null },
     }
   },
   methods: {
