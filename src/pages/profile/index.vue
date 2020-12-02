@@ -61,12 +61,6 @@
             </div>
 
             <b-form>
-              <!-- <b-form-group label="First Name">
-                <input id="firstName" v-model="editedUser.firstName" class="form-control" name="firstName" />
-              </b-form-group>
-              <b-form-group label="Last Name">
-                <input id="lastName" v-model="editedUser.lastName" class="form-control" name="lastName" />
-              </b-form-group> -->
               <b-form-group v-show="user && user.emailVerified" class="text-muted" label="Email has been verified" />
               <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
 
@@ -123,23 +117,7 @@
                   :key="artwork.id"
                   class="col-lg-3 col-md-3 d-flex align-items-stretch"
                 >
-                  <div class="single-blog-post">
-                    <div class="blog-image">
-                      <nuxt-link :to="artwork.url">
-                        <img :src="artwork.coverImageUrl" :alt="artwork.title" />
-                      </nuxt-link>
-                    </div>
-                    <div class="blog-post-content">
-                      <h5>
-                        {{ artwork.artistName }}
-                      </h5>
-                      <h3>
-                        <nuxt-link :to="artwork.url">
-                          {{ artwork.title }}
-                        </nuxt-link>
-                      </h3>
-                    </div>
-                  </div>
+                  <ArtworkCard :artwork="artwork" />
                 </div>
               </div>
             </div>
@@ -171,10 +149,11 @@ import { mapGetters, mapState } from "vuex"
 import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
 import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
 import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
+import ArtworkCard from "@/components/user/ArtworkCard.vue"
 
 export default {
   name: "Profile",
-  components: { ChangeEmailModal, OrdersTable, OrderDetail },
+  components: { ChangeEmailModal, OrdersTable, OrderDetail, ArtworkCard },
   data() {
     return {
       editedUser: { savedArtists: [], savedArtworks: [], orders: [] },
@@ -269,16 +248,3 @@ export default {
   },
 }
 </script>
-<style lang="scss" scoped>
-.single-blog-post .blog-post-content h3 {
-  font-size: 16px;
-  font-weight: 400;
-}
-.single-blog-post .blog-post-content h3 a {
-  color: var(--primary);
-}
-a {
-  text-decoration: none;
-  background-color: transparent;
-}
-</style>
