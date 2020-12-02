@@ -1,5 +1,7 @@
 <template>
   <div class="form-group col-md-12 order-md-1">
+    <h4 v-show="title" class="mb-3 text-primary">{{ title }}</h4>
+
     <input
       id="email"
       v-model="email"
@@ -23,6 +25,13 @@ import { required, email } from "vuelidate/lib/validators"
 export default {
   props: {
     value: { type: String, required: true },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
   },
   data() {
     return {

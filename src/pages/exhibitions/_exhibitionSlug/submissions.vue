@@ -42,27 +42,25 @@
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
-                  <p>Provide some basic information to display with your artwork.</p>
-
+                  <h3 class="text-primary">Artist Information</h3>
+                  <p>
+                    Artwork submitted for this exhibition by artists not currently represented by The Art House Gallery will
+                    not be offered for sale. Artists are required to provide contact information and/or a link to allow
+                    individuals not representing the gallery to contact the artist with inquiries about their work.
+                  </p>
+                  <hr />
+                  <Address v-model="address" title="Address:" />
+                  <hr />
+                  <Email v-model="email" title="Email:" />
+                  <hr />
                   <div class="form-group col-md-12 order-md-1">
-                    <b-form-input v-model="fullName" placeholder="Enter your Name" @keydown.enter.prevent="() => {}" />
-                  </div>
-                  <Address v-model="address" title="Address" />
-                  <Email v-model="email" />
-
-                  <div class="form-group col-md-12 order-md-1">
+                    <h4 class="text-primary">Phone number:</h4>
                     <vue-phone-number-input v-model="phone" />
                   </div>
-
+                  <hr />
                   <div class="form-group col-md-12 order-md-1">
-                    <b-form-input
-                      v-model="artistUrl"
-                      placeholder="Link to your personal website"
-                      @keydown.enter.prevent="() => {}"
-                    />
-                  </div>
+                    <h4 class="mb-3 text-primary">Artist Statement</h4>
 
-                  <div class="form-group col-md-12 order-md-1">
                     <p>
                       Please upload an artist’s statement and CV or Resume to provide context for the work submitted to this
                       exhibition:
