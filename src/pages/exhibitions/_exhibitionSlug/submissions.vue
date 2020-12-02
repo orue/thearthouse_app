@@ -107,7 +107,9 @@
               <!-- tab 3 - payment  -->
               <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
-                  <h4 class="mb-3">Payment Information</h4>
+                  <ExhibitionCard :exhibition="exhibition" />
+
+                  <h4 class="text-primary mb-3">Payment Information</h4>
                   <div class="form-group col-md-12 order-md-1">
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
@@ -139,29 +141,8 @@
                         </div>
                       </div>
                     </div>
+                    <ExhibitionCard :exhibition="exhibition" />
 
-                    <div class="exhibition-review col-md-12 pl-5 mt-5">
-                      <ul class="list-group mb-3 sticky-top">
-                        <h5 class="text-primary">Exhibition: {{ exhibition.title }}</h5>
-                        <li class="list-group-item d-flex justify-content-center lh-condensed">
-                          <b-img :src="exhibition.thumbUrl" thumbnail rounded="0" />
-                          <div class="mt-2 pl-2">
-                            <h5 class="my-2 text-left text-primary">{{ exhibition.title }}</h5>
-                            <h6 class="text-muted text-left">lorem ipsum</h6>
-                          </div>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between lh-condensed">
-                          <div>
-                            <h6 class="my-0">Submission Fee</h6>
-                          </div>
-                          <span class="text-muted">{{ price | formatCurrency }} for {{ allowedArtworks }} artworks</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between">
-                          <span>Total (USD)</span>
-                          <strong>{{ price | formatCurrency }}</strong>
-                        </li>
-                      </ul>
-                    </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
                       <label for="agreement">I agree to the Terms and conditions.</label>
@@ -182,10 +163,11 @@
 import { mapState } from "vuex"
 import Email from "@/components/UI/Email"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
+import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/user/ArtworkCard.vue"
 export default {
   name: "ExhibitionSubmissions",
-  components: { Email, AddArtworkModal, ArtworkCard },
+  components: { Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
   data() {
     return {
       fullName: "",
