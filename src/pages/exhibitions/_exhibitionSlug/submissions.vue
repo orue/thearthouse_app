@@ -27,30 +27,7 @@
           </div>
         </div>
 
-        <!-- right side -->
         <div class="row">
-          <div class="col-md-4 order-md-2 mb-4">
-            <ul class="list-group mb-3 sticky-top">
-              <li class="list-group-item d-flex justify-content-center lh-condensed">
-                <b-img :src="exhibition.thumbUrl" thumbnail rounded="0" />
-                <div class="mt-2 pl-2">
-                  <h5 class="my-2 text-left text-primary">{{ exhibition.title }}</h5>
-                  <h6 class="text-muted text-left">lorem ipsum</h6>
-                </div>
-              </li>
-              <li class="list-group-item d-flex justify-content-between lh-condensed">
-                <div>
-                  <h6 class="my-0">Submission Fee</h6>
-                </div>
-                <span class="text-muted">{{ price | formatCurrency }} for {{ allowedArtworks }} artworks</span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between">
-                <span>Total (USD)</span>
-                <strong>{{ price | formatCurrency }}</strong>
-              </li>
-            </ul>
-          </div>
-
           <!-- Wizard start -->
           <div v-show="loggedIn" class="col-md-8 order-md-1">
             <form-wizard
@@ -59,7 +36,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="0"
+              :start-index="3"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -80,17 +57,33 @@
                   <div class="form-group col-md-12 order-md-1">
                     <b-form-input
                       v-model="artistUrl"
-                      placeholder="Enter your personal website"
+                      placeholder="Link to your personal website"
                       @keydown.enter.prevent="() => {}"
                     />
                   </div>
+
                   <div class="form-group col-md-12 order-md-1">
+                    <p>
+                      Please upload an artist’s statement and CV or Resume to provide context for the work submitted to this
+                      exhibition:
+                    </p>
                     <b-form-file
-                      v-model="bioFile"
-                      placeholder="Upload your bio / cv..."
+                      v-model="artistStatement"
+                      placeholder="Upload your artist statement..."
                       drop-placeholder="Drop file here..."
+                      accept=".pdf"
                     />
-                    <div v-show="bioFile" class="mt-3">Selected file: {{ bioFile ? bioFile.name : "" }}</div>
+                    <div v-show="artistStatement" class="mt-3">
+                      Selected file: {{ artistStatement ? artistStatement.name : "" }}
+                    </div>
+
+                    <b-form-file
+                      v-model="cvResume"
+                      placeholder="Upload your CV / resume..."
+                      drop-placeholder="Drop file here..."
+                      accept=".pdf"
+                    />
+                    <div v-show="cvResume" class="mt-3">Selected file: {{ cvResume ? cvResume.name : "" }}</div>
                   </div>
                 </div>
               </tab-content>
@@ -125,17 +118,49 @@
               <!-- tab 4 - review -->
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
-                  <h4 class="mb-3">Review Your Submission</h4>
+                  <h4>Review Your Submission</h4>
                   <div class="row">
-                    <div class="col-md-4">
-                      <h5 class="mb-3 text-primary">Your Info:</h5>
+                    <div class="artist-info-review col-md-12 pl-5 mt-5">
+                      <h5 class="text-primary">Your Info:</h5>
+                      <h6>Name: {{ fullName }}</h6>
+                      <h6>Email: {{ email }}</h6>
+                      <h6>Phone: {{ phone }}</h6>
                     </div>
-                    <div class="col-md-8 pb-3">
-                      <h6>
-                        {{ fullName }}
-                        {{ email }}
-                        {{ phone }}
-                      </h6>
+
+                    <div class="artist-info-review col-md-12 pl-5 mt-5">
+                      <h5 class="text-primary">Your Artworks:</h5>
+                      <div class="row">
+                        <div
+                          v-for="(artwork, idx) in artworks"
+                          :key="idx"
+                          class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                        >
+                          <ArtworkCard :artwork="artwork" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="exhibition-review col-md-12 pl-5 mt-5">
+                      <ul class="list-group mb-3 sticky-top">
+                        <h5 class="text-primary">Exhibition: {{ exhibition.title }}</h5>
+                        <li class="list-group-item d-flex justify-content-center lh-condensed">
+                          <b-img :src="exhibition.thumbUrl" thumbnail rounded="0" />
+                          <div class="mt-2 pl-2">
+                            <h5 class="my-2 text-left text-primary">{{ exhibition.title }}</h5>
+                            <h6 class="text-muted text-left">lorem ipsum</h6>
+                          </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between lh-condensed">
+                          <div>
+                            <h6 class="my-0">Submission Fee</h6>
+                          </div>
+                          <span class="text-muted">{{ price | formatCurrency }} for {{ allowedArtworks }} artworks</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                          <span>Total (USD)</span>
+                          <strong>{{ price | formatCurrency }}</strong>
+                        </li>
+                      </ul>
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
@@ -169,7 +194,8 @@ export default {
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
-      bioFile: null,
+      artistStatement: null,
+      cvResume: null,
     }
   },
   computed: {
