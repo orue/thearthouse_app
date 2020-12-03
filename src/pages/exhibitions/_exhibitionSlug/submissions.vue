@@ -222,10 +222,10 @@ export default {
       return redirect("/exhibitions")
     }
   },
-  beforeRouteLeave(to, from, next) {
-    console.log("leaving")
-    alert("are you sure?????")
-  },
+  // beforeRouteLeave(to, from, next) {
+  //   console.log("leaving")
+  //   alert("are you sure?????")
+  // },
   async mounted() {
     this.email = this.userEmail
     if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
