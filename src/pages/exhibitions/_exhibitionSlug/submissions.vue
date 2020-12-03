@@ -27,32 +27,9 @@
           </div>
         </div>
 
-        <!-- right side -->
         <div class="row">
-          <div class="col-md-4 order-md-2 mb-4">
-            <ul class="list-group mb-3 sticky-top">
-              <li class="list-group-item d-flex justify-content-center lh-condensed">
-                <b-img :src="exhibition.thumbUrl" thumbnail rounded="0" />
-                <div class="mt-2 pl-2">
-                  <h5 class="my-2 text-left text-primary">{{ exhibition.title }}</h5>
-                  <h6 class="text-muted text-left">lorem ipsum</h6>
-                </div>
-              </li>
-              <li class="list-group-item d-flex justify-content-between lh-condensed">
-                <div>
-                  <h6 class="my-0">Submission Fee</h6>
-                </div>
-                <span class="text-muted">{{ price | formatCurrency }} for {{ allowedArtworks }} artworks</span>
-              </li>
-              <li class="list-group-item d-flex justify-content-between">
-                <span>Total (USD)</span>
-                <strong>{{ price | formatCurrency }}</strong>
-              </li>
-            </ul>
-          </div>
-
           <!-- Wizard start -->
-          <div v-show="loggedIn" class="col-md-8 order-md-1">
+          <div v-show="loggedIn" class="col-md-12 order-md-1">
             <form-wizard
               color="var(--primary)"
               title="Submission"
@@ -65,24 +42,49 @@
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
-                  <p>Provide some basic information to display with your artwork.</p>
-
+                  <h3 class="text-primary">Artist Information</h3>
+                  <p>
+                    Artwork submitted for this exhibition by artists not currently represented by The Art House Gallery will
+                    not be offered for sale. Artists are required to provide contact information and/or a link to allow
+                    individuals not representing the gallery to contact the artist with inquiries about their work.
+                  </p>
+                  <hr />
+                  <Address v-model="address" size="small" title="Address:" />
+                  <hr />
+                  <Email v-model="email" title="Email:" />
+                  <hr />
                   <div class="form-group col-md-12 order-md-1">
-                    <b-form-input v-model="fullName" placeholder="Enter your Name" @keydown.enter.prevent="() => {}" />
-                  </div>
-
-                  <Email v-model="email" />
-
-                  <div class="form-group col-md-12 order-md-1">
+                    <h4 class="text-primary">Phone number:</h4>
                     <vue-phone-number-input v-model="phone" />
                   </div>
-
+                  <hr />
                   <div class="form-group col-md-12 order-md-1">
-                    <b-form-input
-                      v-model="artistUrl"
-                      placeholder="Enter your personal website"
-                      @keydown.enter.prevent="() => {}"
-                    />
+                    <h4 class="mb-3 text-primary">Artist Statement</h4>
+
+                    <p>
+                      Please upload an artist’s statement and CV or Resume to provide context for the work submitted to this
+                      exhibition:
+                    </p>
+                    <hr />
+                    <div class="mb-6">
+                      <b-form-file
+                        v-model="artistStatement"
+                        placeholder="Upload your artist statement (pdf only)..."
+                        drop-placeholder="Drop file here..."
+                        accept=".pdf"
+                        size="sm"
+                      />
+                    </div>
+                    <hr />
+                    <div class="mt-6">
+                      <b-form-file
+                        v-model="cvResume"
+                        placeholder="Upload your CV / resume (pdf only)..."
+                        drop-placeholder="Drop file here..."
+                        accept=".pdf"
+                        size="sm"
+                      />
+                    </div>
                   </div>
                 </div>
               </tab-content>
@@ -96,12 +98,19 @@
                   </h5>
 
                   <AddArtworkModal :enabled="remainingArtworks > 0" @saveChanges="AddArtwork" />
+                  <div class="row">
+                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+                      <ArtworkCard :artwork="artwork" />
+                    </div>
+                  </div>
                 </div>
               </tab-content>
               <!-- tab 3 - payment  -->
               <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
-                  <h4 class="mb-3">Payment Information</h4>
+                  <ExhibitionCard :exhibition="exhibition" />
+
+                  <h4 class="text-primary mb-3">Payment Information</h4>
                   <div class="form-group col-md-12 order-md-1">
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
@@ -112,18 +121,29 @@
               <!-- tab 4 - review -->
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
-                  <h4 class="mb-3">Review Your Submission</h4>
+                  <h4>Review Your Submission</h4>
                   <div class="row">
-                    <div class="col-md-4">
-                      <h5 class="mb-3 text-primary">Your Info:</h5>
+                    <div class="artist-info-review col-md-12 pl-5 mt-5">
+                      <h5 class="text-primary">Your Info:</h5>
+                      <h6>Name: {{ fullName }}</h6>
+                      <h6>Email: {{ email }}</h6>
+                      <h6>Phone: {{ phone }}</h6>
                     </div>
-                    <div class="col-md-8 pb-3">
-                      <h6>
-                        {{ fullName }}
-                        {{ email }}
-                        {{ phone }}
-                      </h6>
+
+                    <div class="artist-info-review col-md-12 pl-5 mt-5">
+                      <h5 class="text-primary">Your Artworks:</h5>
+                      <div class="row">
+                        <div
+                          v-for="(artwork, idx) in artworks"
+                          :key="idx"
+                          class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                        >
+                          <ArtworkCard :artwork="artwork" />
+                        </div>
+                      </div>
                     </div>
+                    <ExhibitionCard :exhibition="exhibition" />
+
                     <div class="form-check col-md-12 pl-5 mt-5">
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
                       <label for="agreement">I agree to the Terms and conditions.</label>
@@ -142,20 +162,25 @@
 
 <script>
 import { mapState } from "vuex"
-import Email from "@/components/UI/Email"
+import Email from "@/components/UI/Email.vue"
+import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
-
+import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
+import ArtworkCard from "@/components/user/ArtworkCard.vue"
 export default {
   name: "ExhibitionSubmissions",
-  components: { Email, AddArtworkModal },
+  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
   data() {
     return {
       fullName: "",
+      address: {},
       email: "",
       phone: "",
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
+      artistStatement: null,
+      cvResume: null,
     }
   },
   computed: {
@@ -197,6 +222,10 @@ export default {
       return redirect("/exhibitions")
     }
   },
+  // beforeRouteLeave(to, from, next) {
+  //   console.log("leaving")
+  //   alert("are you sure?????")
+  // },
   async mounted() {
     this.email = this.userEmail
     if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
@@ -234,10 +263,14 @@ export default {
   },
   methods: {
     AddArtwork(artwork) {
+      artwork.coverImageUrl = artwork.images[0].imageUrl
+      artwork.artistName = ""
+      artwork.url = ""
       this.artworks.push(artwork)
     },
     checkArtistInfo() {
       try {
+        //todo: post to :exhibitionSlug/submissions to create a submission here
         return true
       } catch (error) {
         this.$snotify.error(error.message)
