@@ -27,7 +27,7 @@
             <div class="row">
               <div class="col-md-6">
                 <h4 class="pb-2">Contact Information</h4>
-                <h5 class="my-2">{{ fullName }}</h5>
+                <h5 class="my-2">{{ editedUser.displayName }}</h5>
                 <a Class="text-primary">Reset Password</a>
                 <h5 class="pt-4">Email Address</h5>
                 <div class="row">
@@ -187,9 +187,6 @@ export default {
         return { ...state.user.user, emailVerified: state.auth.user && state.auth.user.emailVerified }
       },
     }),
-    fullName() {
-      return this.user.firstName + " " + this.user.lastName
-    },
     orders() {
       return this.user.orders || []
     },

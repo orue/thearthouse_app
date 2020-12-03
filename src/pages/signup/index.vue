@@ -4,9 +4,7 @@
       <div class="container">
         <ul>
           <li>
-            <nuxt-link to="/">
-              Signup
-            </nuxt-link>
+            <nuxt-link to="/"> Signup </nuxt-link>
           </li>
           <li>Create an Account</li>
         </ul>
@@ -68,20 +66,16 @@
                 name="password"
               />
             </div>
-            <div class="form-check col-md-12 pl-3 my-3">
-              <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-              <label for="agreement">
+            <div class="custom-check col-md-12 pl-3 my-3">
+              <input id="agreement" v-model="agreeToTerms" type="checkbox" class="custom-check-input" />
+              <label for="agreement" class="custom-checl-label">
                 <div>I agree to The Art House Gallery's <a href="" class="text-primary">Privacy Policy</a></div>
               </label>
             </div>
 
-            <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp">
-              Signup
-            </b-btn>
+            <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp"> Signup </b-btn>
 
-            <nuxt-link to="/" class="return-store">
-              Return to Our Gallery
-            </nuxt-link>
+            <nuxt-link to="/" class="return-store"> Return to Our Gallery </nuxt-link>
           </form>
         </div>
       </div>
@@ -99,8 +93,8 @@ export default {
         fname: null,
         lname: null,
         password: null,
-        agreeToTerms: false,
       },
+      agreeToTerms: false,
     }
   },
   methods: {
