@@ -50,7 +50,7 @@
                 <li v-show="showSubmissionTimer" class="pb-3">
                   For Artworks Submission
                   <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions`" class="text-primary">
-                    <span>click here</span>
+                    <span class="text-primary">click here</span>
                   </nuxt-link>
                 </li>
 

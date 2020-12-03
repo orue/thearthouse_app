@@ -14,7 +14,7 @@
       title="Add an Artwork"
       @ok="saveChanges"
     >
-      <div>
+      <div class="container">
         <b-form-group horizontal label="Title">
           <b-form-input
             v-model="title"
@@ -29,6 +29,19 @@
         <b-form-group horizontal label="Description">
           <b-form-textarea v-model="description" rows="5" />
         </b-form-group>
+
+        <SizeForm v-model="size" />
+
+        <b-row>
+          <YearPicker v-model="publishYear" :title="'Year Published'" class="col-md-4" />
+          <b-form-checkbox v-model="isFramed" class="col-md-4"> Is the artwork framed? </b-form-checkbox>
+          <b-form-checkbox v-model="isEditioned" class="col-md-4"> Is this an editioned work? </b-form-checkbox>
+        </b-row>
+
+        <b-row>
+          <InputControl v-model="materials" :title="'Materials'" class="col-md-6" />
+          <DropDown v-model="classification" :options="classifications" title="Classification" class="col-md-6" />
+        </b-row>
 
         <div class="col-sm-8">
           <ArtworksImageUploader
@@ -49,10 +62,16 @@
 
 <script>
 import ArtworksImageUploader from "@/components/frontEnd/submissions/ArtworksImageUploader.vue"
+import SizeForm from "@/components/cms/artworks/SizeForm.vue"
+import YearPicker from "@/components/UI/YearPicker"
+import InputControl from "@/components/UI/InputControl"
+import SwitchControl from "@/components/UI/SwitchControl"
+import DropDown from "@/components/UI/DropDown"
+import { mapGetters } from "vuex"
 
 export default {
   name: "AddArtwork",
-  components: { ArtworksImageUploader },
+  components: { ArtworksImageUploader, YearPicker, SizeForm, InputControl, SwitchControl, DropDown },
   props: {
     enabled: {
       type: Boolean,
@@ -68,7 +87,16 @@ export default {
       description: "",
       images: [],
       imageFolder: "submissions",
+      publishYear: null,
+      materials: "",
+      size: { height: null, width: null, depth: null },
+      isFramed: false,
+      classification: "",
+      isEditioned: false,
     }
+  },
+  computed: {
+    ...mapGetters({ classifications: "resources/classification" }),
   },
   methods: {
     showModal() {
