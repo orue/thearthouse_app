@@ -29,14 +29,14 @@
 
         <div class="row">
           <!-- Wizard start -->
-          <div v-show="loggedIn" class="col-md-8 order-md-1">
+          <div v-show="loggedIn" class="col-md-12 order-md-1">
             <form-wizard
               color="var(--primary)"
               title="Submission"
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="1"
+              :start-index="0"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -49,7 +49,7 @@
                     individuals not representing the gallery to contact the artist with inquiries about their work.
                   </p>
                   <hr />
-                  <Address v-model="address" title="Address:" />
+                  <Address v-model="address" size="small" title="Address:" />
                   <hr />
                   <Email v-model="email" title="Email:" />
                   <hr />
@@ -65,23 +65,26 @@
                       Please upload an artist’s statement and CV or Resume to provide context for the work submitted to this
                       exhibition:
                     </p>
-                    <b-form-file
-                      v-model="artistStatement"
-                      placeholder="Upload your artist statement..."
-                      drop-placeholder="Drop file here..."
-                      accept=".pdf"
-                    />
-                    <div v-show="artistStatement" class="mt-3">
-                      Selected file: {{ artistStatement ? artistStatement.name : "" }}
+                    <hr />
+                    <div class="mb-6">
+                      <b-form-file
+                        v-model="artistStatement"
+                        placeholder="Upload your artist statement (pdf only)..."
+                        drop-placeholder="Drop file here..."
+                        accept=".pdf"
+                        size="sm"
+                      />
                     </div>
-
-                    <b-form-file
-                      v-model="cvResume"
-                      placeholder="Upload your CV / resume..."
-                      drop-placeholder="Drop file here..."
-                      accept=".pdf"
-                    />
-                    <div v-show="cvResume" class="mt-3">Selected file: {{ cvResume ? cvResume.name : "" }}</div>
+                    <hr />
+                    <div class="mt-6">
+                      <b-form-file
+                        v-model="cvResume"
+                        placeholder="Upload your CV / resume (pdf only)..."
+                        drop-placeholder="Drop file here..."
+                        accept=".pdf"
+                        size="sm"
+                      />
+                    </div>
                   </div>
                 </div>
               </tab-content>
@@ -219,6 +222,10 @@ export default {
       return redirect("/exhibitions")
     }
   },
+  beforeRouteLeave(to, from, next) {
+    console.log("leaving")
+    alert("are you sure?????")
+  },
   async mounted() {
     this.email = this.userEmail
     if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
@@ -263,6 +270,7 @@ export default {
     },
     checkArtistInfo() {
       try {
+        //todo: post to :exhibitionSlug/submissions to create a submission here
         return true
       } catch (error) {
         this.$snotify.error(error.message)

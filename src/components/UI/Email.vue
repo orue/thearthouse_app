@@ -2,7 +2,7 @@
   <div class="form-group col-md-12 order-md-1">
     <h4 v-show="title" class="mb-3 text-primary">{{ title }}</h4>
 
-    <input
+    <b-form-input
       id="email"
       v-model="email"
       type="text"
@@ -10,6 +10,7 @@
       placeholder="Enter your email"
       autocomplete="email"
       name="name"
+      size="sm"
       @blur="$v.email.$touch()"
       @change="emailChanged"
     />
