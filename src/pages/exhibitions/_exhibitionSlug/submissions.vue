@@ -199,7 +199,7 @@ export default {
       },
     }),
     loggedIn() {
-      return this.user.anonymous !== true
+      return this.user.id && this.user.anonymous !== true
     },
     allowedArtworks() {
       return this.exhibition.submissionAllowedArtworks || 0
