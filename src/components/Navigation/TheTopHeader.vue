@@ -28,6 +28,9 @@
 
         <div class="col-lg-5 col-md-6">
           <ul class="top-header-right-nav">
+            <!-- <li v-show="cmsPath && isContentModerator">
+              <nuxt-link :to="cmsPath"> <i class="ti-settings text-primary" /> Edit this page </nuxt-link>
+            </li> -->
             <li v-show="isContentModerator">
               <nuxt-link to="/cms"> <i class="ti-settings text-primary" /> CMS </nuxt-link>
             </li>
@@ -55,8 +58,32 @@ export default {
       isContentModerator: "auth/isContentModerator",
       welcomeMessage: "auth/welcomeMessage",
     }),
+    currentPath() {
+      return this.$nuxt.context.route.fullPath || ""
+    },
+    cmsPath() {
+      if (this.currentPath.includes("cms")) return undefined
+      const pathParts = this.currentPath.split("/")
+      if (pathParts[1] == "artists") {
+        const artistSlug = pathParts[2]
+        if (pathParts.length > 3) {
+          if (pathParts[3] == "artworks") {
+            const artworkSlug = pathParts[4]
+            return `/cms/artists/${artistSlug}/artworks/${artworkSlug}/edit`
+          }
+        } else {
+          return `/cms/artists/${artistSlug}/edit`
+        }
+      } else if (pathParts[1] == "press") {
+        return `/cms/press/${pathParts[2]}/edit`
+      } else if (pathParts[1] == "exhibitions") {
+        return `/cms/exhibitions/${pathParts[2]}/edit`
+      } else if (pathParts[1] == "auctions") {
+        return `/cms/auctions/${pathParts[2]}/edit`
+      }
+      return ""
+    },
   },
-  mounted() {},
   methods: {
     logout() {
       this.$fireAuth.signOut()
