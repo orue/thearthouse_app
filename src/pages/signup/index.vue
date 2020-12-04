@@ -54,7 +54,7 @@
                 name="name"
               />
             </div>
-
+            div
             <div class="form-group">
               <label>Password</label>
               <input
@@ -75,7 +75,7 @@
                 <a href="/policies/privacypolicy" class="text-left text-primary">Privacy Policy</a>
               </div>
             </div>
-
+            d
             <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp"> Signup </b-btn>
 
             <nuxt-link to="/" class="return-store"> Return to Our Gallery </nuxt-link>
