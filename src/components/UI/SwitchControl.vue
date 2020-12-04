@@ -1,7 +1,10 @@
 <template>
   <div>
-    <b-form-group horizontal :label="title">
+    <b-form-group v-if="!inline" horizontal :label="title">
       <b-form-checkbox :checked="value" switch @change="$emit('input', $event)" />
+    </b-form-group>
+    <b-form-group v-if="inline" horizontal>
+      <b-form-checkbox :checked="value" @change="$emit('input', $event)"> {{ title }} </b-form-checkbox>
     </b-form-group>
   </div>
 </template>
@@ -22,6 +25,11 @@ export default {
       default() {
         return ""
       },
+    },
+    inline: {
+      type: Boolean,
+      required: false,
+      default: false,
     },
   },
 }

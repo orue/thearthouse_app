@@ -18,7 +18,7 @@
               :sort-desc.sync="sortDesc"
             >
               <template v-slot:cell(id)="data">
-                <a :href="data.item.stripeUrl">
+                <a :href="data.item.stripeUrl" target="_blank" class="text-primary">
                   {{ data.item.id }}
                 </a>
               </template>
@@ -26,12 +26,12 @@
                 {{ data.item.dateCompleted | formatDateTime }}
               </template>
               <template v-slot:cell(artistName)="data">
-                <nuxt-link :to="`/cms/artists/${data.item.artwork.artistSlug}/edit`">
+                <nuxt-link :to="`/cms/artists/${data.item.artwork.artistSlug}/edit`" class="text-primary">
                   {{ data.item.artwork.artistName }}
                 </nuxt-link>
               </template>
               <template v-slot:cell(artwork)="data">
-                <nuxt-link :to="data.item.artwork.url">
+                <nuxt-link :to="data.item.artwork.url" class="text-primary">
                   {{ data.item.artwork.title }}
                 </nuxt-link>
               </template>

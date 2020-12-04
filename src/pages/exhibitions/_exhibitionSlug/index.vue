@@ -47,10 +47,10 @@
                 <li v-show="exhibition.submissionDeadline" class="pb-3">
                   Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
                 </li>
-                <li v-show="exhibition.submissionDeadline" class="pb-3">
+                <li v-show="showSubmissionTimer" class="pb-3">
                   For Artworks Submission
                   <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions`" class="text-primary">
-                    <span>click here</span>
+                    <span class="text-primary">click here</span>
                   </nuxt-link>
                 </li>
 
@@ -112,6 +112,14 @@ export default {
     },
     showExhibitionTimer() {
       return this.exhibition.eventStartDate <= this.currentTime && this.exhibition.eventEndDate > this.currentTime
+    },
+    submissionDeadline() {
+      if (this.exhibition.submissionDeadline)
+        return moments.ToString(this.exhibition.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
+      else return undefined
+    },
+    showSubmissionTimer() {
+      return this.submissionDeadline && this.submissionDeadline >= this.currentTime
     },
     showUpcomingExhibition() {
       return this.exhibition.eventStartDate > this.currentTime
