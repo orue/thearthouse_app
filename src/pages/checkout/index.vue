@@ -223,7 +223,7 @@ export default {
       return this.order.artwork || {}
     },
     loggedIn() {
-      return this.user.id !== undefined
+      return this.user.anonymous !== true
     },
     paymentIntentSecret() {
       return this.order.paymentIntentSecret || ""

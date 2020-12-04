@@ -6,7 +6,7 @@
         <ul>
           <li><nuxt-link to="/">Home</nuxt-link></li>
           <li>Exhibitions</li>
-          <li>{{ exhibition.slug }}</li>
+          <li>{{ exhibition.title }}</li>
           <li>Submissions</li>
         </ul>
       </div>
@@ -20,9 +20,10 @@
           <div class="col-lg-12 col-ms-12">
             <div class="user-actions">
               <i class="fas fa-sign-in-alt" />
-              Submit your artwork for publication in this exhibition. In order to submit an application, please
-              <nuxt-link to="/login"> login </nuxt-link> or
-              <nuxt-link to="/signup"> create an account.</nuxt-link>
+              <span
+                >Submit your artwork for publication in this exhibition.
+                <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link></span
+              >
             </div>
           </div>
         </div>
@@ -198,7 +199,7 @@ export default {
       },
     }),
     loggedIn() {
-      return this.user.id !== undefined
+      return this.user.anonymous !== true
     },
     allowedArtworks() {
       return this.exhibition.submissionAllowedArtworks || 0
@@ -293,7 +294,10 @@ export default {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid contact number")
-        await this.$dispatch("cms/exhibitions/addSubmission", this.editedSubmission)
+        await this.$store.dispatch("cms/exhibitions/addSubmission", {
+          exhibitionId: this.exhibition.id,
+          submission: this.editedSubmission,
+        })
         return true
       } catch (error) {
         this.$snotify.error(error.message)

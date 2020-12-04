@@ -28,9 +28,9 @@
 
         <div class="col-lg-5 col-md-6">
           <ul class="top-header-right-nav">
-            <!-- <li v-show="cmsPath && isContentModerator">
+            <li v-show="cmsPath && isContentModerator">
               <nuxt-link :to="cmsPath"> <i class="ti-settings text-primary" /> Edit this page </nuxt-link>
-            </li> -->
+            </li>
             <li v-show="isContentModerator">
               <nuxt-link to="/cms"> <i class="ti-settings text-primary" /> CMS </nuxt-link>
             </li>
