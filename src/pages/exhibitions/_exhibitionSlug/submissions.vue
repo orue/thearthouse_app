@@ -6,7 +6,7 @@
         <ul>
           <li><nuxt-link to="/">Home</nuxt-link></li>
           <li>Exhibitions</li>
-          <li>{{ exhibition.slug }}</li>
+          <li>{{ exhibition.title }}</li>
           <li>Submissions</li>
         </ul>
       </div>
@@ -20,9 +20,10 @@
           <div class="col-lg-12 col-ms-12">
             <div class="user-actions">
               <i class="fas fa-sign-in-alt" />
-              Submit your artwork for publication in this exhibition. In order to submit an application, please
-              <nuxt-link to="/login"> login </nuxt-link> or
-              <nuxt-link to="/signup"> create an account.</nuxt-link>
+              <span
+                >Submit your artwork for publication in this exhibition.
+                <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link></span
+              >
             </div>
           </div>
         </div>
@@ -125,7 +126,6 @@
                   <div class="row">
                     <div class="artist-info-review col-md-12 pl-5 mt-5">
                       <h5 class="text-primary">Your Info:</h5>
-                      <h6>Name: {{ fullName }}</h6>
                       <h6>Email: {{ email }}</h6>
                       <h6>Phone: {{ phone }}</h6>
                     </div>
@@ -167,12 +167,12 @@ import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/user/ArtworkCard.vue"
+
 export default {
   name: "ExhibitionSubmissions",
   components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
   data() {
     return {
-      fullName: "",
       address: {},
       email: "",
       phone: "",
@@ -188,6 +188,9 @@ export default {
       exhibition: (state) => {
         return state.frontEnd.exhibitions.exhibition
       },
+      submission: (state) => {
+        return state.cms.exhibitions.submission
+      },
       user: (state) => {
         return state.user.user
       },
@@ -196,7 +199,7 @@ export default {
       },
     }),
     loggedIn() {
-      return this.user.id !== undefined
+      return this.user.anonymous !== true
     },
     allowedArtworks() {
       return this.exhibition.submissionAllowedArtworks || 0
@@ -205,7 +208,10 @@ export default {
       return this.exhibition.submissionFee || 0
     },
     artistInfo() {
-      return { fullName: this.fullName, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
+      return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
+    },
+    editedSubmission() {
+      return { artistInfo: this.artistInfo, artworks: this.artworks }
     },
   },
   watch: {
@@ -222,10 +228,25 @@ export default {
       return redirect("/exhibitions")
     }
   },
-  // beforeRouteLeave(to, from, next) {
-  //   console.log("leaving")
-  //   alert("are you sure?????")
-  // },
+  async beforeRouteLeave(to, from, next) {
+    const value = await this.$bvModal.msgBoxConfirm(`You have unsaved changes - are you sure you want to leave the page?`, {
+      title: "Unsaved changes",
+      size: "sm",
+      buttonSize: "sm",
+      okVariant: "danger",
+      okTitle: "Yes",
+      cancelTitle: "No",
+      headerBgVariant: "danger",
+      headerTextVariant: "light",
+      noCloseOnBackdrop: true,
+      hideBackdrop: true,
+      contentClass: "shadow",
+    })
+
+    if (value) {
+      next()
+    }
+  },
   async mounted() {
     this.email = this.userEmail
     if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
@@ -268,9 +289,15 @@ export default {
       artwork.url = ""
       this.artworks.push(artwork)
     },
-    checkArtistInfo() {
+    async checkArtistInfo() {
       try {
-        //todo: post to :exhibitionSlug/submissions to create a submission here
+        if (!this.address.isValid) throw new Error("Please provide a valid address")
+        if (!this.email) throw new Error("Please provide a valid email address")
+        if (!this.phone) throw new Error("Please provide a valid contact number")
+        await this.$store.dispatch("cms/exhibitions/addSubmission", {
+          exhibitionId: this.exhibition.id,
+          submission: this.editedSubmission,
+        })
         return true
       } catch (error) {
         this.$snotify.error(error.message)
