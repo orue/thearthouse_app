@@ -301,9 +301,9 @@ export default {
       try {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
-        if (!this.phone) throw new Error("Please provide a valid contact number")
+        if (!this.phone) throw new Error("Please provide a valid phone number")
         await this.$store.dispatch("cms/exhibitions/addSubmission", {
-          exhibitionId: this.exhibition.id,
+          exhibitionId: this.exhibition.slug,
           submission: this.editedSubmission,
         })
         return true
