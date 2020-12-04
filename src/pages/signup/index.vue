@@ -69,7 +69,9 @@
             <div class="custom-check col-md-12 pl-3 my-3">
               <input id="agreement" v-model="agreeToTerms" type="checkbox" class="custom-check-input" />
               <label for="agreement" class="custom-checl-label">
-                <div>I agree to The Art House Gallery's <a href="" class="text-primary">Privacy Policy</a></div>
+                <div>
+                  I agree to The Art House Gallery's <a href="" class="text-primary"><span>Privacy Policy</span></a>
+                </div>
               </label>
             </div>
 
