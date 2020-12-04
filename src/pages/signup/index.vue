@@ -4,9 +4,7 @@
       <div class="container">
         <ul>
           <li>
-            <nuxt-link to="/">
-              Signup
-            </nuxt-link>
+            <nuxt-link to="/"> Signup </nuxt-link>
           </li>
           <li>Create an Account</li>
         </ul>
@@ -56,7 +54,7 @@
                 name="name"
               />
             </div>
-
+            div
             <div class="form-group">
               <label>Password</label>
               <input
@@ -68,14 +66,19 @@
                 name="password"
               />
             </div>
+            <div class="row">
+              <div class="custom-check col-md-auto pl-4 my-3 mx-0">
+                <input id="agreement" v-model="agreeToTerms" type="checkbox" class="custom-check-input" />
+                <label for="agreement" class="custom-checl-label text-right pl-1">I agree to The Art House Gallery's</label>
+              </div>
+              <div class="custom-check col-md- my-3 mx-0">
+                <a href="/policies/privacypolicy" class="text-left text-primary">Privacy Policy</a>
+              </div>
+            </div>
+            d
+            <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp"> Signup </b-btn>
 
-            <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp">
-              Signup
-            </b-btn>
-
-            <nuxt-link to="/" class="return-store">
-              Return to Our Gallery
-            </nuxt-link>
+            <nuxt-link to="/" class="return-store"> Return to Our Gallery </nuxt-link>
           </form>
         </div>
       </div>
@@ -94,18 +97,24 @@ export default {
         lname: null,
         password: null,
       },
+      agreeToTerms: false,
     }
   },
   methods: {
     async signUp() {
       try {
+        this.checkReview()
         await this.$store.dispatch("auth/createUser", this.form)
         this.$snotify.success("Please check your email for a link to verify your account.", {
           duration: 3000,
         })
       } catch (error) {
-        const errorJson = error.toJSON()
-        this.$snotify.error(errorJson.message, { duration: 3000 })
+        this.$snotify.error(error.message, { duration: 3000 })
+      }
+    },
+    checkReview() {
+      if (!this.agreeToTerms) {
+        throw new Error("Please agree to the terms and conditions before continuing.")
       }
     },
   },

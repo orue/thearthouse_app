@@ -16,7 +16,7 @@
           <div class="col-lg-12 col-ms-12">
             <div class="user-actions">
               <i class="fas fa-sign-in-alt" />
-              <span>Returning customer? <nuxt-link to="/login">Click here to login</nuxt-link></span>
+              <span>Returning customer? <nuxt-link to="/login" class="text-primary">Click here to login</nuxt-link></span>
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@
                 slot="finish"
                 type="button"
                 class="wizard-btn"
-                style="background-color: var(--primary); border-color: var(--primary); color: white;"
+                style="background-color: var(--primary); border-color: var(--primary); color: white"
               >
                 Submit Order
               </button>
