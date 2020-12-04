@@ -66,13 +66,14 @@
                 name="password"
               />
             </div>
-            <div class="custom-check col-md-12 pl-3 my-3">
-              <input id="agreement" v-model="agreeToTerms" type="checkbox" class="custom-check-input" />
-              <label for="agreement" class="custom-checl-label">
-                <div>
-                  I agree to The Art House Gallery's <a href="" class="text-primary"><span>Privacy Policy</span></a>
-                </div>
-              </label>
+            <div class="row">
+              <div class="custom-check col-md-auto pl-4 my-3 mx-0">
+                <input id="agreement" v-model="agreeToTerms" type="checkbox" class="custom-check-input" />
+                <label for="agreement" class="custom-checl-label text-right pl-1">I agree to The Art House Gallery's</label>
+              </div>
+              <div class="custom-check col-md- my-3 mx-0">
+                <a href="/policies/privacypolicy" class="text-left text-primary">Privacy Policy</a>
+              </div>
             </div>
 
             <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp"> Signup </b-btn>
