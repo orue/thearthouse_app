@@ -226,9 +226,6 @@ export default {
     if (exhibition && exhibition.published === false) {
       return redirect("/exhibitions")
     }
-
-    if (this.user.email)
-
   },
   async beforeRouteLeave(to, from, next) {
     const value = await this.$bvModal.msgBoxConfirm(`You have unsaved changes - are you sure you want to leave the page?`, {
