@@ -181,6 +181,7 @@ export default {
       artworks: [],
       artistStatement: null,
       cvResume: null,
+      changesMade: false,
     }
   },
   computed: {
@@ -229,22 +230,29 @@ export default {
     }
   },
   async beforeRouteLeave(to, from, next) {
-    const value = await this.$bvModal.msgBoxConfirm(`You have unsaved changes - are you sure you want to leave the page?`, {
-      title: "Unsaved changes",
-      size: "sm",
-      buttonSize: "sm",
-      okVariant: "danger",
-      okTitle: "Yes",
-      cancelTitle: "No",
-      headerBgVariant: "danger",
-      headerTextVariant: "light",
-      noCloseOnBackdrop: true,
-      hideBackdrop: true,
-      contentClass: "shadow",
-    })
-
-    if (value) {
+    if (!this.changesMade) {
       next()
+    } else {
+      const value = await this.$bvModal.msgBoxConfirm(
+        `You have unsaved changes - are you sure you want to leave the page?`,
+        {
+          title: "Unsaved changes",
+          size: "sm",
+          buttonSize: "sm",
+          okVariant: "danger",
+          okTitle: "Yes",
+          cancelTitle: "No",
+          headerBgVariant: "danger",
+          headerTextVariant: "light",
+          noCloseOnBackdrop: true,
+          hideBackdrop: true,
+          contentClass: "shadow",
+        }
+      )
+
+      if (value) {
+        next()
+      }
     }
   },
   async mounted() {
