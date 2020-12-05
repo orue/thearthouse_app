@@ -5,7 +5,7 @@
         <b-card-title class="pt-2">{{ artistName }}</b-card-title>
         <b-card-sub-title> {{ artwork.title }}, {{ artwork.publishYear }} </b-card-sub-title>
         <b-card-text v-show="showPrice" class="pt-1">
-          <span v-if="artwork.salesFlag === 'For Sale' && artwork.price > 0">${{ artwork.price }}</span>
+          <span v-if="artworkPrice !== ''">${{ artworkPrice }}</span>
           <span v-else>{{ artwork.salesFlag }}</span>
         </b-card-text>
       </b-card-body>
@@ -32,6 +32,22 @@ export default {
       default() {
         return true
       },
+    },
+  },
+  computed: {
+    artworkPrice() {
+      if (this.artwork.price === "0") {
+        return ""
+      }
+      if (this.artwork.salesFlag === "For Sale") {
+        if (this.artwork.buyNowFlag === "Buy Now") {
+          return this.artwork.price
+        } else if (this.artwork.buyNowFlag === "Contact Gallery") {
+          return `${this.artwork.price} +S/H`
+        } else return ""
+      } else {
+        return ""
+      }
     },
   },
 }
