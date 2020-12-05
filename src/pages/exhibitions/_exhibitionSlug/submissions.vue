@@ -186,7 +186,6 @@ export default {
       artworks: [],
       artistStatement: null,
       cvResume: null,
-      changesMade: false,
     }
   },
   computed: {
@@ -202,6 +201,9 @@ export default {
       },
       remainingArtworks() {
         return this.allowedArtworks - this.artworks.length
+      },
+      changesMade() {
+        return this.artworks.length !== this.submission.artworks.length
       },
     }),
     loggedIn() {
@@ -297,9 +299,11 @@ export default {
   },
   methods: {
     AddArtwork(artwork) {
-      artwork.coverImageUrl = artwork.images[0].imageUrl
+      const primaryImage = artwork.images[0]
+      artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
       artwork.artistName = ""
       artwork.url = ""
+
       this.artworks.push(artwork)
     },
     async checkArtistInfo() {
