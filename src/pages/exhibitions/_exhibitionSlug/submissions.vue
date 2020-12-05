@@ -37,7 +37,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="0"
+              :start-index="1"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -102,11 +102,12 @@
                     :enabled="remainingArtworks > 0"
                     :exhibition-id="exhibition.id || 'undefined'"
                     :submission-id="submission.id || 'undefined'"
+                    :artwork="artwork"
                     @saveChanges="AddArtwork"
                   />
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
-                      <ArtworkCard :artwork="artwork" />
+                      <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
                     </div>
                   </div>
                 </div>
@@ -143,7 +144,7 @@
                           :key="idx"
                           class="col-lg-3 col-md-3 d-flex align-items-stretch"
                         >
-                          <ArtworkCard :artwork="artwork" />
+                          <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
                         </div>
                       </div>
                     </div>
@@ -184,6 +185,7 @@ export default {
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
+      artwork: undefined,
       artistStatement: null,
       cvResume: null,
     }
@@ -305,6 +307,10 @@ export default {
       artwork.url = ""
 
       this.artworks.push(artwork)
+    },
+    openEditModal(artwork) {
+      this.artwork = artwork
+      this.$bvModal.show("add-artwork")
     },
     async checkArtistInfo() {
       try {
