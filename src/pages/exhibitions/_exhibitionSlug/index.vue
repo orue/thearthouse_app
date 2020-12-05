@@ -37,7 +37,7 @@
                   {{ exhibition.title }}
                 </h2>
                 <hr />
-                <h4>{{ exhibition.subtitle }}</h4>
+                <h4 v-show="isLive">{{ exhibition.subtitle }}</h4>
               </div>
 
               <ul class="product-info">
@@ -47,7 +47,7 @@
                 <li v-show="exhibition.submissionDeadline" class="pb-3">
                   Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
                 </li>
-                <li v-show="showSubmissionTimer" class="pb-3">
+                <li v-show="isOpenForSubmissions" class="pb-3">
                   For Artworks Submission
                   <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions`" class="text-primary">
                     <span class="text-primary">click here</span>
@@ -110,19 +110,19 @@ export default {
     currentTime() {
       return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
     },
-    showExhibitionTimer() {
-      return this.exhibition.eventStartDate <= this.currentTime && this.exhibition.eventEndDate > this.currentTime
-    },
     submissionDeadline() {
       if (this.exhibition.submissionDeadline)
         return moments.ToString(this.exhibition.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
       else return undefined
     },
-    showSubmissionTimer() {
+    isOpenForSubmissions() {
       return this.submissionDeadline && this.submissionDeadline >= this.currentTime
     },
-    showUpcomingExhibition() {
+    isUpcoming() {
       return this.exhibition.eventStartDate > this.currentTime
+    },
+    isLive() {
+      return this.exhibition.eventStartDate <= this.currentTime && this.currentTime < this.exhibition.eventEndDate
     },
   },
   async middleware({ store, redirect, params }) {
