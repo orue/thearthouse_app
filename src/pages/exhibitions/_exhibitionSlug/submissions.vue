@@ -37,7 +37,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="1"
+              :start-index="0"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -103,7 +103,8 @@
                     :exhibition-id="exhibition.id || 'undefined'"
                     :submission-id="submission.id || 'undefined'"
                     :artwork="artwork"
-                    @saveChanges="AddArtwork"
+                    @addArtwork="AddArtwork"
+                    @saveArtwork="SaveArtwork"
                   />
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
@@ -305,8 +306,17 @@ export default {
       artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
       artwork.artistName = ""
       artwork.url = ""
-
+      if (artwork.id === undefined) {
+        artwork.id = this.artworks.length + 1
+      }
+      console.log(`id = ${artwork.id}`)
       this.artworks.push(artwork)
+    },
+    SaveArtwork(artwork) {
+      this.artworks = this.artworks.filter((a) => {
+        return a.id !== artwork.id
+      })
+      this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
       this.artwork = artwork

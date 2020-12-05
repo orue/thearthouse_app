@@ -131,7 +131,15 @@ export default {
       this.$emit("closeModal")
     },
     saveChanges() {
-      this.$emit("saveChanges", { title: this.title, description: this.description, images: this.images })
+      if (this.artwork === undefined)
+        this.$emit("addArtwork", { title: this.title, description: this.description, images: this.images })
+      else
+        this.$emit("saveArtwork", {
+          id: this.artwork.id,
+          title: this.title,
+          description: this.description,
+          images: this.images,
+        })
     },
     fileUploadStarted() {
       console.log("fileUploadStarted")
