@@ -171,7 +171,7 @@ import Email from "@/components/UI/Email.vue"
 import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
-import ArtworkCard from "@/components/user/ArtworkCard.vue"
+import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
 
 export default {
   name: "ExhibitionSubmissions",
