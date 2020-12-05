@@ -88,6 +88,13 @@ export default {
       type: String,
       required: true,
     },
+    artwork: {
+      type: Object,
+      required: false,
+      default() {
+        return undefined
+      },
+    },
   },
   data() {
     return {
@@ -108,11 +115,16 @@ export default {
       return `exhibitions/${this.exhibitionId}/submissions/${this.submissionId}`
     },
   },
+  mounted() {
+    if (this.artworks !== undefined) {
+      this.showModal()
+    }
+  },
   methods: {
     showModal() {
-      this.title = ""
-      this.description = ""
-      this.images = []
+      // this.title = ""
+      // this.description = ""
+      // this.images = []
       this.$bvModal.show("add-artwork")
     },
     closeModal() {

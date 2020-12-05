@@ -1,21 +1,13 @@
 <template>
-  <div>
+  <div class="artwork-card-div" @click="openEditModal()">
     <div class="single-blog-post">
       <div class="blog-image">
-        <nuxt-link :to="artwork.url">
-          <img :src="artwork.coverImageUrl" :alt="artwork.title" />
-        </nuxt-link>
+        <img :src="artwork.coverImageUrl" :alt="artwork.title" />
       </div>
 
       <div class="blog-post-content">
-        <h5 v-show="artwork.artistName">
-          {{ artwork.artistName }}
-        </h5>
-
-        <h3>
-          <nuxt-link :to="artwork.url">
-            {{ artwork.title }}
-          </nuxt-link>
+        <h3 class="text-primary">
+          {{ artwork.title }}
         </h3>
       </div>
     </div>
@@ -26,10 +18,18 @@
 export default {
   name: "ArtworkCard",
   props: { artwork: { type: Object, required: true } },
+  methods: {
+    openEditModal() {
+      this.$emit("openEditModal")
+    },
+  },
 }
 </script>
 
 <style lang="scss" scoped>
+.artwork-card-div {
+  cursor: pointer;
+}
 .single-blog-post .blog-post-content h3 {
   font-size: 16px;
   font-weight: 400;
