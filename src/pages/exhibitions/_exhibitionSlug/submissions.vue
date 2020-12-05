@@ -90,7 +90,7 @@
                 </div>
               </tab-content>
               <!-- tab 2 - artwork(s)  -->
-              <tab-content title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
+              <tab-content lazy title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
                 <div class="tabs-style">
                   <h4 class="mb-3">Your Artworks</h4>
                   <h5>
@@ -98,7 +98,12 @@
                     <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
                   </h5>
 
-                  <AddArtworkModal :enabled="remainingArtworks > 0" @saveChanges="AddArtwork" />
+                  <AddArtworkModal
+                    :enabled="remainingArtworks > 0"
+                    :exhibition-id="exhibition.id || 'undefined'"
+                    :submission-id="submission.id || 'undefined'"
+                    @saveChanges="AddArtwork"
+                  />
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
                       <ArtworkCard :artwork="artwork" />
@@ -312,8 +317,10 @@ export default {
         return false
       }
     },
-    checkArtworks() {
+    async checkArtworks() {
       try {
+        if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
+        await this.$store.dispatch("cms/exhibitions/editSubmission")
         return true
       } catch (error) {
         this.$snotify.error(error.message)
