@@ -115,7 +115,17 @@ export const actions = {
   async addSubmission({ commit, state }, { exhibitionId, submission }) {
     try {
       const payload = { artistInfo: submission.artistInfo }
-      const res = await this.$axios.post(`/exhibitions/${exhibitionId}/submissions`, { payload })
+      const res = await this.$axios.post(`/exhibitions/${exhibitionId}/submissions`, payload)
+      commit("setSubmission", res.data)
+      return submission
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async editSubmission({ commit, state }, { exhibitionId, submission }) {
+    try {
+      const res = await this.$axios.patch(`/exhibitions/${exhibitionId}/submissions/${submission.id}`, submission)
       commit("setSubmission", res.data)
       return submission
     } catch (error) {

@@ -80,13 +80,20 @@ export default {
         return true
       },
     },
+    exhibitionId: {
+      type: String,
+      required: true,
+    },
+    submissionId: {
+      type: String,
+      required: true,
+    },
   },
   data() {
     return {
       title: "",
       description: "",
       images: [],
-      imageFolder: "submissions",
       publishYear: null,
       materials: "",
       size: { height: null, width: null, depth: null },
@@ -97,6 +104,9 @@ export default {
   },
   computed: {
     ...mapGetters({ classifications: "resources/classification" }),
+    imageFolder() {
+      return `exhibitions/${this.exhibitionId}/submissions/${this.submissionId}`
+    },
   },
   methods: {
     showModal() {

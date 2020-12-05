@@ -90,7 +90,7 @@
                 </div>
               </tab-content>
               <!-- tab 2 - artwork(s)  -->
-              <tab-content title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
+              <tab-content lazy title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
                 <div class="tabs-style">
                   <h4 class="mb-3">Your Artworks</h4>
                   <h5>
@@ -98,7 +98,12 @@
                     <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
                   </h5>
 
-                  <AddArtworkModal :enabled="remainingArtworks > 0" @saveChanges="AddArtwork" />
+                  <AddArtworkModal
+                    :enabled="remainingArtworks > 0"
+                    :exhibition-id="exhibition.id || 'undefined'"
+                    :submission-id="submission.id || 'undefined'"
+                    @saveChanges="AddArtwork"
+                  />
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
                       <ArtworkCard :artwork="artwork" />
@@ -166,7 +171,7 @@ import Email from "@/components/UI/Email.vue"
 import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
-import ArtworkCard from "@/components/user/ArtworkCard.vue"
+import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
 
 export default {
   name: "ExhibitionSubmissions",
@@ -197,9 +202,12 @@ export default {
       remainingArtworks() {
         return this.allowedArtworks - this.artworks.length
       },
+      changesMade() {
+        return this.artworks.length !== this.submission.artworks.length
+      },
     }),
     loggedIn() {
-      return this.user.anonymous !== true
+      return this.user.id && this.user.anonymous !== true
     },
     allowedArtworks() {
       return this.exhibition.submissionAllowedArtworks || 0
@@ -229,22 +237,29 @@ export default {
     }
   },
   async beforeRouteLeave(to, from, next) {
-    const value = await this.$bvModal.msgBoxConfirm(`You have unsaved changes - are you sure you want to leave the page?`, {
-      title: "Unsaved changes",
-      size: "sm",
-      buttonSize: "sm",
-      okVariant: "danger",
-      okTitle: "Yes",
-      cancelTitle: "No",
-      headerBgVariant: "danger",
-      headerTextVariant: "light",
-      noCloseOnBackdrop: true,
-      hideBackdrop: true,
-      contentClass: "shadow",
-    })
-
-    if (value) {
+    if (!this.changesMade) {
       next()
+    } else {
+      const value = await this.$bvModal.msgBoxConfirm(
+        `You have unsaved changes - are you sure you want to leave the page?`,
+        {
+          title: "Unsaved changes",
+          size: "sm",
+          buttonSize: "sm",
+          okVariant: "danger",
+          okTitle: "Yes",
+          cancelTitle: "No",
+          headerBgVariant: "danger",
+          headerTextVariant: "light",
+          noCloseOnBackdrop: true,
+          hideBackdrop: true,
+          contentClass: "shadow",
+        }
+      )
+
+      if (value) {
+        next()
+      }
     }
   },
   async mounted() {
@@ -284,18 +299,20 @@ export default {
   },
   methods: {
     AddArtwork(artwork) {
-      artwork.coverImageUrl = artwork.images[0].imageUrl
+      const primaryImage = artwork.images[0]
+      artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
       artwork.artistName = ""
       artwork.url = ""
+
       this.artworks.push(artwork)
     },
     async checkArtistInfo() {
       try {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
-        if (!this.phone) throw new Error("Please provide a valid contact number")
+        if (!this.phone) throw new Error("Please provide a valid phone number")
         await this.$store.dispatch("cms/exhibitions/addSubmission", {
-          exhibitionId: this.exhibition.id,
+          exhibitionId: this.exhibition.slug,
           submission: this.editedSubmission,
         })
         return true
@@ -304,8 +321,13 @@ export default {
         return false
       }
     },
-    checkArtworks() {
+    async checkArtworks() {
       try {
+        if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionId: this.exhibition.slug,
+          submission: { ...this.editedSubmission, id: this.submission.id },
+        })
         return true
       } catch (error) {
         this.$snotify.error(error.message)
