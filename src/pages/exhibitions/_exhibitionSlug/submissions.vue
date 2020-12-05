@@ -320,7 +320,10 @@ export default {
     async checkArtworks() {
       try {
         if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
-        await this.$store.dispatch("cms/exhibitions/editSubmission")
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionId: this.exhibition.slug,
+          submission: { ...this.editedSubmission, id: this.submission.id },
+        })
         return true
       } catch (error) {
         this.$snotify.error(error.message)
