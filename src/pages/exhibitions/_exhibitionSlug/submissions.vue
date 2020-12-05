@@ -37,7 +37,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="1"
+              :start-index="0"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
