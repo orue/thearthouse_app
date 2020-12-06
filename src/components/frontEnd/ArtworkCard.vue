@@ -43,7 +43,7 @@ export default {
         if (this.artwork.buyNowFlag === "Buy Now") {
           return this.artwork.price
         } else if (this.artwork.buyNowFlag === "Contact Gallery") {
-          return `${this.artwork.price} +S/H`
+          return `${this.artwork.price} + S/H`
         } else return ""
       } else {
         return ""
