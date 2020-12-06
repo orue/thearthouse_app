@@ -98,11 +98,29 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-pencil-alt" />Content</template>
-                  <div class="col-md-12">
-                    <b-form-group horizontal label="Content">
-                      <CKEditor v-model="editedEvent.body" :body="editedEvent.body" :image-folder="imageFolder" />
-                    </b-form-group>
-                  </div>
+                  <b-tabs content-class="mt-3" :lazy="true">
+                    <b-tab>
+                      <template slot="title"> <i class="ti-eye" />Live Description</template>
+
+                      <div class="col-md-12">
+                        <b-form-group horizontal label="Content">
+                          <CKEditor v-model="editedEvent.body" :body="editedEvent.body" :image-folder="imageFolder" />
+                        </b-form-group>
+                      </div>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-eye" />Upcoming Description</template>
+                      <div class="col-md-12">
+                        <b-form-group horizontal label="Content">
+                          <CKEditor
+                            v-model="editedEvent.upcomingDescription"
+                            :body="editedEvent.upcomingDescription"
+                            :image-folder="imageFolder"
+                          />
+                        </b-form-group>
+                      </div>
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Featured Image</template>
@@ -118,6 +136,13 @@
                       />
                     </b-form-group>
                   </div>
+                </b-tab>
+                <b-tab v-show="eventType == 'exhibitions'">
+                  <template slot="title"> <i class="ti-image" />Submissions</template>
+                  <p>
+                    place holder for submissions
+                  </p>
+                  <SubmissionsTable :submissions="eventSubmissions" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
@@ -206,6 +231,9 @@ export default {
     },
     dateFormat() {
       return moments.dateFormat
+    },
+    eventSubmissions() {
+      return []
     },
   },
   created() {
