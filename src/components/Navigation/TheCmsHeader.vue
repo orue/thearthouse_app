@@ -103,8 +103,13 @@ export default {
       document.cookie = "__session=; path=/;"
       window.location.replace("/")
     },
-    DoSearch() {
-      console.log(this.searchBarText)
+    async DoSearch() {
+      try {
+        await this.$store.dispatch("resources/fetchSearchResults", this.searchBarText)
+        this.$router.push("/cms/searchResults")
+      } catch (error) {
+        this.$snotify.error(error.message)
+      }
     },
   },
 }
