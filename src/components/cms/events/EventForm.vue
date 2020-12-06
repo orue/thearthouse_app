@@ -137,6 +137,13 @@
                     </b-form-group>
                   </div>
                 </b-tab>
+                <b-tab v-show="eventType == 'exhibitions'">
+                  <template slot="title"> <i class="ti-image" />Submissions</template>
+                  <p>
+                    place holder for submissions
+                  </p>
+                  <SubmissionsTable :submissions="eventSubmissions" />
+                </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
                   <DraggableList
@@ -224,6 +231,9 @@ export default {
     },
     dateFormat() {
       return moments.dateFormat
+    },
+    eventSubmissions() {
+      return []
     },
   },
   created() {
