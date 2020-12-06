@@ -26,11 +26,13 @@
             </div>
             <input
               id="navbar-search-input"
+              v-model="searchBarText"
               type="text"
               class="form-control"
               placeholder="Search now"
               aria-label="search"
               aria-describedby="search"
+              @keyup.enter="DoSearch()"
             />
           </div>
         </form>
@@ -72,6 +74,11 @@ import { mapGetters } from "vuex"
 
 export default {
   name: "AppHeader",
+  data() {
+    return {
+      searchBarText: "",
+    }
+  },
   computed: {
     ...mapGetters({
       isContentModerator: "auth/isContentModerator",
@@ -95,6 +102,14 @@ export default {
       this.$fireAuth.signOut()
       document.cookie = "__session=; path=/;"
       window.location.replace("/")
+    },
+    async DoSearch() {
+      try {
+        await this.$store.dispatch("resources/fetchSearchResults", this.searchBarText)
+        this.$router.push("/cms/searchResults")
+      } catch (error) {
+        this.$snotify.error(error.message)
+      }
     },
   },
 }
