@@ -46,7 +46,7 @@
           </nuxt-link>
         </li>
         <li class="nav-item">
-          <nuxt-link class="nav-link" to="/cms/settings/">
+          <nuxt-link class="nav-link" to="/cms/seo/">
             <i class="ti-target menu-icon" />
             <span class="menu-title">SEO</span>
           </nuxt-link>
