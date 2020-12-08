@@ -24,7 +24,7 @@
     "clean:public": "rimraf \"public/**/*.*!(md)\" && rimraf \"public/_nuxt\"",
     "clean:static": "rimraf \"src/static/sw.js\"",
     "copy": "yarn copy:nuxt && yarn copy:static",
-    "copy:nuxt": "mkdir public && mkdir public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
+    "copy:nuxt": "mkdir -p public && mkdir -p public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
     "copy:static": "cp -r src/static/* public",
     "winlocal": "yarn clean && xcopy local.env .env /Y && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
     "windev": "yarn clean && yarn winuse:dev && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
