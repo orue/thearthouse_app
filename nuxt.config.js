@@ -94,8 +94,6 @@ module.exports = {
    ** Nuxt.js modules
    */
   modules: [
-    // Site Map for better SEO
-    "@nuxtjs/sitemap",
     // Doc: https://bootstrap-vue.js.org
     "bootstrap-vue/nuxt",
     // Doc: https://axios.nuxtjs.org/usage
@@ -107,6 +105,8 @@ module.exports = {
         publishableKey: env.stripeConfig.publicKey,
       },
     ],
+    // Site Map for better SEO
+    "@nuxtjs/sitemap",
   ],
 
   //Nuxt-Fire Module Options
