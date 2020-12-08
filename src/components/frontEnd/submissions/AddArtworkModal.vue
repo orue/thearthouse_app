@@ -80,13 +80,27 @@ export default {
         return true
       },
     },
+    exhibitionId: {
+      type: String,
+      required: true,
+    },
+    submissionId: {
+      type: String,
+      required: true,
+    },
+    artwork: {
+      type: Object,
+      required: false,
+      default() {
+        return undefined
+      },
+    },
   },
   data() {
     return {
       title: "",
       description: "",
       images: [],
-      imageFolder: "submissions",
       publishYear: null,
       materials: "",
       size: { height: null, width: null, depth: null },
@@ -97,19 +111,35 @@ export default {
   },
   computed: {
     ...mapGetters({ classifications: "resources/classification" }),
+    imageFolder() {
+      return `exhibitions/${this.exhibitionId}/submissions/${this.submissionId}`
+    },
+  },
+  mounted() {
+    if (this.artworks !== undefined) {
+      this.showModal()
+    }
   },
   methods: {
     showModal() {
-      this.title = ""
-      this.description = ""
-      this.images = []
+      // this.title = ""
+      // this.description = ""
+      // this.images = []
       this.$bvModal.show("add-artwork")
     },
     closeModal() {
       this.$emit("closeModal")
     },
     saveChanges() {
-      this.$emit("saveChanges", { title: this.title, description: this.description, images: this.images })
+      if (this.artwork === undefined)
+        this.$emit("addArtwork", { title: this.title, description: this.description, images: this.images })
+      else
+        this.$emit("saveArtwork", {
+          id: this.artwork.id,
+          title: this.title,
+          description: this.description,
+          images: this.images,
+        })
     },
     fileUploadStarted() {
       console.log("fileUploadStarted")

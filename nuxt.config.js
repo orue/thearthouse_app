@@ -105,6 +105,8 @@ module.exports = {
         publishableKey: env.stripeConfig.publicKey,
       },
     ],
+    // Site Map for better SEO
+    "@nuxtjs/sitemap",
   ],
 
   //Nuxt-Fire Module Options

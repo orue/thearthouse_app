@@ -3,6 +3,8 @@ export const state = () => ({
   artworks: {},
   press: {},
   settings: {},
+  searchResults: [],
+  pagination: { pageNum: 1 },
 })
 
 export const actions = {
@@ -45,6 +47,12 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async fetchSearchResults({ commit }, keyword) {
+    console.log({ keyword })
+    const res = await this.$axios.get(`/dashboard/searchData/${keyword}`, { keyword })
+    commit("setSearchResults", res.data)
+  },
 }
 
 export const mutations = {
@@ -61,6 +69,9 @@ export const mutations = {
     const list = state[pageName][listName]
     const item = list.find((i) => i.text === oldText)
     item.text = newText
+  },
+  setSearchResults(state, searchResults) {
+    state.searchResults = searchResults
   },
 }
 
