@@ -41,12 +41,21 @@ export default {
 
     await store.dispatch("frontEnd/exhibitions/fetchExhibitions", filter)
   },
-
+  data() {
+    return {
+      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
+        return kw.hid === "submissions"
+      }),
+    }
+  },
   computed: {
     ...mapGetters("frontEnd/exhibitions", ["upcomingExhibitions"]),
   },
-  head: {
-    title: "Submissions - The Art House Gallery",
+  head() {
+    return {
+      title: "Submissions - The Art House Gallery",
+      meta: [this.seoKeywords],
+    }
   },
 }
 </script>

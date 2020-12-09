@@ -136,4 +136,9 @@ export const getters = {
   galleryContactInfo(state) {
     return state.settings.galleryContactInfo
   },
+  seoKeywords(state) {
+    return Object.keys(state.settings.seoData).map((id) => {
+      return { hid: id, name: "keywords", content: state.settings.seoData[id] }
+    })
+  },
 }
