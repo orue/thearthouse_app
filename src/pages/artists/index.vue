@@ -47,7 +47,7 @@ export default {
   },
   head() {
     return {
-      title: "The Art House Gallery",
+      title: "Artists - The Art House Gallery",
       meta: [this.seoKeywords],
     }
   },
