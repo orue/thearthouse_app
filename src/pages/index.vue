@@ -18,8 +18,7 @@ export default {
   },
   data() {
     return {
-      // homePageMeta: { hid: "homePage", name: "keywords", content: this.$store.state.resources.settings.seoData.homePage },
-      homePageMeta: this.$store.getters["resources/seoKeywords"].find((kw) => {
+      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
         return kw.hid === "homePage"
       }),
     }
@@ -31,7 +30,7 @@ export default {
   head() {
     return {
       title: "The Art House Gallery",
-      meta: [this.homePageMeta],
+      meta: [this.seoKeywords],
     }
   },
 }

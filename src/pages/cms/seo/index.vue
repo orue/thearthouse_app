@@ -18,21 +18,27 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />Artists</template>
+                  <TextControl v-model="editedSeoData.artists" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />Exhibitions</template>
+                  <TextControl v-model="editedSeoData.exhibitions" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />Auctions</template>
+                  <TextControl v-model="editedSeoData.auctions" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />Press</template>
+                  <TextControl v-model="editedSeoData.press" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />Submissions</template>
+                  <TextControl v-model="editedSeoData.submissions" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />About</template>
+                  <TextControl v-model="editedSeoData.about" />
                 </b-tab>
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
