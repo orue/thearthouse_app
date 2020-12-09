@@ -10,11 +10,11 @@
               </div>
             </div>
             <hr />
-            <b-form>
+            <b-form @submit.prevent="onSave">
               <b-tabs class="mt-3" :lazy="true">
                 <b-tab active>
                   <template slot="title"><i class="ti-eye" />Home Page</template>
-                  <TextControl v-model="homePage" />
+                  <TextControl v-model="editedSeoData.homePage" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />Artists</template>
@@ -34,6 +34,13 @@
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />About</template>
                 </b-tab>
+                <hr />
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancel">
+                  Cancel
+                </b-btn>
               </b-tabs>
             </b-form>
           </div>
@@ -45,14 +52,45 @@
 
 <script>
 import TextControl from "@/components/UI/TextControl"
+import { mapGetters } from "vuex"
 
 export default {
+  name: "CmsSettings",
   layout: "dashboard",
   components: { TextControl },
   data() {
     return {
-      homePage: "",
+      editedSeoData: {},
+      saving: false,
     }
+  },
+  async middleware({ store, redirect, params }) {
+    await store.dispatch("cms/settings/fetchAll")
+  },
+  computed: {
+    ...mapGetters("cms/settings", ["seoData"]),
+  },
+  mounted() {
+    this.editedSeoData = { ...this.seoData }
+  },
+  methods: {
+    async onSave() {
+      try {
+        this.saving = true
+        await this.$store.dispatch("cms/settings/updateAll", {
+          seoData: this.editedSeoData,
+        })
+
+        this.$snotify.success("Succesfully updated!", {})
+      } catch (error) {
+        this.$snotify.error(error.message, { duration: 3000 })
+      }
+
+      this.saving = false
+    },
+    onCancel() {
+      this.$router.push("/cms")
+    },
   },
 }
 </script>
