@@ -105,6 +105,7 @@ export default {
     },
     async DoSearch() {
       try {
+        if (this.searchBarText.trim() === "") return
         await this.$store.dispatch("resources/fetchSearchResults", this.searchBarText)
         this.searchBarText = ""
         this.$router.push("/cms/searchResults")
