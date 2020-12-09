@@ -53,13 +53,20 @@ import { mapState, mapGetters } from "vuex"
 import moments from "@/mixins/moments"
 
 export default {
+  name: "Exhibitions",
   components: { EventCard },
-
   async fetch({ store, query }) {
     const filter = {}
     const { pageNum, pageSize } = query
 
     await store.dispatch("frontEnd/exhibitions/fetchExhibitions", filter)
+  },
+  data() {
+    return {
+      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
+        return kw.hid === "exhibitions"
+      }),
+    }
   },
 
   computed: {
@@ -70,8 +77,11 @@ export default {
       "upcomingExhibitions",
     ]),
   },
-  head: {
-    title: "Exhibitions - The Art House Gallery",
+  head() {
+    return {
+      title: "Exhibitions - The Art House Gallery",
+      meta: [this.seoKeywords],
+    }
   },
 }
 </script>
