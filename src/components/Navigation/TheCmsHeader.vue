@@ -17,7 +17,7 @@
         <span class="ti-layout-grid2" />
       </button>
       <div class="nav-search d-none d-lg-block">
-        <form action="#">
+        <form @submit.prevent="DoSearch()">
           <div class="input-group">
             <div id="navbar-search-icon" class="input-group-prepend hover-cursor">
               <span id="search" class="input-group-text">
@@ -106,6 +106,7 @@ export default {
     async DoSearch() {
       try {
         await this.$store.dispatch("resources/fetchSearchResults", this.searchBarText)
+        this.searchBarText = ""
         this.$router.push("/cms/searchResults")
       } catch (error) {
         this.$snotify.error(error.message)

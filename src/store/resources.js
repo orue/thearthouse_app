@@ -4,6 +4,7 @@ export const state = () => ({
   press: {},
   settings: {},
   searchResults: [],
+  searchString: "",
   pagination: { pageNum: 1 },
 })
 
@@ -52,6 +53,7 @@ export const actions = {
     console.log({ keyword })
     const res = await this.$axios.get(`/dashboard/searchData/${keyword}`, { keyword })
     commit("setSearchResults", res.data)
+    commit("setSearchString", keyword)
   },
 }
 
@@ -72,6 +74,9 @@ export const mutations = {
   },
   setSearchResults(state, searchResults) {
     state.searchResults = searchResults
+  },
+  setSearchString(state, searchString) {
+    state.searchString = searchString
   },
 }
 
