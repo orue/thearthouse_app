@@ -14,6 +14,7 @@
               <b-tabs class="mt-3" :lazy="true">
                 <b-tab active>
                   <template slot="title"><i class="ti-eye" />Home Page</template>
+                  <TextControl v-model="homePage" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-eye" />Artists</template>
@@ -43,8 +44,16 @@
 </template>
 
 <script>
+import TextControl from "@/components/UI/TextControl"
+
 export default {
   layout: "dashboard",
+  components: { TextControl },
+  data() {
+    return {
+      homePage: "",
+    }
+  },
 }
 </script>
 
