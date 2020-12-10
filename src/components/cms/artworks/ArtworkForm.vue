@@ -413,7 +413,6 @@ export default {
     },
     fileUploadFinished() {
       console.log("fileUploadFinished")
-      this.$snotify.success("File Uploaded Successfully!")
       this.uploadingFile = false
     },
     showUploadErrorMessage(fileName) {
