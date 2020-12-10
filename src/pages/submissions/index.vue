@@ -43,9 +43,10 @@ export default {
   },
   data() {
     return {
-      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
-        return kw.hid === "submissions"
-      }),
+      seoKeywords:
+        this.$store.getters["resources/seoKeywords"].find((kw) => {
+          return kw.hid === "submissions"
+        }) || {},
     }
   },
   computed: {

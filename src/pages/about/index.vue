@@ -36,9 +36,10 @@ export default {
   name: "About",
   data() {
     return {
-      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
-        return kw.hid === "about"
-      }),
+      seoKeywords:
+        this.$store.getters["resources/seoKeywords"].find((kw) => {
+          return kw.hid === "about"
+        }) || {},
     }
   },
   computed: {
