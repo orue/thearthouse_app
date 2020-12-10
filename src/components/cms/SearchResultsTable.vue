@@ -49,9 +49,9 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "searchTerm", sortable: true },
-        { key: "resultType", sortable: true },
-        { key: "searchData", sortable: true },
+        { key: "resultType", label: "Category", sortable: true },
+        { key: "searchTerm", label: "Field", sortable: true },
+        { key: "searchData", label: "Value", sortable: true },
         { key: "url", sortable: true },
       ],
     }

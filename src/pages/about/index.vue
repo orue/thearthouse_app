@@ -33,8 +33,22 @@
 <script>
 import { mapGetters } from "vuex"
 export default {
+  name: "About",
+  data() {
+    return {
+      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
+        return kw.hid === "about"
+      }),
+    }
+  },
   computed: {
     ...mapGetters("resources", ["about"]),
+  },
+  head() {
+    return {
+      title: "About Us - The Art House Gallery",
+      meta: [this.seoKeywords],
+    }
   },
 }
 </script>

@@ -51,6 +51,7 @@ import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 
 export default {
+  name: "Press",
   components: { PressCard },
 
   async fetch({ store, query }) {
@@ -67,7 +68,13 @@ export default {
     }
     await store.dispatch("frontEnd/press/fetchPress", filter)
   },
-
+  data() {
+    return {
+      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
+        return kw.hid === "press"
+      }),
+    }
+  },
   computed: {
     ...mapState({
       publishedPress: (state) => {
@@ -101,8 +108,11 @@ export default {
       this.$store.dispatch("frontEnd/press/fetchPress", filter).then((_) => this.setPaginationParams())
     },
   },
-  head: {
-    title: "Press - The Art House Gallery",
+  head() {
+    return {
+      title: "Press - The Art House Gallery",
+      meta: [this.seoKeywords],
+    }
   },
 }
 </script>

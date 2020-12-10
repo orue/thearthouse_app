@@ -28,15 +28,28 @@ import { mapState } from "vuex"
 import ArtistCard from "@/components/frontEnd/artists/ArtistCard"
 
 export default {
+  name: "Artists",
   components: { ArtistCard },
   async fetch({ store }) {
     await store.dispatch("frontEnd/artists/fetchArtists")
   },
-
+  data() {
+    return {
+      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
+        return kw.hid === "artists"
+      }),
+    }
+  },
   computed: {
     ...mapState({
       artists: (state) => state.frontEnd.artists.artists,
     }),
+  },
+  head() {
+    return {
+      title: "Artists - The Art House Gallery",
+      meta: [this.seoKeywords],
+    }
   },
 }
 </script>

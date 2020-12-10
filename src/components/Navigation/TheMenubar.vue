@@ -87,6 +87,7 @@ export default {
     return {
       isSticky: false,
       artists: [
+        { name: "All Artists", url: "/artists" },
         { name: "Sarah Berman", url: "/artists/sarah-berman" },
         { name: "Stasi Bobo-Ligon", url: "/artists/stasi-bobo-ligon" },
         { name: "Rebecca George", url: "/artists/rebecca-george" },
