@@ -99,10 +99,10 @@
 
             <div class="container-fluid">
               <div class="row b-flex">
-                <div class="card-title pb-4 pl-4">
-                  <h5>
+                <div class="card-title py-4 pl-4">
+                  <h3>
                     All Artworks by <span class="text-primary"> {{ artist.name }}</span>
-                  </h5>
+                  </h3>
                 </div>
 
                 <ArtworkCardGroup
