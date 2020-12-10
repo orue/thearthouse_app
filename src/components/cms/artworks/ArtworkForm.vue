@@ -193,7 +193,7 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
@@ -297,7 +297,6 @@ export default {
       "shippingTypes",
     ]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
-    ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
       return `artists/${this.artistSlug}`
     },
@@ -414,9 +413,11 @@ export default {
     },
     fileUploadFinished() {
       console.log("fileUploadFinished")
+      this.$snotify.success("File Uploaded Successfully!")
       this.uploadingFile = false
     },
     showUploadErrorMessage(fileName) {
+      this.uploadingFile = false
       const errorMessage = `A network error occurred when uploading ${fileName}.`
       this.$snotify.error(errorMessage, { duration: 10000 })
     },
