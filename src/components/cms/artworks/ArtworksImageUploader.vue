@@ -6,6 +6,7 @@
       :options="dropzoneOptions"
       :destroy-dropzone="true"
       @vdropzone-complete="afterComplete"
+      @vdropzone-files-added="$emit('fileUploadStarted')"
     />
     <hr />
     <ArtworksImageSelector
@@ -103,7 +104,7 @@ export default {
         const fileName = file.name
         try {
           this.uploading = true
-          this.$emit("fileUploadStarted", newImage)
+          this.$emit("fileUploadStarted")
           const imagePath = `${this.targetFolder}/${file.name}`
           const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
@@ -121,8 +122,8 @@ export default {
           this.$emit("fileUploadError", fileName)
           console.error(error)
         }
-        this.$refs.dropzone.removeFile(file)
       }
+      this.$refs.dropzone.removeFile(file)
     },
     removeImage(urlToRemove) {
       this.editedImages = this.editedImages.filter((image) => {

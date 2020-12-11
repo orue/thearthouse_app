@@ -2,8 +2,8 @@
   <b-form-group :label="title" label-align="center">
     <div class="col-12">
       <h4>{{ selectedImageTitle }}</h4>
-      <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
-        <img ref="selectedImage" :src="img.imageUrl" />
+      <div v-for="(img, idx) in extendedImages" :key="idx" class="img-wrap" @click="selectImage(img)">
+        <b-img :id="img.artworkId" ref="selectedImage" :class="img.class" :src="img.imageUrl" thumbnail />
       </div>
     </div>
   </b-form-group>
@@ -72,6 +72,10 @@ export default {
 <style lang="scss" scoped>
 .SelectedImage {
   border: 2px solid #df8023;
+}
+img {
+  height: 100px;
+  width: 100px;
 }
 .img-wrap {
   margin: 10px;

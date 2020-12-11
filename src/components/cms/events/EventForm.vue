@@ -44,8 +44,42 @@
                           />
                         </client-only>
                       </b-form-group>
+                    </div>
+                  </div>
+                  <div v-show="eventType === 'exhibitions'" class="form-group row">
+                    <div class="col-sm-2">
+                      <h6>Submissions</h6>
+                    </div>
+                    <div class="col-sm-6">
+                      <label>Submission Fee</label>
+                      <b-form-group>
+                        <b-input-group>
+                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
+                            <span>$</span>
+                          </b-input-group-text>
+                          <b-form-input
+                            v-model="editedEvent.submissionFee"
+                            placeholder="Fee"
+                            type="number"
+                            min="0"
+                            step="any"
+                          />
+                        </b-input-group>
+                      </b-form-group>
 
-                      <b-form-group v-show="eventType === 'exhibitions'" horizontal label="Submission Deadline">
+                      <label>Number of Allowed Artworks Per Submission</label>
+                      <b-form-group>
+                        <b-input-group>
+                          <b-form-input
+                            v-model="editedEvent.submissionAllowedArtworks"
+                            placeholder="Allowed Artworks"
+                            type="number"
+                            min="0"
+                          />
+                        </b-input-group>
+                      </b-form-group>
+
+                      <b-form-group horizontal label="Submission Deadline">
                         <client-only>
                           <date-picker
                             v-model="editedEvent.submissionDeadline"
@@ -56,20 +90,37 @@
                           />
                         </client-only>
                       </b-form-group>
-
-                      <b-form-group horizontal label="Publish">
-                        <b-form-checkbox id="switch" v-model="editedEvent.published" variant="success" switch />
-                      </b-form-group>
                     </div>
                   </div>
+                  <b-form-group horizontal label="Publish">
+                    <b-form-checkbox id="switch" v-model="editedEvent.published" variant="success" switch />
+                  </b-form-group>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-pencil-alt" />Content</template>
-                  <div class="col-md-12">
-                    <b-form-group horizontal label="Content">
-                      <CKEditor v-model="editedEvent.body" :body="editedEvent.body" :image-folder="imageFolder" />
-                    </b-form-group>
-                  </div>
+                  <b-tabs content-class="mt-3" :lazy="true">
+                    <b-tab>
+                      <template slot="title"> <i class="ti-eye" />Live Description</template>
+
+                      <div class="col-md-12">
+                        <b-form-group horizontal label="Content">
+                          <CKEditor v-model="editedEvent.body" :body="editedEvent.body" :image-folder="imageFolder" />
+                        </b-form-group>
+                      </div>
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-eye" />Upcoming Description</template>
+                      <div class="col-md-12">
+                        <b-form-group horizontal label="Content">
+                          <CKEditor
+                            v-model="editedEvent.upcomingDescription"
+                            :body="editedEvent.upcomingDescription"
+                            :image-folder="imageFolder"
+                          />
+                        </b-form-group>
+                      </div>
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Featured Image</template>
@@ -85,6 +136,13 @@
                       />
                     </b-form-group>
                   </div>
+                </b-tab>
+                <b-tab v-show="eventType == 'exhibitions'">
+                  <template slot="title"> <i class="ti-image" />Submissions</template>
+                  <p>
+                    place holder for submissions
+                  </p>
+                  <SubmissionsTable :submissions="eventSubmissions" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
@@ -174,11 +232,14 @@ export default {
     dateFormat() {
       return moments.dateFormat
     },
+    eventSubmissions() {
+      return []
+    },
   },
   created() {
     if (this.event.eventStartDate) this.eventDates[0] = moments.ToString(this.event.eventStartDate)
     if (this.event.eventEndDate) this.eventDates[1] = moments.ToString(this.event.eventEndDate)
-    if (this.event.submissionDeadline) this.event.submissionDeadline = moments.ToString(this.event.submissionDeadline)
+    if (this.event.submissionDeadline) this.editedEvent.submissionDeadline = moments.ToString(this.event.submissionDeadline)
     this.editedEvent.artworks = this.editedEvent.artworks.map((a) => {
       return { ...a, label: `${a.title} by ${a.artistName}` }
     })

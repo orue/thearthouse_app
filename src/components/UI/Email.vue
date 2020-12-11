@@ -1,6 +1,8 @@
 <template>
   <div class="form-group col-md-12 order-md-1">
-    <input
+    <h4 v-show="title" class="mb-3 text-primary">{{ title }}</h4>
+
+    <b-form-input
       id="email"
       v-model="email"
       type="text"
@@ -8,6 +10,7 @@
       placeholder="Enter your email"
       autocomplete="email"
       name="name"
+      size="sm"
       @blur="$v.email.$touch()"
       @change="emailChanged"
     />
@@ -22,7 +25,20 @@ import { required, email } from "vuelidate/lib/validators"
 
 export default {
   props: {
-    value: { type: String, required: true },
+    value: {
+      type: String,
+      required: true,
+      default() {
+        return ""
+      },
+    },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
   },
   data() {
     return {
@@ -36,6 +52,14 @@ export default {
     isValid() {
       return !this.$v.$invalid
     },
+  },
+  watch: {
+    value(newVal) {
+      this.email = this.value
+    },
+  },
+  mounted() {
+    this.email = this.value
   },
   methods: {
     emailChanged() {

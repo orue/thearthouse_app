@@ -69,33 +69,20 @@
           </div>
         </client-only>
       </div>
-      <!-- <div class="col-md-6">
-        <b-button v-b-modal.contact-artist class="btn btn-warning rounded-0 text-white">
-          <span>Contact this Artist</span>
-        </b-button>
-        <b-modal
-          id="contact-artist"
-          title="Contact this Artist"
-          button-size="sm"
-          centered
-          hide-header-close
-          hide-backdrop
-          class="modal-xl"
-          content-class="shadow"
-        >
-          <p>Form Go Here</p>
-        </b-modal>
-      </div> -->
+      <div class="col-md-6">
+        <ContactForm title="Contact this Artist" description="" :artist-id="artist.id" />
+      </div>
     </div>
   </div>
 </template>
 
 <script>
 import BTSImages from "@/components/frontEnd/artists/BTSImages.vue"
+import ContactForm from "@/components/frontEnd/ContactForm.vue"
 
 export default {
   name: "BehindTheScenes",
-  components: { BTSImages },
+  components: { BTSImages, ContactForm },
   props: { artist: { type: Object, required: true } },
 }
 </script>

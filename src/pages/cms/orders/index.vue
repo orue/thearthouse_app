@@ -18,11 +18,22 @@
               :sort-desc.sync="sortDesc"
             >
               <template v-slot:cell(id)="data">
-                <b-link @click="$router.push(`/cms/orders/${data.item.id}`)">
-                  <span class="title">
-                    {{ data.item.id }}
-                  </span>
-                </b-link>
+                <a :href="data.item.stripeUrl" target="_blank" class="text-primary">
+                  {{ data.item.id }}
+                </a>
+              </template>
+              <template v-slot:cell(dateCompleted)="data">
+                {{ data.item.dateCompleted | formatDateTime }}
+              </template>
+              <template v-slot:cell(artistName)="data">
+                <nuxt-link :to="`/cms/artists/${data.item.artwork.artistSlug}/edit`" class="text-primary">
+                  {{ data.item.artwork.artistName }}
+                </nuxt-link>
+              </template>
+              <template v-slot:cell(artwork)="data">
+                <nuxt-link :to="data.item.artwork.url" class="text-primary">
+                  {{ data.item.artwork.title }}
+                </nuxt-link>
               </template>
             </b-table>
             <b-pagination
@@ -56,9 +67,9 @@ export default {
       sortable: true,
       fields: [
         { key: "id", label: "id", sortable: true },
-        { key: "dateCreated", sortable: true },
-        { key: "status", sortable: true },
-        { key: "action", label: "", sortable: false },
+        { key: "artwork", sortable: true },
+        { key: "artistName", sortable: true },
+        { key: "dateCompleted", sortable: true },
       ],
     }
   },

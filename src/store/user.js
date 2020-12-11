@@ -48,16 +48,17 @@ export const actions = {
       Promise.reject(error)
     }
   },
-  async updateUser({ commit, rootState }, user) {
+  async updateUser({ commit, state, rootState }, user) {
     try {
       const attributesToWrite = ["firstName", "lastName"]
-      const authUser = rootState["auth/user"]
+      const authUser = rootState.auth.user
       if (user.email !== authUser.email) {
         // todo: send an email verification link
       }
       const filteredUser = { firstName: user.firstName, lastName: user.lastName }
       await this.$axios.patch(`/users/${state.user.id}`, filteredUser)
     } catch (error) {
+      console.error(error.message)
       Promise.reject(error)
     }
   },
@@ -108,8 +109,12 @@ export const actions = {
     }
   },
 
-  async completeOrder({ commit }, { stripeResult, order }) {
+  async completeOrder({ commit }, { stripeResult, order, shippingAddress, billingAddress, phone, email }) {
     try {
+      order.shippingAddress = shippingAddress
+      order.billingAddress = billingAddress
+      order.phone = phone
+      order.email = email
       const artwork = order.artwork
       const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/completeOrder`
       const payload = { order, stripeResult }
@@ -126,16 +131,15 @@ export const actions = {
   async fetchCompletedOrder({ commit, state }) {
     try {
       const order = require("./testCompletedOrder.json")
-      commit("order", order)
-      commit("completeOrder", order)
+      commit("setOrder", order)
     } catch (error) {
       return Promise.reject(error)
     }
   },
 
-  async contactGallery({ commit, state }, form) {
+  async contactGallery({ commit, state }, { form, artistId, sourcePage }) {
     try {
-      const contactResponse = await this.$axios.post("/contactGallery", form)
+      const contactResponse = await this.$axios.post("/contactGallery", { ...form, artistId, sourcePage })
       const contact = contactResponse.data
       return contact
     } catch (error) {

@@ -103,16 +103,7 @@
                       <p>Units: Inch</p>
                     </div>
                     <div class="col-sm-8">
-                      <b-form-group>
-                        <b-input-group>
-                          <b-input-group-text slot="prepend" class="bg-secondary text-white">
-                            <span>Height - Width - Depth</span>
-                          </b-input-group-text>
-                          <b-form-input v-model="editedArtwork.height" placeholder="Height" />
-                          <b-form-input v-model="editedArtwork.width" placeholder="Width" />
-                          <b-form-input v-model="editedArtwork.depth" placeholder="Depth" />
-                        </b-input-group>
-                      </b-form-group>
+                      <SizeForm v-model="size" />
                     </div>
                   </div>
                   <hr />
@@ -202,7 +193,7 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit">
                   Save
                 </b-btn>
                 <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
@@ -222,6 +213,7 @@
 
 <script>
 import ArtworksImageUploader from "./ArtworksImageUploader"
+import SizeForm from "./SizeForm"
 import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
 import SwitchControl from "@/components/UI/SwitchControl"
@@ -247,6 +239,7 @@ export default {
     CheckBoxList,
     ArtworksImageUploader,
     DraggableList,
+    SizeForm,
   },
 
   props: {
@@ -290,6 +283,7 @@ export default {
       saving: false,
       uploadingFile: false,
       currentCancelButton: this.cancelButton,
+      size: { height: this.artwork.height, width: this.artwork.width, depth: this.artwork.depth },
     }
   },
   computed: {
@@ -303,7 +297,6 @@ export default {
       "shippingTypes",
     ]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
-    ...mapGetters("resources", ["classification", "medium", "artworkCategories", "salesFlagOptions"]),
     artistUrl() {
       return `artists/${this.artistSlug}`
     },
@@ -365,6 +358,10 @@ export default {
       else return { fileName: "", coverImageUrl: "" }
     },
     onSave() {
+      this.editedArtwork.height = this.size.height
+      this.editedArtwork.width = this.size.width
+      this.editedArtwork.depth = this.size.depth
+
       this.saving = true
       if (this.artistName) {
         // sync up the artist id with the name
@@ -419,6 +416,7 @@ export default {
       this.uploadingFile = false
     },
     showUploadErrorMessage(fileName) {
+      this.uploadingFile = false
       const errorMessage = `A network error occurred when uploading ${fileName}.`
       this.$snotify.error(errorMessage, { duration: 10000 })
     },

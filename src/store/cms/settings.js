@@ -2,6 +2,10 @@ export const state = () => ({
   homePage: {},
   galleryContactInfo: {},
   about: "",
+  cookiePolicy: "",
+  termsOfUse: "",
+  privacyPolicy: "",
+  seoData: {},
 })
 
 export const actions = {
@@ -13,11 +17,34 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
-  async updateAll({ commit, state }, { about, bannerImages, galleryContactInfo, homePageTiles }) {
+  async updateAll(
+    { commit, state },
+    { about, bannerImages, galleryContactInfo, homePageTiles, cookiePolicy, privacyPolicy, termsOfUse, seoData }
+  ) {
     try {
       const payload = {}
       if (about && about !== state.about) {
         payload.about = about
+      }
+
+      if (cookiePolicy && cookiePolicy !== state.cookiePolicy) {
+        payload.cookiePolicy = cookiePolicy
+      }
+
+      if (privacyPolicy && privacyPolicy !== state.privacyPolicy) {
+        payload.privacyPolicy = privacyPolicy
+      }
+
+      if (termsOfUse && termsOfUse !== state.termsOfUse) {
+        payload.termsOfUse = termsOfUse
+      }
+
+      if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
+        payload.galleryContactInfo = galleryContactInfo
+      }
+
+      if (seoData && seoData !== state.seoData) {
+        payload.seoData = seoData
       }
 
       if (bannerImages || homePageTiles) {
@@ -37,9 +64,7 @@ export const actions = {
           })
         }
       }
-      if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
-        payload.galleryContactInfo = galleryContactInfo
-      }
+
       if (Object.keys(payload).length > 0) {
         await this.$axios.patch("/cms/settings", payload)
       }
@@ -55,6 +80,10 @@ export const mutations = {
     state.homePage = payload.homePage
     state.galleryContactInfo = payload.galleryContactInfo
     state.about = payload.about
+    state.cookiePolicy = payload.cookiePolicy
+    state.privacyPolicy = payload.privacyPolicy
+    state.termsOfUse = payload.termsOfUse
+    state.seoData = payload.seoData
   },
   setAbout(state, about) {
     state.about = about
@@ -83,5 +112,17 @@ export const getters = {
   },
   about(state) {
     return state.about
+  },
+  cookiePolicy(state) {
+    return state.cookiePolicy
+  },
+  privacyPolicy(state) {
+    return state.privacyPolicy
+  },
+  termsOfUse(state) {
+    return state.termsOfUse
+  },
+  seoData(state) {
+    return state.seoData
   },
 }

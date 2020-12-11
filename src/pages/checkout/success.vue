@@ -9,14 +9,18 @@
         </ul>
       </div>
     </div>
-    <!-- Start Receipt Area -->
     <section class="contact-area ptb-60">
       <div class="container">
         <div class="section-title">
-          <h2><span class="dot" /> Thank you. Your order has been received</h2>
+          <h2><span class="dot" />Your order has been received</h2>
         </div>
-        <!-- <p>Order details: {{ order }}</p>
-        <p>Artwork details: {{ artwork }}</p> -->
+        <OrdersTable :orders="[order]" />
+        <OrderDetail :order="order" />
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <h4>Thank you</h4>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -24,24 +28,32 @@
 
 <script>
 import { mapGetters } from "vuex"
+import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
+import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
 
 export default {
   name: "Receipt",
+  components: { OrderDetail, OrdersTable },
   computed: {
-    ...mapGetters("user", ["order"]),
-    artwork() {
-      return this.order.artwork
-    },
+    ...mapGetters("orders", ["order"]),
   },
-  async middleware({ store, redirect, params }) {
-    await store.dispatch("user/fetchCompletedOrder")
+  async middleware({ store, redirect, params, query }) {
+    const orderId = query.orderId
+    await store.dispatch("orders/fetchOrder", orderId)
+  },
+  async mounted() {
+    if (this.order.id === undefined) {
+      const itemsInCart = this.$store.getters["user/itemsInCart"]
+      if (itemsInCart > 0) {
+        this.$router.push("/checkout")
+      }
+      this.$router.push("/")
+    }
   },
   head() {
     return {
-      title: `Order Receipt - The Art House Gallery`,
+      title: "Order Receipt - The Art House Gallery",
     }
   },
 }
 </script>
-
-<style lang="scss" scoped></style>

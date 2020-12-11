@@ -1,0 +1,432 @@
+<template>
+  <div>
+    <!-- Start Page Title Area -->
+    <div class="page-title-area">
+      <div class="container">
+        <ul>
+          <li><nuxt-link to="/">Home</nuxt-link></li>
+          <li>Exhibitions</li>
+          <li>{{ exhibition.title }}</li>
+          <li>Submissions</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Start Checkout Area -->
+    <section class="checkout-area ptb-60">
+      <div class="container">
+        <!-- logged in message  -->
+        <div v-show="!loggedIn" class="row">
+          <div class="col-lg-12 col-ms-12">
+            <div class="user-actions">
+              <i class="fas fa-sign-in-alt" />
+              <span
+                >Submit your artwork for publication in this exhibition.
+                <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link></span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Wizard start -->
+          <div v-show="loggedIn" class="col-md-12 order-md-1">
+            <form-wizard
+              color="var(--primary)"
+              title="Submission"
+              subtitle=""
+              next-button-text="Continue"
+              finish-button-text="Submit Application"
+              :start-index="0"
+              @on-complete="submitPayment"
+            >
+              <!-- tab 1 - artist (contact info, bio, etc.)  -->
+              <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
+                <div class="tabs-style">
+                  <h3 class="text-primary">Artist Information</h3>
+                  <p>
+                    Artwork submitted for this exhibition by artists not currently represented by The Art House Gallery will
+                    not be offered for sale. Artists are required to provide contact information and/or a link to allow
+                    individuals not representing the gallery to contact the artist with inquiries about their work.
+                  </p>
+                  <hr />
+                  <Address v-model="address" size="small" title="Address:" />
+                  <hr />
+                  <Email v-model="email" title="Email:" />
+                  <hr />
+                  <div class="form-group col-md-12 order-md-1">
+                    <h4 class="text-primary">Phone number:</h4>
+                    <vue-phone-number-input v-model="phone" />
+                  </div>
+                  <hr />
+                  <div class="form-group col-md-12 order-md-1">
+                    <h4 class="mb-3 text-primary">Artist Statement</h4>
+
+                    <p>
+                      Please upload an artist’s statement and CV or Resume to provide context for the work submitted to this
+                      exhibition:
+                    </p>
+                    <hr />
+                    <div class="mb-6">
+                      <b-form-file
+                        v-model="artistStatement"
+                        placeholder="Upload your artist statement (pdf only)..."
+                        drop-placeholder="Drop file here..."
+                        accept=".pdf"
+                        size="sm"
+                      />
+                    </div>
+                    <hr />
+                    <div class="mt-6">
+                      <b-form-file
+                        v-model="cvResume"
+                        placeholder="Upload your CV / resume (pdf only)..."
+                        drop-placeholder="Drop file here..."
+                        accept=".pdf"
+                        size="sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </tab-content>
+              <!-- tab 2 - artwork(s)  -->
+              <tab-content lazy title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
+                <div class="tabs-style">
+                  <h4 class="mb-3">Your Artworks</h4>
+                  <h5>
+                    <strong>Add up to {{ allowedArtworks }} artworks:</strong>
+                    <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
+                  </h5>
+
+                  <AddArtworkModal
+                    :enabled="remainingArtworks > 0"
+                    :exhibition-id="exhibition.id || 'undefined'"
+                    :submission-id="submission.id || 'undefined'"
+                    :artwork="artwork"
+                    @addArtwork="AddArtwork"
+                    @saveArtwork="SaveArtwork"
+                  />
+                  <div class="row">
+                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+                      <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                    </div>
+                  </div>
+                </div>
+              </tab-content>
+              <!-- tab 3 - payment  -->
+              <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
+                <div class="tabs-style">
+                  <ExhibitionCard :exhibition="exhibition" />
+
+                  <h4 class="text-primary mb-3">Payment Information</h4>
+                  <div class="form-group col-md-12 order-md-1">
+                    <label for="card">Credit or debit card</label>
+                    <div id="card" ref="card" class="form-control credit-card text-center" />
+                    <div id="card-errors" role="alert">&nbsp;</div>
+                  </div>
+                </div>
+              </tab-content>
+              <!-- tab 4 - review -->
+              <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
+                <div class="tabs-style">
+                  <h4>Review Your Submission</h4>
+                  <div class="row">
+                    <div class="artist-info-review col-md-12 pl-5 mt-5">
+                      <h5 class="text-primary">Your Info:</h5>
+                      <h6>Email: {{ email }}</h6>
+                      <h6>Phone: {{ phone }}</h6>
+                    </div>
+
+                    <div class="artist-info-review col-md-12 pl-5 mt-5">
+                      <h5 class="text-primary">Your Artworks:</h5>
+                      <div class="row">
+                        <div
+                          v-for="(artwork, idx) in artworks"
+                          :key="idx"
+                          class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                        >
+                          <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                        </div>
+                      </div>
+                    </div>
+                    <ExhibitionCard :exhibition="exhibition" />
+
+                    <div class="form-check col-md-12 pl-5 mt-5">
+                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
+                      <label for="agreement">I agree to the Terms and conditions.</label>
+                    </div>
+                  </div>
+                </div>
+              </tab-content>
+            </form-wizard>
+          </div>
+          <!-- End checkout form -->
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script>
+import { mapState } from "vuex"
+import Email from "@/components/UI/Email.vue"
+import Address from "@/components/UI/Address.vue"
+import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
+import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
+import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
+
+export default {
+  name: "ExhibitionSubmissions",
+  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
+  data() {
+    return {
+      address: {},
+      email: "",
+      phone: "",
+      artistUrl: "",
+      agreeToTerms: false,
+      artworks: [],
+      artwork: undefined,
+      artistStatement: null,
+      cvResume: null,
+    }
+  },
+  computed: {
+    ...mapState({
+      exhibition: (state) => {
+        return state.frontEnd.exhibitions.exhibition
+      },
+      submission: (state) => {
+        return state.cms.exhibitions.submission
+      },
+      user: (state) => {
+        return state.user.user
+      },
+      remainingArtworks() {
+        return this.allowedArtworks - this.artworks.length
+      },
+      changesMade() {
+        return this.artworks.length !== this.submission.artworks.length
+      },
+    }),
+    loggedIn() {
+      return this.user.id && this.user.anonymous !== true
+    },
+    allowedArtworks() {
+      return this.exhibition.submissionAllowedArtworks || 0
+    },
+    price() {
+      return this.exhibition.submissionFee || 0
+    },
+    artistInfo() {
+      return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
+    },
+    editedSubmission() {
+      return { artistInfo: this.artistInfo, artworks: this.artworks }
+    },
+  },
+  watch: {
+    user() {
+      if (this.user.email && !this.email) this.email = this.user.email
+      if (this.user.phone && !this.phone) this.phone = this.user.phone
+      if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
+    },
+  },
+  async middleware({ store, redirect, params }) {
+    await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
+    const exhibition = store.state.frontEnd.exhibitions.exhibition
+    if (exhibition && exhibition.published === false) {
+      return redirect("/exhibitions")
+    }
+  },
+  async beforeRouteLeave(to, from, next) {
+    if (!this.changesMade) {
+      next()
+    } else {
+      const value = await this.$bvModal.msgBoxConfirm(
+        `You have unsaved changes - are you sure you want to leave the page?`,
+        {
+          title: "Unsaved changes",
+          size: "sm",
+          buttonSize: "sm",
+          okVariant: "danger",
+          okTitle: "Yes",
+          cancelTitle: "No",
+          headerBgVariant: "danger",
+          headerTextVariant: "light",
+          noCloseOnBackdrop: true,
+          hideBackdrop: true,
+          contentClass: "shadow",
+        }
+      )
+
+      if (value) {
+        next()
+      }
+    }
+  },
+  async mounted() {
+    this.email = this.userEmail
+    if (this.user.firstName && !this.fullName) this.fullName = `${this.user.firstName} ${this.user.lastName}`
+    if (this.user.email && !this.email) this.email = this.user.email
+    if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
+
+    const elements = this.$stripe.elements()
+    this.card = elements.create("card", {
+      iconStyle: "solid",
+      style: {
+        base: {
+          iconColor: "#df8023 ",
+          fontSize: "16px",
+          fontSmoothing: "antialiased",
+          fontWeight: 300,
+          fontFamily: "Roboto, sans-serif",
+          lineHeight: "1.429",
+          "::placeholder": {
+            color: "#686868",
+          },
+        },
+      },
+    })
+    this.card.on("change", function (event) {
+      var displayError = document.getElementById("card-errors")
+      if (event.error) {
+        console.error(event.error.message)
+        displayError.textContent = event.error.message
+      } else {
+        displayError.textContent = ""
+      }
+    })
+
+    this.card.mount(this.$refs.card)
+  },
+  methods: {
+    AddArtwork(artwork) {
+      const primaryImage = artwork.images[0]
+      artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
+      artwork.artistName = ""
+      artwork.url = ""
+      if (artwork.id === undefined) {
+        artwork.id = this.artworks.length + 1
+      }
+      console.log(`id = ${artwork.id}`)
+      this.artworks.push(artwork)
+    },
+    SaveArtwork(artwork) {
+      this.artworks = this.artworks.filter((a) => {
+        return a.id !== artwork.id
+      })
+      this.AddArtwork(artwork)
+    },
+    openEditModal(artwork) {
+      this.artwork = artwork
+      this.$bvModal.show("add-artwork")
+    },
+    async checkArtistInfo() {
+      try {
+        if (!this.address.isValid) throw new Error("Please provide a valid address")
+        if (!this.email) throw new Error("Please provide a valid email address")
+        if (!this.phone) throw new Error("Please provide a valid phone number")
+        await this.$store.dispatch("cms/exhibitions/addSubmission", {
+          exhibitionId: this.exhibition.slug,
+          submission: this.editedSubmission,
+        })
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    async checkArtworks() {
+      try {
+        if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionId: this.exhibition.slug,
+          submission: { ...this.editedSubmission, id: this.submission.id },
+        })
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    checkBilling() {
+      try {
+        if (document.getElementById("card-errors").textContent !== "") {
+          this.$snotify.error("Please complete the required payment information.")
+          return false
+        }
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    checkReview() {
+      try {
+        if (!this.agreeToTerms) {
+          this.$snotify.error("Please agree to the terms and conditions before continuing.")
+          return false
+        }
+        return true
+      } catch (error) {
+        this.$snotify.error(error.message)
+        return false
+      }
+    },
+    submitPayment() {
+      const self = this
+      this.$stripe
+        .confirmCardPayment(this.paymentIntentSecret, {
+          payment_method: {
+            card: this.card,
+            billing_details: {
+              name: `${this.fullName}`,
+              email: this.email,
+            },
+          },
+          shipping: {
+            name: `${this.fullName}`,
+            phone: this.phone,
+          },
+          receipt_email: this.email,
+        })
+        .then(function (result) {
+          if (result.error) {
+            // Show error to your customer (e.g., insufficient funds)
+            console.error(result.error.message)
+            self.$snotify.error(result.error.message)
+          } else {
+            // The payment has been processed!
+            if (result.paymentIntent.status === "succeeded") {
+              self.$store
+                .dispatch("cms/exhibitions/addSubmission", {
+                  stripeResult: result,
+                  artistInfo: self.artistInfo,
+                  artworks: self.artworks,
+                })
+                .then((completedOrder) => {
+                  self.$snotify.success("Success -- your submission has been received")
+                })
+                .catch((error) => {
+                  console.error({ error })
+                  self.$snotify.error(error)
+                })
+              // Show a success message to your customer
+              // There's a risk of the customer closing the window before callback
+              // execution. Set up a webhook or plugin to listen for the
+              // payment_intent.succeeded event that handles any business critical
+              // post-payment actions.
+            }
+          }
+        })
+        .catch((error) => {
+          console.error({ error })
+          self.$snotify.error(error)
+        })
+    },
+  },
+}
+</script>
+
+<style lang="scss" scoped></style>

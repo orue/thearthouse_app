@@ -278,9 +278,13 @@ export default {
       return `artists/${this.editedArtist.id}`
     },
     coverImages() {
-      return this.artworks.map((artwork) => {
-        return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.cmsTableThumbUrl }
-      })
+      return this.artworks
+        .filter((artwork) => {
+          return artwork.coverImage !== undefined && artwork.images[artwork.coverImage] !== undefined
+        })
+        .map((artwork) => {
+          return { artworkId: artwork.id, title: artwork.title, imageUrl: artwork.images[artwork.coverImage].coverImageUrl }
+        })
     },
     btsImageFolder() {
       return `${this.targetFolder}/behindTheScenes`

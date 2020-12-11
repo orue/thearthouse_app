@@ -11,7 +11,7 @@
         <div class="col-12 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
             <div class="border-right pr-4 mb-3 mb-xl-0" />
-            <div class="mb-3 mb-xl-0">
+            <div v-show="buttonTo && buttonText" class="mb-3 mb-xl-0">
               <b-btn class="btn btn-warning rounded-0 text-white" :to="buttonTo">
                 <span>
                   {{ buttonText }}

@@ -3,6 +3,9 @@ export const state = () => ({
   artworks: {},
   press: {},
   settings: {},
+  searchResults: [],
+  searchString: "",
+  pagination: { pageNum: 1 },
   selectedTile: {},
 })
 
@@ -67,6 +70,13 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async fetchSearchResults({ commit }, keyword) {
+    const sanitized = keyword.trim()
+    const res = await this.$axios.get(`/dashboard/searchData/${sanitized}`, { sanitized })
+    commit("setSearchResults", res.data)
+    commit("setSearchString", sanitized)
+  },
 }
 
 export const mutations = {
@@ -83,6 +93,12 @@ export const mutations = {
     const list = state[pageName][listName]
     const item = list.find((i) => i.text === oldText)
     item.text = newText
+  },
+  setSearchResults(state, searchResults) {
+    state.searchResults = searchResults
+  },
+  setSearchString(state, searchString) {
+    state.searchString = searchString
   },
   selectHomePageTile(state, tile) {
     state.selectedTile = tile
@@ -133,7 +149,21 @@ export const getters = {
   about(state) {
     return state.settings.about
   },
+  cookiePolicy(state) {
+    return state.settings.cookiePolicy
+  },
+  termsOfUse(state) {
+    return state.settings.termsOfUse
+  },
+  privacyPolicy(state) {
+    return state.settings.privacyPolicy
+  },
   galleryContactInfo(state) {
     return state.settings.galleryContactInfo
+  },
+  seoKeywords(state) {
+    return Object.keys(state.settings.seoData).map((id) => {
+      return { hid: id, name: "keywords", content: state.settings.seoData[id] }
+    })
   },
 }

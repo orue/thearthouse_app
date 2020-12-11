@@ -10,6 +10,7 @@ export const state = () => ({
     pageSize: 6,
     pageNum: 1,
   },
+  submission: {},
 })
 
 export const actions = {
@@ -81,6 +82,57 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async addSubmissionImage({ commit, state }, imageUrl) {
+    try {
+      const fileName = imageUrl.split("/").pop()
+      const newImage = {}
+      newImage.imageUrl = imageUrl
+      newImage.fileName = fileName
+
+      // const addImageUrl = `/artists/${state.artistSlug}/artworks/${state.artwork.id}/addImage`
+      // this.$axios.patch(addImageUrl, newImage)
+
+      commit("addSubmissionImage", newImage)
+
+      return newImage
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async fetchSubmissionById({ commit, state }, { exhibitionSlug, submissionId }) {
+    await this.$axios
+      .get(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}`)
+      .then((res) => {
+        const submission = res.data
+        commit("setSubmission", submission)
+        return state.submission
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
+  async addSubmission({ commit, state }, { exhibitionId, submission }) {
+    try {
+      const payload = { artistInfo: submission.artistInfo }
+      const res = await this.$axios.post(`/exhibitions/${exhibitionId}/submissions`, payload)
+      commit("setSubmission", res.data)
+      return submission
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async editSubmission({ commit, state }, { exhibitionId, submission }) {
+    try {
+      const res = await this.$axios.patch(`/exhibitions/${exhibitionId}/submissions/${submission.id}`, submission)
+      commit("setSubmission", res.data)
+      return submission
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
@@ -145,6 +197,16 @@ export const mutations = {
   setPagination(state, { count, pageCount }) {
     Vue.set(state.pagination, "count", count)
     Vue.set(state.pagination, "pageCount", pageCount)
+  },
+
+  addSubmissionImage(state, image) {
+    if (!state.submission) state.submission = {}
+    if (!state.submission.images) state.submission.images = []
+    state.submission.images.push(image)
+  },
+
+  setSubmission(state, submission) {
+    state.submission = submission
   },
 }
 

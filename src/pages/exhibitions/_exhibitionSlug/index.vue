@@ -37,23 +37,41 @@
                   {{ exhibition.title }}
                 </h2>
                 <hr />
-                <h4>{{ exhibition.subtitle }}</h4>
+                <h4 v-show="isLive">{{ exhibition.subtitle }}</h4>
               </div>
 
               <ul class="product-info">
-                <li class="pb-4">
-                  <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
-                </li>
-                <li>
-                  <div class="text-overflow-bio overflow-auto">
-                    <p class="text-justify" v-html="exhibition.body" />
-                  </div>
-                </li>
+                <div v-show="isOpenForSubmissions">
+                  <li class="pb-1">
+                    <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
+                  </li>
+                  <li class="pt-4">
+                    <div class="text-overflow-bio overflow-auto">
+                      <p class="text-justify" v-html="exhibition.upcomingDescription" />
+                    </div>
+                  </li>
+                  <li class="pb-3">
+                    Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
+                  </li>
+                  <li class="pb-3">
+                    For Artworks Submission
+                    <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions`" class="text-primary">
+                      <span class="text-primary">click here</span>
+                    </nuxt-link>
+                  </li>
+                </div>
+                <div v-show="isLive">
+                  <li class="pt-4">
+                    <div class="text-overflow-bio overflow-auto">
+                      <p class="text-justify" v-html="exhibition.body" />
+                    </div>
+                  </li>
+                </div>
               </ul>
             </div>
           </div>
 
-          <div class="container-fluid p-4">
+          <div v-show="!exhibition.submissionDeadline" class="container-fluid p-4">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="exhibition.artworks"
@@ -100,11 +118,19 @@ export default {
     currentTime() {
       return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
     },
-    showExhibitionTimer() {
-      return this.exhibition.eventStartDate <= this.currentTime && this.exhibition.eventEndDate > this.currentTime
+    submissionDeadline() {
+      if (this.exhibition.submissionDeadline)
+        return moments.ToString(this.exhibition.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
+      else return undefined
     },
-    showUpcomingExhibition() {
+    isOpenForSubmissions() {
+      return this.submissionDeadline && this.submissionDeadline >= this.currentTime
+    },
+    isUpcoming() {
       return this.exhibition.eventStartDate > this.currentTime
+    },
+    isLive() {
+      return this.exhibition.eventStartDate <= this.currentTime && this.currentTime < this.exhibition.eventEndDate
     },
   },
   async middleware({ store, redirect, params }) {
