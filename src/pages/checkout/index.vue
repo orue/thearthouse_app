@@ -164,7 +164,7 @@
                 slot="finish"
                 type="button"
                 class="wizard-btn"
-                style="background-color: var(--primary); border-color: var(--primary); color: white"
+                style="background-color: var(--primary); border-color: var(--primary); color: white;"
               >
                 Submit Order
               </button>

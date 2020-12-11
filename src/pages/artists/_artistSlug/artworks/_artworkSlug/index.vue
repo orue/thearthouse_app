@@ -210,13 +210,13 @@
             </b-tabs>
             <div class="container-fluid">
               <div class="row b-flex">
-                <div class="card-title pb-4 pl-4">
-                  <h5 class="d-flex justify-content-between">
+                <div class="card-title py-4 pl-4">
+                  <h3 class="d-flex justify-content-between">
                     Other Artworks by
                     <nuxt-link :to="artist.url" class="pl-2">
                       {{ artist.name }}
                     </nuxt-link>
-                  </h5>
+                  </h3>
                 </div>
                 <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
               </div>
