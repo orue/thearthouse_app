@@ -1,8 +1,8 @@
 <template>
   <b-form-group :label="title" label-align="center">
     <div id="SelectorContainer" class="col-12">
-      <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap" @click="selectImage(img)">
-        <img ref="selectedImage" :src="img.imageUrl" :class="img.class" />
+      <div v-for="img in extendedImages" :key="img.imageUrl" class="img-wrap">
+        <img ref="selectedImage" :src="img.imageUrl" :class="img.class" @click="selectImage(img)" />
         <span v-show="showRemoveButton" class="close" @click="removeImage(img)">&times;</span>
       </div>
     </div>
