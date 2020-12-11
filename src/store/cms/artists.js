@@ -51,7 +51,7 @@ export const actions = {
 
   async addBTSImage({ commit }, imageUrl) {
     try {
-      // todo: what should be the dimensions of the front end thumb image?
+      // todo: #375 what should be the dimensions of the front end thumb image? @mrreband
       const fileName = imageUrl.split("/").pop()
       const feThumbResizeResponse = await this.$axios.post("/images/resize", {
         imageUrl,

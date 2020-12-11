@@ -70,9 +70,10 @@ export default {
   },
   data() {
     return {
-      seoKeywords: this.$store.getters["resources/seoKeywords"].find((kw) => {
-        return kw.hid === "press"
-      }),
+      seoKeywords:
+        this.$store.getters["resources/seoKeywords"].find((kw) => {
+          return kw.hid === "press"
+        }) || {},
     }
   },
   computed: {
