@@ -46,7 +46,7 @@
         <div class="col-sm-8">
           <ArtworksImageUploader
             v-model="images"
-            :title="'Upload Images (Up to 3 .jpg, .jpeg, or .png files, up to 30 MB)'"
+            :title="'Upload Images (Up to 3 .jpg or .png files, up to 30 MB each)'"
             :target-folder="imageFolder"
             :dispatch-action="'cms/exhibitions/addSubmissionImage'"
             :max-files="3"
@@ -65,13 +65,12 @@ import ArtworksImageUploader from "@/components/frontEnd/submissions/ArtworksIma
 import SizeForm from "@/components/cms/artworks/SizeForm.vue"
 import YearPicker from "@/components/UI/YearPicker"
 import InputControl from "@/components/UI/InputControl"
-import SwitchControl from "@/components/UI/SwitchControl"
 import DropDown from "@/components/UI/DropDown"
 import { mapGetters } from "vuex"
 
 export default {
   name: "AddArtwork",
-  components: { ArtworksImageUploader, YearPicker, SizeForm, InputControl, SwitchControl, DropDown },
+  components: { ArtworksImageUploader, YearPicker, SizeForm, InputControl, DropDown },
   props: {
     enabled: {
       type: Boolean,

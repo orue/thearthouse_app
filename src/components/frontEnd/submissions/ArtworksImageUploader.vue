@@ -70,9 +70,9 @@ export default {
         addRemoveLinks: false,
         acceptedFiles: ".jpg, .jpeg, .png",
         maxFilesize: 30,
-        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
-        <p class="form-text">Allowed File Types: .jpg, .jpeg, .png</p>
-        <p class="form-text">You can add up to 3 files, with a max file size of 30MB</p>`,
+        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i>Upload up to 3 JPG or PNG files - Drag Images or Click Here to Upload. </p>
+        <p class="form-text">Each file should be 1000 x 1000 pixels or larger, but no larger than 30MB.</p>
+        <p class="form-text">File names should only include alphanumeric characters.</p>`,
         maxFiles: 3,
       },
       editedImages: [],
