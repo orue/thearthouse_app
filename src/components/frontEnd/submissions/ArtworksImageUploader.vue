@@ -119,6 +119,8 @@ export default {
           const imageRef = storageRef.child(imagePath)
 
           await imageRef.put(file)
+          await this.checkImageDimensions(imagePath)
+
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
 
@@ -139,6 +141,19 @@ export default {
       this.editedImages = this.editedImages.filter((image) => {
         return image.imageUrl !== urlToRemove
       })
+    },
+    async checkImageDimensions(imageUrl) {
+      try {
+        const dimensionsResponse = await this.$axios.get("/images/dimensions", { imageUrl })
+        const dimensions = dimensionsResponse.data
+        console.log({ dimensions })
+        if (Number(dimensions.width) < 1000 || Number(dimensions.height) < 1000) {
+          throw new Error(`unacceptable image dimensions: width=${dimensions.width}; height=${dimensions.height}`)
+        }
+      } catch (error) {
+        // todo: this error should bubble up to afterComplete method above
+        console.error(error)
+      }
     },
   },
 }
