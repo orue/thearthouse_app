@@ -8,7 +8,7 @@
         <Timer v-show="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
       </div>
       <div v-show="showSubmissionTimer" class="time-card">
-        <Timer v-show="showSubmissionTimer" :deadline="submissionDeadline" label-prefix="Deadline: " />
+        <Timer v-show="showSubmissionTimer" :deadline="submissionDeadline" label-prefix="Submission Deadline: " />
       </div>
       <div v-show="showUpcomingAuction" class="time-card">
         <Timer v-show="showUpcomingAuction" :deadline="eventStartDate" label-prefix="Starts in " />
