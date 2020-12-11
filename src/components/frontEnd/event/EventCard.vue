@@ -7,6 +7,9 @@
       <div v-show="showAuctionTimer" class="time-card">
         <Timer v-show="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
       </div>
+      <div v-show="showSubmissionTimer" class="time-card">
+        <Timer v-show="showSubmissionTimer" :deadline="submissionDeadline" label-prefix="Deadline: " />
+      </div>
       <div v-show="showUpcomingAuction" class="time-card">
         <Timer v-show="showUpcomingAuction" :deadline="eventStartDate" label-prefix="Starts in " />
       </div>
@@ -49,11 +52,19 @@ export default {
     eventEndDate() {
       return moments.ToString(this.event.eventEndDate, "YYYY-MM-DD HH:mm:ss")
     },
+    submissionDeadline() {
+      return moments.ToString(this.event.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
+    },
     showAuctionTimer() {
       return (
         this.eventType === "auction" &&
         this.event.eventStartDate <= this.currentTime &&
         this.event.eventEndDate > this.currentTime
+      )
+    },
+    showSubmissionTimer() {
+      return (
+        this.eventType === "exhibition" && this.event.submissionDeadline && this.event.submissionDeadline > this.currentTime
       )
     },
     showUpcomingAuction() {
