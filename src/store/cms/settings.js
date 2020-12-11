@@ -104,6 +104,8 @@ export const mutations = {
     state.cookiePolicy = payload.cookiePolicy
     state.privacyPolicy = payload.privacyPolicy
     state.termsOfUse = payload.termsOfUse
+    state.checkoutEmailTemplate = payload.checkoutEmailTemplate
+    state.submissionEmailTemplate = payload.submissionEmailTemplate
     state.seoData = payload.seoData
   },
   setAbout(state, about) {
