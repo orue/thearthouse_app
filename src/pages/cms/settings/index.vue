@@ -55,7 +55,27 @@
                   <template slot="title"> <i class="ti-pencil-alt" />Terms of Use</template>
                   <CKEditor v-model="termsOfUse" :body="termsOfUse" :image-folder="resourceImageFolder" />
                 </b-tab>
-
+                <b-tab>
+                  <template slot="title"> <i class="ti-email" />Email Templates</template>
+                  <b-tabs content-class="mt-3" :lazy="true">
+                    <b-tab>
+                      <template slot="title"> <i class="ti-shopping-cart" />Checkout Receipt</template>
+                      <CKEditor
+                        v-model="checkoutEmailTemplate"
+                        :body="checkoutEmailTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Submission Receipt</template>
+                      <CKEditor
+                        v-model="submissionEmailTemplate"
+                        :body="submissionEmailTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                  </b-tabs>
+                </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-gallery" />Home Page Images</template>
                   <b-tabs :lazy="true">
@@ -199,6 +219,8 @@ export default {
       aboutContent: "",
       cookiePolicy: "",
       privacyPolicy: "",
+      checkoutEmailTemplate: "",
+      submissionEmailTemplate: "",
       termsOfUse: "",
       resourceImageFolder: "resources",
       bannerImages: [],
@@ -217,6 +239,8 @@ export default {
     this.cookiePolicy = this.$store.getters["cms/settings/cookiePolicy"]
     this.privacyPolicy = this.$store.getters["cms/settings/privacyPolicy"]
     this.termsOfUse = this.$store.getters["cms/settings/termsOfUse"]
+    this.checkoutEmailTemplate = this.$store.getters["cms/settings/checkoutEmailTemplate"]
+    this.submissionEmailTemplate = this.$store.getters["cms/settings/submissionEmailTemplate"]
 
     this.press = this.cloneLists(this.$store.getters["resources/press"])
     this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
@@ -233,6 +257,8 @@ export default {
           cookiePolicy: this.cookiePolicy,
           privacyPolicy: this.privacyPolicy,
           termsOfUse: this.termsOfUse,
+          checkoutEmailTemplate: this.checkoutEmailTemplate,
+          submissionEmailTemplate: this.submissionEmailTemplate,
           galleryContactInfo: this.editedContactInfo,
         })
         await this.patchLists("press", this.press)
