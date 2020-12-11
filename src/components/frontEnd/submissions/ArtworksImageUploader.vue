@@ -130,8 +130,10 @@ export default {
           this.$emit("fileUploadFinished", newImage)
         } catch (error) {
           this.$emit("fileUploadError", fileName)
+          this.$snotify.error(error.message)
           console.error(error)
         }
+        this.$refs.dropzone.removeFile(file)
       }
     },
     removeImage(urlToRemove) {
@@ -144,15 +146,13 @@ export default {
     },
     async checkImageDimensions(imageUrl) {
       try {
-        const dimensionsResponse = await this.$axios.get("/images/dimensions", { imageUrl })
+        const dimensionsResponse = await this.$axios.post("/images/dimensions", { imageUrl })
         const dimensions = dimensionsResponse.data
-        console.log({ dimensions })
         if (Number(dimensions.width) < 1000 || Number(dimensions.height) < 1000) {
-          throw new Error(`unacceptable image dimensions: width=${dimensions.width}; height=${dimensions.height}`)
+          throw new Error(`Image dimensions are too small: width=${dimensions.width}; height=${dimensions.height}`)
         }
       } catch (error) {
-        // todo: this error should bubble up to afterComplete method above
-        console.error(error)
+        throw new Error(error.message)
       }
     },
   },
