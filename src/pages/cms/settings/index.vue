@@ -44,16 +44,21 @@
                   <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-pencil-alt" />Cookie Policy</template>
-                  <CKEditor v-model="cookiePolicy" :body="cookiePolicy" :image-folder="resourceImageFolder" />
-                </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-pencil-alt" />Privacy Policy</template>
-                  <CKEditor v-model="privacyPolicy" :body="privacyPolicy" :image-folder="resourceImageFolder" />
-                </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-pencil-alt" />Terms of Use</template>
-                  <CKEditor v-model="termsOfUse" :body="termsOfUse" :image-folder="resourceImageFolder" />
+                  <template slot="title"> <i class="ti-pencil-alt" />Policies</template>
+                  <b-tabs content-class="mt-3" :lazy="true">
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Cookie Policy</template>
+                      <CKEditor v-model="cookiePolicy" :body="cookiePolicy" :image-folder="resourceImageFolder" />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Privacy Policy</template>
+                      <CKEditor v-model="privacyPolicy" :body="privacyPolicy" :image-folder="resourceImageFolder" />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Terms of Use</template>
+                      <CKEditor v-model="termsOfUse" :body="termsOfUse" :image-folder="resourceImageFolder" />
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-email" />Email Templates</template>
