@@ -51,14 +51,6 @@ export const actions = {
     }
   },
 
-  async updateHomePageTile({ commit, state }, tile) {
-    try {
-      await this.$axios.patch("resources/updateTile", tile)
-    } catch (err) {
-      return Promise.reject(err)
-    }
-  },
-
   async patchList({ state }, { pageName, listName, list }) {
     try {
       if (state[pageName][listName] === list) return false

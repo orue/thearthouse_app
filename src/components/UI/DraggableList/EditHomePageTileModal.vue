@@ -4,7 +4,7 @@
       id="edit-tile"
       button-size="sm"
       size="md"
-      ok-title="Save Changes"
+      ok-title="Apply"
       hide-backdrop
       class="modal-xl"
       content-class="shadow"

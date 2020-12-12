@@ -116,10 +116,9 @@ export default {
       this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
     },
     UpdateSelectedCard(card) {
-      this.selectedCard = card
-      this.editedObjectArray = this.editedObjectArray.filter((o) => o.id !== card.id)
-      this.editedObjectArray.push(card)
-      this.$store.dispatch("resources/updateHomePageTile", card)
+      let cardRef = this.editedObjectArray.find((o) => o.orderId === card.orderId)
+      cardRef.url = card.url
+      cardRef.title = card.title
     },
   },
 }
