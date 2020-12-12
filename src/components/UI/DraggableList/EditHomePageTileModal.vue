@@ -64,7 +64,7 @@ export default {
       }
     },
     saveChanges() {
-      if (this.tile.title !== this.editedTile.title) {
+      if (this.tile.title !== this.editedTile.title || this.tile.url !== this.editedTile.url) {
         this.$emit("saveChanges", this.editedTile)
       }
     },
