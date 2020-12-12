@@ -84,13 +84,15 @@
         <vue-snotify />
       </client-only>
     </div>
-    <cookie-law
-      theme="dark-lime"
-      message="We use cookies on our website. Your are free to manage this via your browser settings at anytime. To learn more about how we use the cookies see our cookies policy."
-      button-text="I Accept"
-      button-link-text="Cookies Policy"
-      button-link="/policies/cookiepolicy"
-    />
+    <client-only>
+      <cookie-law
+        theme="dark-lime"
+        message="We use cookies on our website. Your are free to manage this via your browser settings at anytime. To learn more about how we use the cookies see our cookies policy."
+        button-text="I Accept"
+        button-link-text="Cookies Policy"
+        button-link="/policies/cookiepolicy"
+      />
+    </client-only>
   </footer>
 </template>
 

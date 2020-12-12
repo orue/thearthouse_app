@@ -1,7 +1,7 @@
 <template>
-  <client-only>
-    <!-- Start Main Banner Area -->
-    <div class="home-slides-two">
+  <!-- Start Main Banner Area -->
+  <div class="home-slides-two">
+    <client-only>
       <vueper-slides
         lazy
         lazy-load-on-drag
@@ -11,16 +11,11 @@
         @autoplay-pause="internalAutoPlaying = false"
         @autoplay-resume="internalAutoPlaying = true"
       >
-        <vueper-slide v-for="bgImage in bgImages" :key="bgImage" :image="bgImage">
-          <template v-slot:loader>
-            <i class="icon icon-loader spinning" />
-            <span>Loading...</span>
-          </template>
-        </vueper-slide>
+        <vueper-slide v-for="bgImage in bgImages" :key="bgImage" :image="bgImage" />
       </vueper-slides>
-    </div>
-    <!-- End Main Banner Area -->
-  </client-only>
+    </client-only>
+  </div>
+  <!-- End Main Banner Area -->
 </template>
 
 <script>
@@ -39,6 +34,9 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+.home-slides-two {
+  height: 500px;
+}
 .vueperslide--loading .vueperslide__content-wrapper {
   display: none !important;
 }
