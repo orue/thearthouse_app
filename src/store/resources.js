@@ -6,6 +6,7 @@ export const state = () => ({
   searchResults: [],
   searchString: "",
   pagination: { pageNum: 1 },
+  selectedTile: {},
 })
 
 export const actions = {
@@ -32,6 +33,19 @@ export const actions = {
       commit("addBannerImage", { imageUrl, fileName, cmsThumbUrl })
 
       return { cmsThumbUrl }
+    } catch (err) {
+      return Promise.reject(err)
+    }
+  },
+  async selectHomePageTile({ commit, state }, tile) {
+    commit("selectHomePageTile", tile)
+  },
+
+  async updateHomePageTileImage({ commit, state }, { fileName, imageUrl }) {
+    try {
+      const tile = { ...state.selectedTile }
+      tile.imageUrl = imageUrl
+      await this.$axios.patch("resources/updateTile", tile)
     } catch (err) {
       return Promise.reject(err)
     }
@@ -77,6 +91,9 @@ export const mutations = {
   },
   setSearchString(state, searchString) {
     state.searchString = searchString
+  },
+  selectHomePageTile(state, tile) {
+    state.selectedTile = tile
   },
 }
 

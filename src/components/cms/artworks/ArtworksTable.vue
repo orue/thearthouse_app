@@ -127,6 +127,7 @@ export default {
         { key: "artist.name", label: "Artist", sortable: true },
         { key: "isPublished", label: "Published", sortable: true },
         { key: "isCompleted", label: "Completed", sortable: true },
+        { key: "dateModified", sortable: true },
         { key: "action", sortable: false },
       ],
     }

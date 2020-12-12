@@ -70,9 +70,9 @@ export default {
         addRemoveLinks: false,
         acceptedFiles: ".jpg, .jpeg, .png",
         maxFilesize: 30,
-        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
-        <p class="form-text">Allowed File Types: .jpg, .jpeg, .png</p>
-        <p class="form-text">You can add up to 3 files, with a max file size of 30MB</p>`,
+        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i>Upload up to 3 JPG or PNG files - Drag Images or Click Here to Upload. </p>
+        <p class="form-text">Each file should be 1000 x 1000 pixels or larger, but no larger than 30MB.</p>
+        <p class="form-text">File names should only include alphanumeric characters.</p>`,
         maxFiles: 3,
       },
       editedImages: [],
@@ -119,6 +119,8 @@ export default {
           const imageRef = storageRef.child(imagePath)
 
           await imageRef.put(file)
+          await this.checkImageDimensions(imagePath)
+
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
 
@@ -128,8 +130,10 @@ export default {
           this.$emit("fileUploadFinished", newImage)
         } catch (error) {
           this.$emit("fileUploadError", fileName)
+          this.$snotify.error(error.message)
           console.error(error)
         }
+        this.$refs.dropzone.removeFile(file)
       }
     },
     removeImage(urlToRemove) {
@@ -139,6 +143,17 @@ export default {
       this.editedImages = this.editedImages.filter((image) => {
         return image.imageUrl !== urlToRemove
       })
+    },
+    async checkImageDimensions(imageUrl) {
+      try {
+        const dimensionsResponse = await this.$axios.post("/images/dimensions", { imageUrl })
+        const dimensions = dimensionsResponse.data
+        if (Number(dimensions.width) < 1000 || Number(dimensions.height) < 1000) {
+          throw new Error(`Image dimensions are too small: width=${dimensions.width}; height=${dimensions.height}`)
+        }
+      } catch (error) {
+        throw new Error(error.message)
+      }
     },
   },
 }
