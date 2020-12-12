@@ -43,9 +43,8 @@ export const actions = {
 
   async updateHomePageTileImage({ commit, state }, { fileName, imageUrl }) {
     try {
-      const tile = { ...state.selectedTile }
-      tile.imageUrl = imageUrl
-      await this.$axios.patch("resources/updateTile", tile)
+      const payload = { tile: state.selectedTile, imageUrl }
+      await this.$axios.patch("resources/updateTileImage", payload)
     } catch (err) {
       return Promise.reject(err)
     }
