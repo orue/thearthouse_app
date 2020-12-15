@@ -37,7 +37,7 @@
               <div class="col-md-8">
                 <h5 class="artist-details text-primary">Bio</h5>
                 <div class="text-overflow-bio overflow-auto">
-                  <p class="text-justify" v-html="artist.bio" />
+                  <CKViewer :html-content="artist.bio" />
                 </div>
                 <div class="social-btn">
                   <b-button class="btn btn-warning rounded-0 text-white" @click="followArtist">
@@ -70,7 +70,7 @@
                       <span class="artist-details"> <i class="ti-brush" />Artist Statement</span>
                     </template>
                     <div class="text-overflow overflow-auto">
-                      <p class="text-justify" v-html="artist.artistStatement" />
+                      <CKViewer :html-content="artist.artistStatement" />
                     </div>
                   </b-tab>
                   <b-tab lazy>
@@ -78,7 +78,7 @@
                       <span class="artist-details"> <i class="ti-check-box" />CV</span>
                     </template>
                     <div class="text-overflow overflow-auto">
-                      <p class="text-justify" v-html="artist.cv" />
+                      <CKViewer :html-content="artist.cv" />
                     </div>
                   </b-tab>
                   <b-tab v-if="!artist.exhibitions.length == 0" lazy>
@@ -126,12 +126,13 @@
 
 <script>
 import { mapState } from "vuex"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import BehindTheScenes from "@/components/frontEnd/artists/BehindTheScenes.vue"
 
 export default {
   name: "Artist",
-  components: { ArtworkCardGroup, BehindTheScenes },
+  components: { ArtworkCardGroup, BehindTheScenes, CKViewer },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     const artist = store.state.frontEnd.artists.artist

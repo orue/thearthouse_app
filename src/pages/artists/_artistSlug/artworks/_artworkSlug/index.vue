@@ -194,7 +194,7 @@
                   <span class="text-primary"><i class="ti-brush" />About the Work</span>
                 </template>
                 <div class="text-overflow overflow-auto">
-                  <p class="text-justify px-2 .scroll-text" v-html="artwork.description" />
+                  <CKViewer class="text-justify px-2 .scroll-text" :html-content="artwork.description" />
                 </div>
               </b-tab>
               <b-tab>
@@ -230,15 +230,16 @@
 
 <script>
 import { mapState } from "vuex"
+import moments from "@/mixins/moments"
+
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
-
-import moments from "@/mixins/moments"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, ArtworkAuction, ArtworkCardGroup },
+  components: { EventCard, ArtworkAuction, ArtworkCardGroup, CKViewer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
