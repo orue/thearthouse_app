@@ -21,7 +21,7 @@
         <div class="row">
           <div class="col-md-12">
             <div class="contact-info">
-              <div v-html="about" />
+              <CKViewer :html-content="about" />
             </div>
           </div>
         </div>
@@ -31,9 +31,12 @@
 </template>
 
 <script>
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import { mapGetters } from "vuex"
+
 export default {
   name: "About",
+  Components: { CKViewer },
   data() {
     return {
       seoKeywords:

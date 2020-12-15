@@ -21,7 +21,7 @@
         <div class="row">
           <div class="col-md-12">
             <div class="contact-info">
-              <div v-html="cookiePolicy" />
+              <CKViewer :html-content="cookiePolicy" />
             </div>
           </div>
         </div>
@@ -31,10 +31,19 @@
 </template>
 
 <script>
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import { mapGetters } from "vuex"
+
 export default {
+  name: "CookiePolicy",
+  components: { CKViewer },
   computed: {
     ...mapGetters("resources", ["cookiePolicy"]),
+  },
+  head() {
+    return {
+      title: "Cookie Policy - The Art House Gallery",
+    }
   },
 }
 </script>

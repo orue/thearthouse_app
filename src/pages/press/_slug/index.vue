@@ -35,7 +35,7 @@
                 <h3 class="text-muted">
                   {{ pressItem.subtitle }}
                 </h3>
-                <div class="press-body" v-html="pressItem.body" />
+                <CKViewer class="pt-2" :html-content="pressItem.body" />
               </div>
             </div>
           </div>
@@ -46,10 +46,12 @@
 </template>
 
 <script>
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import { mapState } from "vuex"
 
 export default {
   name: "ShowPressItem",
+  components: { CKViewer },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/press/fetchPressItemBySlug", params.slug)
     const pressItem = store.state.frontEnd.press.pressItem
@@ -72,9 +74,6 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
-.press-body {
-  padding-top: 10px;
-}
 h2 {
   font-size: 1.95rem;
 }
