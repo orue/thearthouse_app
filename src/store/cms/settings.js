@@ -5,6 +5,8 @@ export const state = () => ({
   cookiePolicy: "",
   termsOfUse: "",
   privacyPolicy: "",
+  checkoutEmailTemplate: "",
+  submissionEmailTemplate: "",
   seoData: {},
 })
 
@@ -19,7 +21,18 @@ export const actions = {
   },
   async updateAll(
     { commit, state },
-    { about, bannerImages, galleryContactInfo, homePageTiles, cookiePolicy, privacyPolicy, termsOfUse, seoData }
+    {
+      about,
+      bannerImages,
+      galleryContactInfo,
+      homePageTiles,
+      cookiePolicy,
+      privacyPolicy,
+      termsOfUse,
+      checkoutEmailTemplate,
+      submissionEmailTemplate,
+      seoData,
+    }
   ) {
     try {
       const payload = {}
@@ -45,6 +58,14 @@ export const actions = {
 
       if (seoData && seoData !== state.seoData) {
         payload.seoData = seoData
+      }
+
+      if (checkoutEmailTemplate && checkoutEmailTemplate !== state.checkoutEmailTemplate) {
+        payload.checkoutEmailTemplate = checkoutEmailTemplate
+      }
+
+      if (submissionEmailTemplate && submissionEmailTemplate !== state.submissionEmailTemplate) {
+        payload.submissionEmailTemplate = submissionEmailTemplate
       }
 
       if (bannerImages || homePageTiles) {
@@ -83,6 +104,8 @@ export const mutations = {
     state.cookiePolicy = payload.cookiePolicy
     state.privacyPolicy = payload.privacyPolicy
     state.termsOfUse = payload.termsOfUse
+    state.checkoutEmailTemplate = payload.checkoutEmailTemplate
+    state.submissionEmailTemplate = payload.submissionEmailTemplate
     state.seoData = payload.seoData
   },
   setAbout(state, about) {
@@ -121,6 +144,12 @@ export const getters = {
   },
   termsOfUse(state) {
     return state.termsOfUse
+  },
+  checkoutEmailTemplate(state) {
+    return state.checkoutEmailTemplate
+  },
+  submissionEmailTemplate(state) {
+    return state.submissionEmailTemplate
   },
   seoData(state) {
     return state.seoData

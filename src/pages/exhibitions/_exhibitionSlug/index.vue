@@ -47,7 +47,7 @@
                   </li>
                   <li class="pt-4">
                     <div class="text-overflow-bio overflow-auto">
-                      <p class="text-justify" v-html="exhibition.upcomingDescription" />
+                      <CKViewer :html-content="exhibition.upcomingDescription" />
                     </div>
                   </li>
                   <li class="pb-3">
@@ -63,7 +63,7 @@
                 <div v-show="isLive">
                   <li class="pt-4">
                     <div class="text-overflow-bio overflow-auto">
-                      <p class="text-justify" v-html="exhibition.body" />
+                      <CKViewer :html-content="exhibition.body" />
                     </div>
                   </li>
                 </div>
@@ -90,12 +90,12 @@
 <script>
 import { mapState } from "vuex"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
-
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import moments from "@/mixins/moments"
 
 export default {
   name: "Exhibition",
-  components: { ArtworkCardGroup },
+  components: { ArtworkCardGroup, CKViewer },
   computed: {
     ...mapState({
       exhibition: (state) => {

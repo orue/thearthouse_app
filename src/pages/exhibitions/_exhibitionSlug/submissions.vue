@@ -328,8 +328,8 @@ export default {
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
         await this.$store.dispatch("cms/exhibitions/addSubmission", {
-          exhibitionId: this.exhibition.slug,
-          submission: this.editedSubmission,
+          exhibitionId: this.exhibition.id,
+          submission: { ...this.editedSubmission, status: "Completed Artist Info" },
         })
         return true
       } catch (error) {
@@ -341,8 +341,8 @@ export default {
       try {
         if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
-          exhibitionId: this.exhibition.slug,
-          submission: { ...this.editedSubmission, id: this.submission.id },
+          exhibitionId: this.exhibition.id,
+          submission: { ...this.editedSubmission, id: this.submission.id, status: "Added Artworks" },
         })
         return true
       } catch (error) {
@@ -400,13 +400,18 @@ export default {
             // The payment has been processed!
             if (result.paymentIntent.status === "succeeded") {
               self.$store
-                .dispatch("cms/exhibitions/addSubmission", {
-                  stripeResult: result,
-                  artistInfo: self.artistInfo,
-                  artworks: self.artworks,
+                .dispatch("cms/exhibitions/editSubmission", {
+                  exhibitionId: this.exhibition.id,
+                  submission: {
+                    ...this.editedSubmission,
+                    id: this.submission.id,
+                    stripeResult: result,
+                    status: "Pending Review",
+                  },
                 })
                 .then((completedOrder) => {
                   self.$snotify.success("Success -- your submission has been received")
+                  self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
                 })
                 .catch((error) => {
                   console.error({ error })

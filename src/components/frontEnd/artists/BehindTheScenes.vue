@@ -10,7 +10,7 @@
       <div class="col-md-8">
         <h5 class="artist-details">Artist Philosophy</h5>
         <div class="text-overflow-bio overflow-auto">
-          <p class="text-justify" v-html="artist.btsArtistPhilosophy" />
+          <CKViewer :html-content="artist.btsArtistPhilosophy" />
         </div>
         <div class="social-btn">
           <b-button class="btn btn-warning rounded-0 text-white">
@@ -65,7 +65,7 @@
             />
           </div>
           <div v-show="!artist.btsHasVideo" class="text-overflow-bio overflow-auto">
-            <p class="text-justify" v-html="artist.btsRecentMediaContent" />
+            <CKViewer :html-content="artist.btsRecentMediaContent" />
           </div>
         </client-only>
       </div>
@@ -79,10 +79,11 @@
 <script>
 import BTSImages from "@/components/frontEnd/artists/BTSImages.vue"
 import ContactForm from "@/components/frontEnd/ContactForm.vue"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "BehindTheScenes",
-  components: { BTSImages, ContactForm },
+  components: { BTSImages, ContactForm, CKViewer },
   props: { artist: { type: Object, required: true } },
 }
 </script>
