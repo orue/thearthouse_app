@@ -29,8 +29,30 @@
         </div>
 
         <div class="row">
+          <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
+            <ul class="list-group mb-3 sticky-top">
+              <li class="list-group-item d-flex justify-content-center lh-condensed">
+                <b-img :src="exhibition.thumbUrl" thumbnail rounded="0" />
+                <div class="mt-2 pl-2">
+                  <h5 class="my-2 text-left text-primary">{{ exhibition.title }}</h5>
+                  <h6 class="text-muted text-left">{{ exhibition.subtitle }}</h6>
+                </div>
+              </li>
+              <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div>
+                  <h6 class="text-muted pt-1">Fee</h6>
+                </div>
+                <span class="text-muted">{{ price | formatCurrency }} for {{ allowedArtworks }} artworks</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span>Total</span>
+                <strong>{{ price | formatCurrency }}</strong>
+              </li>
+            </ul>
+          </div>
+
           <!-- Wizard start -->
-          <div v-show="loggedIn" class="col-md-12 order-md-1">
+          <div v-show="loggedIn" class="col-md-8 order-md-1">
             <form-wizard
               color="var(--primary)"
               title="Submission"
@@ -40,15 +62,20 @@
               :start-index="0"
               @on-complete="submitPayment"
             >
-              <!-- tab 1 - artist (contact info, bio, etc.)  -->
-              <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
+              <!-- tab 0 - welcome page, info  -->
+              <tab-content title="Welcome" icon="ti-palette">
                 <div class="tabs-style">
-                  <h3 class="text-primary">Artist Information</h3>
                   <p>
                     Artwork submitted for this exhibition by artists not currently represented by The Art House Gallery will
                     not be offered for sale. Artists are required to provide contact information and/or a link to allow
                     individuals not representing the gallery to contact the artist with inquiries about their work.
                   </p>
+                </div>
+              </tab-content>
+              <!-- tab 1 - artist (contact info, bio, etc.)  -->
+              <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
+                <div class="tabs-style">
+                  <h3 class="text-primary">Artist Information</h3>
                   <hr />
                   <Address v-model="address" size="small" title="Address:" />
                   <hr />
@@ -90,7 +117,7 @@
                 </div>
               </tab-content>
               <!-- tab 2 - artwork(s)  -->
-              <tab-content lazy title="Your Artworks" icon="ti-image" :before-change="checkArtworks">
+              <tab-content lazy title="Your Artworks" icon="ti-gallery" :before-change="checkArtworks">
                 <div class="tabs-style">
                   <h4 class="mb-3">Your Artworks</h4>
                   <h5>
@@ -116,8 +143,6 @@
               <!-- tab 3 - payment  -->
               <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
-                  <ExhibitionCard :exhibition="exhibition" />
-
                   <h4 class="text-primary mb-3">Payment Information</h4>
                   <div class="form-group col-md-12 order-md-1">
                     <label for="card">Credit or debit card</label>
@@ -218,6 +243,9 @@ export default {
     price() {
       return this.exhibition.submissionFee || 0
     },
+    priceMessage() {
+      return `${this.allowedArtworks} for ${this.price}`
+    },
     artistInfo() {
       return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
     },
@@ -238,6 +266,8 @@ export default {
     if (exhibition && exhibition.published === false) {
       return redirect("/exhibitions")
     }
+
+    await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
   },
   async beforeRouteLeave(to, from, next) {
     if (!this.changesMade) {
@@ -328,7 +358,7 @@ export default {
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
         await this.$store.dispatch("cms/exhibitions/addSubmission", {
-          exhibitionId: this.exhibition.id,
+          exhibitionSlug: this.exhibition.slug,
           submission: { ...this.editedSubmission, status: "Completed Artist Info" },
         })
         return true
@@ -341,7 +371,7 @@ export default {
       try {
         if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
-          exhibitionId: this.exhibition.id,
+          exhibitionSlug: this.exhibition.slug,
           submission: { ...this.editedSubmission, id: this.submission.id, status: "Added Artworks" },
         })
         return true

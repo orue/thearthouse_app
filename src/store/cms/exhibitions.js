@@ -101,6 +101,17 @@ export const actions = {
     }
   },
 
+  async fetchSubmissionByUserId({ commit, state }, { exhibitionSlug }) {
+    await this.$axios
+      .get(`/exhibitions/${exhibitionSlug}/userSubmission`)
+      .then((res) => {
+        const submission = res.data
+        commit("setSubmission", submission)
+        return state.submission
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
   async fetchSubmissionById({ commit, state }, { exhibitionSlug, submissionId }) {
     await this.$axios
       .get(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}`)
@@ -112,10 +123,10 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async addSubmission({ commit, state }, { exhibitionId, submission }) {
+  async addSubmission({ commit, state }, { exhibitionSlug, submission }) {
     try {
       const payload = { artistInfo: submission.artistInfo, status: submission.status }
-      const res = await this.$axios.post(`/exhibitions/${exhibitionId}/submissions`, payload)
+      const res = await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions`, payload)
       commit("setSubmission", res.data)
       return submission
     } catch (error) {
@@ -123,9 +134,9 @@ export const actions = {
     }
   },
 
-  async editSubmission({ commit, state }, { exhibitionId, submission }) {
+  async editSubmission({ commit, state }, { exhibitionSlug, submission }) {
     try {
-      const res = await this.$axios.patch(`/exhibitions/${exhibitionId}/submissions/${submission.id}`, submission)
+      const res = await this.$axios.patch(`/exhibitions/${exhibitionSlug}/submissions/${submission.id}`, submission)
       commit("setSubmission", res.data)
       return submission
     } catch (error) {
