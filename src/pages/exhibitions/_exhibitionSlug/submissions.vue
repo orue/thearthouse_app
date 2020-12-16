@@ -143,8 +143,6 @@
               <!-- tab 3 - payment  -->
               <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
-                  <ExhibitionCard :exhibition="exhibition" />
-
                   <h4 class="text-primary mb-3">Payment Information</h4>
                   <div class="form-group col-md-12 order-md-1">
                     <label for="card">Credit or debit card</label>
@@ -268,6 +266,8 @@ export default {
     if (exhibition && exhibition.published === false) {
       return redirect("/exhibitions")
     }
+
+    await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
   },
   async beforeRouteLeave(to, from, next) {
     if (!this.changesMade) {
@@ -371,7 +371,7 @@ export default {
       try {
         if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
-          exhibitionId: this.exhibition.id,
+          exhibitionSlug: this.exhibition.slug,
           submission: { ...this.editedSubmission, id: this.submission.id, status: "Added Artworks" },
         })
         return true
