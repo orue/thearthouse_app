@@ -29,8 +29,30 @@
         </div>
 
         <div class="row">
+          <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
+            <ul class="list-group mb-3 sticky-top">
+              <li class="list-group-item d-flex justify-content-center lh-condensed">
+                <b-img :src="exhibition.thumbUrl" thumbnail rounded="0" />
+                <div class="mt-2 pl-2">
+                  <h5 class="my-2 text-left text-primary">{{ exhibition.title }}</h5>
+                  <h6 class="text-muted text-left">{{ exhibition.subtitle }}</h6>
+                </div>
+              </li>
+              <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div>
+                  <h6 class="text-muted pt-1">Fee</h6>
+                </div>
+                <span class="text-muted">{{ price | formatCurrency }} for {{ allowedArtworks }} artworks</span>
+              </li>
+              <li class="list-group-item d-flex justify-content-between">
+                <span>Total</span>
+                <strong>{{ price | formatCurrency }}</strong>
+              </li>
+            </ul>
+          </div>
+
           <!-- Wizard start -->
-          <div v-show="loggedIn" class="col-md-12 order-md-1">
+          <div v-show="loggedIn" class="col-md-8 order-md-1">
             <form-wizard
               color="var(--primary)"
               title="Submission"
@@ -218,6 +240,9 @@ export default {
     price() {
       return this.exhibition.submissionFee || 0
     },
+    priceMessage() {
+      return `${this.allowedArtworks} for ${this.price}`
+    },
     artistInfo() {
       return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
     },
@@ -328,7 +353,7 @@ export default {
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
         await this.$store.dispatch("cms/exhibitions/addSubmission", {
-          exhibitionId: this.exhibition.id,
+          exhibitionSlug: this.exhibition.slug,
           submission: { ...this.editedSubmission, status: "Completed Artist Info" },
         })
         return true
