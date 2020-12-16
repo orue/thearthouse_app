@@ -19,6 +19,10 @@ export default {
 <style lang="scss" scoped>
 ::v-deep p {
   font-size: 1rem;
+  line-height: 1.6;
+}
+::v-deep a {
+  color: #df8023;
 }
 
 ::v-deep .image.image_resized {
