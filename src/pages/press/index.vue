@@ -22,7 +22,7 @@
       </div>
     </section>
     <div v-if="pagination.pageCount && pagination.pageCount > 1">
-      <client-only placeholder="Loading...">
+      <client-only>
         <paginate
           v-model="currentPage"
           :page-count="pagination.pageCount"
@@ -151,5 +151,12 @@ h5 > a::before {
 h5 > a:hover::before {
   visibility: visible;
   transform: scaleX(1);
+}
+.circle-loader {
+  width: 120px;
+  height: 120px;
+  border-radius: 100%;
+  position: relative;
+  margin: 0 auto;
 }
 </style>
