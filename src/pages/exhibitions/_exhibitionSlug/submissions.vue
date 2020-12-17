@@ -61,7 +61,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="0"
+              :start-index="submission.formStartIndex || 0"
               @on-complete="submitPayment"
             >
               <!-- tab 0 - welcome page, info  -->
@@ -281,7 +281,7 @@ export default {
       return redirect("/exhibitions")
     }
 
-    await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
+    const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
   },
   async beforeRouteLeave(to, from, next) {
     if (!this.changesMade) {
@@ -383,7 +383,7 @@ export default {
         if (!this.phone) throw new Error("Please provide a valid phone number")
         await this.$store.dispatch("cms/exhibitions/addSubmission", {
           exhibitionSlug: this.exhibition.slug,
-          submission: { ...this.editedSubmission, status: "Completed Artist Info" },
+          submission: { ...this.editedSubmission, status: "Completed Artist Info", formStartIndex: 2 },
         })
         return true
       } catch (error) {
@@ -396,7 +396,12 @@ export default {
         if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
           exhibitionSlug: this.exhibition.slug,
-          submission: { ...this.editedSubmission, id: this.submission.id, status: "Added Artworks" },
+          submission: {
+            ...this.editedSubmission,
+            id: this.submission.id,
+            status: "Added Artworks",
+            formStartIndex: 3,
+          },
         })
         return true
       } catch (error) {
@@ -461,6 +466,7 @@ export default {
                     id: this.submission.id,
                     stripeResult: result,
                     status: "Pending Review",
+                    formStartIndex: 5,
                   },
                 })
                 .then((completedOrder) => {
