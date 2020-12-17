@@ -27,6 +27,7 @@
             <div class="row">
               <div class="col-md-6">
                 <h4 class="pb-2">Contact Information</h4>
+                <h5 class="my-2">{{ editedUser.name }}</h5>
                 <h5 class="my-2">{{ editedUser.displayName }}</h5>
                 <a Class="text-primary">Reset Password</a>
                 <h5 class="pt-4">Email Address</h5>
@@ -42,7 +43,7 @@
                 <h5 class="pb-2">Shipping Address</h5>
                 <div v-if="editedUser.address">
                   <div>
-                    <h6 class="my-2 text-muted">{{ editedUser.address.firstName }} {{ editedUser.address.lastName }}</h6>
+                    <h6 class="my-2 text-muted">{{ editedUser.address.name }}</h6>
                     <p>{{ editedUser.address.address1 }}</p>
                     <p v-show="editedUser.address.address2">{{ editedUser.address.address2 }}</p>
                     <p>

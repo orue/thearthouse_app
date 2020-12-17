@@ -19,43 +19,24 @@
           </select>
           <div v-if="$v.form.selectedCountry.$error" class="hasError">Please select a valid country.</div>
         </div>
-        <div class="col-md-6 mb-3 pt-4">
-          <label for="firstName">First name</label>
+        <div class="col-md-12 mb-3 pt-4">
+          <label for="name">Name</label>
           <b-form-input
-            :id="`firstName${title}`"
-            v-model="form.firstName"
+            :id="`name${title}`"
+            v-model="form.name"
             :disabled="disabled"
             type="text"
             class="form-control"
-            name="firstName"
+            name="name"
             size="sm"
-            autocomplete="given-name"
+            autocomplete="name"
             placeholder=""
             value=""
             required=""
             @input="emitInput"
-            @blur="$v.form.firstName.$touch()"
+            @blur="$v.form.name.$touch()"
           />
-          <div v-if="$v.form.firstName.$error" class="hasError">Valid first name is required.</div>
-        </div>
-        <div class="col-md-6 mb-3 pt-4">
-          <label for="lastName">Last name</label>
-          <b-form-input
-            :id="`lastName${title}`"
-            v-model="form.lastName"
-            :disabled="disabled"
-            type="text"
-            class="form-control"
-            name="lasttName"
-            size="sm"
-            autocomplete="family-name"
-            placeholder=""
-            value=""
-            required=""
-            @input="emitInput"
-            @blur="$v.form.lastName.$touch()"
-          />
-          <div v-if="$v.form.lastName.$error" class="hasError">Valid last name is required.</div>
+          <div v-if="$v.form.name.$error" class="hasError">Valid name is required.</div>
         </div>
       </div>
       <div class="mb-3">
@@ -185,8 +166,7 @@ export default {
   data() {
     return {
       form: {
-        firstName: this.value.firstName || "",
-        lastName: this.value.lastName || "",
+        name: this.value.name || "",
         address1: this.value.address1 || "",
         address2: this.value.address2 || "",
         city: this.value.city || "",
@@ -199,8 +179,7 @@ export default {
   },
   validations: {
     form: {
-      firstName: { required },
-      lastName: { required },
+      name: { required },
       address1: { required },
       selectedCountry: { required },
       stateProvinceRegion: { required },
