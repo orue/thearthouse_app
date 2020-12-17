@@ -85,6 +85,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Order"
+              :start-index="2"
               @on-complete="submitPayment"
             >
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
@@ -146,7 +147,24 @@
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">I agree to the Terms and conditions.</label>
+                      <label for="agreement">
+                        <a href="#" class="modal-link" @click="$bvModal.show('terms-modal')">
+                          I agree to the Terms of Use.
+                        </a>
+                      </label>
+
+                      <b-modal
+                        id="terms-modal"
+                        button-size="sm"
+                        size="lg"
+                        hide-backdrop
+                        ok-only
+                        class="modal-lg"
+                        content-class="shadow"
+                        title="Terms of Use"
+                      >
+                        <CKViewer :html-content="termsOfUse" />
+                      </b-modal>
                     </div>
                     <!-- <div class="form-check col-md-12 pl-5">
                       <input id="newsletter" type="checkbox" class="form-check-input" />
@@ -183,10 +201,11 @@ import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "Checkout",
-  components: { Address, Email },
+  components: { Address, Email, CKViewer },
   data() {
     return {
       promoCodeDiscount: null,
@@ -210,11 +229,14 @@ export default {
         return state.user ? state.user.user : {}
       },
     }),
+    termsOfUse() {
+      return this.$store.getters["cms/settings/termsOfUse"]
+    },
     userEmail() {
       return this.user.email || ""
     },
     fullName() {
-      return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
+      return `${this.shippingAddress.name}`
     },
     location() {
       return `${this.shippingAddress.city} ${this.shippingAddress.stateProvinceRegion} ${this.shippingAddress.postalCode}`
@@ -262,6 +284,7 @@ export default {
     if (itemsInCart === 0) {
       return redirect("/")
     }
+    await store.dispatch("cms/settings/fetchAll")
   },
   async mounted() {
     this.order = this.$store.state.user.order
@@ -337,7 +360,7 @@ export default {
     checkReview() {
       try {
         if (!this.agreeToTerms) {
-          this.$snotify.error("Please agree to the terms and conditions before continuing.")
+          this.$snotify.error("Please agree to the terms of use before continuing.")
           return false
         }
         return true
@@ -371,7 +394,7 @@ export default {
           payment_method: {
             card: this.card,
             billing_details: {
-              name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
+              name: `${this.billingAddress.name}`,
               email: this.email,
               address: {
                 line1: this.billingAddress.address1,
@@ -392,7 +415,7 @@ export default {
               postal_code: this.shippingAddress.postalCode,
               state: this.shippingAddress.stateProvinceRegion,
             },
-            name: `${this.shippingAddress.firstName} ${this.shippingAddress.lastName}`,
+            name: `${this.shippingAddress.name}`,
             phone: this.phone,
           },
           receipt_email: this.email,

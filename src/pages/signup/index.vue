@@ -20,26 +20,14 @@
 
           <form class="signup-form">
             <div class="form-group">
-              <label>First Name</label>
+              <label>Name</label>
               <input
-                id="fname"
-                v-model="form.fname"
+                id="name"
+                v-model="form.name"
                 type="text"
                 class="form-control"
                 placeholder="Enter your name"
-                name="fname"
-              />
-            </div>
-
-            <div class="form-group">
-              <label>Last Name</label>
-              <input
-                id="lname"
-                v-model="form.lname"
-                type="text"
-                class="form-control"
-                placeholder="Enter your name"
-                name="lname"
+                name="name"
               />
             </div>
 
@@ -91,8 +79,7 @@ export default {
     return {
       form: {
         email: null,
-        fname: null,
-        lname: null,
+        name: null,
         password: null,
       },
       agreeToTerms: false,
