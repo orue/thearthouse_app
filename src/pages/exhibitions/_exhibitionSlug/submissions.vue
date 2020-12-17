@@ -56,6 +56,7 @@
           <!-- Wizard start -->
           <div v-show="loggedIn" class="col-md-8 order-md-1">
             <form-wizard
+              ref="formWizard"
               color="var(--primary)"
               title="Submission"
               subtitle=""
@@ -257,6 +258,8 @@ export default {
   },
   watch: {
     user() {
+      this.$store.dispatch("cms/exhibitions/fetchSubmissionByUserId", this.exhibition.slug)
+
       if (this.user.email && !this.email) this.email = this.user.email
       if (this.user.phone && !this.phone) this.phone = this.user.phone
       if (this.user.name && !this.name) this.name = this.user.name
@@ -272,6 +275,10 @@ export default {
       if (this.submission.artworks) this.artworks = [...this.submission.artworks]
       if (this.submission.email) this.artworks = this.submission.email
       if (this.submission.phone) this.artworks = this.submission.phone
+      if (this.submission.formStartIndex > 1) {
+        const formWizard = this.$refs.formWizard
+        formWizard.activateTab(this.submission.formStartIndex)
+      }
     },
   },
   async middleware({ store, redirect, params }) {
@@ -281,7 +288,7 @@ export default {
       return redirect("/exhibitions")
     }
 
-    const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
+    await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
   },
   async beforeRouteLeave(to, from, next) {
     if (!this.changesMade) {
@@ -314,7 +321,8 @@ export default {
     if (this.user.name && !this.name) this.name = this.user.name
     if (this.user.email && !this.email) this.email = this.user.email
     if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
-    if (this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
+    if (this.user.address && this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
+
     if (this.submission.artistInfo && this.submission.artistInfo.address) {
       this.address = { ...this.submission.artistInfo.address }
       this.email = this.submission.artistInfo.email
@@ -381,10 +389,22 @@ export default {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
-        await this.$store.dispatch("cms/exhibitions/addSubmission", {
-          exhibitionSlug: this.exhibition.slug,
-          submission: { ...this.editedSubmission, status: "Completed Artist Info", formStartIndex: 2 },
-        })
+        if (this.submission.formStartIndex && this.submission.formStartIndex > 1) {
+          await this.$store.dispatch("cms/exhibitions/editSubmission", {
+            exhibitionSlug: this.exhibition.slug,
+            submission: {
+              ...this.editedSubmission,
+              id: this.submission.id,
+              status: "Completed Artist Info",
+              formStartIndex: 2,
+            },
+          })
+        } else {
+          await this.$store.dispatch("cms/exhibitions/addSubmission", {
+            exhibitionSlug: this.exhibition.slug,
+            submission: { ...this.editedSubmission, status: "Completed Artist Info", formStartIndex: 2 },
+          })
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
