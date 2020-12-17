@@ -16,17 +16,19 @@
     <section class="checkout-area ptb-60">
       <div class="container">
         <!-- logged in message  -->
-        <div v-show="!loggedIn" class="row">
-          <div class="col-lg-12 col-ms-12">
-            <div class="user-actions">
-              <i class="fas fa-sign-in-alt" />
-              <span
-                >Submit your artwork for publication in this exhibition.
-                <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link></span
-              >
+        <client-only>
+          <div v-show="!loggedIn" class="row">
+            <div class="col-lg-12 col-ms-12">
+              <div class="user-actions">
+                <i class="fas fa-sign-in-alt" />
+                <span
+                  >Submit your artwork for publication in this exhibition.
+                  <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link></span
+                >
+              </div>
             </div>
           </div>
-        </div>
+        </client-only>
 
         <div class="row">
           <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
