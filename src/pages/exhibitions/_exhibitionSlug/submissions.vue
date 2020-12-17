@@ -79,7 +79,7 @@
                 <div class="tabs-style">
                   <h3 class="text-primary">Artist Information</h3>
                   <hr />
-                  <Address v-model="address" size="small" title="Address:" />
+                  <Address :key="address.address1" v-model="address" size="small" title="Address:" />
                   <hr />
                   <Email v-model="email" title="Email:" />
                   <hr />
