@@ -21,10 +21,10 @@
             <div class="col-lg-12 col-ms-12">
               <div class="user-actions">
                 <i class="fas fa-sign-in-alt" />
-                <span
-                  >Submit your artwork for publication in this exhibition.
-                  <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link></span
-                >
+                <span>
+                  Submit your artwork for publication in this exhibition.
+                  <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link>
+                </span>
               </div>
             </div>
           </div>
@@ -260,6 +260,18 @@ export default {
       if (this.user.email && !this.email) this.email = this.user.email
       if (this.user.phone && !this.phone) this.phone = this.user.phone
       if (this.user.name && !this.name) this.name = this.user.name
+      if (this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
+    },
+    submission() {
+      if (this.submission.artistInfo) {
+        this.address = { ...this.submission.artistInfo.address }
+        this.email = this.submission.artistInfo.email
+        this.phone = this.submission.artistInfo.phone
+        this.artistUrl = this.submission.artistInfo.artistUrl
+      }
+      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
+      if (this.submission.email) this.artworks = this.submission.email
+      if (this.submission.phone) this.artworks = this.submission.phone
     },
   },
   async middleware({ store, redirect, params }) {
@@ -302,6 +314,16 @@ export default {
     if (this.user.name && !this.name) this.name = this.user.name
     if (this.user.email && !this.email) this.email = this.user.email
     if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
+    if (this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
+    if (this.submission.artistInfo && this.submission.artistInfo.address) {
+      this.address = { ...this.submission.artistInfo.address }
+      this.email = this.submission.artistInfo.email
+      this.phone = this.submission.artistInfo.phone
+      this.artistUrl = this.submission.artistInfo.artistUrl
+    }
+    if (this.submission.artworks) this.artworks = [...this.submission.artworks]
+    if (this.submission.email) this.artworks = this.submission.email
+    if (this.submission.phone) this.artworks = this.submission.phone
 
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
