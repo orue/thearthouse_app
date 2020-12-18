@@ -171,7 +171,13 @@
 
                     <div class="form-check col-md-12 pl-5 mt-5">
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">I agree to the Terms and conditions.</label>
+                      <label for="agreement">
+                        <a href="#" class="modal-link" @click="$bvModal.show('text-modal')">
+                          I agree to the Terms of Use.
+                        </a>
+                      </label>
+
+                      <TextModal :html-content="termsOfUse" title="Terms of Use" />
                     </div>
                   </div>
                 </div>
@@ -187,15 +193,17 @@
 
 <script>
 import { mapState } from "vuex"
+
 import Email from "@/components/UI/Email.vue"
 import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
+import TextModal from "@/components/UI/TextModal"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
+  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal },
   data() {
     return {
       address: {},
@@ -227,6 +235,9 @@ export default {
         return this.artworks.length !== this.submission.artworks.length
       },
     }),
+    termsOfUse() {
+      return this.$store.getters["cms/settings/termsOfUse"]
+    },
     loggedIn() {
       return this.user.id && this.user.anonymous !== true
     },
@@ -316,6 +327,8 @@ export default {
     }
   },
   async mounted() {
+    await this.$store.dispatch("cms/settings/fetchAll")
+
     this.email = this.userEmail
     if (this.user.name && !this.name) this.name = this.user.name
     if (this.user.email && !this.email) this.email = this.user.email

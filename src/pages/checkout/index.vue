@@ -148,28 +148,17 @@
                     <div class="form-check col-md-12 pl-5 mt-5">
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
                       <label for="agreement">
-                        <a href="#" class="modal-link" @click="$bvModal.show('terms-modal')">
+                        <a href="#" class="modal-link" @click="$bvModal.show('text-modal')">
                           I agree to the Terms of Use.
                         </a>
                       </label>
 
-                      <b-modal
-                        id="terms-modal"
-                        button-size="sm"
-                        size="lg"
-                        hide-backdrop
-                        ok-only
-                        class="modal-lg"
-                        content-class="shadow"
-                        title="Terms of Use"
-                      >
-                        <CKViewer :html-content="termsOfUse" />
-                      </b-modal>
-                    </div>
-                    <!-- <div class="form-check col-md-12 pl-5">
+                      <TextModal :html-content="termsOfUse" title="Terms of Use" />
+                      <!-- <div class="form-check col-md-12 pl-5">
                       <input id="newsletter" type="checkbox" class="form-check-input" />
                       <label for="newsletter">Sign up for our newsletter</label>
                     </div> -->
+                    </div>
                   </div>
                 </div>
               </tab-content>
@@ -201,11 +190,11 @@ import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
-import CKViewer from "@/components/UI/CKEditor/CKViewer"
+import TextModal from "@/components/UI/TextModal"
 
 export default {
   name: "Checkout",
-  components: { Address, Email, CKViewer },
+  components: { Address, Email, TextModal },
   data() {
     return {
       promoCodeDiscount: null,
