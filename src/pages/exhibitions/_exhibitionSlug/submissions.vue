@@ -16,17 +16,19 @@
     <section class="checkout-area ptb-60">
       <div class="container">
         <!-- logged in message  -->
-        <div v-show="!loggedIn" class="row">
-          <div class="col-lg-12 col-ms-12">
-            <div class="user-actions">
-              <i class="fas fa-sign-in-alt" />
-              <span
-                >Submit your artwork for publication in this exhibition.
-                <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link></span
-              >
+        <client-only>
+          <div v-show="!loggedIn" class="row">
+            <div class="col-lg-12 col-ms-12">
+              <div class="user-actions">
+                <i class="fas fa-sign-in-alt" />
+                <span>
+                  Submit your artwork for publication in this exhibition.
+                  <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link>
+                </span>
+              </div>
             </div>
           </div>
-        </div>
+        </client-only>
 
         <div class="row">
           <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
@@ -54,12 +56,13 @@
           <!-- Wizard start -->
           <div v-show="loggedIn" class="col-md-8 order-md-1">
             <form-wizard
+              ref="formWizard"
               color="var(--primary)"
               title="Submission"
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="0"
+              :start-index="submission.formStartIndex || 0"
               @on-complete="submitPayment"
             >
               <!-- tab 0 - welcome page, info  -->
@@ -77,7 +80,7 @@
                 <div class="tabs-style">
                   <h3 class="text-primary">Artist Information</h3>
                   <hr />
-                  <Address v-model="address" size="small" title="Address:" />
+                  <Address :key="address.address1" v-model="address" size="small" title="Address:" />
                   <hr />
                   <Email v-model="email" title="Email:" />
                   <hr />
@@ -255,9 +258,27 @@ export default {
   },
   watch: {
     user() {
+      this.$store.dispatch("cms/exhibitions/fetchSubmissionByUserId", this.exhibition.slug)
+
       if (this.user.email && !this.email) this.email = this.user.email
       if (this.user.phone && !this.phone) this.phone = this.user.phone
       if (this.user.name && !this.name) this.name = this.user.name
+      if (this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
+    },
+    submission() {
+      if (this.submission.artistInfo) {
+        this.address = { ...this.submission.artistInfo.address }
+        this.email = this.submission.artistInfo.email
+        this.phone = this.submission.artistInfo.phone
+        this.artistUrl = this.submission.artistInfo.artistUrl
+      }
+      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
+      if (this.submission.email) this.artworks = this.submission.email
+      if (this.submission.phone) this.artworks = this.submission.phone
+      if (this.submission.formStartIndex > 1) {
+        const formWizard = this.$refs.formWizard
+        formWizard.activateTab(this.submission.formStartIndex)
+      }
     },
   },
   async middleware({ store, redirect, params }) {
@@ -300,6 +321,17 @@ export default {
     if (this.user.name && !this.name) this.name = this.user.name
     if (this.user.email && !this.email) this.email = this.user.email
     if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
+    if (this.user.address && this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
+
+    if (this.submission.artistInfo && this.submission.artistInfo.address) {
+      this.address = { ...this.submission.artistInfo.address }
+      this.email = this.submission.artistInfo.email
+      this.phone = this.submission.artistInfo.phone
+      this.artistUrl = this.submission.artistInfo.artistUrl
+    }
+    if (this.submission.artworks) this.artworks = [...this.submission.artworks]
+    if (this.submission.email) this.artworks = this.submission.email
+    if (this.submission.phone) this.artworks = this.submission.phone
 
     const elements = this.$stripe.elements()
     this.card = elements.create("card", {
@@ -357,10 +389,22 @@ export default {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
-        await this.$store.dispatch("cms/exhibitions/addSubmission", {
-          exhibitionSlug: this.exhibition.slug,
-          submission: { ...this.editedSubmission, status: "Completed Artist Info" },
-        })
+        if (this.submission.formStartIndex && this.submission.formStartIndex > 1) {
+          await this.$store.dispatch("cms/exhibitions/editSubmission", {
+            exhibitionSlug: this.exhibition.slug,
+            submission: {
+              ...this.editedSubmission,
+              id: this.submission.id,
+              status: "Completed Artist Info",
+              formStartIndex: 2,
+            },
+          })
+        } else {
+          await this.$store.dispatch("cms/exhibitions/addSubmission", {
+            exhibitionSlug: this.exhibition.slug,
+            submission: { ...this.editedSubmission, status: "Completed Artist Info", formStartIndex: 2 },
+          })
+        }
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -372,7 +416,12 @@ export default {
         if (this.artworks.length === 0) throw new Error("Please add at least one artwork before continuing")
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
           exhibitionSlug: this.exhibition.slug,
-          submission: { ...this.editedSubmission, id: this.submission.id, status: "Added Artworks" },
+          submission: {
+            ...this.editedSubmission,
+            id: this.submission.id,
+            status: "Added Artworks",
+            formStartIndex: 3,
+          },
         })
         return true
       } catch (error) {
@@ -437,6 +486,7 @@ export default {
                     id: this.submission.id,
                     stripeResult: result,
                     status: "Pending Review",
+                    formStartIndex: 5,
                   },
                 })
                 .then((completedOrder) => {

@@ -36,7 +36,7 @@ import { mapGetters } from "vuex"
 
 export default {
   name: "About",
-  Components: { CKViewer },
+  components: { CKViewer },
   data() {
     return {
       seoKeywords:

@@ -1,32 +1,6 @@
 <template>
   <div>
-    <!-- Start Page Title Area -->
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link to="/artists">
-              Artists
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link :to="artist.url">
-              {{ artist.name }}
-            </nuxt-link>
-          </li>
-          <li>
-            {{ artwork.title }}
-          </li>
-        </ul>
-      </div>
-    </div>
-    <!-- End Page Title Area -->
-
+    <BreadCrumbs :items="breadCrumbItems" />
     <!-- Start Artwork Details Area -->
     <div class="container">
       <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
@@ -232,6 +206,7 @@
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
@@ -239,7 +214,7 @@ import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { EventCard, ArtworkAuction, ArtworkCardGroup, CKViewer },
+  components: { BreadCrumbs, EventCard, ArtworkAuction, ArtworkCardGroup, CKViewer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
@@ -262,6 +237,13 @@ export default {
         return state.user.user
       },
     }),
+    breadCrumbItems() {
+      return [
+        { text: "Artists", url: "/artists" },
+        { text: this.artist.name, url: this.artist.url },
+        { text: this.artwork.title, url: "" },
+      ]
+    },
     otherArtworks() {
       return this.artist.artworks.filter((a) => a.id !== this.artwork.id).slice(0, 10)
     },

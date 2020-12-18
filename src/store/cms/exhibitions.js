@@ -101,15 +101,16 @@ export const actions = {
     }
   },
 
-  async fetchSubmissionByUserId({ commit, state }, { exhibitionSlug }) {
-    await this.$axios
-      .get(`/exhibitions/${exhibitionSlug}/userSubmission`)
-      .then((res) => {
-        const submission = res.data
-        commit("setSubmission", submission)
-        return state.submission
-      })
-      .catch((error) => Promise.reject(error))
+  async fetchSubmissionByUserId({ commit, state }, exhibitionSlug) {
+    try {
+      const res = await this.$axios.get(`/exhibitions/${exhibitionSlug}/userSubmission`)
+      const submission = res.data
+      commit("setSubmission", submission)
+      return state.submission
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
   },
 
   async fetchSubmissionById({ commit, state }, { exhibitionSlug, submissionId }) {

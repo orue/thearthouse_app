@@ -7,7 +7,7 @@ module.exports = {
   telemetry: false,
   publicRuntimeConfig: {},
   googleAnalytics: {
-    // Options
+    measurementId: env.firebaseConfig.measurementId,
   },
 
   /*
