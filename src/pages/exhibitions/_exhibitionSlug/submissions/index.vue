@@ -65,16 +65,6 @@
               :start-index="submission.formStartIndex || 0"
               @on-complete="submitPayment"
             >
-              <!-- tab 0 - welcome page, info  -->
-              <tab-content title="Welcome" icon="ti-palette">
-                <div class="tabs-style">
-                  <p>
-                    Artwork submitted for this exhibition by artists not currently represented by The Art House Gallery will
-                    not be offered for sale. Artists are required to provide contact information and/or a link to allow
-                    individuals not representing the gallery to contact the artist with inquiries about their work.
-                  </p>
-                </div>
-              </tab-content>
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
