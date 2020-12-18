@@ -86,7 +86,7 @@
                   <hr />
                   <div class="form-group col-md-12 order-md-1">
                     <h4 class="text-primary">Phone number:</h4>
-                    <vue-phone-number-input v-model="phone" />
+                    <vue-phone-number-input :key="phone" v-model="phone" />
                   </div>
                   <hr />
                   <div class="form-group col-md-12 order-md-1">
@@ -276,8 +276,14 @@ export default {
       if (this.submission.email) this.artworks = this.submission.email
       if (this.submission.phone) this.artworks = this.submission.phone
       if (this.submission.formStartIndex > 1) {
-        const formWizard = this.$refs.formWizard
-        formWizard.activateTab(this.submission.formStartIndex)
+        if (this.submission.formStartIndex < 5) {
+          const formWizard = this.$refs.formWizard
+          for (let i = 0; i <= this.submission.formStartIndex; i++) {
+            formWizard.activateTabAndCheckStep(i)
+          }
+        } else {
+          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
+        }
       }
     },
   },
@@ -288,7 +294,10 @@ export default {
       return redirect("/exhibitions")
     }
 
-    await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
+    const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
+    if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
+      return redirect(`/submissions/success?submissionId=${submission.id}`)
+    }
   },
   async beforeRouteLeave(to, from, next) {
     if (!this.changesMade) {
