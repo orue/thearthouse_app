@@ -239,7 +239,6 @@ export default {
     }),
     breadCrumbItems() {
       return [
-        { text: "Home", url: "/" },
         { text: "Artists", url: "/artists" },
         { text: this.artist.name, url: this.artist.url },
         { text: this.artwork.title, url: "" },
