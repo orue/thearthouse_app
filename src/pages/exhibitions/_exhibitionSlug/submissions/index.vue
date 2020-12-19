@@ -441,12 +441,21 @@ export default {
         return false
       }
     },
-    checkBilling() {
+    async checkBilling() {
       try {
-        if (document.getElementById("card-errors").textContent !== "") {
-          this.$snotify.error("Please complete the required payment information.")
-          return false
-        }
+        if (document.getElementById("card-errors").textContent !== "")
+          throw new Error("Please complete the required payment information.")
+
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionSlug: this.exhibition.slug,
+          submission: {
+            ...this.editedSubmission,
+            id: this.submission.id,
+            status: "Created PaymentIntent",
+            formStartIndex: 4,
+          },
+        })
+
         return true
       } catch (error) {
         this.$snotify.error(error.message)
