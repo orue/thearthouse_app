@@ -55,7 +55,7 @@
                   </li>
                   <li class="pb-3">
                     For Artworks Submission
-                    <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions`" class="text-primary">
+                    <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions/welcome`" class="text-primary">
                       <span class="text-primary">click here</span>
                     </nuxt-link>
                   </li>
