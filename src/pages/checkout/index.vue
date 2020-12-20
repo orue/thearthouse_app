@@ -149,23 +149,12 @@
                       <b-form-checkbox id="agreement" v-model="agreeToTerms" variant="warning">
                         <div class="row">
                           <span class="pl-3 mt-1">I agree to the</span>
-                          <a href="#" class="pl-1 mt-1 text-primary" @click="$bvModal.show('terms-modal')">
+                          <a href="#" class="pl-1 mt-1 text-primary" @click="$bvModal.show('text-modal')">
                             Terms of Use and Return Policy.
                           </a>
                         </div>
                       </b-form-checkbox>
-                      <b-modal
-                        id="terms-modal"
-                        button-size="sm"
-                        size="lg"
-                        hide-backdrop
-                        ok-only
-                        class="modal-lg"
-                        content-class="shadow"
-                        title="Terms of Use and Return Policy"
-                      >
-                        <CKViewer :html-content="termsOfUseText" />
-                      </b-modal>
+                      <TextModal :html-content="termsOfUseText" title="Terms of Use and Return Policy" />
                     </div>
                   </div>
                 </div>
@@ -195,10 +184,11 @@ import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
+import TextModal from "@/components/UI/TextModal"
 
 export default {
   name: "Checkout",
-  components: { Address, Email, CKViewer },
+  components: { Address, Email, CKViewer, TextModal },
   data() {
     return {
       promoCodeDiscount: null,
