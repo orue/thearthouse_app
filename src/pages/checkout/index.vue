@@ -167,39 +167,9 @@
                         <CKViewer :html-content="termsOfUseText" />
                       </b-modal>
                     </div>
-                    <!-- <div class="form-check col-md-12 pl-5 mt-1">
-                      <b-form-checkbox id="agreement" v-model="agreeToTerms" variant="warning">
-                        <div class="row">
-                          <span class="pl-3 mt-1">I agree to the</span>
-                          <a href="#" class="pl-1 mt-1 text-primary" @click="$bvModal.show('return-modal')">
-                            Return Policy.
-                          </a>
-                        </div>
-                      </b-form-checkbox>
-                      <b-modal
-                        id="return-modal"
-                        button-size="sm"
-                        size="lg"
-                        hide-backdrop
-                        ok-only
-                        class="modal-lg"
-                        content-class="shadow"
-                        title="Return Policy"
-                      >
-                        <CKViewer :html-content="termsOfUse" />
-                      </b-modal>
-                    </div> -->
-                    <!-- <div class="form-check col-md-12 pl-5">
-                      <input id="newsletter" type="checkbox" class="form-check-input" />
-                      <label for="newsletter">Sign up for our newsletter</label>
-                    </div> -->
                   </div>
                 </div>
               </tab-content>
-              <!-- <tab-content title="Confirmation">
-                Order Receipt: {{ order.id }}
-                <p>{{ order }}</p>
-              </tab-content> -->
               <button
                 ref="finishButton"
                 slot="finish"
