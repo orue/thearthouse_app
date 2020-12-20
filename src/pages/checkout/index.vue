@@ -85,7 +85,6 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Order"
-              :start-index="2"
               @on-complete="submitPayment"
             >
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
