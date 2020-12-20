@@ -65,16 +65,6 @@
               :start-index="submission.formStartIndex || 0"
               @on-complete="submitPayment"
             >
-              <!-- tab 0 - welcome page, info  -->
-              <tab-content title="Welcome" icon="ti-palette">
-                <div class="tabs-style">
-                  <p>
-                    Artwork submitted for this exhibition by artists not currently represented by The Art House Gallery will
-                    not be offered for sale. Artists are required to provide contact information and/or a link to allow
-                    individuals not representing the gallery to contact the artist with inquiries about their work.
-                  </p>
-                </div>
-              </tab-content>
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
@@ -86,7 +76,7 @@
                   <hr />
                   <div class="form-group col-md-12 order-md-1">
                     <h4 class="text-primary">Phone number:</h4>
-                    <vue-phone-number-input v-model="phone" />
+                    <vue-phone-number-input :key="phone" v-model="phone" />
                   </div>
                   <hr />
                   <div class="form-group col-md-12 order-md-1">
@@ -181,7 +171,13 @@
 
                     <div class="form-check col-md-12 pl-5 mt-5">
                       <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">I agree to the Terms and conditions.</label>
+                      <label for="agreement">
+                        <a href="#" class="modal-link" @click="$bvModal.show('text-modal')">
+                          I agree to the Terms of Use.
+                        </a>
+                      </label>
+
+                      <TextModal :html-content="termsOfUse" title="Terms of Use" />
                     </div>
                   </div>
                 </div>
@@ -197,15 +193,17 @@
 
 <script>
 import { mapState } from "vuex"
+
 import Email from "@/components/UI/Email.vue"
 import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
+import TextModal from "@/components/UI/TextModal"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard },
+  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal },
   data() {
     return {
       address: {},
@@ -237,6 +235,9 @@ export default {
         return this.artworks.length !== this.submission.artworks.length
       },
     }),
+    termsOfUse() {
+      return this.$store.getters["cms/settings/termsOfUse"]
+    },
     loggedIn() {
       return this.user.id && this.user.anonymous !== true
     },
@@ -276,8 +277,14 @@ export default {
       if (this.submission.email) this.artworks = this.submission.email
       if (this.submission.phone) this.artworks = this.submission.phone
       if (this.submission.formStartIndex > 1) {
-        const formWizard = this.$refs.formWizard
-        formWizard.activateTab(this.submission.formStartIndex)
+        if (this.submission.formStartIndex < 5) {
+          const formWizard = this.$refs.formWizard
+          for (let i = 0; i <= this.submission.formStartIndex; i++) {
+            formWizard.activateTabAndCheckStep(i)
+          }
+        } else {
+          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
+        }
       }
     },
   },
@@ -288,7 +295,10 @@ export default {
       return redirect("/exhibitions")
     }
 
-    await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
+    const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
+    if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
+      return redirect(`/submissions/success?submissionId=${submission.id}`)
+    }
   },
   async beforeRouteLeave(to, from, next) {
     if (!this.changesMade) {
@@ -317,6 +327,8 @@ export default {
     }
   },
   async mounted() {
+    await this.$store.dispatch("cms/settings/fetchAll")
+
     this.email = this.userEmail
     if (this.user.name && !this.name) this.name = this.user.name
     if (this.user.email && !this.email) this.email = this.user.email
@@ -429,12 +441,21 @@ export default {
         return false
       }
     },
-    checkBilling() {
+    async checkBilling() {
       try {
-        if (document.getElementById("card-errors").textContent !== "") {
-          this.$snotify.error("Please complete the required payment information.")
-          return false
-        }
+        if (document.getElementById("card-errors").textContent !== "")
+          throw new Error("Please complete the required payment information.")
+
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionSlug: this.exhibition.slug,
+          submission: {
+            ...this.editedSubmission,
+            id: this.submission.id,
+            status: "Created PaymentIntent",
+            formStartIndex: 4,
+          },
+        })
+
         return true
       } catch (error) {
         this.$snotify.error(error.message)
