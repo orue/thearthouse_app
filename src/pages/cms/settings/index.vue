@@ -58,6 +58,10 @@
                       <template slot="title"> <i class="ti-pencil-alt" />Terms of Use</template>
                       <CKEditor v-model="termsOfUse" :body="termsOfUse" :image-folder="resourceImageFolder" />
                     </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Return Policy</template>
+                      <CKEditor v-model="returnPolicy" :body="returnPolicy" :image-folder="resourceImageFolder" />
+                    </b-tab>
                   </b-tabs>
                 </b-tab>
                 <b-tab>
@@ -224,6 +228,7 @@ export default {
       aboutContent: "",
       cookiePolicy: "",
       privacyPolicy: "",
+      returnPolicy: "",
       checkoutEmailTemplate: "",
       submissionEmailTemplate: "",
       termsOfUse: "",
@@ -244,6 +249,7 @@ export default {
     this.cookiePolicy = this.$store.getters["cms/settings/cookiePolicy"]
     this.privacyPolicy = this.$store.getters["cms/settings/privacyPolicy"]
     this.termsOfUse = this.$store.getters["cms/settings/termsOfUse"]
+    this.returnPolicy = this.$store.getters["cms/settings/returnPolicy"]
     this.checkoutEmailTemplate = this.$store.getters["cms/settings/checkoutEmailTemplate"]
     this.submissionEmailTemplate = this.$store.getters["cms/settings/submissionEmailTemplate"]
 
@@ -262,6 +268,7 @@ export default {
           cookiePolicy: this.cookiePolicy,
           privacyPolicy: this.privacyPolicy,
           termsOfUse: this.termsOfUse,
+          returnPolicy: this.returnPolicy,
           checkoutEmailTemplate: this.checkoutEmailTemplate,
           submissionEmailTemplate: this.submissionEmailTemplate,
           galleryContactInfo: this.editedContactInfo,

@@ -5,6 +5,7 @@ export const state = () => ({
   cookiePolicy: "",
   termsOfUse: "",
   privacyPolicy: "",
+  returnPolicy: "",
   checkoutEmailTemplate: "",
   submissionEmailTemplate: "",
   seoData: {},
@@ -29,6 +30,7 @@ export const actions = {
       cookiePolicy,
       privacyPolicy,
       termsOfUse,
+      returnPolicy,
       checkoutEmailTemplate,
       submissionEmailTemplate,
       seoData,
@@ -50,6 +52,10 @@ export const actions = {
 
       if (termsOfUse && termsOfUse !== state.termsOfUse) {
         payload.termsOfUse = termsOfUse
+      }
+
+      if (returnPolicy && returnPolicy !== state.returnPolicy) {
+        payload.returnPolicy = returnPolicy
       }
 
       if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
@@ -104,6 +110,7 @@ export const mutations = {
     state.cookiePolicy = payload.cookiePolicy
     state.privacyPolicy = payload.privacyPolicy
     state.termsOfUse = payload.termsOfUse
+    state.returnPolicy = payload.returnPolicy
     state.checkoutEmailTemplate = payload.checkoutEmailTemplate
     state.submissionEmailTemplate = payload.submissionEmailTemplate
     state.seoData = payload.seoData
@@ -144,6 +151,9 @@ export const getters = {
   },
   termsOfUse(state) {
     return state.termsOfUse
+  },
+  returnPolicy(state) {
+    return state.returnPolicy
   },
   checkoutEmailTemplate(state) {
     return state.checkoutEmailTemplate
