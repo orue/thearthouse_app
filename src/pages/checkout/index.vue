@@ -146,12 +146,20 @@
                       <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">
+                      <b-form-checkbox id="agreement" v-model="agreeToTerms" variant="warning">
+                        <div class="row">
+                          <span class="pl-3 mt-1">I agree to the</span>
+                          <a href="#" class="pl-1 mt-1 text-primary" @click="$bvModal.show('terms-modal')">
+                            Terms of Use.
+                          </a>
+                        </div>
+                      </b-form-checkbox>
+                      <!-- <label for="agreement"
+                        >I agree to the
                         <a href="#" class="modal-link" @click="$bvModal.show('terms-modal')">
-                          I agree to the Terms of Use.
+                          Terms of Use.
                         </a>
-                      </label>
+                      </label> -->
 
                       <b-modal
                         id="terms-modal"
