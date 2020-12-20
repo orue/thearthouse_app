@@ -150,7 +150,7 @@
                         <div class="row">
                           <span class="pl-3 mt-1">I agree to the</span>
                           <a href="#" class="pl-1 mt-1 text-primary" @click="$bvModal.show('terms-modal')">
-                            Terms of Use.
+                            Terms of Use and Return Policy.
                           </a>
                         </div>
                       </b-form-checkbox>
@@ -162,12 +162,12 @@
                         ok-only
                         class="modal-lg"
                         content-class="shadow"
-                        title="Terms of Use"
+                        title="Terms of Use and Return Policy"
                       >
-                        <CKViewer :html-content="termsOfUse" />
+                        <CKViewer :html-content="termsOfUseText" />
                       </b-modal>
                     </div>
-                    <div class="form-check col-md-12 pl-5 mt-1">
+                    <!-- <div class="form-check col-md-12 pl-5 mt-1">
                       <b-form-checkbox id="agreement" v-model="agreeToTerms" variant="warning">
                         <div class="row">
                           <span class="pl-3 mt-1">I agree to the</span>
@@ -188,7 +188,7 @@
                       >
                         <CKViewer :html-content="termsOfUse" />
                       </b-modal>
-                    </div>
+                    </div> -->
                     <!-- <div class="form-check col-md-12 pl-5">
                       <input id="newsletter" type="checkbox" class="form-check-input" />
                       <label for="newsletter">Sign up for our newsletter</label>
@@ -254,6 +254,12 @@ export default {
     }),
     termsOfUse() {
       return this.$store.getters["cms/settings/termsOfUse"]
+    },
+    returnPolicy() {
+      return this.$store.getters["cms/settings/returnPolicy"]
+    },
+    termsOfUseText() {
+      return `<h4>TERMS OF USE</h4> ${this.termsOfUse} <h4>RETURN POLICY</h4> ${this.returnPolicy}`
     },
     userEmail() {
       return this.user.email || ""
