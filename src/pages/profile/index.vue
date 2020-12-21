@@ -29,7 +29,6 @@
                 <h4 class="pb-2">Account Details</h4>
 
                 <h6 class="my-2">{{ editedUser.name }}</h6>
-                <!-- <h6 class="my-2">{{ editedUser.displayName }}</h6> -->
                 <div class="row">
                   <span class="text-muted pl-3">{{ email }}</span>
                   <a v-b-modal.modal-prevent-closing Class="text-primary pl-2">Edit</a>
