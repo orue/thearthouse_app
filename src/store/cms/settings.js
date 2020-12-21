@@ -8,6 +8,8 @@ export const state = () => ({
   returnPolicy: "",
   checkoutEmailTemplate: "",
   submissionEmailTemplate: "",
+  auctionEndedTemplate: "",
+  auctionWonTemplate: "",
   seoData: {},
 })
 
@@ -33,6 +35,8 @@ export const actions = {
       returnPolicy,
       checkoutEmailTemplate,
       submissionEmailTemplate,
+      auctionEndedTemplate,
+      auctionWonTemplate,
       seoData,
     }
   ) {
@@ -74,6 +78,14 @@ export const actions = {
         payload.submissionEmailTemplate = submissionEmailTemplate
       }
 
+      if (auctionEndedTemplate && auctionEndedTemplate !== state.auctionEndedTemplate) {
+        payload.auctionEndedTemplate = auctionEndedTemplate
+      }
+
+      if (auctionWonTemplate && auctionWonTemplate !== state.auctionWonTemplate) {
+        payload.auctionWonTemplate = auctionWonTemplate
+      }
+
       if (bannerImages || homePageTiles) {
         payload.homePage = { bannerImages: state.homePage.bannerImages, tiles: state.homePage.tiles }
         if (bannerImages && bannerImages !== state.homePage.bannerImages) {
@@ -113,6 +125,8 @@ export const mutations = {
     state.returnPolicy = payload.returnPolicy
     state.checkoutEmailTemplate = payload.checkoutEmailTemplate
     state.submissionEmailTemplate = payload.submissionEmailTemplate
+    state.auctionEndedTemplate = payload.auctionEndedTemplate
+    state.auctionWonTemplate = payload.auctionWonTemplate
     state.seoData = payload.seoData
   },
   setAbout(state, about) {
@@ -160,6 +174,12 @@ export const getters = {
   },
   submissionEmailTemplate(state) {
     return state.submissionEmailTemplate
+  },
+  auctionEndedTemplate(state) {
+    return state.auctionEndedTemplate
+  },
+  auctionWonTemplate(state) {
+    return state.auctionWonTemplate
   },
   seoData(state) {
     return state.seoData
