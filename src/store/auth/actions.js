@@ -1,9 +1,18 @@
+function GetProviderId(authUser) {
+  try {
+    const providerData = authUser.providerData
+    return providerData[0].providerId
+  } catch (error) {
+    return ""
+  }
+}
+
 export default {
   onAuthStateChanged({ commit, dispatch }, { authUser }) {
     if (!authUser) {
       commit("RESET_STORE")
     } else {
-      // console.log({ authUser })
+      console.log({ authUser })
       authUser
         .getIdTokenResult(true)
         .then((idTokenResult) => {
@@ -12,10 +21,13 @@ export default {
 
           let claims = idTokenResult.claims
           const contentModerator = claims.contentModerator ? true : false
+          const providerId = GetProviderId(authUser)
+
           let user = {
             uid: authUser.uid,
             token: token,
             token_expires: idTokenResult.expirationTime,
+            providerId: providerId,
             name: authUser.displayName,
             email: authUser.email,
             emailVerified: authUser.emailVerified,
@@ -79,7 +91,7 @@ export default {
     try {
       const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
       const user = userCredential.user
-      const displayName = `${form.fname} ${form.lname}`
+      const displayName = `${form.name}`
 
       await user.updateProfile({ displayName })
       await dispatch("verifyEmail")
