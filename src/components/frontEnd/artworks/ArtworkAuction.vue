@@ -4,7 +4,7 @@
       <Timer :deadline="artwork.auction.eventEndDate" label-prefix="Time left:" @TimerExpired="AuctionExpired" />
       <div v-show="!expired">
         <div v-show="currentBid" class="new-price">Current bid: ${{ currentBid }}</div>
-        <div class="row">
+        <div v-if="allowBid" class="row">
           <div class="col-md-6 pt-4">
             <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
           </div>
@@ -15,6 +15,11 @@
                 <span>Place Bid</span>
               </b-button>
             </div>
+          </div>
+        </div>
+        <div v-else class="row">
+          <div class="col-md-12 pt-4">
+            <p><nuxt-link to="/login"> Please sign in to place a bid </nuxt-link></p>
           </div>
         </div>
       </div>
@@ -70,6 +75,9 @@ export default {
     },
     wonAuction() {
       return this.expired && this.user.id === this.currentBid.userId
+    },
+    allowBid() {
+      return this.$store.state.auth.user && this.$store.state.auth.user.emailVerified === true
     },
   },
   async created() {
