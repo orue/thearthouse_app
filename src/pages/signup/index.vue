@@ -99,7 +99,7 @@ export default {
     },
     checkReview() {
       if (!this.agreeToTerms) {
-        throw new Error("Please agree to the terms and conditions before continuing.")
+        throw new Error("Please agree to the Privacy Policy before continuing.")
       }
     },
   },
