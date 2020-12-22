@@ -2,7 +2,12 @@
   <div>
     <b-form-group horizontal :label="title">
       <b-input-group :prepend="prepend">
-        <b-form-input :value="value" @keydown.enter.prevent="() => {}" @input="$emit('input', $event)" />
+        <b-form-input
+          :value="value"
+          :placeholder="placeholder"
+          @keydown.enter.prevent="() => {}"
+          @input="$emit('input', $event)"
+        />
       </b-input-group>
     </b-form-group>
   </div>
@@ -16,6 +21,13 @@ export default {
       default: "",
     },
     title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
+    placeholder: {
       type: String,
       required: false,
       default() {

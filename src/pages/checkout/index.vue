@@ -163,7 +163,7 @@
                 slot="finish"
                 type="button"
                 class="wizard-btn"
-                style="background-color: var(--primary); border-color: var(--primary); color: white;"
+                style="background-color: var(--primary); border-color: var(--primary); color: white"
               >
                 Submit Order
               </button>
@@ -218,7 +218,8 @@ export default {
       return this.$store.getters["cms/settings/returnPolicy"]
     },
     termsOfUseText() {
-      return `<h4>TERMS OF USE</h4> ${this.termsOfUse} <h4>RETURN POLICY</h4> ${this.returnPolicy}`
+      // return `<h4>TERMS OF USE</h4> ${this.termsOfUse} <h4>RETURN POLICY</h4> ${this.returnPolicy}`
+      return `<h4>RETURN POLICY</h4> ${this.returnPolicy}<h4>TERMS OF USE</h4> ${this.termsOfUse} `
     },
     userEmail() {
       return this.user.email || ""

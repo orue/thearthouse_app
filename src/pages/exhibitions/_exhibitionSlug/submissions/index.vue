@@ -79,6 +79,13 @@
                     <vue-phone-number-input :key="phone" v-model="phone" />
                   </div>
                   <hr />
+                  <InputControl
+                    v-model="artistUrl"
+                    class="col-md-12 mb-3 text-primary"
+                    title="Artist Url:"
+                    placeholder="http://your.site.here"
+                  />
+                  <hr />
                   <div class="form-group col-md-12 order-md-1">
                     <h4 class="mb-3 text-primary">Artist Statement</h4>
 
@@ -200,10 +207,11 @@ import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.v
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
 import TextModal from "@/components/UI/TextModal"
+import InputControl from "@/components/UI/InputControl"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal },
+  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal, InputControl },
   data() {
     return {
       address: {},
@@ -271,7 +279,7 @@ export default {
         this.address = { ...this.submission.artistInfo.address }
         this.email = this.submission.artistInfo.email
         this.phone = this.submission.artistInfo.phone
-        this.artistUrl = this.submission.artistInfo.artistUrl
+        this.artistUrl = this.submission.artistInfo.artistUrl || ""
       }
       if (this.submission.artworks) this.artworks = [...this.submission.artworks]
       if (this.submission.email) this.artworks = this.submission.email
@@ -339,7 +347,7 @@ export default {
       this.address = { ...this.submission.artistInfo.address }
       this.email = this.submission.artistInfo.email
       this.phone = this.submission.artistInfo.phone
-      this.artistUrl = this.submission.artistInfo.artistUrl
+      this.artistUrl = this.submission.artistInfo.artistUrl || ""
     }
     if (this.submission.artworks) this.artworks = [...this.submission.artworks]
     if (this.submission.email) this.artworks = this.submission.email
