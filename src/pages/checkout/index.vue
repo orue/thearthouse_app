@@ -149,11 +149,11 @@
                         <div class="row">
                           <span class="pl-3 mt-1">I agree to the</span>
                           <a href="#" class="pl-1 mt-1 text-primary" @click="$bvModal.show('text-modal')">
-                            Terms of Use and Return Policy.
+                            Return Policy and Terms of Use.
                           </a>
                         </div>
                       </b-form-checkbox>
-                      <TextModal :html-content="termsOfUseText" title="Terms of Use and Return Policy" />
+                      <TextModal :html-content="termsOfUseText" title="Return Policy and Terms of Use" />
                     </div>
                   </div>
                 </div>
@@ -218,7 +218,6 @@ export default {
       return this.$store.getters["cms/settings/returnPolicy"]
     },
     termsOfUseText() {
-      // return `<h4>TERMS OF USE</h4> ${this.termsOfUse} <h4>RETURN POLICY</h4> ${this.returnPolicy}`
       return `<h4>RETURN POLICY</h4> ${this.returnPolicy}<h4>TERMS OF USE</h4> ${this.termsOfUse} `
     },
     userEmail() {
