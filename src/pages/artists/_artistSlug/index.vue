@@ -1,22 +1,6 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link to="/artists">
-              Artists
-            </nuxt-link>
-          </li>
-          <li>{{ artist.name }}</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Home', url: '/' }]" />
     <section class="blog-details-area ptb-60">
       <div class="container">
         <div class="col-lg-12 col-md-12 artist-name">
@@ -37,7 +21,7 @@
               <div class="col-md-8">
                 <h5 class="artist-details text-primary">Bio</h5>
                 <div class="text-overflow-bio overflow-auto">
-                  <p class="text-justify" v-html="artist.bio" />
+                  <CKViewer :html-content="artist.bio" />
                 </div>
                 <div class="social-btn">
                   <b-button class="btn btn-warning rounded-0 text-white" @click="followArtist">
@@ -70,7 +54,7 @@
                       <span class="artist-details"> <i class="ti-brush" />Artist Statement</span>
                     </template>
                     <div class="text-overflow overflow-auto">
-                      <p class="text-justify" v-html="artist.artistStatement" />
+                      <CKViewer :html-content="artist.artistStatement" />
                     </div>
                   </b-tab>
                   <b-tab lazy>
@@ -78,7 +62,7 @@
                       <span class="artist-details"> <i class="ti-check-box" />CV</span>
                     </template>
                     <div class="text-overflow overflow-auto">
-                      <p class="text-justify" v-html="artist.cv" />
+                      <CKViewer :html-content="artist.cv" />
                     </div>
                   </b-tab>
                   <b-tab v-if="!artist.exhibitions.length == 0" lazy>
@@ -126,12 +110,14 @@
 
 <script>
 import { mapState } from "vuex"
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import BehindTheScenes from "@/components/frontEnd/artists/BehindTheScenes.vue"
 
 export default {
   name: "Artist",
-  components: { ArtworkCardGroup, BehindTheScenes },
+  components: { ArtworkCardGroup, BehindTheScenes, CKViewer, BreadCrumbs },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     const artist = store.state.frontEnd.artists.artist
@@ -148,6 +134,12 @@ export default {
         return state.user.user
       },
     }),
+    breadCrumbItems() {
+      return [
+        { text: "Artists", url: "/artists" },
+        { text: this.artist.name, url: "" },
+      ]
+    },
     userIsFollowing() {
       return this.user.savedArtistSlugs && this.user.savedArtistSlugs.includes(this.artist.slug)
     },

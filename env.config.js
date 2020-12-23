@@ -1,4 +1,4 @@
-// note: this file is just to format the dotenv into more complex objects
+// note: this file is just to format the dotenv into (only slightly) more complex objects
 const env = require("dotenv").config()
 
 module.exports = {

@@ -4,7 +4,7 @@
       <div class="container-fluid clearfix">
         <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">
           Copyright © 2020
-          <a class="text-primary" href="https://www.thearthouse.us/" target="_blank">The Art House Gallery</a>. All rights
+          <a class="text-primary" href="https://www.thearthouse.us/" target="_blank">The Art House Gallery</a>All rights
           reserved.
         </span>
         <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">

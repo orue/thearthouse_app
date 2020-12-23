@@ -18,7 +18,7 @@
           @keydown.enter.prevent="updateOrder"
         />
       </b-col>
-      <b-col class="col-6">
+      <b-col class="col-5">
         <!-- <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge> -->
         <span class="title">
           <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
@@ -31,6 +31,11 @@
             @keyup.esc="cancelEdit"
           />
         </span>
+      </b-col>
+      <b-col class="col-1">
+        <div v-if="showEditModalButton">
+          <b-button @click="showEditModal"> edit </b-button>
+        </div>
       </b-col>
       <b-col class="col-1">
         <i v-show="showRemoveButton" class="ti-close close-button" @click="removeAt" />
@@ -50,6 +55,7 @@ export default {
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: true },
+    showEditModalButton: { type: Boolean, required: false, default: false },
   },
   data() {
     return {
@@ -58,6 +64,9 @@ export default {
     }
   },
   methods: {
+    showEditModal() {
+      this.$emit("showEditModal")
+    },
     updateOrder() {
       this.$emit("updateOrder")
     },

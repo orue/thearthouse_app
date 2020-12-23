@@ -6,6 +6,9 @@ module.exports = {
   buildDir: "functions/.nuxt",
   telemetry: false,
   publicRuntimeConfig: {},
+  googleAnalytics: {
+    measurementId: env.firebaseConfig.measurementId,
+  },
 
   /*
    ** Headers of the page
@@ -88,7 +91,7 @@ module.exports = {
   },
   /*
    ** Nuxt.js dev-modules
-   */ buildModules: [],
+   */ buildModules: ["@nuxtjs/google-analytics"],
 
   /*
    ** Nuxt.js modules

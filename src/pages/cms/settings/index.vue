@@ -4,9 +4,7 @@
       <div class="col-12 grid-margin">
         <div class="card">
           <div class="card-body">
-            <h2 class="card-title">
-              CMS - Settings
-            </h2>
+            <h2 class="card-title">CMS - Settings</h2>
 
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
@@ -44,18 +42,63 @@
                   <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-pencil-alt" />Cookie Policy</template>
-                  <CKEditor v-model="cookiePolicy" :body="cookiePolicy" :image-folder="resourceImageFolder" />
+                  <template slot="title"> <i class="ti-pencil-alt" />Policies</template>
+                  <b-tabs content-class="mt-3" :lazy="true">
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Cookie Policy</template>
+                      <CKEditor v-model="cookiePolicy" :body="cookiePolicy" :image-folder="resourceImageFolder" />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Privacy Policy</template>
+                      <CKEditor v-model="privacyPolicy" :body="privacyPolicy" :image-folder="resourceImageFolder" />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Terms of Use</template>
+                      <CKEditor v-model="termsOfUse" :body="termsOfUse" :image-folder="resourceImageFolder" />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-pencil-alt" />Return Policy</template>
+                      <CKEditor v-model="returnPolicy" :body="returnPolicy" :image-folder="resourceImageFolder" />
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-pencil-alt" />Privacy Policy</template>
-                  <CKEditor v-model="privacyPolicy" :body="privacyPolicy" :image-folder="resourceImageFolder" />
+                  <template slot="title"> <i class="ti-email" />Email Templates</template>
+                  <b-tabs content-class="mt-3" :lazy="true">
+                    <b-tab>
+                      <template slot="title"> <i class="ti-shopping-cart" />Checkout Receipt</template>
+                      <CKEditor
+                        v-model="checkoutEmailTemplate"
+                        :body="checkoutEmailTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-shopping-cart" />Auction Won</template>
+                      <CKEditor
+                        v-model="auctionWonTemplate"
+                        :body="auctionWonTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-shopping-cart" />Auction Ended</template>
+                      <CKEditor
+                        v-model="auctionEndedTemplate"
+                        :body="auctionEndedTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Submission Receipt</template>
+                      <CKEditor
+                        v-model="submissionEmailTemplate"
+                        :body="submissionEmailTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                  </b-tabs>
                 </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-pencil-alt" />Terms of Use</template>
-                  <CKEditor v-model="termsOfUse" :body="termsOfUse" :image-folder="resourceImageFolder" />
-                </b-tab>
-
                 <b-tab>
                   <template slot="title"><i class="ti-gallery" />Home Page Images</template>
                   <b-tabs :lazy="true">
@@ -87,6 +130,7 @@
                         :title="'Home Page Tile Order'"
                         :show-add-more-button="false"
                         :allow-edit-label="false"
+                        :show-edit-modal-button="true"
                       />
                     </b-tab>
                   </b-tabs>
@@ -161,12 +205,8 @@
                   </b-tabs>
                 </b-tab>
                 <hr />
-                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
-                  Save
-                </b-btn>
-                <b-btn variant="light" @click="onCancel">
-                  Cancel
-                </b-btn>
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit"> Save </b-btn>
+                <b-btn variant="light" @click="onCancel"> Cancel </b-btn>
               </b-tabs>
             </b-form>
           </div>
@@ -198,6 +238,11 @@ export default {
       aboutContent: "",
       cookiePolicy: "",
       privacyPolicy: "",
+      returnPolicy: "",
+      checkoutEmailTemplate: "",
+      submissionEmailTemplate: "",
+      auctionEndedTemplate: "",
+      auctionWonTemplate: "",
       termsOfUse: "",
       resourceImageFolder: "resources",
       bannerImages: [],
@@ -216,6 +261,11 @@ export default {
     this.cookiePolicy = this.$store.getters["cms/settings/cookiePolicy"]
     this.privacyPolicy = this.$store.getters["cms/settings/privacyPolicy"]
     this.termsOfUse = this.$store.getters["cms/settings/termsOfUse"]
+    this.returnPolicy = this.$store.getters["cms/settings/returnPolicy"]
+    this.checkoutEmailTemplate = this.$store.getters["cms/settings/checkoutEmailTemplate"]
+    this.submissionEmailTemplate = this.$store.getters["cms/settings/submissionEmailTemplate"]
+    this.auctionEndedTemplate = this.$store.getters["cms/settings/auctionEndedTemplate"]
+    this.auctionWonTemplate = this.$store.getters["cms/settings/auctionWonTemplate"]
 
     this.press = this.cloneLists(this.$store.getters["resources/press"])
     this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
@@ -232,6 +282,11 @@ export default {
           cookiePolicy: this.cookiePolicy,
           privacyPolicy: this.privacyPolicy,
           termsOfUse: this.termsOfUse,
+          returnPolicy: this.returnPolicy,
+          checkoutEmailTemplate: this.checkoutEmailTemplate,
+          submissionEmailTemplate: this.submissionEmailTemplate,
+          auctionWonTemplate: this.auctionWonTemplate,
+          auctionEndedTemplate: this.auctionEndedTemplate,
           galleryContactInfo: this.editedContactInfo,
         })
         await this.patchLists("press", this.press)

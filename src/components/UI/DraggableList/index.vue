@@ -20,8 +20,10 @@
           :image-field-name="imageFieldName"
           :label-field-name="labelFieldName"
           :allow-edit-label="allowEditLabel"
+          :show-edit-modal-button="showEditModalButton"
           @removeAt="RemoveObject(object)"
           @updateOrder="UpdateOrder(object)"
+          @showEditModal="ShowEditModal(object)"
         />
       </draggable>
     </div>
@@ -33,6 +35,7 @@
         @saveChanges="AddObjects"
       />
     </div>
+    <EditHomePageTileModal :tile="selectedCard" @saveChanges="UpdateSelectedCard" />
   </div>
 </template>
 
@@ -40,10 +43,11 @@
 import { mapGetters } from "vuex"
 import DraggableCard from "./DraggableCard.vue"
 import AddArtworksModal from "./AddArtworksModal.vue"
+import EditHomePageTileModal from "./EditHomePageTileModal.vue"
 
 export default {
   name: "DraggableList",
-  components: { DraggableCard, AddArtworksModal },
+  components: { DraggableCard, AddArtworksModal, EditHomePageTileModal },
   props: {
     value: { type: Array, required: true },
     allArtworks: {
@@ -58,6 +62,7 @@ export default {
     title: { type: String, required: false, default: "" },
     showAddMoreButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: false, default: false },
+    showEditModalButton: { type: Boolean, required: false, default: false },
   },
 
   data() {
@@ -65,6 +70,7 @@ export default {
       enabled: true,
       editedObjectArray: [],
       dragging: false,
+      selectedCard: {},
     }
   },
 
@@ -83,6 +89,11 @@ export default {
   },
 
   methods: {
+    ShowEditModal(object) {
+      this.selectedCard = { ...object, key: object.orderId }
+      this.$store.dispatch("resources/selectHomePageTile", this.selectedCard)
+      this.$bvModal.show("edit-tile")
+    },
     AddObjects(artworks) {
       this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
@@ -103,6 +114,11 @@ export default {
       })
       this.editedObjectArray = [].concat(this.earlierObjects, object, this.laterObjects)
       this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
+    },
+    UpdateSelectedCard(card) {
+      let cardRef = this.editedObjectArray.find((o) => o.orderId === card.orderId)
+      cardRef.url = card.url
+      cardRef.title = card.title
     },
   },
 }

@@ -145,26 +145,25 @@
                       <p class="text-muted">{{ shippingAddress.selectedCountry }}</p>
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">I agree to the Terms and conditions.</label>
+                      <b-form-checkbox id="agreement" v-model="agreeToTerms" variant="warning">
+                        <div class="row">
+                          <span class="pl-3 mt-1">I agree to the</span>
+                          <a href="#" class="pl-1 mt-1 text-primary" @click="$bvModal.show('text-modal')">
+                            Return Policy and Terms of Use.
+                          </a>
+                        </div>
+                      </b-form-checkbox>
+                      <TextModal :html-content="termsOfUseText" title="Return Policy and Terms of Use" />
                     </div>
-                    <!-- <div class="form-check col-md-12 pl-5">
-                      <input id="newsletter" type="checkbox" class="form-check-input" />
-                      <label for="newsletter">Sign up for our newsletter</label>
-                    </div> -->
                   </div>
                 </div>
               </tab-content>
-              <!-- <tab-content title="Confirmation">
-                Order Receipt: {{ order.id }}
-                <p>{{ order }}</p>
-              </tab-content> -->
               <button
                 ref="finishButton"
                 slot="finish"
                 type="button"
                 class="wizard-btn"
-                style="background-color: var(--primary); border-color: var(--primary); color: white;"
+                style="background-color: var(--primary); border-color: var(--primary); color: white"
               >
                 Submit Order
               </button>
@@ -183,10 +182,12 @@ import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
+import TextModal from "@/components/UI/TextModal"
 
 export default {
   name: "Checkout",
-  components: { Address, Email },
+  components: { Address, Email, CKViewer, TextModal },
   data() {
     return {
       promoCodeDiscount: null,
@@ -210,11 +211,20 @@ export default {
         return state.user ? state.user.user : {}
       },
     }),
+    termsOfUse() {
+      return this.$store.getters["cms/settings/termsOfUse"]
+    },
+    returnPolicy() {
+      return this.$store.getters["cms/settings/returnPolicy"]
+    },
+    termsOfUseText() {
+      return `<h4>RETURN POLICY</h4> ${this.returnPolicy}<h4>TERMS OF USE</h4> ${this.termsOfUse} `
+    },
     userEmail() {
       return this.user.email || ""
     },
     fullName() {
-      return `${this.shippingAddress.firstName} ${this.shippingAddress.lastName} `
+      return `${this.shippingAddress.name}`
     },
     location() {
       return `${this.shippingAddress.city} ${this.shippingAddress.stateProvinceRegion} ${this.shippingAddress.postalCode}`
@@ -262,6 +272,7 @@ export default {
     if (itemsInCart === 0) {
       return redirect("/")
     }
+    await store.dispatch("cms/settings/fetchAll")
   },
   async mounted() {
     this.order = this.$store.state.user.order
@@ -337,7 +348,7 @@ export default {
     checkReview() {
       try {
         if (!this.agreeToTerms) {
-          this.$snotify.error("Please agree to the terms and conditions before continuing.")
+          this.$snotify.error("Please agree to the terms of use before continuing.")
           return false
         }
         return true
@@ -371,7 +382,7 @@ export default {
           payment_method: {
             card: this.card,
             billing_details: {
-              name: `${this.billingAddress.firstName} ${this.billingAddress.lastName}`,
+              name: `${this.billingAddress.name}`,
               email: this.email,
               address: {
                 line1: this.billingAddress.address1,
@@ -392,7 +403,7 @@ export default {
               postal_code: this.shippingAddress.postalCode,
               state: this.shippingAddress.stateProvinceRegion,
             },
-            name: `${this.shippingAddress.firstName} ${this.shippingAddress.lastName}`,
+            name: `${this.shippingAddress.name}`,
             phone: this.phone,
           },
           receipt_email: this.email,

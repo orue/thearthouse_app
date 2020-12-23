@@ -5,6 +5,11 @@ export const state = () => ({
   cookiePolicy: "",
   termsOfUse: "",
   privacyPolicy: "",
+  returnPolicy: "",
+  checkoutEmailTemplate: "",
+  submissionEmailTemplate: "",
+  auctionEndedTemplate: "",
+  auctionWonTemplate: "",
   seoData: {},
 })
 
@@ -19,7 +24,21 @@ export const actions = {
   },
   async updateAll(
     { commit, state },
-    { about, bannerImages, galleryContactInfo, homePageTiles, cookiePolicy, privacyPolicy, termsOfUse, seoData }
+    {
+      about,
+      bannerImages,
+      galleryContactInfo,
+      homePageTiles,
+      cookiePolicy,
+      privacyPolicy,
+      termsOfUse,
+      returnPolicy,
+      checkoutEmailTemplate,
+      submissionEmailTemplate,
+      auctionEndedTemplate,
+      auctionWonTemplate,
+      seoData,
+    }
   ) {
     try {
       const payload = {}
@@ -39,12 +58,32 @@ export const actions = {
         payload.termsOfUse = termsOfUse
       }
 
+      if (returnPolicy && returnPolicy !== state.returnPolicy) {
+        payload.returnPolicy = returnPolicy
+      }
+
       if (galleryContactInfo && galleryContactInfo !== state.galleryContactInfo) {
         payload.galleryContactInfo = galleryContactInfo
       }
 
       if (seoData && seoData !== state.seoData) {
         payload.seoData = seoData
+      }
+
+      if (checkoutEmailTemplate && checkoutEmailTemplate !== state.checkoutEmailTemplate) {
+        payload.checkoutEmailTemplate = checkoutEmailTemplate
+      }
+
+      if (submissionEmailTemplate && submissionEmailTemplate !== state.submissionEmailTemplate) {
+        payload.submissionEmailTemplate = submissionEmailTemplate
+      }
+
+      if (auctionEndedTemplate && auctionEndedTemplate !== state.auctionEndedTemplate) {
+        payload.auctionEndedTemplate = auctionEndedTemplate
+      }
+
+      if (auctionWonTemplate && auctionWonTemplate !== state.auctionWonTemplate) {
+        payload.auctionWonTemplate = auctionWonTemplate
       }
 
       if (bannerImages || homePageTiles) {
@@ -83,6 +122,11 @@ export const mutations = {
     state.cookiePolicy = payload.cookiePolicy
     state.privacyPolicy = payload.privacyPolicy
     state.termsOfUse = payload.termsOfUse
+    state.returnPolicy = payload.returnPolicy
+    state.checkoutEmailTemplate = payload.checkoutEmailTemplate
+    state.submissionEmailTemplate = payload.submissionEmailTemplate
+    state.auctionEndedTemplate = payload.auctionEndedTemplate
+    state.auctionWonTemplate = payload.auctionWonTemplate
     state.seoData = payload.seoData
   },
   setAbout(state, about) {
@@ -121,6 +165,21 @@ export const getters = {
   },
   termsOfUse(state) {
     return state.termsOfUse
+  },
+  returnPolicy(state) {
+    return state.returnPolicy
+  },
+  checkoutEmailTemplate(state) {
+    return state.checkoutEmailTemplate
+  },
+  submissionEmailTemplate(state) {
+    return state.submissionEmailTemplate
+  },
+  auctionEndedTemplate(state) {
+    return state.auctionEndedTemplate
+  },
+  auctionWonTemplate(state) {
+    return state.auctionWonTemplate
   },
   seoData(state) {
     return state.seoData

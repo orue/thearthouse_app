@@ -55,7 +55,7 @@
                 </li>
                 <li>
                   <div class="text-overflow-bio overflow-auto">
-                    <p class="text-justify" v-html="auction.body" />
+                    <CKViewer :html-content="auction.body" />
                   </div>
                 </li>
               </ul>
@@ -80,12 +80,13 @@
 <script>
 import { mapState } from "vuex"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import Timer from "@/components/shared/Timer"
 import moments from "@/mixins/moments"
 
 export default {
   name: "Auction",
-  components: { ArtworkCardGroup, Timer },
+  components: { ArtworkCardGroup, Timer, CKViewer },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/auctions/fetchAuctionBySlug", params.auctionSlug)
     const auction = store.state.frontEnd.auctions.auction

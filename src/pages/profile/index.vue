@@ -26,23 +26,23 @@
 
             <div class="row">
               <div class="col-md-6">
-                <h4 class="pb-2">Contact Information</h4>
-                <h5 class="my-2">{{ editedUser.displayName }}</h5>
-                <a Class="text-primary">Reset Password</a>
-                <h5 class="pt-4">Email Address</h5>
+                <h4 class="pb-2">Account Details</h4>
+
+                <h6 class="my-2">{{ editedUser.name }}</h6>
                 <div class="row">
-                  <div class="col-md-4">
-                    <span class="text-muted">{{ email }}</span>
-                  </div>
-                  <a v-b-modal.modal-prevent-closing Class="text-primary col-md-3">Change Email</a>
+                  <span class="text-muted pl-3">{{ email }}</span>
+                  <a v-b-modal.modal-prevent-closing Class="text-primary pl-2">Edit</a>
                 </div>
                 <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
+                <a Class="text-primary">Reset Password</a>
+                <span class="text-muted pl-3">********</span>
               </div>
               <div class="col-md-6">
                 <h5 class="pb-2">Shipping Address</h5>
+
                 <div v-if="editedUser.address">
                   <div>
-                    <h6 class="my-2 text-muted">{{ editedUser.address.firstName }} {{ editedUser.address.lastName }}</h6>
+                    <h6 class="my-2 text-muted">{{ editedUser.address.name }}</h6>
                     <p>{{ editedUser.address.address1 }}</p>
                     <p v-show="editedUser.address.address2">{{ editedUser.address.address2 }}</p>
                     <p>
@@ -63,19 +63,18 @@
             <b-form>
               <b-form-group v-show="user && user.emailVerified" class="text-muted" label="Email has been verified" />
               <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
-
-              <div class="mt-5">
-                <hr />
-                <div class="d-flex flex-row-reverse">
-                  <!-- <b-button class="btn btn-danger mx-1" @click.prevent="deleteAccount">
+            </b-form>
+            <hr />
+            <div class="mt-5">
+              <div class="d-flex flex-row-reverse">
+                <!-- <b-button class="btn btn-danger mx-1" @click.prevent="deleteAccount">
                     <span>Delete Account</span>
                   </b-button> -->
-                  <!-- <button type="button" class="btn btn-primary mx-1" @click.prevent="updatePreferences">
-                    Update Preferences
-                  </button> -->
-                </div>
+                <button type="button" class="btn btn-primary mx-1" @click.prevent="updatePreferences">
+                  Update Preferences
+                </button>
               </div>
-            </b-form>
+            </div>
           </b-tab>
           <b-tab>
             <template slot="title">My Saved Items</template>
