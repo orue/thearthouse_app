@@ -3,7 +3,10 @@
     <client-only>
       <Timer :deadline="artwork.auction.eventEndDate" label-prefix="Time left:" @TimerExpired="AuctionExpired" />
       <div v-show="!expired">
-        <div v-show="currentBid" class="new-price">Current bid: ${{ currentBid }}</div>
+        <div v-show="currentBid" class="pt-2 new-price">
+          <span>Current bid: ${{ currentBidAmount }}</span>
+          <span v-show="highestBidder" class="text-primary">(you are the highest bidder)</span>
+        </div>
         <div v-if="allowBid" class="row">
           <div class="col-md-6 pt-4">
             <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
@@ -24,7 +27,7 @@
         </div>
       </div>
       <div v-show="expired">
-        <div v-show="currentBid" class="new-price">Final bid: ${{ currentBid }}</div>
+        <div v-show="currentBid" class="new-price">Final bid: ${{ currentBidAmount }}</div>
 
         <div class="buy-checkbox-btn">
           <div class="item">
@@ -64,17 +67,25 @@ export default {
     },
     currentBid() {
       if (this.currentBidId) {
-        return Number(this.bids[this.currentBidId].bid)
+        return this.bids[this.currentBidId]
+      } else return {}
+    },
+    currentBidAmount() {
+      if (this.currentBid) {
+        return Number(this.currentBid.bid)
       } else return 0
     },
     minimumBid() {
-      return this.currentBid ? this.currentBid + 1 : this.artwork.startingBid
+      return this.currentBidAmount ? this.currentBidAmount + 1 : this.artwork.startingBid
     },
     minimumBidPlaceholderText() {
-      return `Enter $${this.minimumBid}  or higher`
+      return `Enter $${this.minimumBid} or higher`
+    },
+    highestBidder() {
+      return this.user.id === this.currentBid.userId
     },
     wonAuction() {
-      return this.expired && this.user.id === this.currentBid.userId
+      return this.expired && this.highestBidder
     },
     allowBid() {
       return this.$store.state.auth.user && this.$store.state.auth.user.emailVerified === true
