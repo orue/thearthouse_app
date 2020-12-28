@@ -10,6 +10,7 @@ export const state = () => ({
     pageSize: 6,
     pageNum: 1,
   },
+  exhibitionSubmissions: [],
   submission: {},
 })
 
@@ -101,6 +102,18 @@ export const actions = {
     }
   },
 
+  async fetchSubmissions({ commit, state }, exhibitionSlug) {
+    try {
+      const res = await this.$axios.get(`/exhibitions/${exhibitionSlug}/submissions`)
+      const submissions = res.data
+      commit("setSubmissions", submissions)
+      return state.submission
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
+
   async fetchSubmissionByUserId({ commit, state }, exhibitionSlug) {
     try {
       const res = await this.$axios.get(`/exhibitions/${exhibitionSlug}/userSubmission`)
@@ -182,6 +195,10 @@ export const mutations = {
     state.exhibition = exhibition
     if (exhibition.artworks) state.exhibition.artworks = JSON.parse(JSON.stringify(exhibition.artworks))
     else state.exhibition.artworks = []
+  },
+
+  setSubmissions(state, submissions) {
+    state.exhibitionSubmissions = submissions
   },
 
   addExhibition(state, exhibition) {

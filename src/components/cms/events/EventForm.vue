@@ -137,10 +137,10 @@
                     </b-form-group>
                   </div>
                 </b-tab>
-                <b-tab v-if="eventType == 'exhibitions'">
+                <b-tab v-if="eventType == 'exhibitions'" @click="GetSubmissions">
                   <template slot="title"> <i class="ti-image" />Submissions</template>
-                  <p>place holder for submissions</p>
-                  <SubmissionsTable :submissions="eventSubmissions" />
+                  <div v-show="loadingSubmissions">loading submissions</div>
+                  <SubmissionsTable v-show="!loadingSubmissions" :submissions="exhibitionSubmissions" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
@@ -172,6 +172,7 @@ import InputControl from "@/components/UI/InputControl"
 import ImageCropper from "@/components/UI/ImageCropper"
 import CKEditor from "@/components/UI/CKEditor"
 import DraggableList from "@/components/UI/DraggableList"
+import SubmissionsTable from "./SubmissionsTable"
 
 import { mapGetters } from "vuex"
 const moments = require("@/mixins/moments").default
@@ -185,6 +186,7 @@ export default {
     CKEditor,
     ImageCropper,
     DraggableList,
+    SubmissionsTable,
   },
 
   props: {
@@ -217,6 +219,7 @@ export default {
       eventDates: [null, null],
       saving: false,
       currentCancelButton: this.cancelButton,
+      loadingSubmissions: true,
     }
   },
   computed: {
@@ -226,8 +229,12 @@ export default {
     dateFormat() {
       return moments.dateFormat
     },
-    eventSubmissions() {
-      return []
+    exhibitionSubmissions() {
+      try {
+        return this.$store.state.cms.exhibitions.exhibitionSubmissions
+      } catch (error) {
+        return []
+      }
     },
   },
   created() {
@@ -239,6 +246,12 @@ export default {
     })
   },
   methods: {
+    async GetSubmissions() {
+      console.log("GetSubmissions")
+      this.loadingSubmissions = true
+      this.$store.dispatch("cms/exhibitions/fetchSubmissions", this.event.slug)
+      this.loadingSubmissions = false
+    },
     async onSave() {
       this.saving = true
       try {

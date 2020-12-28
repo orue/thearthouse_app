@@ -9,7 +9,7 @@
             striped
             hover
             :fields="fields"
-            :items="press"
+            :items="submissions"
             :per-page="perPage"
             :current-page="currentPage"
             :sort-by.sync="sortBy"
@@ -17,7 +17,7 @@
             :sort-compare="customSortCompare"
           >
             <template v-slot:cell(thumbUrl)="data">
-              <b-link @click="$router.push(`/cms/press/${data.item.slug}/edit`)">
+              <b-link @click="$router.push(`/cms/submissions/${data.item.slug}/edit`)">
                 <b-img thumbnail float rounded="0" :src="data.item.thumbUrl" />
                 <span class="title">
                   {{ data.item.title }}
@@ -27,9 +27,7 @@
             <template v-slot:cell(artistName)="data" class="col-sm-3">
               {{ data.item.artistName }}
             </template>
-            <template v-slot:cell(action)="data" class="col-sm-3">
-              approve | reject
-            </template>
+            <template v-slot:cell(action)="data" class="col-sm-3"> approve | reject </template>
           </b-table>
           <b-pagination
             v-model="currentPage"
@@ -77,7 +75,7 @@ export default {
       },
     }),
     rows() {
-      return this.press.length
+      return this.submissions.length
     },
   },
   watch: {
