@@ -65,7 +65,7 @@ export default {
     currentBid() {
       if (this.currentBidId) {
         return Number(this.bids[this.currentBidId].bid)
-      } else return Number(this.artwork.startingBid)
+      } else return 0
     },
     minimumBid() {
       return this.currentBid ? this.currentBid + 1 : this.artwork.startingBid
@@ -109,9 +109,10 @@ export default {
         if (!this.user.id) {
           this.$router.push("/login")
         } else {
+          this.bid = Number(this.bid)
           const bid = await this.$store.dispatch("frontEnd/artworks/placeBid", {
             auctionId: this.artwork.auction.id,
-            bid: this.bid,
+            bid: Number(this.bid),
           })
           this.$snotify.success(`You are now the high bidder at $${this.bid}`)
           this.$emit("bidPlaced", this.bid)
