@@ -1,10 +1,9 @@
 export default function ({ store, req, redirect, route, isDev }) {
   if (isDev) {
-    if (req.headers) {
+    if (req && req.headers) {
       const host = req.headers.host
       if (host) {
         if (host.startsWith("localhost")) {
-          console.log("isDev")
           return
         }
       }
