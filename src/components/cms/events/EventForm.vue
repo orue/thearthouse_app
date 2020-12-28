@@ -137,11 +137,9 @@
                     </b-form-group>
                   </div>
                 </b-tab>
-                <b-tab v-show="eventType == 'exhibitions'">
+                <b-tab v-if="eventType == 'exhibitions'">
                   <template slot="title"> <i class="ti-image" />Submissions</template>
-                  <p>
-                    place holder for submissions
-                  </p>
+                  <p>place holder for submissions</p>
                   <SubmissionsTable :submissions="eventSubmissions" />
                 </b-tab>
                 <b-tab>
@@ -158,12 +156,8 @@
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   <span>Save</span>
                 </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
-                  Cancel
-                </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">
-                  Cancel
-                </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">Cancel</b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">Cancel</b-btn>
               </b-tabs>
             </b-form>
           </div>
