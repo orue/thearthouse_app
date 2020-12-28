@@ -102,9 +102,7 @@
                   <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
                 </li>
                 <li>
-                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction">
-                    Local pickup is available
-                  </span>
+                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
                 </li>
               </ul>
               <div v-if="showCurrentAuction" class="pt-2">
@@ -117,10 +115,9 @@
                 </div>
                 <div class="col-md-6 item pt-1">
                   <div v-if="showBuyNow">
-                    <!-- <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
                       <span>Buy now</span>
-                    </b-button> -->
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                    </b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
                     <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
@@ -168,7 +165,7 @@
                   <span class="text-primary"><i class="ti-brush" />About the Work</span>
                 </template>
                 <div class="text-overflow overflow-auto">
-                  <CKViewer class="text-justify px-2 .scroll-text" :html-content="artwork.description" />
+                  <CKViewer class="text-justify px-2 .scroll-text" :html-content="artwork.description || ''" />
                 </div>
               </b-tab>
               <b-tab>
