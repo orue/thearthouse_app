@@ -88,6 +88,7 @@ export default {
       return this.expired && this.highestBidder
     },
     allowBid() {
+      // todo: do we need to verify payment method here?
       return this.$store.state.auth.user && this.$store.state.auth.user.emailVerified === true
     },
   },
