@@ -199,6 +199,10 @@ export const mutations = {
 
   setSubmissions(state, submissions) {
     state.exhibitionSubmissions = submissions
+      .filter((s) => s.formStartIndex >= 2)
+      .map((s) => {
+        return { ...s, thumbUrl: s.artworks[0].coverImageUrl }
+      })
   },
 
   addExhibition(state, exhibition) {
