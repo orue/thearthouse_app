@@ -38,7 +38,7 @@
                   <i class="fas fa-check" />
                 </button>
                 <button class="btn btn btn-danger btn-icon btn-secondary" @click="reject(data.item)">
-                  <i class="fas fa-stop" />
+                  <i class="fas fa-ban" />
                 </button>
               </div>
             </template>
