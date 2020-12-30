@@ -119,7 +119,7 @@ export default {
           const imageRef = storageRef.child(imagePath)
 
           await imageRef.put(file)
-          await this.checkImageDimensions(imagePath)
+          await this.checkImageDimensions(file)
 
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
@@ -144,12 +144,10 @@ export default {
         return image.imageUrl !== urlToRemove
       })
     },
-    async checkImageDimensions(imageUrl) {
+    async checkImageDimensions(image) {
       try {
-        const dimensionsResponse = await this.$axios.post("/images/dimensions", { imageUrl })
-        const dimensions = dimensionsResponse.data
-        if (Number(dimensions.width) < 1000 || Number(dimensions.height) < 1000) {
-          throw new Error(`Image dimensions are too small: width=${dimensions.width}; height=${dimensions.height}`)
+        if (Number(image.width) < 1000 || Number(image.height) < 1000) {
+          throw new Error(`Image dimensions are too small: width=${image.width}; height=${image.height}`)
         }
       } catch (error) {
         throw new Error(error.message)
