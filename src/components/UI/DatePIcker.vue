@@ -5,6 +5,7 @@
         v-model="formattedValue"
         value-type="format"
         placeholder="Select Date"
+        type="datetime"
         :format="dateFormat"
         @change="onChange"
         @keydown.enter.prevent="() => {}"
