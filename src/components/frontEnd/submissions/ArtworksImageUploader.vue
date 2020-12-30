@@ -145,12 +145,8 @@ export default {
       })
     },
     async checkImageDimensions(image) {
-      try {
-        if (Number(image.width) < 1000 || Number(image.height) < 1000) {
-          throw new Error(`Image dimensions are too small: width=${image.width}; height=${image.height}`)
-        }
-      } catch (error) {
-        throw new Error(error.message)
+      if (Number(image.width) < 1000 || Number(image.height) < 1000) {
+        throw new Error(`Image dimensions are too small: width=${image.width}; height=${image.height}`)
       }
     },
   },

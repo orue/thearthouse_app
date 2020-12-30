@@ -102,9 +102,9 @@ export const actions = {
     }
   },
 
-  async fetchSubmissions({ commit, state }, exhibitionSlug) {
+  async fetchSubmissionArtworks({ commit, state }, exhibitionSlug) {
     try {
-      const res = await this.$axios.get(`/exhibitions/${exhibitionSlug}/submissions`)
+      const res = await this.$axios.get(`/exhibitions/${exhibitionSlug}/submissions/artworks`)
       const submissions = res.data
       commit("setSubmissions", submissions)
       return state.submission

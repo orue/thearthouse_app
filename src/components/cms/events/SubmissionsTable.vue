@@ -62,8 +62,10 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
+        { key: "submissionId", sortable: false },
         { key: "artistName", sortable: false },
         { key: "thumbUrl", label: "Title", sortable: true },
+        { key: "status", sortable: true },
         { key: "action", sortable: false },
       ],
     }
