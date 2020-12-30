@@ -41,6 +41,7 @@
                             placeholder="Select Dates"
                             class="from-control"
                             :format="dateFormat"
+                            type="datetime"
                           />
                         </client-only>
                       </b-form-group>
@@ -238,8 +239,8 @@ export default {
     },
   },
   created() {
-    if (this.event.eventStartDate) this.eventDates[0] = moments.ToString(this.event.eventStartDate)
-    if (this.event.eventEndDate) this.eventDates[1] = moments.ToString(this.event.eventEndDate)
+    if (this.event.eventStartDate) this.eventDates[0] = moments.ToDateTimeString(this.event.eventStartDate)
+    if (this.event.eventEndDate) this.eventDates[1] = moments.ToDateTimeString(this.event.eventEndDate)
     if (this.event.submissionDeadline)
       this.editedEvent.submissionDeadline = moments.ToDateTimeString(this.event.submissionDeadline)
     this.editedEvent.artworks = this.editedEvent.artworks.map((a) => {
