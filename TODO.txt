@@ -1,8 +1,32 @@
+- submission form
+  - styling (CO)
+  - artist statement and cv -- make required (MR)
+  - move welcome tab to a dedicated welcome page (MR)
+    - add a template for submissions text to CMS Settings (MR)
 
-- Check CSS for active link with nuxt-link (.nav-item a.nuxt-link-active {color: colorName;})
-- Register Plugins
+- CMS EventForm - Submissions tab
+  - data table: (MR)
+    - primary image
+    - title
+    - artist
+    - link to Submission detail page
 
+- CMS Submission detail page (MR)
 
-- Add error page
+- Viewing Room styling (CO)
 
-- add moment as a filter for the entire site
+- masonry views need to be ordered horizontally (CO + MR)
+
+- outside-artist/artworks/artwork-slug (MR)
+  - Buy Now --> Contact Artist
+
+- finalize auction - QA all functionality, including scheduling
+
+----------------------------------------------------------------
+
+new features:
+
+- auction functionality - change to ebay style bidding
+  - user inputs "max bid"
+
+- auction functionality - add new modal - require payment info in order to place a bid
