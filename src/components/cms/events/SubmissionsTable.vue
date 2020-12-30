@@ -34,10 +34,10 @@
             </template>
             <template v-slot:cell(action)="data" class="col-sm-3">
               <div>
-                <button class="btn btn btn-success btn-icon btn-secondary" @click="approve()">
+                <button class="btn btn btn-success btn-icon btn-secondary" @click="approve(data.item)">
                   <i class="fas fa-check" />
                 </button>
-                <button class="btn btn btn-danger btn-icon btn-secondary" @click="reject()">
+                <button class="btn btn btn-danger btn-icon btn-secondary" @click="reject(data.item)">
                   <i class="fas fa-stop" />
                 </button>
               </div>
@@ -110,11 +110,19 @@ export default {
         return false
       }
     },
-    approve(item) {
-      alert("approve " + item)
+    async approve(item) {
+      await this.$store.dispatch("cms/exhibitions/setSubmissionStatus", {
+        submissionId: item.submissionId,
+        artworkId: item.id,
+        status: "approved",
+      })
     },
-    reject(item) {
-      alert("reject " + item)
+    async reject(item) {
+      await this.$store.dispatch("cms/exhibitions/setSubmissionStatus", {
+        submissionId: item.submissionId,
+        artworkId: item.id,
+        status: "rejected",
+      })
     },
   },
 }

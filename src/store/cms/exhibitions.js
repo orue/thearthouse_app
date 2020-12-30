@@ -110,7 +110,6 @@ export const actions = {
       commit("setSubmissionArtworks", submissionArtworks)
       return state.submission
     } catch (error) {
-      console.error(error)
       return Promise.reject(error)
     }
   },
@@ -122,7 +121,6 @@ export const actions = {
       commit("setSubmission", submission)
       return state.submission
     } catch (error) {
-      console.error(error)
       return Promise.reject(error)
     }
   },
@@ -133,10 +131,25 @@ export const actions = {
       .then((res) => {
         const submission = res.data
         commit("setSubmission", submission)
+        commit("setSubmissionArtworks", submission.artworks)
         commit("setSubmissionArtworkId", artworkId)
         return state.submission
       })
-      .catch((error) => Promise.reject(error))
+      .catch((error) => {
+        return Promise.reject(error)
+      })
+  },
+
+  async setSubmissionStatus({ commit, state }, { submissionId, artworkId, status }) {
+    const payload = { status }
+    await this.$axios
+      .patch(`/exhibitions/${state.exhibition.slug}/submissions/${submissionId}/artworks/${artworkId}`, payload)
+      .then((res) => {
+        commit("setSubmissionStatus", { submissionId, artworkId, status })
+      })
+      .catch((error) => {
+        return Promise.reject(error)
+      })
   },
 
   async addSubmission({ commit, state }, { exhibitionSlug, submission }) {
@@ -242,6 +255,11 @@ export const mutations = {
 
   setSubmission(state, submission) {
     state.submission = submission
+  },
+
+  setSubmissionStatus(state, { submissionId, artworkId, status }) {
+    const submissionArtwork = state.submissionArtworks.find((a) => a.id == artworkId)
+    submissionArtwork.status = status
   },
 }
 

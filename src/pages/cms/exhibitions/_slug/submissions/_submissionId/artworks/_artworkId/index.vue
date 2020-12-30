@@ -16,7 +16,8 @@ import ArtworkForm from "@/components/cms/artworks/ArtworkForm"
 export default {
   layout: "dashboard",
   components: { ArtworkForm },
-  async fetch({ store, params }) {
+  async middleware({ store, redirect, params }) {
+    console.log({ params })
     await store.dispatch("cms/exhibitions/fetchSubmissionById", {
       exhibitionSlug: params.slug,
       submissionId: params.submissionId,
