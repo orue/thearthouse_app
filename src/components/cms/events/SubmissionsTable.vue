@@ -16,9 +16,14 @@
             :sort-desc.sync="sortDesc"
             :sort-compare="customSortCompare"
           >
-            <template v-slot:cell(thumbUrl)="data">
-              <b-link @click="$router.push(`/cms/submissions/${data.item.slug}/edit`)">
-                <b-img thumbnail float rounded="0" :src="data.item.thumbUrl" />
+            <template v-slot:cell(submissionId)="data">
+              <b-link @click="$router.push(`submissions/${data.item.submissionId}/artworks/${data.item.id}`)">
+                {{ data.item.submissionId }}
+              </b-link>
+            </template>
+            <template v-slot:cell(coverImageUrl)="data">
+              <b-link @click="$router.push(`submissions/${data.item.submissionId}/artworks/${data.item.id}`)">
+                <b-img thumbnail float rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
                 </span>
@@ -27,7 +32,16 @@
             <template v-slot:cell(artistName)="data" class="col-sm-3">
               {{ data.item.artistName }}
             </template>
-            <template v-slot:cell(action)="data" class="col-sm-3"> approve | reject </template>
+            <template v-slot:cell(action)="data" class="col-sm-3">
+              <div>
+                <button class="btn btn btn-success btn-icon btn-secondary" @click="approve()">
+                  <i class="fas fa-check" />
+                </button>
+                <button class="btn btn btn-danger btn-icon btn-secondary" @click="reject()">
+                  <i class="fas fa-stop" />
+                </button>
+              </div>
+            </template>
           </b-table>
           <b-pagination
             v-model="currentPage"
@@ -64,7 +78,7 @@ export default {
       fields: [
         { key: "submissionId", sortable: false },
         { key: "artistName", sortable: false },
-        { key: "thumbUrl", label: "Title", sortable: true },
+        { key: "coverImageUrl", label: "Title", sortable: true },
         { key: "status", sortable: true },
         { key: "action", sortable: false },
       ],
@@ -90,11 +104,17 @@ export default {
   },
   methods: {
     customSortCompare(a, b, key) {
-      if (key === "thumbUrl") {
+      if (key === "coverImageUrl") {
         return a["title"].localeCompare(b["title"])
       } else {
         return false
       }
+    },
+    approve(item) {
+      alert("approve " + item)
+    },
+    reject(item) {
+      alert("reject " + item)
     },
   },
 }

@@ -140,7 +140,7 @@
                 <b-tab v-if="eventType == 'exhibitions'" @click="GetSubmissions">
                   <template slot="title"> <i class="ti-image" />Submissions</template>
                   <div v-show="loadingSubmissions">loading submissions</div>
-                  <SubmissionsTable v-show="!loadingSubmissions" :submissions="exhibitionSubmissions" />
+                  <SubmissionsTable v-show="!loadingSubmissions" :submissions="submissionArtworks" />
                 </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-image" />Artworks</template>
@@ -229,9 +229,9 @@ export default {
     dateFormat() {
       return moments.dateFormat
     },
-    exhibitionSubmissions() {
+    submissionArtworks() {
       try {
-        return this.$store.state.cms.exhibitions.exhibitionSubmissions
+        return this.$store.state.cms.exhibitions.submissionArtworks
       } catch (error) {
         return []
       }

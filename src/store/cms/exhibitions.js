@@ -10,8 +10,9 @@ export const state = () => ({
     pageSize: 6,
     pageNum: 1,
   },
-  exhibitionSubmissions: [],
+  submissionArtworks: [],
   submission: {},
+  submissionArtworkId: undefined,
 })
 
 export const actions = {
@@ -105,8 +106,8 @@ export const actions = {
   async fetchSubmissionArtworks({ commit, state }, exhibitionSlug) {
     try {
       const res = await this.$axios.get(`/exhibitions/${exhibitionSlug}/submissions/artworks`)
-      const submissions = res.data
-      commit("setSubmissions", submissions)
+      const submissionArtworks = res.data
+      commit("setSubmissionArtworks", submissionArtworks)
       return state.submission
     } catch (error) {
       console.error(error)
@@ -126,12 +127,13 @@ export const actions = {
     }
   },
 
-  async fetchSubmissionById({ commit, state }, { exhibitionSlug, submissionId }) {
+  async fetchSubmissionById({ commit, state }, { exhibitionSlug, submissionId, artworkId }) {
     await this.$axios
       .get(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}`)
       .then((res) => {
         const submission = res.data
         commit("setSubmission", submission)
+        commit("setSubmissionArtworkId", artworkId)
         return state.submission
       })
       .catch((error) => Promise.reject(error))
@@ -197,12 +199,12 @@ export const mutations = {
     else state.exhibition.artworks = []
   },
 
-  setSubmissions(state, submissions) {
-    state.exhibitionSubmissions = submissions
-      .filter((s) => s.formStartIndex >= 2)
-      .map((s) => {
-        return { ...s, thumbUrl: s.artworks[0].coverImageUrl }
-      })
+  setSubmissionArtworks(state, submissionArtworks) {
+    state.submissionArtworks = submissionArtworks
+  },
+
+  setSubmissionArtworkId(state, submissionArtworkId) {
+    state.submissionArtworkId = submissionArtworkId
   },
 
   addExhibition(state, exhibition) {
@@ -255,5 +257,12 @@ export const getters = {
   },
   getArtworkData(state) {
     return state.artworkData
+  },
+  submissionArtwork(state) {
+    if (state.submissionArtworks)
+      return state.submissionArtworks.find((a) => {
+        return a.id == state.submissionArtworkId
+      })
+    else return {}
   },
 }

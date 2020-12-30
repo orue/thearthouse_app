@@ -20,7 +20,7 @@
 - outside-artist/artworks/artwork-slug (MR)
   - Buy Now --> Contact Artist
 
-
+- finalize auction - QA all functionality, including scheduling
 
 ----------------------------------------------------------------
 
