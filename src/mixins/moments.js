@@ -1,7 +1,7 @@
 import moment from "moment"
 
 const _dateFormat = "MM-DD-YYYY"
-const _dateTimeFormat = "YYYY-MM-DD HH:mm:ss"
+const _dateTimeFormat = "YYYY-MM-DD hh:mm a"
 
 export default {
   data() {
