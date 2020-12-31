@@ -129,7 +129,7 @@
                     :enabled="remainingArtworks > 0"
                     :exhibition-id="exhibition.id || 'undefined'"
                     :submission-id="submission.id || 'undefined'"
-                    :artwork="artwork"
+                    :artwork="selectedArtwork"
                     @addArtwork="AddArtwork"
                     @saveArtwork="SaveArtwork"
                   />
@@ -220,7 +220,7 @@ export default {
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
-      artwork: undefined,
+      selectedArtwork: undefined,
       artistStatement: null,
       cvResume: null,
     }
@@ -401,7 +401,7 @@ export default {
       this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
-      this.artwork = artwork
+      this.selectedArtwork = { ...artwork, key: artwork.id }
       this.$bvModal.show("add-artwork")
     },
     async checkArtistInfo() {

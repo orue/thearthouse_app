@@ -119,6 +119,11 @@ export default {
       this.showModal()
     }
   },
+  watch: {
+    artwork() {
+      this.title = this.artwork.title
+    },
+  },
   methods: {
     showModal() {
       // this.title = ""
