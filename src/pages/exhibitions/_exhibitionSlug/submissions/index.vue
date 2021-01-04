@@ -409,6 +409,8 @@ export default {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
+        if (!this.artistStatement && !this.cvResume) throw new Error("Plesae provide an artist statement or a CV")
+
         if (this.submission.formStartIndex && this.submission.formStartIndex > 1) {
           await this.$store.dispatch("cms/exhibitions/editSubmission", {
             exhibitionSlug: this.exhibition.slug,
