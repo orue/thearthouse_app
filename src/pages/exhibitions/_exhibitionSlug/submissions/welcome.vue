@@ -55,12 +55,7 @@
 
           <!-- welcome message -->
           <div class="tabs-style">
-            <p>
-              Artwork submitted for this exhibition by artists not currently represented by The Art House Gallery will not be
-              offered for sale. Artists are required to provide contact information and/or a link to allow individuals not
-              representing the gallery to contact the artist with inquiries about their work.
-            </p>
-
+            <CKViewer :html-content="submissionsText" />
             <div v-show="submission.id">
               You have a partially-complete submission --
               <nuxt-link to="../submissions"> continue your submission </nuxt-link>
@@ -76,15 +71,13 @@
 </template>
 
 <script>
-import { mapState } from "vuex"
-import Email from "@/components/UI/Email.vue"
-import Address from "@/components/UI/Address.vue"
-import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
-import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
-import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
+import { mapState, mapGetters } from "vuex"
+
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "ExhibitionSubmissions",
+  components: { CKViewer },
   computed: {
     ...mapState({
       exhibition: (state) => {
@@ -97,6 +90,7 @@ export default {
         return state.user.user
       },
     }),
+    ...mapGetters("resources", ["submissionsText"]),
     loggedIn() {
       return this.user.id && this.user.anonymous !== true
     },

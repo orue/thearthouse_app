@@ -1,6 +1,5 @@
 - submission form
   - styling (CO)
-  - artist statement and cv -- make required (MR)
   - move welcome tab to a dedicated welcome page (MR)
     - add a template for submissions text to CMS Settings (MR)
 
