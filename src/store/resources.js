@@ -140,6 +140,9 @@ export const getters = {
   about(state) {
     return state.settings.about
   },
+  submissionsText(state) {
+    return state.settings.submissionsText
+  },
   cookiePolicy(state) {
     return state.settings.cookiePolicy
   },

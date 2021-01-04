@@ -129,7 +129,7 @@
                     :enabled="remainingArtworks > 0"
                     :exhibition-id="exhibition.id || 'undefined'"
                     :submission-id="submission.id || 'undefined'"
-                    :artwork="artwork"
+                    :artwork="selectedArtwork"
                     @addArtwork="AddArtwork"
                     @saveArtwork="SaveArtwork"
                   />
@@ -220,7 +220,7 @@ export default {
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
-      artwork: undefined,
+      selectedArtwork: undefined,
       artistStatement: null,
       cvResume: null,
     }
@@ -401,7 +401,7 @@ export default {
       this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
-      this.artwork = artwork
+      this.selectedArtwork = { ...artwork, key: artwork.id }
       this.$bvModal.show("add-artwork")
     },
     async checkArtistInfo() {
@@ -409,6 +409,8 @@ export default {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
+        if (!this.artistStatement && !this.cvResume) throw new Error("Plesae provide an artist statement or a CV")
+
         if (this.submission.formStartIndex && this.submission.formStartIndex > 1) {
           await this.$store.dispatch("cms/exhibitions/editSubmission", {
             exhibitionSlug: this.exhibition.slug,
