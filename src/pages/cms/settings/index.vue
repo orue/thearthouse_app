@@ -42,6 +42,11 @@
                   <CKEditor v-model="aboutContent" :body="aboutContent" :image-folder="resourceImageFolder" />
                 </b-tab>
                 <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />Submissions</template>
+                  Submissions welcome page text:
+                  <CKEditor v-model="submissionsText" :body="submissionsText" :image-folder="resourceImageFolder" />
+                </b-tab>
+                <b-tab>
                   <template slot="title"> <i class="ti-pencil-alt" />Policies</template>
                   <b-tabs content-class="mt-3" :lazy="true">
                     <b-tab>
@@ -236,6 +241,7 @@ export default {
       artists: {},
       editedContactInfo: {},
       aboutContent: "",
+      submissionsText: "",
       cookiePolicy: "",
       privacyPolicy: "",
       returnPolicy: "",
@@ -258,6 +264,7 @@ export default {
 
     this.editedContactInfo = { ...this.$store.getters["cms/settings/galleryContactInfo"] }
     this.aboutContent = this.$store.getters["cms/settings/about"]
+    this.submissionsText = this.$store.getters["cms/settings/submissionsText"]
     this.cookiePolicy = this.$store.getters["cms/settings/cookiePolicy"]
     this.privacyPolicy = this.$store.getters["cms/settings/privacyPolicy"]
     this.termsOfUse = this.$store.getters["cms/settings/termsOfUse"]
@@ -279,6 +286,7 @@ export default {
           bannerImages: this.bannerImages,
           homePageTiles: this.homePageTiles,
           about: this.aboutContent,
+          submissionsText: this.submissionsText,
           cookiePolicy: this.cookiePolicy,
           privacyPolicy: this.privacyPolicy,
           termsOfUse: this.termsOfUse,
