@@ -13,6 +13,7 @@ export const state = () => ({
   submissionArtworks: [],
   submission: {},
   submissionArtworkId: undefined,
+  submissionArtwork: {},
 })
 
 export const actions = {
@@ -140,6 +141,19 @@ export const actions = {
       })
   },
 
+  async fetchSubmissionArtworkById({ commit, state }, { exhibitionSlug, submissionId, artworkId }) {
+    await this.$axios
+      .get(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}`)
+      .then((res) => {
+        const artwork = res.data
+        commit("setSubmissionArtwork", artwork)
+        return state.submission
+      })
+      .catch((error) => {
+        return Promise.reject(error)
+      })
+  },
+
   async setSubmissionStatus({ commit, state }, { submissionId, artworkId, status }) {
     const payload = { status }
     await this.$axios
@@ -257,6 +271,10 @@ export const mutations = {
     state.submission = submission
   },
 
+  setSubmissionArtwork(state, submissionArtwork) {
+    state.submissionArtwork = submissionArtwork
+  },
+
   setSubmissionStatus(state, { submissionId, artworkId, status }) {
     const submissionArtwork = state.submissionArtworks.find((a) => a.id == artworkId)
     submissionArtwork.status = status
@@ -277,7 +295,9 @@ export const getters = {
     return state.artworkData
   },
   submissionArtwork(state) {
-    if (state.submissionArtworks)
+    if (state.submissionArtwork) {
+      return state.submissionArtwork
+    } else if (state.submissionArtworks)
       return state.submissionArtworks.find((a) => {
         return a.id == state.submissionArtworkId
       })
