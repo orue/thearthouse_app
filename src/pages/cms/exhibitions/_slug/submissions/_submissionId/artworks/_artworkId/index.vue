@@ -5,7 +5,6 @@
     :title="'Review Artwork'"
     :artwork="artwork"
     :referrer="referrer"
-    @cancelEdit="onCanceled"
   />
 </template>
 
@@ -14,11 +13,11 @@ import { mapGetters } from "vuex"
 import SubmissionArtworkForm from "@/components/cms/events/SubmissionArtworkForm"
 
 export default {
+  name: "EditSubmissionArtwork",
   layout: "dashboard",
   components: { SubmissionArtworkForm },
   async middleware({ store, redirect, params }) {
-    console.log({ params })
-    await store.dispatch("cms/exhibitions/fetchSubmissionById", {
+    await store.dispatch("cms/exhibitions/fetchSubmissionArtworkById", {
       exhibitionSlug: params.slug,
       submissionId: params.submissionId,
       artworkId: params.artworkId,

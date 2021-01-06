@@ -17,7 +17,7 @@
             </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="cmsFormThumbUrl" class="cms-img-artwork" />
+                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-artwork" />
               </div>
               <div class="pl-1">
                 <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
@@ -41,7 +41,7 @@
                     </div>
                     <div class="col-sm-4">
                       <InputControl v-model="editedArtwork.title" :title="'Title'" />
-                      <InputControl v-model="editedArtwork.artistName" :title="'Artist Name'" />
+                      <InputControl v-model="artistName" :title="'Artist Name'" />
                       <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" />
                       <InputControl v-model="editedArtwork.materials" :title="'Materials'" />
                       <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
@@ -56,7 +56,7 @@
                       <p>Units: Inch</p>
                     </div>
                     <div class="col-sm-8">
-                      <SizeForm v-model="size" />
+                      <SizeForm v-model="editedArtwork.size" />
                     </div>
                   </div>
                 </b-tab>
@@ -121,11 +121,7 @@
 
                 <hr />
                 <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit"> Save </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit"> Cancel </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew"> Cancel </b-btn>
-                <b-btn v-show="artistSlug" variant="primary" @click="addAnother">
-                  Add another artwork for {{ artistName || artistSlug }}
-                </b-btn>
+                <b-btn variant="light" @click="onCancelEdit"> Cancel </b-btn>
               </b-tabs>
             </b-form>
           </div>
@@ -144,7 +140,6 @@ import SwitchControl from "@/components/UI/SwitchControl"
 import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
-import CheckBoxList from "@/components/UI/CheckBoxList"
 import DraggableList from "@/components/UI/DraggableList"
 
 import { mapGetters } from "vuex"
@@ -160,7 +155,6 @@ export default {
     YearPicker,
     CKEditor,
     DropDown,
-    CheckBoxList,
     ArtworksImageUploader,
     DraggableList,
     SizeForm,
@@ -189,13 +183,6 @@ export default {
         return { title: "", url: "" }
       },
     },
-    cancelButton: {
-      type: String,
-      required: false,
-      default() {
-        return "cancelEdit"
-      },
-    },
   },
   data() {
     return {
@@ -206,7 +193,6 @@ export default {
       selectedImageUrl: "",
       saving: false,
       uploadingFile: false,
-      currentCancelButton: this.cancelButton,
       size: { height: this.artwork.height, width: this.artwork.width, depth: this.artwork.depth },
     }
   },
@@ -227,23 +213,18 @@ export default {
     imageFolder() {
       return `artworks/${this.artwork.id}`
     },
-    artistNames() {
-      return this.artists.map((artist) => {
-        return artist.name
-      })
-    },
     cmsFormThumbUrl() {
       if (this.editedArtwork.images.length > 0) return this.editedArtwork.images[0].cmsFormThumbUrl
       else return ""
     },
+    artistInfo() {
+      return this.editedArtwork.artistInfo || {}
+    },
+    artistAddress() {
+      return this.artistInfo.address || {}
+    },
   },
   watch: {
-    artistName() {
-      const artist = this.artists.find((artist) => {
-        return artist.name === this.artistName
-      })
-      if (artist) this.artistSlug = artist.slug
-    },
     editedArtwork() {
       if (this.editedArtwork.salesFlag !== "For Sale") {
         this.editedArtwork.buyNowFlag = ""
@@ -254,18 +235,10 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch("cms/artists/fetchArtists")
     this.refreshContent()
   },
   methods: {
     refreshContent() {
-      if (this.editedArtwork.artist) {
-        this.artistName = this.editedArtwork.artist.name
-        this.artistSlug = this.editedArtwork.artist.slug
-      } else {
-        this.artistName = ""
-        this.artistSlug = "undefined"
-      }
       if (this.editedArtwork.publishDate) this.editedArtwork.publishDate = moments.ToString(this.editedArtwork.publishDate)
       this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
         return this.editedArtwork.images[imageName].imageUrl
@@ -273,6 +246,8 @@ export default {
 
       const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
       if (coverImageUrl) this.coverImageUrl = coverImageUrl
+
+      this.artistName = this.artistAddress.name || ""
     },
     getCoverImage(coverImageUrl) {
       const coverImage = this.editedArtwork.images.find((i) => {
@@ -287,21 +262,11 @@ export default {
       this.editedArtwork.depth = this.size.depth
 
       this.saving = true
-      if (this.artistName) {
-        // sync up the artist id with the name
-        const artist = this.artists.find((artist) => {
-          return artist.name === this.artistName
-        })
-        if (artist) {
-          this.editedArtwork.artist = { slug: artist.slug, name: artist.name }
-        }
-      }
       this.editedArtwork.publishDate = moments.ToDateMoment(this.editedArtwork.publishDate)
 
       this.$store
         .dispatch("cms/artworks/editArtwork", this.editedArtwork)
         .then((newEditedArtwork) => {
-          this.currentCancelButton = "cancelEdit"
           this.editedArtwork = { ...newEditedArtwork }
           this.$snotify.success("Succesfully updated!", {
             timeout: 2000,
@@ -319,17 +284,6 @@ export default {
     },
     onCancelEdit() {
       this.$emit("cancelEdit", this.editedArtwork)
-    },
-    onCancelNew() {
-      this.$emit("cancelNew", this.editedArtwork)
-    },
-    addAnother() {
-      if (this.artistSlug) {
-        debugger
-        this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
-        const url = `/cms/artworks/new`
-        this.$router.push(url)
-      }
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
