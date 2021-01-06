@@ -1,5 +1,5 @@
 <template>
-  <ArtworkForm
+  <SubmissionArtworkForm
     v-if="artwork.id"
     :key="artwork.id"
     :title="'Review Artwork'"
@@ -11,11 +11,11 @@
 
 <script>
 import { mapGetters } from "vuex"
-import ArtworkForm from "@/components/cms/artworks/ArtworkForm"
+import SubmissionArtworkForm from "@/components/cms/events/SubmissionArtworkForm"
 
 export default {
   layout: "dashboard",
-  components: { ArtworkForm },
+  components: { SubmissionArtworkForm },
   async middleware({ store, redirect, params }) {
     console.log({ params })
     await store.dispatch("cms/exhibitions/fetchSubmissionById", {
