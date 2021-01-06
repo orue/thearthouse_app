@@ -81,7 +81,7 @@
                             v-model="editedArtwork.images"
                             :title="'Upload Additional Images'"
                             :target-folder="imageFolder"
-                            :dispatch-action="'cms/artworks/addImage'"
+                            :dispatch-action="'cms/exhibitions/addSubmissionImage'"
                             @selectedImage="updateSelectedImage"
                             @fileUploadStarted="fileUploadStarted"
                             @fileUploadFinished="fileUploadFinished"
@@ -183,6 +183,7 @@ export default {
         return { title: "", url: "" }
       },
     },
+    exhibitionSlug: { type: String, required: true },
   },
   data() {
     return {
@@ -198,14 +199,7 @@ export default {
   },
   computed: {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
-    ...mapGetters("resources", [
-      "classification",
-      "medium",
-      "artworkCategories",
-      "salesFlagOptions",
-      "buyNowOptions",
-      "shippingTypes",
-    ]),
+    ...mapGetters("resources", ["classification"]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     artistUrl() {
       return `artists/${this.artistSlug}`
@@ -222,16 +216,6 @@ export default {
     },
     artistAddress() {
       return this.artistInfo.address || {}
-    },
-  },
-  watch: {
-    editedArtwork() {
-      if (this.editedArtwork.salesFlag !== "For Sale") {
-        this.editedArtwork.buyNowFlag = ""
-        this.editedArtwork.shippingType = ""
-        this.editedArtwork.domesticShipping = ""
-        this.editedArtwork.internationalShipping = ""
-      }
     },
   },
   created() {
@@ -262,18 +246,19 @@ export default {
       this.editedArtwork.depth = this.size.depth
 
       this.saving = true
-      this.editedArtwork.publishDate = moments.ToDateMoment(this.editedArtwork.publishDate)
+      this.editedArtwork.artistInfo.address.name = this.artistName
+      debugger
 
       this.$store
-        .dispatch("cms/artworks/editArtwork", this.editedArtwork)
+        .dispatch("cms/exhibitions/editSubmissionArtwork", {
+          exhibitionSlug: this.exhibitionSlug,
+          submissionId: this.artwork.submissionId,
+          artwork: { ...this.editedArtwork, artistName: this.artistName },
+        })
         .then((newEditedArtwork) => {
           this.editedArtwork = { ...newEditedArtwork }
-          this.$snotify.success("Succesfully updated!", {
-            timeout: 2000,
-            showProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-          })
+          this.refreshContent()
+          this.$snotify.success("Succesfully updated!")
         })
         .catch((error) => {
           this.$snotify.error(error.message, { duration: 3000 })
@@ -294,7 +279,6 @@ export default {
       this.editedArtwork.images = this.artworkImages
     },
     fileUploadStarted() {
-      console.log("fileUploadStarted")
       this.uploadingFile = true
     },
     fileUploadFinished() {
