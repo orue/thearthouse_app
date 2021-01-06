@@ -1,7 +1,6 @@
 const env = require("./env.config")
 
 module.exports = {
-  mode: "universal",
   srcDir: "src/",
   buildDir: "functions/.nuxt",
   telemetry: false,
