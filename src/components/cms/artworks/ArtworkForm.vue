@@ -193,15 +193,9 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit">
-                  Save
-                </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
-                  Cancel
-                </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">
-                  Cancel
-                </b-btn>
+                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit"> Save </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit"> Cancel </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew"> Cancel </b-btn>
                 <b-btn v-show="artistSlug" variant="primary" @click="addAnother">
                   Add another artwork for {{ artistName || artistSlug }}
                 </b-btn>
@@ -404,7 +398,6 @@ export default {
     },
     addAnother() {
       if (this.artistSlug) {
-        debugger
         this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
         const url = `/cms/artworks/new`
         this.$router.push(url)
