@@ -200,6 +200,7 @@
 
 <script>
 import { mapState } from "vuex"
+import moments from "@/mixins/moments"
 
 import Email from "@/components/UI/Email.vue"
 import Address from "@/components/UI/Address.vue"
@@ -299,8 +300,16 @@ export default {
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
     const exhibition = store.state.frontEnd.exhibitions.exhibition
-    if (exhibition && exhibition.published === false) {
-      return redirect("/exhibitions")
+    if (exhibition) {
+      if (exhibition.published === false) return redirect("/exhibitions")
+
+      const submissionDeadline = moments.TimeStamp(exhibition.submissionDeadline)
+      const currentDate = moments.TimeStamp(Date.now())
+
+      if (submissionDeadline < currentDate) {
+        // maybe show a "submission past deadline" message here instead of redirecting
+        return redirect(`/exhibitions/${params.exhibitionSlug}`)
+      }
     }
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
