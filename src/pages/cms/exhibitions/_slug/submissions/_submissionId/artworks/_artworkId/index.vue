@@ -4,6 +4,7 @@
     :key="artwork.id"
     :title="'Review Artwork'"
     :artwork="artwork"
+    :exhibition-slug="$route.params.slug"
     :referrer="referrer"
   />
 </template>
@@ -35,6 +36,9 @@ export default {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) {
         return this.$nuxt.context.from.fullPath
       } else return "/cms/exhibitions"
+    },
+    exhibitionSlug() {
+      return this.$route.params.slug
     },
   },
   methods: {

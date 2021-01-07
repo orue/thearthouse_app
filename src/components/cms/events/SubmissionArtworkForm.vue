@@ -247,7 +247,6 @@ export default {
 
       this.saving = true
       this.editedArtwork.artistInfo.address.name = this.artistName
-      debugger
 
       this.$store
         .dispatch("cms/exhibitions/editSubmissionArtwork", {

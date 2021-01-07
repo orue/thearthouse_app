@@ -187,6 +187,19 @@ export const actions = {
     }
   },
 
+  async editSubmissionArtwork({ commit, state }, { exhibitionSlug, submissionId, artwork }) {
+    try {
+      const res = await this.$axios.patch(
+        `/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artwork.id}`,
+        artwork
+      )
+      commit("setSubmissionArtwork", artwork)
+      return artwork
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
