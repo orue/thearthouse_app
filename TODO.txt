@@ -1,7 +1,5 @@
 - submission form
   - styling (CO)
-  - move welcome tab to a dedicated welcome page (MR)
-    - add a template for submissions text to CMS Settings (MR)
 
 - CMS EventForm - Submissions tab
   - data table: (MR)

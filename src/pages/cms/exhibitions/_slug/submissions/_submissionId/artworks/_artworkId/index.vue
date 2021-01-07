@@ -1,24 +1,24 @@
 <template>
-  <ArtworkForm
+  <SubmissionArtworkForm
     v-if="artwork.id"
     :key="artwork.id"
     :title="'Review Artwork'"
     :artwork="artwork"
+    :exhibition-slug="$route.params.slug"
     :referrer="referrer"
-    @cancelEdit="onCanceled"
   />
 </template>
 
 <script>
 import { mapGetters } from "vuex"
-import ArtworkForm from "@/components/cms/artworks/ArtworkForm"
+import SubmissionArtworkForm from "@/components/cms/events/SubmissionArtworkForm"
 
 export default {
+  name: "EditSubmissionArtwork",
   layout: "dashboard",
-  components: { ArtworkForm },
+  components: { SubmissionArtworkForm },
   async middleware({ store, redirect, params }) {
-    console.log({ params })
-    await store.dispatch("cms/exhibitions/fetchSubmissionById", {
+    await store.dispatch("cms/exhibitions/fetchSubmissionArtworkById", {
       exhibitionSlug: params.slug,
       submissionId: params.submissionId,
       artworkId: params.artworkId,
@@ -36,6 +36,9 @@ export default {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) {
         return this.$nuxt.context.from.fullPath
       } else return "/cms/exhibitions"
+    },
+    exhibitionSlug() {
+      return this.$route.params.slug
     },
   },
   methods: {

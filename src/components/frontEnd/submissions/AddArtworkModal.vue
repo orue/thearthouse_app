@@ -30,7 +30,7 @@
           <b-form-textarea v-model="editedArtwork.description" rows="5" />
         </b-form-group>
 
-        <SizeForm v-model="size" />
+        <SizeForm v-model="editedArtwork.size" />
 
         <b-row>
           <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" class="col-md-4" />
