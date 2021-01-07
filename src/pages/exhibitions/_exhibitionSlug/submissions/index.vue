@@ -132,6 +132,7 @@
                     :artwork="selectedArtwork"
                     @addArtwork="AddArtwork"
                     @saveArtwork="SaveArtwork"
+                    @AddArtworkPressed="openAddModal"
                   />
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
@@ -264,6 +265,19 @@ export default {
     },
     editedSubmission() {
       return { artistInfo: this.artistInfo, artworks: this.artworks }
+    },
+    paymentIntentSecret() {
+      return this.submission.paymentIntentSecret || ""
+    },
+    stripeAddress() {
+      return {
+        line1: this.address.address1,
+        line2: this.address.address2,
+        city: this.address.city,
+        country: this.address.selectedCountry,
+        postal_code: this.address.postalCode,
+        state: this.address.stateProvinceRegion,
+      }
     },
   },
   watch: {
@@ -400,8 +414,8 @@ export default {
       if (artwork.id === undefined) {
         artwork.id = this.artworks.length + 1
       }
-      console.log(`id = ${artwork.id}`)
       this.artworks.push(artwork)
+      this.selectedArtwork = undefined
     },
     SaveArtwork(artwork) {
       this.artworks = this.artworks.filter((a) => {
@@ -411,6 +425,10 @@ export default {
     },
     openEditModal(artwork) {
       this.selectedArtwork = { ...artwork, key: artwork.id }
+      this.$bvModal.show("add-artwork")
+    },
+    openAddModal() {
+      this.selectedArtwork = undefined
       this.$bvModal.show("add-artwork")
     },
     async checkArtistInfo() {
@@ -471,7 +489,7 @@ export default {
             ...this.editedSubmission,
             id: this.submission.id,
             status: "Created PaymentIntent",
-            formStartIndex: 4,
+            formStartIndex: 2,
           },
         })
 
@@ -507,6 +525,7 @@ export default {
           shipping: {
             name: `${this.fullName}`,
             phone: this.phone,
+            address: this.stripeAddress,
           },
           receipt_email: this.email,
         })
@@ -520,10 +539,10 @@ export default {
             if (result.paymentIntent.status === "succeeded") {
               self.$store
                 .dispatch("cms/exhibitions/editSubmission", {
-                  exhibitionId: this.exhibition.id,
+                  exhibitionId: self.exhibition.id,
                   submission: {
-                    ...this.editedSubmission,
-                    id: this.submission.id,
+                    ...self.editedSubmission,
+                    id: self.submission.id,
                     stripeResult: result,
                     status: "Pending Review",
                     formStartIndex: 5,

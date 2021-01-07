@@ -249,7 +249,6 @@ export default {
   },
   methods: {
     async GetSubmissions() {
-      console.log("GetSubmissions")
       this.loadingSubmissions = true
       this.$store.dispatch("cms/exhibitions/fetchSubmissionArtworks", this.event.slug)
       this.loadingSubmissions = false
