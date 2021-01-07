@@ -6,6 +6,7 @@
     :artwork="artwork"
     :exhibition-slug="$route.params.slug"
     :referrer="referrer"
+    @cancelEdit="onCanceled"
   />
 </template>
 
