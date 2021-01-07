@@ -132,6 +132,7 @@
                     :artwork="selectedArtwork"
                     @addArtwork="AddArtwork"
                     @saveArtwork="SaveArtwork"
+                    @AddArtworkPressed="openAddModal"
                   />
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
@@ -300,17 +301,17 @@ export default {
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
     const exhibition = store.state.frontEnd.exhibitions.exhibition
-    if (exhibition) {
-      if (exhibition.published === false) return redirect("/exhibitions")
+    // if (exhibition) {
+    //   if (exhibition.published === false) return redirect("/exhibitions")
 
-      const submissionDeadline = moments.TimeStamp(exhibition.submissionDeadline)
-      const currentDate = moments.TimeStamp(Date.now())
+    //   const submissionDeadline = moments.TimeStamp(exhibition.submissionDeadline)
+    //   const currentDate = moments.TimeStamp(Date.now())
 
-      if (submissionDeadline < currentDate) {
-        // maybe show a "submission past deadline" message here instead of redirecting
-        return redirect(`/exhibitions/${params.exhibitionSlug}`)
-      }
-    }
+    //   if (submissionDeadline < currentDate) {
+    //     // maybe show a "submission past deadline" message here instead of redirecting
+    //     return redirect(`/exhibitions/${params.exhibitionSlug}`)
+    //   }
+    // }
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
     if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
@@ -400,8 +401,8 @@ export default {
       if (artwork.id === undefined) {
         artwork.id = this.artworks.length + 1
       }
-      console.log(`id = ${artwork.id}`)
       this.artworks.push(artwork)
+      this.selectedArtwork = undefined
     },
     SaveArtwork(artwork) {
       this.artworks = this.artworks.filter((a) => {
@@ -411,6 +412,10 @@ export default {
     },
     openEditModal(artwork) {
       this.selectedArtwork = { ...artwork, key: artwork.id }
+      this.$bvModal.show("add-artwork")
+    },
+    openAddModal() {
+      this.selectedArtwork = undefined
       this.$bvModal.show("add-artwork")
     },
     async checkArtistInfo() {

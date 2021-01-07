@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex align-items-center p-3">
-    <b-btn class="btn rounded-0" variant="primary" :disabled="!enabled" @click="showModal">
+    <b-btn class="btn rounded-0" variant="primary" :disabled="!enabled" @click="initThenShowModal">
       <span>Add Artwork&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
@@ -125,7 +125,8 @@ export default {
   },
   watch: {
     artwork() {
-      this.editedArtwork = { ...this.artwork }
+      if (this.artwork !== undefined) this.editedArtwork = { ...this.artwork }
+      else this.initData()
     },
   },
   mounted() {
@@ -134,6 +135,22 @@ export default {
     }
   },
   methods: {
+    initData() {
+      this.editedArtwork = {
+        title: "",
+        description: "",
+        images: [],
+        publishYear: null,
+        materials: "",
+        size: { height: null, width: null, depth: null },
+        isFramed: false,
+        classification: "",
+        isEditioned: false,
+      }
+    },
+    initThenShowModal() {
+      this.$emit("AddArtworkPressed")
+    },
     showModal() {
       this.$bvModal.show("add-artwork")
     },
