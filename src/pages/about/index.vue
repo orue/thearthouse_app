@@ -21,7 +21,7 @@
         <div class="row">
           <div class="col-md-12">
             <div class="contact-info">
-              <CKViewer :html-content="about" />
+              <CKViewer :html-content="about" class="px-5 mx-5" />
             </div>
           </div>
         </div>
