@@ -400,7 +400,7 @@ export default {
     async onDelete() {
       try {
         const value = await this.$bvModal.msgBoxConfirm(
-          `Are you sure you want to remove ${this.recordType} "${this.recordIdentifier}"? \n ${this.customMessage}`,
+          `Are you sure you want to remove the artwork "${this.artwork.title}"?`,
           {
             title: "Delete Confirmation",
             size: "md",
