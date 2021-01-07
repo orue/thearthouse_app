@@ -266,6 +266,19 @@ export default {
     editedSubmission() {
       return { artistInfo: this.artistInfo, artworks: this.artworks }
     },
+    paymentIntentSecret() {
+      return this.submission.paymentIntentSecret || ""
+    },
+    stripeAddress() {
+      return {
+        line1: this.address.address1,
+        line2: this.address.address2,
+        city: this.address.city,
+        country: this.address.selectedCountry,
+        postal_code: this.address.postalCode,
+        state: this.address.stateProvinceRegion,
+      }
+    },
   },
   watch: {
     user() {
@@ -301,17 +314,17 @@ export default {
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
     const exhibition = store.state.frontEnd.exhibitions.exhibition
-    // if (exhibition) {
-    //   if (exhibition.published === false) return redirect("/exhibitions")
+    if (exhibition) {
+      if (exhibition.published === false) return redirect("/exhibitions")
 
-    //   const submissionDeadline = moments.TimeStamp(exhibition.submissionDeadline)
-    //   const currentDate = moments.TimeStamp(Date.now())
+      const submissionDeadline = moments.TimeStamp(exhibition.submissionDeadline)
+      const currentDate = moments.TimeStamp(Date.now())
 
-    //   if (submissionDeadline < currentDate) {
-    //     // maybe show a "submission past deadline" message here instead of redirecting
-    //     return redirect(`/exhibitions/${params.exhibitionSlug}`)
-    //   }
-    // }
+      if (submissionDeadline < currentDate) {
+        // maybe show a "submission past deadline" message here instead of redirecting
+        return redirect(`/exhibitions/${params.exhibitionSlug}`)
+      }
+    }
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
     if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
@@ -476,7 +489,7 @@ export default {
             ...this.editedSubmission,
             id: this.submission.id,
             status: "Created PaymentIntent",
-            formStartIndex: 4,
+            formStartIndex: 2,
           },
         })
 
@@ -512,6 +525,7 @@ export default {
           shipping: {
             name: `${this.fullName}`,
             phone: this.phone,
+            address: this.stripeAddress,
           },
           receipt_email: this.email,
         })
@@ -525,10 +539,10 @@ export default {
             if (result.paymentIntent.status === "succeeded") {
               self.$store
                 .dispatch("cms/exhibitions/editSubmission", {
-                  exhibitionId: this.exhibition.id,
+                  exhibitionId: self.exhibition.id,
                   submission: {
-                    ...this.editedSubmission,
-                    id: this.submission.id,
+                    ...self.editedSubmission,
+                    id: self.submission.id,
                     stripeResult: result,
                     status: "Pending Review",
                     formStartIndex: 5,
