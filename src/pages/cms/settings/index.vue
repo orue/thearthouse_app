@@ -110,6 +110,14 @@
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Submission Rejected</template>
+                      <CKEditor
+                        v-model="submissionRejectedTemplate"
+                        :body="submissionRejectedTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
                   </b-tabs>
                 </b-tab>
                 <b-tab>
@@ -256,6 +264,7 @@ export default {
       checkoutEmailTemplate: "",
       submissionEmailTemplate: "",
       submissionAcceptedTemplate: "",
+      submissionRejectedTemplate: "",
       auctionEndedTemplate: "",
       auctionWonTemplate: "",
       termsOfUse: "",
@@ -281,6 +290,7 @@ export default {
     this.checkoutEmailTemplate = this.$store.getters["cms/settings/checkoutEmailTemplate"]
     this.submissionEmailTemplate = this.$store.getters["cms/settings/submissionEmailTemplate"]
     this.submissionAcceptedTemplate = this.$store.getters["cms/settings/submissionAcceptedTemplate"]
+    this.submissionRejectedTemplate = this.$store.getters["cms/settings/submissionRejectedTemplate"]
     this.auctionEndedTemplate = this.$store.getters["cms/settings/auctionEndedTemplate"]
     this.auctionWonTemplate = this.$store.getters["cms/settings/auctionWonTemplate"]
 
@@ -304,6 +314,7 @@ export default {
           checkoutEmailTemplate: this.checkoutEmailTemplate,
           submissionEmailTemplate: this.submissionEmailTemplate,
           submissionAcceptedTemplate: this.submissionAcceptedTemplate,
+          submissionRejectedTemplate: this.submissionRejectedTemplate,
           auctionWonTemplate: this.auctionWonTemplate,
           auctionEndedTemplate: this.auctionEndedTemplate,
           galleryContactInfo: this.editedContactInfo,

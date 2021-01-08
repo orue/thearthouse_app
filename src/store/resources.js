@@ -146,6 +146,9 @@ export const getters = {
   submissionAcceptedTemplate(state) {
     return state.settings.submissionAcceptedTemplate
   },
+  submissionRejectedTemplate(state) {
+    return state.settings.submissionRejectedTemplate
+  },
   cookiePolicy(state) {
     return state.settings.cookiePolicy
   },
