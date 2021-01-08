@@ -102,6 +102,14 @@
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Submission Accepted</template>
+                      <CKEditor
+                        v-model="submissionAcceptedTemplate"
+                        :body="submissionAcceptedTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
                   </b-tabs>
                 </b-tab>
                 <b-tab>
@@ -247,6 +255,7 @@ export default {
       returnPolicy: "",
       checkoutEmailTemplate: "",
       submissionEmailTemplate: "",
+      submissionAcceptedTemplate: "",
       auctionEndedTemplate: "",
       auctionWonTemplate: "",
       termsOfUse: "",
@@ -271,6 +280,7 @@ export default {
     this.returnPolicy = this.$store.getters["cms/settings/returnPolicy"]
     this.checkoutEmailTemplate = this.$store.getters["cms/settings/checkoutEmailTemplate"]
     this.submissionEmailTemplate = this.$store.getters["cms/settings/submissionEmailTemplate"]
+    this.submissionAcceptedTemplate = this.$store.getters["cms/settings/submissionAcceptedTemplate"]
     this.auctionEndedTemplate = this.$store.getters["cms/settings/auctionEndedTemplate"]
     this.auctionWonTemplate = this.$store.getters["cms/settings/auctionWonTemplate"]
 
@@ -293,6 +303,7 @@ export default {
           returnPolicy: this.returnPolicy,
           checkoutEmailTemplate: this.checkoutEmailTemplate,
           submissionEmailTemplate: this.submissionEmailTemplate,
+          submissionAcceptedTemplate: this.submissionAcceptedTemplate,
           auctionWonTemplate: this.auctionWonTemplate,
           auctionEndedTemplate: this.auctionEndedTemplate,
           galleryContactInfo: this.editedContactInfo,

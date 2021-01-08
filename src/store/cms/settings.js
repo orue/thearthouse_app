@@ -9,6 +9,7 @@ export const state = () => ({
   returnPolicy: "",
   checkoutEmailTemplate: "",
   submissionEmailTemplate: "",
+  submissionAcceptedTemplate: "",
   auctionEndedTemplate: "",
   auctionWonTemplate: "",
   seoData: {},
@@ -37,6 +38,7 @@ export const actions = {
       returnPolicy,
       checkoutEmailTemplate,
       submissionEmailTemplate,
+      submissionAcceptedTemplate,
       auctionEndedTemplate,
       auctionWonTemplate,
       seoData,
@@ -82,6 +84,10 @@ export const actions = {
 
       if (submissionEmailTemplate && submissionEmailTemplate !== state.submissionEmailTemplate) {
         payload.submissionEmailTemplate = submissionEmailTemplate
+      }
+
+      if (submissionAcceptedTemplate && submissionAcceptedTemplate !== state.submissionAcceptedTemplate) {
+        payload.submissionAcceptedTemplate = submissionAcceptedTemplate
       }
 
       if (auctionEndedTemplate && auctionEndedTemplate !== state.auctionEndedTemplate) {
@@ -132,6 +138,7 @@ export const mutations = {
     state.returnPolicy = payload.returnPolicy
     state.checkoutEmailTemplate = payload.checkoutEmailTemplate
     state.submissionEmailTemplate = payload.submissionEmailTemplate
+    state.submissionAcceptedTemplate = payload.submissionAcceptedTemplate
     state.auctionEndedTemplate = payload.auctionEndedTemplate
     state.auctionWonTemplate = payload.auctionWonTemplate
     state.seoData = payload.seoData
@@ -181,6 +188,9 @@ export const getters = {
   },
   submissionEmailTemplate(state) {
     return state.submissionEmailTemplate
+  },
+  submissionAcceptedTemplate(state) {
+    return state.submissionAcceptedTemplate
   },
   auctionEndedTemplate(state) {
     return state.auctionEndedTemplate
