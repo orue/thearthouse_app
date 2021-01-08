@@ -129,11 +129,25 @@
                     placeholder="Enter review comments here"
                   />
                   <hr />
-                  Status: {{ editedArtwork.reviewStatus || "pending" }}
-                  <b-btn variant="success" @click="setSubmissionStatus('approved')"> Approve </b-btn>
-                  <b-btn variant="danger" @click="setSubmissionStatus('rejected')"> Reject </b-btn>
+                  Status: {{ editedArtwork.reviewStatus || "Pending" }}
+                  <b-btn
+                    variant="success"
+                    :disabled="editedArtwork.reviewStatus === 'Approved'"
+                    @click="setSubmissionStatus('Approved')"
+                  >
+                    Approve
+                  </b-btn>
+                  <b-btn
+                    variant="danger"
+                    :disabled="editedArtwork.reviewStatus === 'Rejected'"
+                    @click="setSubmissionStatus('Rejected')"
+                  >
+                    Reject
+                  </b-btn>
                   <hr />
-                  <b-btn variant="primary" @click="sendEmail"> Send Email </b-btn>
+                  <b-btn variant="primary" :disable="editedArtwork.reviewStatus === undefined" @click="sendEmail">
+                    Send Email
+                  </b-btn>
                 </b-tab>
 
                 <hr />
