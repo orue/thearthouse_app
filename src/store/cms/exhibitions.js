@@ -154,12 +154,12 @@ export const actions = {
       })
   },
 
-  async setSubmissionStatus({ commit, state }, { submissionId, artworkId, status }) {
-    const payload = { status }
+  async setSubmissionStatus({ commit, state }, { exhibitionSlug, submissionId, artworkId, reviewStatus, reviewComments }) {
+    const payload = { reviewStatus, reviewComments }
     await this.$axios
-      .patch(`/exhibitions/${state.exhibition.slug}/submissions/${submissionId}/artworks/${artworkId}`, payload)
+      .patch(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}`, payload)
       .then((res) => {
-        commit("setSubmissionStatus", { submissionId, artworkId, status })
+        commit("setSubmissionStatus", { submissionId, artworkId, reviewStatus, reviewComments })
       })
       .catch((error) => {
         return Promise.reject(error)
@@ -288,9 +288,15 @@ export const mutations = {
     state.submissionArtwork = submissionArtwork
   },
 
-  setSubmissionStatus(state, { submissionId, artworkId, status }) {
+  setSubmissionStatus(state, { submissionId, artworkId, reviewStatus, reviewComments }) {
+    state.submissionArtwork.reviewStatus = reviewStatus
+    state.submissionArtwork.reviewComments = reviewComments
+
     const submissionArtwork = state.submissionArtworks.find((a) => a.id == artworkId)
-    submissionArtwork.status = status
+    if (submissionArtwork) {
+      submissionArtwork.reviewStatus = reviewStatus
+      submissionArtwork.reviewComments = reviewComments
+    }
   },
 }
 
