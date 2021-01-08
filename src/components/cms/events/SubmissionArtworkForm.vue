@@ -328,6 +328,8 @@ export default {
         reviewStatus: reviewStatus,
         reviewComments: this.editedArtwork.reviewComments,
       })
+      this.editedArtwork.reviewStatus = reviewStatus
+      this.$snotify.success("Successfully set submission status")
     },
     sendEmail() {
       this.$snotify.error("this feature is not implemented yet")
