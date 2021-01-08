@@ -1,40 +1,31 @@
-- submission form
-  - styling (CO)
+- Viewing Room styling (CO)
+- Front end submission form styling (CO)
 
-- CMS EventForm - Submissions tab
-  - data table: (MR)
-    - primary image
-    - title
-    - artist
-    - link to Submission detail page
+
+- CMS EventForm (MR)
+  - Submissions tab
+    - data table:
+      - get status to show up in the table
+  - Artworks tab
+    - include submissionArtworks where reviewStatus === "Approved"
+
 
 - CMS Submission detail page (MR)
+  - add send email functionality
+  - add cms settings templates
+    - Approved
+    - Rejected
 
-- Viewing Room styling (CO)
 
 - masonry views need to be ordered horizontally (CO + MR)
+  - possible solution: https://jbaysolutions.github.io/vue-grid-layout/
+
 
 - outside-artist/artworks/artwork-slug (MR)
   - Buy Now --> Contact Artist
 
-- finalize auction - QA all functionality, including scheduling
-
-----------------------------------------------------------------
-
-new features:
-
-- auction functionality - change to ebay style bidding
-  - ebay style auction
-    - user inputs a max bid instead of a bid
-    - the user's max bid is tracked by the system but is not shown to other users
-    - when a bid is placed:
-      - compare the new bid to the current "max bid"
-        - if the new bid is less than OR EQUAL TO the current max bid ...
-          - the old user is still the highest bidder
-          - increase the current bid to the new bid
-        - if the new bid is higher than the current max bid ...
-          - the new user is now the highest bidder
-          - set the new current bid to the old max bid PLUS ONE DOLLAR
-
 
 - auction functionality - add new modal - require payment info in order to place a bid
+
+
+- finalize auction - QA all functionality, including scheduling
