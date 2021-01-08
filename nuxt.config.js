@@ -1,7 +1,6 @@
 const env = require("./env.config")
 
 module.exports = {
-  mode: "universal",
   srcDir: "src/",
   buildDir: "functions/.nuxt",
   telemetry: false,
@@ -79,7 +78,7 @@ module.exports = {
     { src: "~/plugins/vue-advanced-cropper", ssr: false },
     { src: "~/plugins/vue-datepicker", ssr: false },
     { src: "~/plugins/vue-backtotop", ssr: false },
-    { src: "~/plugins/paginate.js", mode: "client", ssr: false },
+    { src: "~/plugins/paginate.js", ssr: false },
     { src: "~/plugins/vueperslides", ssr: false },
     { src: "~/plugins/vue-cool-lightbox", ssr: false },
     { src: "~/plugins/vue-form-wizard", ssr: false },

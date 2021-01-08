@@ -1,11 +1,13 @@
 export default function ({ store, req, redirect, route, isDev }) {
-  if (isDev === true) {
-    return
-  }
-
-  const openRoutes = ["/", "/login"]
-  if (!openRoutes.includes(route.path) && store.state.auth.user == null) {
-    redirect(`/login?redirect=${route.path}`)
+  if (isDev) {
+    if (req && req.headers) {
+      const host = req.headers.host
+      if (host) {
+        if (host.startsWith("localhost")) {
+          return
+        }
+      }
+    }
   }
 
   if (isCMSRoute(route)) {

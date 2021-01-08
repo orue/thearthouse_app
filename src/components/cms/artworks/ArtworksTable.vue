@@ -6,6 +6,7 @@
           <b-table
             id="table-list"
             responsive
+            fixed
             striped
             hover
             :fields="fields"

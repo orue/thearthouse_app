@@ -2,6 +2,7 @@ export const state = () => ({
   homePage: {},
   galleryContactInfo: {},
   about: "",
+  submissionsText: "",
   cookiePolicy: "",
   termsOfUse: "",
   privacyPolicy: "",
@@ -26,6 +27,7 @@ export const actions = {
     { commit, state },
     {
       about,
+      submissionsText,
       bannerImages,
       galleryContactInfo,
       homePageTiles,
@@ -44,6 +46,10 @@ export const actions = {
       const payload = {}
       if (about && about !== state.about) {
         payload.about = about
+      }
+
+      if (submissionsText && submissionsText !== state.submissionsText) {
+        payload.submissionsText = submissionsText
       }
 
       if (cookiePolicy && cookiePolicy !== state.cookiePolicy) {
@@ -119,6 +125,7 @@ export const mutations = {
     state.homePage = payload.homePage
     state.galleryContactInfo = payload.galleryContactInfo
     state.about = payload.about
+    state.submissionsText = payload.submissionsText
     state.cookiePolicy = payload.cookiePolicy
     state.privacyPolicy = payload.privacyPolicy
     state.termsOfUse = payload.termsOfUse
@@ -128,9 +135,6 @@ export const mutations = {
     state.auctionEndedTemplate = payload.auctionEndedTemplate
     state.auctionWonTemplate = payload.auctionWonTemplate
     state.seoData = payload.seoData
-  },
-  setAbout(state, about) {
-    state.about = about
   },
 }
 
@@ -156,6 +160,9 @@ export const getters = {
   },
   about(state) {
     return state.about
+  },
+  submissionsText(state) {
+    return state.submissionsText
   },
   cookiePolicy(state) {
     return state.cookiePolicy

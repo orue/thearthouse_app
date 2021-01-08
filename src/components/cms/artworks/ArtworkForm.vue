@@ -193,18 +193,13 @@
                 </b-tab>
 
                 <hr />
-                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit">
-                  Save
-                </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit">
-                  Cancel
-                </b-btn>
-                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew">
-                  Cancel
-                </b-btn>
+                <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit"> Save </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelEdit'" variant="light" @click="onCancelEdit"> Cancel </b-btn>
+                <b-btn v-show="currentCancelButton === 'cancelNew'" variant="light" @click="onCancelNew"> Cancel </b-btn>
                 <b-btn v-show="artistSlug" variant="primary" @click="addAnother">
                   Add another artwork for {{ artistName || artistSlug }}
                 </b-btn>
+                <b-btn variant="danger" @click="onDelete"> delete this artwork </b-btn>
               </b-tabs>
             </b-form>
           </div>
@@ -402,9 +397,34 @@ export default {
     onCancelNew() {
       this.$emit("cancelNew", this.editedArtwork)
     },
+    async onDelete() {
+      try {
+        const value = await this.$bvModal.msgBoxConfirm(
+          `Are you sure you want to remove the artwork "${this.artwork.title}"?`,
+          {
+            title: "Delete Confirmation",
+            size: "md",
+            buttonSize: "sm",
+            okVariant: "danger",
+            okTitle: "YES",
+            cancelTitle: "NO",
+            headerBgVariant: "danger",
+            headerTextVariant: "light",
+            noCloseOnBackdrop: true,
+            hideBackdrop: true,
+            contentClass: "shadow",
+          }
+        )
+        if (value) {
+          await this.$store.dispatch("cms/artworks/deleteArtwork", this.artwork)
+          this.$emit("cancelEdit", this.artwork)
+        }
+      } catch (error) {
+        console.error(error)
+      }
+    },
     addAnother() {
       if (this.artistSlug) {
-        debugger
         this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
         const url = `/cms/artworks/new`
         this.$router.push(url)

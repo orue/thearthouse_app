@@ -12,7 +12,7 @@ export default {
     if (!authUser) {
       commit("RESET_STORE")
     } else {
-      console.log({ authUser })
+      // console.log({ authUser })
       authUser
         .getIdTokenResult(true)
         .then((idTokenResult) => {

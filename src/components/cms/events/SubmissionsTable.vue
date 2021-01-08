@@ -9,26 +9,38 @@
             striped
             hover
             :fields="fields"
-            :items="press"
+            :items="submissions"
             :per-page="perPage"
             :current-page="currentPage"
             :sort-by.sync="sortBy"
             :sort-desc.sync="sortDesc"
             :sort-compare="customSortCompare"
           >
-            <template v-slot:cell(thumbUrl)="data">
-              <b-link @click="$router.push(`/cms/press/${data.item.slug}/edit`)">
-                <b-img thumbnail float rounded="0" :src="data.item.thumbUrl" />
+            <template v-slot:cell(submissionId)="data">
+              <b-link @click="$router.push(`submissions/${data.item.submissionId}/artworks/${data.item.id}`)">
+                {{ data.item.submissionId }}
+              </b-link>
+            </template>
+            <template v-slot:cell(coverImageUrl)="data">
+              <b-link @click="$router.push(`submissions/${data.item.submissionId}/artworks/${data.item.id}`)">
+                <b-img thumbnail float rounded="0" :src="data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
                 </span>
               </b-link>
             </template>
             <template v-slot:cell(artistName)="data" class="col-sm-3">
-              {{ data.item.artistName }}
+              {{ data.item.artistInfo.address.name }}
             </template>
             <template v-slot:cell(action)="data" class="col-sm-3">
-              approve | reject
+              <div>
+                <button class="btn btn btn-success btn-icon btn-secondary" @click="approve(data.item)">
+                  <i class="fas fa-check" />
+                </button>
+                <button class="btn btn btn-danger btn-icon btn-secondary" @click="reject(data.item)">
+                  <i class="fas fa-ban" />
+                </button>
+              </div>
             </template>
           </b-table>
           <b-pagination
@@ -64,8 +76,10 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "thumbUrl", label: "Title", sortable: true },
+        { key: "submissionId", sortable: false },
         { key: "artistName", sortable: false },
+        { key: "coverImageUrl", label: "Title", sortable: true },
+        { key: "status", sortable: true },
         { key: "action", sortable: false },
       ],
     }
@@ -77,7 +91,7 @@ export default {
       },
     }),
     rows() {
-      return this.press.length
+      return this.submissions.length
     },
   },
   watch: {
@@ -90,11 +104,25 @@ export default {
   },
   methods: {
     customSortCompare(a, b, key) {
-      if (key === "thumbUrl") {
+      if (key === "coverImageUrl") {
         return a["title"].localeCompare(b["title"])
       } else {
         return false
       }
+    },
+    async approve(item) {
+      await this.$store.dispatch("cms/exhibitions/setSubmissionStatus", {
+        submissionId: item.submissionId,
+        artworkId: item.id,
+        status: "approved",
+      })
+    },
+    async reject(item) {
+      await this.$store.dispatch("cms/exhibitions/setSubmissionStatus", {
+        submissionId: item.submissionId,
+        artworkId: item.id,
+        status: "rejected",
+      })
     },
   },
 }

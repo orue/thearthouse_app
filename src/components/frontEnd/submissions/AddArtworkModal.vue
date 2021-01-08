@@ -1,6 +1,6 @@
 <template>
   <div class="d-flex align-items-center p-3">
-    <b-btn class="btn rounded-0" variant="primary" :disabled="!enabled" @click="showModal">
+    <b-btn class="btn rounded-0" variant="primary" :disabled="!enabled" @click="initThenShowModal">
       <span>Add Artwork&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
     </b-btn>
     <b-modal
@@ -17,7 +17,7 @@
       <div class="container">
         <b-form-group horizontal label="Title">
           <b-form-input
-            v-model="title"
+            v-model="editedArtwork.title"
             placeholder="Title"
             class="m-2 p-2 form-control"
             label="filter by artist or artwork"
@@ -27,25 +27,32 @@
         </b-form-group>
 
         <b-form-group horizontal label="Description">
-          <b-form-textarea v-model="description" rows="5" />
+          <b-form-textarea v-model="editedArtwork.description" rows="5" />
         </b-form-group>
 
-        <SizeForm v-model="size" />
+        <SizeForm v-model="editedArtwork.size" />
 
         <b-row>
-          <YearPicker v-model="publishYear" :title="'Year Published'" class="col-md-4" />
-          <b-form-checkbox v-model="isFramed" class="col-md-4"> Is the artwork framed? </b-form-checkbox>
-          <b-form-checkbox v-model="isEditioned" class="col-md-4"> Is this an editioned work? </b-form-checkbox>
+          <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" class="col-md-4" />
+          <b-form-checkbox v-model="editedArtwork.isFramed" class="col-md-4"> Is the artwork framed? </b-form-checkbox>
+          <b-form-checkbox v-model="editedArtwork.isEditioned" class="col-md-4">
+            Is this an editioned work?
+          </b-form-checkbox>
         </b-row>
 
         <b-row>
-          <InputControl v-model="materials" :title="'Materials'" class="col-md-6" />
-          <DropDown v-model="classification" :options="classifications" title="Classification" class="col-md-6" />
+          <InputControl v-model="editedArtwork.materials" :title="'Materials'" class="col-md-6" />
+          <DropDown
+            v-model="editedArtwork.classification"
+            :options="classifications"
+            title="Classification"
+            class="col-md-6"
+          />
         </b-row>
 
         <div class="col-sm-8">
           <ArtworksImageUploader
-            v-model="images"
+            v-model="editedArtwork.images"
             :title="'Upload Images (Up to 3 .jpg or .png files, up to 30 MB each)'"
             :target-folder="imageFolder"
             :dispatch-action="'cms/exhibitions/addSubmissionImage'"
@@ -97,15 +104,17 @@ export default {
   },
   data() {
     return {
-      title: "",
-      description: "",
-      images: [],
-      publishYear: null,
-      materials: "",
-      size: { height: null, width: null, depth: null },
-      isFramed: false,
-      classification: "",
-      isEditioned: false,
+      editedArtwork: {
+        title: "",
+        description: "",
+        images: [],
+        publishYear: null,
+        materials: "",
+        size: { height: null, width: null, depth: null },
+        isFramed: false,
+        classification: "",
+        isEditioned: false,
+      },
     }
   },
   computed: {
@@ -114,31 +123,43 @@ export default {
       return `exhibitions/${this.exhibitionId}/submissions/${this.submissionId}`
     },
   },
+  watch: {
+    artwork() {
+      if (this.artwork !== undefined) this.editedArtwork = { ...this.artwork }
+      else this.initData()
+    },
+  },
   mounted() {
     if (this.artworks !== undefined) {
       this.showModal()
     }
   },
   methods: {
+    initData() {
+      this.editedArtwork = {
+        title: "",
+        description: "",
+        images: [],
+        publishYear: null,
+        materials: "",
+        size: { height: null, width: null, depth: null },
+        isFramed: false,
+        classification: "",
+        isEditioned: false,
+      }
+    },
+    initThenShowModal() {
+      this.$emit("AddArtworkPressed")
+    },
     showModal() {
-      // this.title = ""
-      // this.description = ""
-      // this.images = []
       this.$bvModal.show("add-artwork")
     },
     closeModal() {
       this.$emit("closeModal")
     },
     saveChanges() {
-      if (this.artwork === undefined)
-        this.$emit("addArtwork", { title: this.title, description: this.description, images: this.images })
-      else
-        this.$emit("saveArtwork", {
-          id: this.artwork.id,
-          title: this.title,
-          description: this.description,
-          images: this.images,
-        })
+      if (this.artwork === undefined) this.$emit("addArtwork", this.editedArtwork)
+      else this.$emit("saveArtwork", this.editedArtwork)
     },
     fileUploadStarted() {
       console.log("fileUploadStarted")
