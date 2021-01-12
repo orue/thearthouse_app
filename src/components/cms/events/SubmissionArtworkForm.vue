@@ -129,21 +129,14 @@
                     placeholder="Enter review comments here"
                   />
                   <hr />
-                  Status: {{ editedArtwork.reviewStatus || "Pending" }}
-                  <b-btn
-                    variant="success"
-                    :disabled="editedArtwork.reviewStatus === 'Approved'"
-                    @click="setSubmissionStatus('Approved')"
-                  >
-                    Approve
-                  </b-btn>
-                  <b-btn
-                    variant="danger"
-                    :disabled="editedArtwork.reviewStatus === 'Rejected'"
-                    @click="setSubmissionStatus('Rejected')"
-                  >
-                    Reject
-                  </b-btn>
+                  <b-form-group label="Review Status: ">
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Approved"
+                      >Approved</b-form-radio
+                    >
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Rejected"
+                      >Rejected</b-form-radio
+                    >
+                  </b-form-group>
                   <hr />
                   <b-btn variant="primary" :disable="editedArtwork.reviewStatus === undefined" @click="sendEmail">
                     Send Email

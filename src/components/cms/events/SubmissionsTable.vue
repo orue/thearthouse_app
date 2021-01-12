@@ -32,15 +32,8 @@
             <template v-slot:cell(artistName)="data" class="col-sm-3">
               {{ data.item.artistInfo.address.name }}
             </template>
-            <template v-slot:cell(action)="data" class="col-sm-3">
-              <div>
-                <button class="btn btn btn-success btn-icon btn-secondary" @click="approve(data.item)">
-                  <i class="fas fa-check" />
-                </button>
-                <button class="btn btn btn-danger btn-icon btn-secondary" @click="reject(data.item)">
-                  <i class="fas fa-ban" />
-                </button>
-              </div>
+            <template v-slot:cell(reviewStatus)="data" class="col-sm-3">
+              {{ data.item.reviewStatus || "Pending" }}
             </template>
           </b-table>
           <b-pagination
@@ -80,7 +73,6 @@ export default {
         { key: "artistName", sortable: false },
         { key: "coverImageUrl", label: "Title", sortable: true },
         { key: "reviewStatus", sortable: true },
-        { key: "action", sortable: false },
       ],
     }
   },
@@ -109,20 +101,6 @@ export default {
       } else {
         return false
       }
-    },
-    async approve(item) {
-      await this.$store.dispatch("cms/exhibitions/setSubmissionStatus", {
-        submissionId: item.submissionId,
-        artworkId: item.id,
-        status: "approved",
-      })
-    },
-    async reject(item) {
-      await this.$store.dispatch("cms/exhibitions/setSubmissionStatus", {
-        submissionId: item.submissionId,
-        artworkId: item.id,
-        status: "rejected",
-      })
     },
   },
 }
