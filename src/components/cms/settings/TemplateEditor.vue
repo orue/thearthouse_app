@@ -18,6 +18,7 @@
 
 <script>
 import CKEditor from "@/components/UI/CKEditor"
+const templateOptions = require("@/assets/templateOptions.json")
 
 export default {
   name: "CMSTemplateEditor",
@@ -25,12 +26,17 @@ export default {
   props: {
     value: { type: String, required: true },
     imageFolder: { type: String, required: true },
-    dynamicOptions: { type: Array, required: true },
+    templateName: { type: String, required: true },
   },
   data() {
     return {
       editedValue: this.value,
     }
+  },
+  computed: {
+    dynamicOptions() {
+      return templateOptions[this.templateName]
+    },
   },
   methods: {
     onEditorInput(newValue) {

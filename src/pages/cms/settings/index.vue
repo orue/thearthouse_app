@@ -75,7 +75,7 @@
                       <div class="row">
                         <TemplateEditor
                           v-model="checkoutEmailTemplate"
-                          :dynamic-options="checkoutEmailOptions"
+                          template-name="checkoutEmailOptions"
                           :image-folder="resourceImageFolder"
                           class="col-9"
                         />
@@ -275,32 +275,6 @@ export default {
       bannerImages: [],
       homePageTiles: [],
       saving: false,
-      checkoutEmailOptions: [
-        "order.id",
-        "order.artwork.title",
-        "order.artwork.artistName",
-        "order.artwork.url",
-        "order.artworkPrice",
-        "order.shippingMethod",
-        "order.shippingPrice",
-        "order.totalPrice",
-        "order.userId",
-        "order.statusDescription",
-        "order.shippingAddress.address1",
-        "order.shippingAddress.address2",
-        "order.shippingAddress.city",
-        "order.shippingAddress.selectedCountry",
-        "order.shippingAddress.stateProvinceRegion",
-        "order.shippingAddress.postalCode",
-        "order.billingAddress.address1",
-        "order.billingAddress.address2",
-        "order.billingAddress.city",
-        "order.billingAddress.selectedCountry",
-        "order.billingAddress.stateProvinceRegion",
-        "order.billingAddress.postalCode",
-        "order.billingAddress.phone",
-        "order.billingAddress.email",
-      ],
     }
   },
   async created() {
