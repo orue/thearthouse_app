@@ -73,47 +73,12 @@
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Checkout Receipt</template>
                       <div class="row">
-                        <CKEditor
+                        <TemplateEditor
                           v-model="checkoutEmailTemplate"
-                          :body="checkoutEmailTemplate"
+                          :dynamic-options="checkoutEmailOptions"
                           :image-folder="resourceImageFolder"
                           class="col-9"
                         />
-                        <div class="col-3">
-                          <div class="text-primary">
-                            Place any of these available options in
-                            <span class="text-muted" v-pre>
-                              {{ double brackets }}
-                            </span>
-                            for dynamic content:
-                          </div>
-                          <ul>
-                            <li>order.id</li>
-                            <li>order.artwork.title</li>
-                            <li>order.artwork.artistName</li>
-                            <li>order.artwork.url</li>
-                            <li>order.artworkPrice</li>
-                            <li>order.shippingMethod</li>
-                            <li>order.shippingPrice</li>
-                            <li>order.totalPrice</li>
-                            <li>order.userId</li>
-                            <li>order.statusDescription</li>
-                            <li>order.shippingAddress.address1</li>
-                            <li>order.shippingAddress.address2</li>
-                            <li>order.shippingAddress.city</li>
-                            <li>order.shippingAddress.selectedCountry</li>
-                            <li>order.shippingAddress.stateProvinceRegion</li>
-                            <li>order.shippingAddress.postalCode</li>
-                            <li>order.billingAddress.address1</li>
-                            <li>order.billingAddress.address2</li>
-                            <li>order.billingAddress.city</li>
-                            <li>order.billingAddress.selectedCountry</li>
-                            <li>order.billingAddress.stateProvinceRegion</li>
-                            <li>order.billingAddress.postalCode</li>
-                            <li>order.billingAddress.phone</li>
-                            <li>order.billingAddress.email</li>
-                          </ul>
-                        </div>
                       </div>
                     </b-tab>
                     <b-tab>
@@ -280,14 +245,14 @@ import DraggableList from "@/components/UI/DraggableList"
 import InputControl from "@/components/UI/InputControl"
 import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
-
+import TemplateEditor from "@/components/cms/settings/TemplateEditor"
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
 
 import { mapState } from "vuex"
 
 export default {
   layout: "dashboard",
-  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader },
+  components: { DraggableList, InputControl, TextControl, CKEditor, TemplateEditor, ArtworksImageUploader },
   data() {
     return {
       press: {},
@@ -310,6 +275,32 @@ export default {
       bannerImages: [],
       homePageTiles: [],
       saving: false,
+      checkoutEmailOptions: [
+        "order.id",
+        "order.artwork.title",
+        "order.artwork.artistName",
+        "order.artwork.url",
+        "order.artworkPrice",
+        "order.shippingMethod",
+        "order.shippingPrice",
+        "order.totalPrice",
+        "order.userId",
+        "order.statusDescription",
+        "order.shippingAddress.address1",
+        "order.shippingAddress.address2",
+        "order.shippingAddress.city",
+        "order.shippingAddress.selectedCountry",
+        "order.shippingAddress.stateProvinceRegion",
+        "order.shippingAddress.postalCode",
+        "order.billingAddress.address1",
+        "order.billingAddress.address2",
+        "order.billingAddress.city",
+        "order.billingAddress.selectedCountry",
+        "order.billingAddress.stateProvinceRegion",
+        "order.billingAddress.postalCode",
+        "order.billingAddress.phone",
+        "order.billingAddress.email",
+      ],
     }
   },
   async created() {
