@@ -79,7 +79,7 @@ export default {
         { key: "submissionId", sortable: false },
         { key: "artistName", sortable: false },
         { key: "coverImageUrl", label: "Title", sortable: true },
-        { key: "status", sortable: true },
+        { key: "reviewStatus", sortable: true },
         { key: "action", sortable: false },
       ],
     }

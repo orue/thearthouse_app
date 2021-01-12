@@ -199,7 +199,11 @@ export const actions = {
       return Promise.reject(error)
     }
   },
-
+  async sendSubmissionEmail(state, { exhibitionSlug, submissionId, artworkId }) {
+    if (exhibitionSlug && submissionId && artworkId) {
+      await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
+    }
+  },
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
