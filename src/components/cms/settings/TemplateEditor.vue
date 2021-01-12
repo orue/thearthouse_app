@@ -1,15 +1,15 @@
 <template>
-  <div class="row">
-    <CKEditor v-model="editedValue" :body="editedValue" :image-folder="imageFolder" class="col-9" @input="onEditorInput" />
-    <div class="col-3">
-      <div class="text-primary">
+  <div class="row ml-3">
+    <CKEditor v-model="editedValue" :body="editedValue" :image-folder="imageFolder" class="col-8" @input="onEditorInput" />
+    <div class="col-4 pl-3">
+      <h6 class="text-primary">
         Place any of these available options in
-        <span class="text-muted" v-pre>
+        <span v-pre class="text-muted">
           {{ double brackets }}
         </span>
         for dynamic content:
-      </div>
-      <ul>
+      </h6>
+      <ul class="list-unstyled text-muted">
         <li v-for="dynamicOption in dynamicOptions" :key="dynamicOption">{{ dynamicOption }}</li>
       </ul>
     </div>
@@ -46,4 +46,8 @@ export default {
 }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 500px;
+}
+</style>
