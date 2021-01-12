@@ -72,11 +72,49 @@
                   <b-tabs content-class="mt-3" :lazy="true">
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Checkout Receipt</template>
-                      <CKEditor
-                        v-model="checkoutEmailTemplate"
-                        :body="checkoutEmailTemplate"
-                        :image-folder="resourceImageFolder"
-                      />
+                      <div class="row">
+                        <CKEditor
+                          v-model="checkoutEmailTemplate"
+                          :body="checkoutEmailTemplate"
+                          :image-folder="resourceImageFolder"
+                          class="col-9"
+                        />
+                        <div class="col-3">
+                          <div class="text-primary">
+                            Place any of these available options in
+                            <span class="text-muted" v-pre>
+                              {{ double brackets }}
+                            </span>
+                            for dynamic content:
+                          </div>
+                          <ul>
+                            <li>order.id</li>
+                            <li>order.artwork.title</li>
+                            <li>order.artwork.artistName</li>
+                            <li>order.artwork.url</li>
+                            <li>order.artworkPrice</li>
+                            <li>order.shippingMethod</li>
+                            <li>order.shippingPrice</li>
+                            <li>order.totalPrice</li>
+                            <li>order.userId</li>
+                            <li>order.statusDescription</li>
+                            <li>order.shippingAddress.address1</li>
+                            <li>order.shippingAddress.address2</li>
+                            <li>order.shippingAddress.city</li>
+                            <li>order.shippingAddress.selectedCountry</li>
+                            <li>order.shippingAddress.stateProvinceRegion</li>
+                            <li>order.shippingAddress.postalCode</li>
+                            <li>order.billingAddress.address1</li>
+                            <li>order.billingAddress.address2</li>
+                            <li>order.billingAddress.city</li>
+                            <li>order.billingAddress.selectedCountry</li>
+                            <li>order.billingAddress.stateProvinceRegion</li>
+                            <li>order.billingAddress.postalCode</li>
+                            <li>order.billingAddress.phone</li>
+                            <li>order.billingAddress.email</li>
+                          </ul>
+                        </div>
+                      </div>
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Won</template>

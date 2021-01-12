@@ -130,12 +130,12 @@
                   />
                   <hr />
                   <b-form-group label="Review Status: ">
-                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Approved"
-                      >Approved</b-form-radio
-                    >
-                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Rejected"
-                      >Rejected</b-form-radio
-                    >
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Approved">
+                      Approved
+                    </b-form-radio>
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Rejected">
+                      Rejected
+                    </b-form-radio>
                   </b-form-group>
                   <hr />
                   <b-btn variant="primary" :disable="editedArtwork.reviewStatus === undefined" @click="sendEmail">
