@@ -72,14 +72,11 @@
                   <b-tabs content-class="mt-3" :lazy="true">
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Checkout Receipt</template>
-                      <div class="row">
-                        <TemplateEditor
-                          v-model="checkoutEmailTemplate"
-                          template-name="checkoutEmailOptions"
-                          :image-folder="resourceImageFolder"
-                          class="col-9"
-                        />
-                      </div>
+                      <TemplateEditor
+                        v-model="checkoutEmailTemplate"
+                        template-name="checkoutEmailOptions"
+                        :image-folder="resourceImageFolder"
+                      />
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Won</template>
