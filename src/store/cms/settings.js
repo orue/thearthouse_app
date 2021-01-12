@@ -9,6 +9,8 @@ export const state = () => ({
   returnPolicy: "",
   checkoutEmailTemplate: "",
   submissionEmailTemplate: "",
+  submissionAcceptedTemplate: "",
+  submissionRejectedTemplate: "",
   auctionEndedTemplate: "",
   auctionWonTemplate: "",
   seoData: {},
@@ -37,6 +39,8 @@ export const actions = {
       returnPolicy,
       checkoutEmailTemplate,
       submissionEmailTemplate,
+      submissionAcceptedTemplate,
+      submissionRejectedTemplate,
       auctionEndedTemplate,
       auctionWonTemplate,
       seoData,
@@ -82,6 +86,14 @@ export const actions = {
 
       if (submissionEmailTemplate && submissionEmailTemplate !== state.submissionEmailTemplate) {
         payload.submissionEmailTemplate = submissionEmailTemplate
+      }
+
+      if (submissionAcceptedTemplate && submissionAcceptedTemplate !== state.submissionAcceptedTemplate) {
+        payload.submissionAcceptedTemplate = submissionAcceptedTemplate
+      }
+
+      if (submissionRejectedTemplate && submissionRejectedTemplate !== state.submissionRejectedTemplate) {
+        payload.submissionRejectedTemplate = submissionRejectedTemplate
       }
 
       if (auctionEndedTemplate && auctionEndedTemplate !== state.auctionEndedTemplate) {
@@ -132,6 +144,8 @@ export const mutations = {
     state.returnPolicy = payload.returnPolicy
     state.checkoutEmailTemplate = payload.checkoutEmailTemplate
     state.submissionEmailTemplate = payload.submissionEmailTemplate
+    state.submissionAcceptedTemplate = payload.submissionAcceptedTemplate
+    state.submissionRejectedTemplate = payload.submissionRejectedTemplate
     state.auctionEndedTemplate = payload.auctionEndedTemplate
     state.auctionWonTemplate = payload.auctionWonTemplate
     state.seoData = payload.seoData
@@ -181,6 +195,12 @@ export const getters = {
   },
   submissionEmailTemplate(state) {
     return state.submissionEmailTemplate
+  },
+  submissionAcceptedTemplate(state) {
+    return state.submissionAcceptedTemplate
+  },
+  submissionRejectedTemplate(state) {
+    return state.submissionRejectedTemplate
   },
   auctionEndedTemplate(state) {
     return state.auctionEndedTemplate

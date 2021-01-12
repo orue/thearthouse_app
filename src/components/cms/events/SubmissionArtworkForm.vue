@@ -118,6 +118,30 @@
                     </b-tab>
                   </b-tabs>
                 </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-pencil-alt" />Review</template>
+                  <div class="pb-3">Review Comments:</div>
+                  <CKEditor
+                    v-model="editedArtwork.reviewComments"
+                    :body="editedArtwork.reviewComments"
+                    :image-folder="imageFolder"
+                    title="Comments"
+                    placeholder="Enter review comments here"
+                  />
+                  <hr />
+                  <b-form-group label="Review Status: ">
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Approved">
+                      Approved
+                    </b-form-radio>
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Rejected">
+                      Rejected
+                    </b-form-radio>
+                  </b-form-group>
+                  <hr />
+                  <b-btn variant="primary" :disable="editedArtwork.reviewStatus === undefined" @click="sendEmail">
+                    Send Email
+                  </b-btn>
+                </b-tab>
 
                 <hr />
                 <b-btn variant="success" :disabled="saving || uploadingFile" class="mr-2" type="submit"> Save </b-btn>
@@ -288,6 +312,20 @@ export default {
       this.uploadingFile = false
       const errorMessage = `A network error occurred when uploading ${fileName}.`
       this.$snotify.error(errorMessage, { duration: 10000 })
+    },
+    setSubmissionStatus(reviewStatus) {
+      this.$store.dispatch("cms/exhibitions/setSubmissionStatus", {
+        exhibitionSlug: this.$route.params.slug,
+        submissionId: this.$route.params.submissionId,
+        artworkId: this.artwork.id,
+        reviewStatus: reviewStatus,
+        reviewComments: this.editedArtwork.reviewComments,
+      })
+      this.editedArtwork.reviewStatus = reviewStatus
+      this.$snotify.success("Successfully set submission status")
+    },
+    sendEmail() {
+      this.$snotify.error("this feature is not implemented yet")
     },
   },
 }

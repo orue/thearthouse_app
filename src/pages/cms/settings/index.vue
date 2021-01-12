@@ -72,9 +72,9 @@
                   <b-tabs content-class="mt-3" :lazy="true">
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Checkout Receipt</template>
-                      <CKEditor
+                      <TemplateEditor
                         v-model="checkoutEmailTemplate"
-                        :body="checkoutEmailTemplate"
+                        template-name="checkoutEmailOptions"
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
@@ -99,6 +99,22 @@
                       <CKEditor
                         v-model="submissionEmailTemplate"
                         :body="submissionEmailTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Submission Accepted</template>
+                      <CKEditor
+                        v-model="submissionAcceptedTemplate"
+                        :body="submissionAcceptedTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
+                      <template slot="title"> <i class="ti-gallery" />Submission Rejected</template>
+                      <CKEditor
+                        v-model="submissionRejectedTemplate"
+                        :body="submissionRejectedTemplate"
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
@@ -226,14 +242,14 @@ import DraggableList from "@/components/UI/DraggableList"
 import InputControl from "@/components/UI/InputControl"
 import TextControl from "@/components/UI/TextControl"
 import CKEditor from "@/components/UI/CKEditor"
-
+import TemplateEditor from "@/components/cms/settings/TemplateEditor"
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
 
 import { mapState } from "vuex"
 
 export default {
   layout: "dashboard",
-  components: { DraggableList, InputControl, TextControl, CKEditor, ArtworksImageUploader },
+  components: { DraggableList, InputControl, TextControl, CKEditor, TemplateEditor, ArtworksImageUploader },
   data() {
     return {
       press: {},
@@ -247,6 +263,8 @@ export default {
       returnPolicy: "",
       checkoutEmailTemplate: "",
       submissionEmailTemplate: "",
+      submissionAcceptedTemplate: "",
+      submissionRejectedTemplate: "",
       auctionEndedTemplate: "",
       auctionWonTemplate: "",
       termsOfUse: "",
@@ -271,6 +289,8 @@ export default {
     this.returnPolicy = this.$store.getters["cms/settings/returnPolicy"]
     this.checkoutEmailTemplate = this.$store.getters["cms/settings/checkoutEmailTemplate"]
     this.submissionEmailTemplate = this.$store.getters["cms/settings/submissionEmailTemplate"]
+    this.submissionAcceptedTemplate = this.$store.getters["cms/settings/submissionAcceptedTemplate"]
+    this.submissionRejectedTemplate = this.$store.getters["cms/settings/submissionRejectedTemplate"]
     this.auctionEndedTemplate = this.$store.getters["cms/settings/auctionEndedTemplate"]
     this.auctionWonTemplate = this.$store.getters["cms/settings/auctionWonTemplate"]
 
@@ -293,6 +313,8 @@ export default {
           returnPolicy: this.returnPolicy,
           checkoutEmailTemplate: this.checkoutEmailTemplate,
           submissionEmailTemplate: this.submissionEmailTemplate,
+          submissionAcceptedTemplate: this.submissionAcceptedTemplate,
+          submissionRejectedTemplate: this.submissionRejectedTemplate,
           auctionWonTemplate: this.auctionWonTemplate,
           auctionEndedTemplate: this.auctionEndedTemplate,
           galleryContactInfo: this.editedContactInfo,
