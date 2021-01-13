@@ -24,5 +24,19 @@
     "order.billingAddress.postalCode",
     "order.billingAddress.phone",
     "order.billingAddress.email"
+  ],
+  "submissionEmailOptions": [
+    "artwork.artistUrl",
+    "artwork.title",
+    "artwork.id",
+    "artwork.description",
+    "artwork.artistInfo",
+    "submission.id",
+    "submission.artistInfo.phone",
+    "submission.artistInfo.email",
+    "exhibition.title",
+    "exhibition.submissionDeadline",
+    "exhibition.eventStartDate",
+    "exhibition.eventEndDate"
   ]
 }

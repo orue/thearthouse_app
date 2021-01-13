@@ -27,6 +27,13 @@ export default {
     value: { type: String, required: true },
     imageFolder: { type: String, required: true },
     templateName: { type: String, required: true },
+    sampleObject: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
   },
   data() {
     return {
@@ -35,7 +42,7 @@ export default {
   },
   computed: {
     dynamicOptions() {
-      return templateOptions[this.templateName]
+      return templateOptions[this.templateName] || []
     },
   },
   methods: {

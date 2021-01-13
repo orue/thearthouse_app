@@ -80,40 +80,45 @@
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Won</template>
-                      <CKEditor
+                      <TemplateEditor
                         v-model="auctionWonTemplate"
+                        template-name="auctionEmailOptions"
                         :body="auctionWonTemplate"
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Ended</template>
-                      <CKEditor
+                      <TemplateEditor
                         v-model="auctionEndedTemplate"
+                        template-name="auctionEmailOptions"
                         :body="auctionEndedTemplate"
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" />Submission Receipt</template>
-                      <CKEditor
+                      <TemplateEditor
                         v-model="submissionEmailTemplate"
+                        template-name="submissionEmailOptions"
                         :body="submissionEmailTemplate"
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" />Submission Accepted</template>
-                      <CKEditor
+                      <TemplateEditor
                         v-model="submissionAcceptedTemplate"
+                        template-name="submissionEmailOptions"
                         :body="submissionAcceptedTemplate"
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
                     <b-tab>
                       <template slot="title"> <i class="ti-gallery" />Submission Rejected</template>
-                      <CKEditor
+                      <TemplateEditor
                         v-model="submissionRejectedTemplate"
+                        template-name="submissionEmailOptions"
                         :body="submissionRejectedTemplate"
                         :image-folder="resourceImageFolder"
                       />
