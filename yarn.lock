@@ -3398,9 +3398,17 @@ cipher-base@^1.0.0, cipher-base@^1.0.1, cipher-base@^1.0.3:
     inherits "^2.0.1"
     safe-buffer "^5.0.1"
 
+"ckeditor5-custom-build@git+https://github.com/mrreband/ckeditor5-build.git":
+  version "0.0.1"
+  resolved "git+https://github.com/mrreband/ckeditor5-build.git#4b7088772ab1f2adc3fd6e624e4e06ef3ab9d5ac"
+  dependencies:
+    ini "^2.0.0"
+
 "ckeditor5-custom-build@https://github.com/mrreband/ckeditor5-build.git":
   version "0.0.1"
-  resolved "https://github.com/mrreband/ckeditor5-build.git#fc69cec7f96b63fa94aa33c69de19ea9ffd5c7a6"
+  resolved "https://github.com/mrreband/ckeditor5-build.git#874ca448f591b40e639f7ecd74ba5ae091e86fcf"
+  dependencies:
+    ini "^2.0.0"
 
 class-utils@^0.3.5:
   version "0.3.6"
@@ -6457,6 +6465,11 @@ ini@^1.3.5, ini@~1.3.0:
   version "1.3.5"
   resolved "https://registry.yarnpkg.com/ini/-/ini-1.3.5.tgz#eee25f56db1c9ec6085e0c22778083f596abf927"
   integrity sha512-RZY5huIKCMRWDUqZlEi72f/lmXKMvuszcMBduliQ3nnWbx9X/ZBQO7DijMEYS9EhHBb2qacRUMtC7svLwe0lcw==
+
+ini@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/ini/-/ini-2.0.0.tgz#e5fd556ecdd5726be978fa1001862eacb0a94bc5"
+  integrity sha512-7PnF4oN3CvZF23ADhA5wRaYEQpJ8qygSkbtTXWBeXWXmEVRXK+1ITciHWwHhsjv1TmW0MgacIv6hEi5pX5NQdA==
 
 inline-source-map@~0.6.0:
   version "0.6.2"

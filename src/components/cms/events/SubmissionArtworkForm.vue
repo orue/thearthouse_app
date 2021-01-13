@@ -138,7 +138,7 @@
                     </b-form-radio>
                   </b-form-group>
                   <hr />
-                  <b-btn variant="primary" :disable="editedArtwork.reviewStatus === undefined" @click="sendEmail">
+                  <b-btn variant="primary" :disabled="editedArtwork.reviewStatus === undefined" @click="sendEmail">
                     Send Email
                   </b-btn>
                 </b-tab>
