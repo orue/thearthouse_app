@@ -49,6 +49,57 @@ export default {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
         placeholder: this.placeholder,
+        toolbar: {
+          items: [
+            "heading",
+            "|",
+            "bold",
+            "italic",
+            "underline",
+            "fontColor",
+            "|",
+            "bulletedList",
+            "numberedList",
+            "indent",
+            "outdent",
+            "alignment",
+            "|",
+            "link",
+            "imageUpload",
+            "mediaEmbed",
+            "insertTable",
+            "blockQuote",
+            "horizontalLine",
+            "|",
+            "undo",
+            "redo",
+            "htmlEmbed",
+          ],
+        },
+        fontColor: {
+          colors: [
+            {
+              color: "hsl(0, 0%, 0%)",
+              label: "Black",
+            },
+            {
+              color: "hsl(0, 0%, 30%)",
+              label: "Dim grey",
+            },
+            {
+              color: "hsl(0, 0%, 60%)",
+              label: "Grey",
+            },
+            {
+              color: "hsl(0, 0%, 90%)",
+              label: "Light grey",
+            },
+            {
+              color: "#DF8024",
+              label: "Primary",
+            },
+          ],
+        },
       },
       editedBody: this.body ? this.body : "",
     }
