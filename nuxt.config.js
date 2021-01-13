@@ -128,6 +128,9 @@ module.exports = {
     },
   },
 
+  sitemap: {
+    exclude: ["/cms/**", "/admin/**"],
+  },
   /*
    ** Axios module configuration
    ** See https://axios.nuxtjs.org/options
