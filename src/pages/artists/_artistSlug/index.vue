@@ -1,6 +1,11 @@
 <template>
   <div>
-    <BreadCrumbs :items="[{ text: 'Home', url: '/' }]" />
+    <BreadCrumbs
+      :items="[
+        { text: 'Artists', url: '/artists' },
+        { text: artist.name, url: artist.url },
+      ]"
+    />
     <section class="blog-details-area ptb-60">
       <div class="container">
         <div class="col-lg-12 col-md-12 artist-name">
