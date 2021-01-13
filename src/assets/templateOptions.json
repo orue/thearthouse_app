@@ -1,11 +1,11 @@
 {
   "checkoutEmailOptions": [
     "order.id",
-    "order.artwork.title",
-    "order.artwork.artistName",
-    "order.artwork.url",
-    "order.artworkPrice",
+    "artwork.title",
+    "artwork.artistName",
+    "artwork.url",
     "order.shippingMethod",
+    "order.artworkPrice",
     "order.shippingPrice",
     "order.totalPrice",
     "order.userId",
@@ -38,5 +38,25 @@
     "exhibition.submissionDeadline",
     "exhibition.eventStartDate",
     "exhibition.eventEndDate"
+  ],
+  "auctionEmailOptions": [
+    "auction.title",
+    "auction.eventStartDate",
+    "auction.eventEndDate",
+    "auction.slug",
+    "auction.body",
+    "auction.id",
+    "artwork.url",
+    "artwork.title",
+    "artwork.artistName",
+    "artwork.artistSlug",
+    "order.id",
+    "artwork.title",
+    "artwork.artistName",
+    "artwork.url",
+    "order.shippingMethod",
+    "order.artworkPrice",
+    "order.shippingPrice",
+    "order.totalPrice"
   ]
 }
