@@ -4,6 +4,8 @@
       :items="[
         { text: 'Exhibitions', url: '/exhibitions' },
         { text: exhibition.title, url: exhibition.url },
+        { text: 'Artworks', url: exhibition.url },
+        { text: artwork.title, url: '' },
       ]"
     />
     <div class="container">
