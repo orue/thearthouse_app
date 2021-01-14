@@ -5,6 +5,7 @@ export const state = () => ({
   exhibition: {},
   exhibitions: [],
   exhibitionCount: 0,
+  submissionArtwork: {},
 })
 
 export const actions = {
@@ -31,6 +32,13 @@ export const actions = {
     commit("setExhibition", exhibition)
     return exhibition
   },
+
+  async fetchSubmissionArtwork({ commit }, { exhibitionSlug, artworkSlug }) {
+    const res = await this.$axios.get(`/exhibitions/${exhibitionSlug}/artworks/${artworkSlug}`)
+    const submissionArtwork = res.data
+    commit("setSubmissionArtwork", submissionArtwork)
+    return submissionArtwork
+  },
 }
 
 export const mutations = {
@@ -45,6 +53,9 @@ export const mutations = {
 
   setExhibition(state, exhibition) {
     state.exhibition = { ...exhibition, url: `/exhibitions/${exhibition.slug}` }
+  },
+  setSubmissionArtwork(state, submissionArtwork) {
+    state.submissionArtwork = submissionArtwork
   },
 }
 

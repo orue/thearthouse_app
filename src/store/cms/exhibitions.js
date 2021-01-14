@@ -199,6 +199,16 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+  async UpdateExhibitionArtworks({ commit, state }, { exhibitionSlug, submissionId, artwork }) {
+    if (artwork.reviewStatus !== state.artwork.reviewStatus) {
+      if (artwork.reviewStatus === "Accepted") {
+        // add artwork to exhibition.artworks
+        await this.$axios.patch(`/exhibitions/${exhibitionSlug}/artworks`)
+      } else if (artwork.reviewStatus === "Rejected") {
+        // remove artwork from exhibition artworks
+      }
+    }
+  },
   async sendSubmissionEmail(state, { exhibitionSlug, submissionId, artworkId }) {
     if (exhibitionSlug && submissionId && artworkId) {
       await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
