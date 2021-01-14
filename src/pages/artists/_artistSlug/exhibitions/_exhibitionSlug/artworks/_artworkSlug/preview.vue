@@ -2,13 +2,14 @@
   <div>
     <BreadCrumbs
       :items="[
-        { text: 'Artists', url: '/artists' },
-        { text: artist.name, url: artist.url },
-        { text: artwork.title, url: artworkUrl },
-        { text: 'Preview', url: '' },
+        { text: 'Exhibitions', url: '/exhibitions' },
+        { text: exhibition.title, url: exhibition.url },
+        { text: 'Artworks', url: exhibition.url },
+        { text: artwork.title, url: artwork.url },
+        { text: 'Viewing Room', url: '' },
       ]"
     />
-    <section class="ptb-60">
+    <!-- <section class="ptb-60">
       <div class="container" oncontextmenu="return false">
         <div class="section-title">
           <h2><span class="dot" /> Viewing Room</h2>
@@ -22,7 +23,7 @@
           @wallChanged="wallChanged"
         />
       </div>
-    </section>
+    </section> -->
   </div>
 </template>
 
@@ -36,20 +37,26 @@ export default {
   name: "ArtworkPreview",
   components: { ViewingRoom, BreadCrumbs },
   async fetch({ store, params }) {
-    await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
-    await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
-    await store.dispatch("frontEnd/artworks/fetchWalls")
+    await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
+      exhibitionSlug: params.exhibitionSlug,
+      artworkSlug: params.artworkSlug,
+    })
+    await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
   },
   computed: {
     ...mapState({
       artwork: (state) => {
-        return state.frontEnd.artworks.artwork
+        const artwork = state.frontEnd.exhibitions.submissionArtwork || {}
+        return artwork
+      },
+      exhibition: (state) => {
+        return state.frontEnd.exhibitions.exhibition || {}
       },
       artworks: (state) => {
         return state.frontEnd.artworks.artworkPreviewData || []
       },
       artist: (state) => {
-        return state.frontEnd.artworks.artist
+        return { name: this.artistName, slug: "" }
       },
       wall: (state) => {
         return state.frontEnd.artworks.wall
@@ -58,11 +65,8 @@ export default {
         return state.frontEnd.artworks.walls || []
       },
     }),
-    artworkUrl() {
-      return `${this.artist.url}/artworks/${this.artwork.slug}`
-    },
     artistName() {
-      return this.artist ? this.artist.name || "" : ""
+      return this.artwork.artistInfo.address.name || ""
     },
   },
   methods: {
