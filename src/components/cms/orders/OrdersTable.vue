@@ -6,13 +6,17 @@
           <div class="card-body">
             <b-table
               id="table-list"
-              :items="orders"
               responsive
+              striped
+              fixed
+              hover
+              :fields="fields"
+              :items="orders"
               :per-page="perPage"
               :current-page="currentPage"
-              :fields="fields"
               :sort-by.sync="sortBy"
               :sort-desc.sync="sortDesc"
+              :sort-compare="customSortCompare"
             >
               <template v-slot:cell(id)="data">
                 <a :href="data.item.stripeUrl" target="_blank" class="text-primary">
@@ -29,6 +33,8 @@
               </template>
               <template v-slot:cell(artwork)="data">
                 <nuxt-link :to="data.item.artwork.url" class="text-primary">
+                  <b-img float rounded="0" :src="data.item.artwork.thumbUrl" />
+
                   {{ data.item.artwork.title }}
                 </nuxt-link>
               </template>
@@ -64,8 +70,8 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "id", label: "id", sortable: true },
         { key: "artwork", sortable: true },
+        { key: "id", label: "Order Id", sortable: true },
         { key: "artistName", sortable: true },
         { key: "dateCompleted", sortable: true },
       ],
@@ -77,5 +83,29 @@ export default {
       return this.orders.length
     },
   },
+  methods: {
+    customSortCompare(a, b, key) {
+      if (key === "artwork") {
+        return a.artwork["title"].localeCompare(b.artwork["title"])
+      } else {
+        return false
+      }
+    },
+  },
 }
 </script>
+
+<style scoped>
+a:link,
+a:hover,
+a:visited {
+  text-decoration: none;
+  color: #df8024;
+}
+.table td img {
+  object-fit: contain;
+  height: 80px;
+  width: 80px;
+  border-radius: 100%;
+}
+</style>
