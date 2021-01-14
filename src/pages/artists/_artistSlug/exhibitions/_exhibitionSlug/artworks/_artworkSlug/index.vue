@@ -201,11 +201,10 @@ import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
-import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 
 export default {
   name: "Artwork",
-  components: { BreadCrumbs, EventCard, ArtworkAuction, ArtworkCardGroup, CKViewer },
+  components: { BreadCrumbs, EventCard, ArtworkAuction, CKViewer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
@@ -238,7 +237,7 @@ export default {
       return []
     },
     isUserFavorite() {
-      return this.user.savedArtworkUrls && this.user.savedArtworkUrls.includes(this.artworkUrl)
+      return this.user.savedArtworkUrls && this.user.savedArtworkUrls.includes(this.artwork.url)
     },
     favoriteArtworkMessage() {
       if (this.isUserFavorite) {
@@ -247,11 +246,8 @@ export default {
         return "Save"
       }
     },
-    artworkUrl() {
-      return this.artwork.url
-    },
     previewUrl() {
-      return `preview`
+      return `${this.artwork.url}/preview`
     },
     imageUrls() {
       if (this.artwork.images) {
@@ -301,7 +297,7 @@ export default {
       if (!this.user.id) {
         this.$router.push("/login")
       } else {
-        this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artworkUrl, favorite: !this.isUserFavorite })
+        this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artwork.url, favorite: !this.isUserFavorite })
       }
     },
     async buyNow() {
