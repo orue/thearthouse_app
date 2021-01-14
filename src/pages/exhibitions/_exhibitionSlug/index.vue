@@ -1,23 +1,11 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link to="/exhibitions">
-              Exhibitions
-            </nuxt-link>
-          </li>
-          <li>{{ exhibition.title }}</li>
-        </ul>
-      </div>
-    </div>
-
+    <BreadCrumbs
+      :items="[
+        { text: 'Exhibitions', url: '/exhibitions' },
+        { text: exhibition.title, url: '' },
+      ]"
+    />
     <section class="products-details-area ptb-60">
       <div class="container">
         <div class="row" oncontextmenu="return false">
@@ -89,13 +77,15 @@
 
 <script>
 import { mapState } from "vuex"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import moments from "@/mixins/moments"
 
 export default {
   name: "Exhibition",
-  components: { ArtworkCardGroup, CKViewer },
+  components: { ArtworkCardGroup, CKViewer, BreadCrumbs },
   computed: {
     ...mapState({
       exhibition: (state) => {

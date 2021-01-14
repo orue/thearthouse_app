@@ -1,18 +1,6 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Contact Us</li>
-        </ul>
-      </div>
-    </div>
-
+    <BreadCrumbs :items="[{ text: 'Contact Us', url: '' }]" />
     <section class="contact-area ptb-60">
       <ContactForm
         title="Contact Us"
@@ -24,11 +12,12 @@
   </div>
 </template>
 <script>
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import { required, email } from "vuelidate/lib/validators"
 import ContactForm from "@/components/frontEnd/ContactForm.vue"
 
 export default {
   name: "Contact",
-  components: { ContactForm },
+  components: { ContactForm, BreadCrumbs },
 }
 </script>

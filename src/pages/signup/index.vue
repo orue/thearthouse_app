@@ -1,15 +1,6 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/"> Signup </nuxt-link>
-          </li>
-          <li>Create an Account</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Sign Up', url: '' }]" />
 
     <section class="signup-area ptb-60">
       <div class="container">
@@ -73,8 +64,11 @@
 </template>
 
 <script>
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+
 export default {
   name: "SignUp",
+  components: { BreadCrumbs },
   data() {
     return {
       form: {
