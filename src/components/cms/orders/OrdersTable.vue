@@ -38,6 +38,11 @@
                   {{ data.item.artwork.title }}
                 </nuxt-link>
               </template>
+              <template v-slot:cell(action)="data">
+                <button class="btn btn btn-success btn-icon btn-secondary" @click="$router.push(data.item.stripeUrl)">
+                  <i class="fas fa-eye" />
+                </button>
+              </template>
             </b-table>
             <b-pagination
               v-model="currentPage"
@@ -74,6 +79,7 @@ export default {
         { key: "id", label: "Order Id", sortable: true },
         { key: "artistName", sortable: true },
         { key: "dateCompleted", sortable: true },
+        { key: "action", sortable: false },
       ],
     }
   },
