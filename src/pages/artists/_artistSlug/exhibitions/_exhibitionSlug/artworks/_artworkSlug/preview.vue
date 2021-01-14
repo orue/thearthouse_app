@@ -9,7 +9,7 @@
         { text: 'Viewing Room', url: '' },
       ]"
     />
-    <!-- <section class="ptb-60">
+    <section class="ptb-60">
       <div class="container" oncontextmenu="return false">
         <div class="section-title">
           <h2><span class="dot" /> Viewing Room</h2>
@@ -23,7 +23,7 @@
           @wallChanged="wallChanged"
         />
       </div>
-    </section> -->
+    </section>
   </div>
 </template>
 
@@ -42,11 +42,15 @@ export default {
       artworkSlug: params.artworkSlug,
     })
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
+    await store.dispatch("frontEnd/artworks/fetchWalls")
   },
   computed: {
     ...mapState({
       artwork: (state) => {
         const artwork = state.frontEnd.exhibitions.submissionArtwork || {}
+        artwork.imageUrl = artwork.coverImageUrl
+        artwork.height = artwork.size.height
+        artwork.width = artwork.size.width
         return artwork
       },
       exhibition: (state) => {
