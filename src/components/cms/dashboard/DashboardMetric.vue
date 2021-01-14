@@ -1,21 +1,21 @@
 <template>
   <div class="col-md-4 grid-margin stretch-card">
     <div class="card">
-      <nuxt-link :to="url">
-        <div class="card-body">
-          <p class="card-title text-md-center text-xl-left">
-            {{ title }}
-          </p>
-          <div
-            class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
-          >
-            <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0 text-primary">
+      <div class="card-body">
+        <p class="card-title text-md-center text-xl-left">
+          {{ title }}
+        </p>
+        <div
+          class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
+        >
+          <nuxt-link :to="url" class="text-primary">
+            <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">
               {{ metric }}
             </h3>
-            <i :class="iconClass" />
-          </div>
+          </nuxt-link>
+          <i :class="iconClass" />
         </div>
-      </nuxt-link>
+      </div>
     </div>
   </div>
 </template>
