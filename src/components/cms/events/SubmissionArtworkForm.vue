@@ -324,8 +324,17 @@ export default {
       this.editedArtwork.reviewStatus = reviewStatus
       this.$snotify.success("Successfully set submission status")
     },
-    sendEmail() {
-      this.$snotify.error("this feature is not implemented yet")
+    async sendEmail() {
+      try {
+        await this.$store.dispatch("cms/exhibitions/sendSubmissionReviewEmail", {
+          exhibitionSlug: this.$route.params.slug,
+          submissionId: this.$route.params.submissionId,
+          artworkId: this.artwork.id,
+        })
+        this.$snotify.success("Email Sent")
+      } catch (error) {
+        this.$snotify.error(error.message)
+      }
     },
   },
 }
