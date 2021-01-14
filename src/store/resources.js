@@ -158,6 +158,9 @@ export const getters = {
   privacyPolicy(state) {
     return state.settings.privacyPolicy
   },
+  returnPolicy(state) {
+    return state.settings.returnPolicy
+  },
   galleryContactInfo(state) {
     return state.settings.galleryContactInfo
   },

@@ -1,26 +1,15 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Cookie Policy</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Return Policy', url: '' }]" />
     <section class="contact-area ptb-60">
       <div class="container">
         <div class="section-title">
-          <h2><span class="dot" /> Privacy Policy</h2>
+          <h2><span class="dot" /> Return Policy</h2>
         </div>
         <div class="row">
           <div class="col-md-12">
             <div class="contact-info">
-              <CKViewer :html-content="privacyPolicy" />
+              <CKViewer :html-content="returnPolicy" />
             </div>
           </div>
         </div>
@@ -31,16 +20,18 @@
 
 <script>
 import { mapGetters } from "vuex"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import CKViewer from "@/components/UI/CKEditor/CKViewer.vue"
 
 export default {
   name: "ReturnPolicy",
-  components: { CKViewer },
+  components: { CKViewer, BreadCrumbs },
   computed: {
-    ...mapGetters("resources", ["privacyPolicy"]),
+    ...mapGetters("resources", ["returnPolicy"]),
   },
   head() {
-    return { title: "Privacy Policy - The Art House Gallery" }
+    return { title: "Return Policy - The Art House Gallery" }
   },
 }
 </script>

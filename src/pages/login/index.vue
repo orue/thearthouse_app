@@ -1,17 +1,6 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Login</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Login', url: '' }]" />
 
     <section class="login-area ptb-60">
       <div class="container">
@@ -89,8 +78,11 @@
 </template>
 <script>
 import { required, email } from "vuelidate/lib/validators"
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 
 export default {
+  name: "Login",
+  components: { BreadCrumbs },
   data() {
     return {
       form: {

@@ -1,17 +1,6 @@
 <template>
   <div ref="top">
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>User Profile</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'User Profile', url: '' }]" />
     <section class="login-area ptb-60">
       <div class="container">
         <div class="col-lg-12 col-md-12 artist-name mb-3">
@@ -145,6 +134,8 @@
 </template>
 <script>
 import { mapGetters, mapState } from "vuex"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
 import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
 import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
@@ -152,7 +143,7 @@ import ArtworkCard from "@/components/user/ArtworkCard.vue"
 
 export default {
   name: "Profile",
-  components: { ChangeEmailModal, OrdersTable, OrderDetail, ArtworkCard },
+  components: { ChangeEmailModal, OrdersTable, OrderDetail, ArtworkCard, BreadCrumbs },
   data() {
     return {
       editedUser: { savedArtists: [], savedArtworks: [], orders: [] },

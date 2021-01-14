@@ -1,22 +1,12 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link to="/press">
-              Press
-            </nuxt-link>
-          </li>
-          <li>{{ pressItem.title }}</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs
+      :items="[
+        { text: 'Press', url: '/press' },
+        { text: pressItem.title, url: '' },
+      ]"
+    />
+
     <section class="blog-details-area ptb-60">
       <div class="container">
         <div class="row">
@@ -46,12 +36,14 @@
 </template>
 
 <script>
-import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import { mapState } from "vuex"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "ShowPressItem",
-  components: { CKViewer },
+  components: { CKViewer, BreadCrumbs },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/press/fetchPressItemBySlug", params.slug)
     const pressItem = store.state.frontEnd.press.pressItem

@@ -1,38 +1,13 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link to="/artists">
-              Artists
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link :to="artist.url">
-              {{ artist.name }}
-            </nuxt-link>
-          </li>
-          <li>
-            Artworks
-          </li>
-          <li>
-            <nuxt-link :to="artworkUrl">
-              {{ artwork.title }}
-            </nuxt-link>
-          </li>
-          <li>
-            Preview
-          </li>
-        </ul>
-      </div>
-    </div>
-
+    <BreadCrumbs
+      :items="[
+        { text: 'Artists', url: '/artists' },
+        { text: artist.name, url: artist.url },
+        { text: artwork.title, url: artworkUrl },
+        { text: 'Preview', url: '' },
+      ]"
+    />
     <section class="ptb-60">
       <div class="container" oncontextmenu="return false">
         <div class="section-title">
@@ -52,12 +27,14 @@
 </template>
 
 <script>
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+
 import { mapState } from "vuex"
 import ViewingRoom from "@/components/frontEnd/artworks/ViewingRoom"
 
 export default {
   name: "ArtworkPreview",
-  components: { ViewingRoom },
+  components: { ViewingRoom, BreadCrumbs },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)

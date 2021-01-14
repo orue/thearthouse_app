@@ -1,14 +1,6 @@
 <template>
   <div>
-    <!-- Start Page Title Area -->
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li><nuxt-link to="/">Home</nuxt-link></li>
-          <li>Order details</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Submissions', url: '' }]" />
     <section class="contact-area ptb-60">
       <div class="container">
         <div class="section-title">
@@ -28,12 +20,14 @@
 
 <script>
 import { mapGetters } from "vuex"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
 import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
 
 export default {
   name: "Receipt",
-  components: { OrderDetail, OrdersTable },
+  components: { OrderDetail, OrdersTable, BreadCrumbs },
   computed: {
     ...mapGetters("orders", ["order"]),
   },

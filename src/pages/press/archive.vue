@@ -1,22 +1,11 @@
 <template>
   <div ref="top">
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link to="/press">
-              Press
-            </nuxt-link>
-          </li>
-          <li>Archive</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs
+      :items="[
+        { text: 'Press', url: '/press' },
+        { text: 'Archive', url: '' },
+      ]"
+    />
     <section class="news-area ptb-60">
       <div class="container">
         <div class="row">
@@ -51,12 +40,14 @@
 </template>
 
 <script>
-import PressCard from "~/components/frontEnd/press/PressCard"
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import PressCard from "~/components/frontEnd/press/PressCard"
+
 export default {
-  components: { PressCard },
+  components: { PressCard, BreadCrumbs },
 
   async fetch({ store, query }) {
     const filter = {}
