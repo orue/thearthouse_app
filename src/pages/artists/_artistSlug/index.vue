@@ -75,9 +75,11 @@
                       <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
                     </template>
                     <div class="text-overflow overflow-auto">
-                      <ul v-for="exhibition in artist.exhibitions" :key="exhibition.title">
+                      <ul v-for="exhibition in artist.exhibitions" :key="exhibition.title" class="list-unstyled">
                         <li>
-                          <nuxt-link :to="exhibition.url"> {{ exhibition.title }} </nuxt-link>
+                          <nuxt-link :to="exhibition.url" class="text-decoration-none">
+                            <span class="text-primary">{{ exhibition.title }}</span>
+                          </nuxt-link>
                         </li>
                       </ul>
                     </div>
