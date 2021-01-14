@@ -27,6 +27,7 @@ export const actions = {
   },
 
   async fetchExhibitionBySlug({ commit }, slug) {
+    console.log("fetchExhibitionBySlug")
     const res = await this.$axios.get(`/exhibitions/${slug}`)
     const exhibition = res.data
     commit("setExhibition", exhibition)

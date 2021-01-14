@@ -1,6 +1,11 @@
 <template>
   <div>
-    Start Artwork Details Area
+    <BreadCrumbs
+      :items="[
+        { text: 'Exhibitions', url: '/exhibitions' },
+        { text: exhibition.title, url: exhibition.url },
+      ]"
+    />
     <div class="container">
       <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
         <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
@@ -65,7 +70,7 @@
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <h2>
-                {{ artist.name }}
+                {{ artistName }}
               </h2>
               <br />
               <div class="artwork-title">
@@ -204,6 +209,7 @@ export default {
       exhibitionSlug: params.exhibitionSlug,
       artworkSlug: params.artworkSlug,
     })
+    await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
   },
   data: function () {
     return {
@@ -212,17 +218,20 @@ export default {
   },
   computed: {
     ...mapState({
-      artist: (state) => {
-        return {}
-      },
       artwork: (state) => {
         const artwork = state.frontEnd.exhibitions.submissionArtwork || {}
         return artwork
+      },
+      exhibition: (state) => {
+        return state.frontEnd.exhibitions.exhibition || {}
       },
       user: (state) => {
         return state.user.user
       },
     }),
+    artistName() {
+      return this.artwork.artistInfo.address.name
+    },
     otherArtworks() {
       return []
     },
@@ -250,14 +259,14 @@ export default {
       }
     },
     hasDimensions() {
-      return this.artwork.height > 0 && this.artwork.width > 0
+      return this.artwork.size.height > 0 && this.artwork.size.width > 0
     },
     dimensionsIn() {
-      return `${this.artwork.width} x ${this.artwork.height} in.`
+      return `${this.artwork.size.width} x ${this.artwork.size.height} in.`
     },
     dimensionsCm() {
-      return `${(this.artwork.width * 2.54).toFixed(2)}
-       x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
+      return `${(this.artwork.size.width * 2.54).toFixed(2)}
+       x ${(this.artwork.size.height * 2.54).toFixed(2)} cm.`
     },
     showCurrentAuction() {
       const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
