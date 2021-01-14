@@ -209,7 +209,7 @@ export const actions = {
       }
     }
   },
-  async sendSubmissionEmail(state, { exhibitionSlug, submissionId, artworkId }) {
+  async sendSubmissionReviewEmail(state, { exhibitionSlug, submissionId, artworkId }) {
     if (exhibitionSlug && submissionId && artworkId) {
       await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
     }

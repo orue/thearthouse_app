@@ -130,8 +130,8 @@
                   />
                   <hr />
                   <b-form-group label="Review Status: ">
-                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Approved">
-                      Approved
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Accepted">
+                      Accepted
                     </b-form-radio>
                     <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Rejected">
                       Rejected
