@@ -9,7 +9,7 @@
           <div
             class="d-flex flex-wrap justify-content-between justify-content-md-center justify-content-xl-between align-items-center"
           >
-            <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0">
+            <h3 class="mb-0 mb-md-2 mb-xl-0 order-md-1 order-xl-0 text-primary">
               {{ metric }}
             </h3>
             <i :class="iconClass" />

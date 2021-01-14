@@ -4,9 +4,9 @@
       <div class="col-md-12 grid-margin">
         <div class="row">
           <div class="col-12 col-xl-5 mb-4 mb-xl-0">
-            <h4 class="font-weight-bold">
+            <h3 class="font-weight-bold">
               Dashboard
-            </h4>
+            </h3>
           </div>
           <div class="col-12 col-xl-7" />
         </div>
@@ -26,6 +26,11 @@ export default {
   layout: "dashboard",
   async fetch({ store }) {
     await store.dispatch("cms/dashboard/fetchMetrics")
+  },
+  head() {
+    return {
+      title: "CMS - The Art House Gallery",
+    }
   },
 }
 </script>
