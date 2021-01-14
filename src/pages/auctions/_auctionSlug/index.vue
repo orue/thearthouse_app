@@ -1,22 +1,11 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>
-            <nuxt-link to="/auctions">
-              Auctions
-            </nuxt-link>
-          </li>
-          <li>{{ auction.title }}</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs
+      :items="[
+        { text: 'Auctions', url: '/auctions' },
+        { text: auction.title, url: '' },
+      ]"
+    />
     <div class="container">
       <div class="row product-details-content-fluid">
         <div class="col-md-12 product-info text-center mt-3">
@@ -79,6 +68,7 @@
 
 <script>
 import { mapState } from "vuex"
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import Timer from "@/components/shared/Timer"
@@ -86,7 +76,7 @@ import moments from "@/mixins/moments"
 
 export default {
   name: "Auction",
-  components: { ArtworkCardGroup, Timer, CKViewer },
+  components: { ArtworkCardGroup, Timer, CKViewer, BreadCrumbs },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/auctions/fetchAuctionBySlug", params.auctionSlug)
     const auction = store.state.frontEnd.auctions.auction

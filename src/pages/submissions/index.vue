@@ -1,17 +1,7 @@
 <template>
   <div ref="top">
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Submissions for Exhibitions</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Submissions', url: '' }]" />
+
     <section class="news-area ptb-60">
       <div class="container">
         <div class="section-title">
@@ -28,12 +18,14 @@
 </template>
 
 <script>
-import EventCard from "~/components/frontEnd/event/EventCard"
 import { mapState, mapGetters } from "vuex"
 import moments from "@/mixins/moments"
 
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import EventCard from "~/components/frontEnd/event/EventCard"
+
 export default {
-  components: { EventCard },
+  components: { EventCard, BreadCrumbs },
 
   async fetch({ store, query }) {
     const filter = {}

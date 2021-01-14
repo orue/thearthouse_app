@@ -1,17 +1,6 @@
 <template>
   <div ref="top">
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Auctions</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Auctions', url: '' }]" />
     <section class="news-area ptb-60">
       <div class="container">
         <div v-show="currentAuctions.length > 0" class="section-title">
@@ -48,13 +37,14 @@
 </template>
 
 <script>
-import EventCard from "~/components/frontEnd/event/EventCard"
 import { mapState, mapGetters } from "vuex"
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import EventCard from "~/components/frontEnd/event/EventCard"
 import moments from "@/mixins/moments"
 
 export default {
   name: "Auctions",
-  components: { EventCard },
+  components: { EventCard, BreadCrumbs },
 
   async fetch({ store, query }) {
     const filter = {}

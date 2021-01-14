@@ -17,6 +17,10 @@ export default function ({ store, req, redirect, route, isDev }) {
       redirect("/")
     }
   }
+
+  if (route.path.includes("profile") && !store.state.auth.user) {
+    redirect(`/login?redirect=${route.path}`)
+  }
 }
 
 function isCMSRoute(route) {

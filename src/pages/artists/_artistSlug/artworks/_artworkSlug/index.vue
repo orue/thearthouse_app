@@ -1,6 +1,12 @@
 <template>
   <div>
-    <BreadCrumbs :items="breadCrumbItems" />
+    <BreadCrumbs
+      :items="[
+        { text: 'Artists', url: '/artists' },
+        { text: artist.name, url: artist.url },
+        { text: artwork.title, url: '' },
+      ]"
+    />
     <!-- Start Artwork Details Area -->
     <div class="container">
       <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
@@ -234,13 +240,6 @@ export default {
         return state.user.user
       },
     }),
-    breadCrumbItems() {
-      return [
-        { text: "Artists", url: "/artists" },
-        { text: this.artist.name, url: this.artist.url },
-        { text: this.artwork.title, url: "" },
-      ]
-    },
     otherArtworks() {
       return this.artist.artworks.filter((a) => a.id !== this.artwork.id).slice(0, 10)
     },

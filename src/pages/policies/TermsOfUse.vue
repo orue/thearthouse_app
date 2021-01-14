@@ -1,17 +1,6 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Cookie Policy</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Terms of Use', url: '' }]" />
     <section class="contact-area ptb-60">
       <div class="container">
         <div class="section-title">
@@ -31,11 +20,13 @@
 
 <script>
 import { mapGetters } from "vuex"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import CKViewer from "@/components/UI/CKEditor/CKViewer.vue"
 
 export default {
   name: "TermsOfUse",
-  components: { CKViewer },
+  components: { CKViewer, BreadCrumbs },
   computed: {
     ...mapGetters("resources", ["termsOfUse"]),
   },

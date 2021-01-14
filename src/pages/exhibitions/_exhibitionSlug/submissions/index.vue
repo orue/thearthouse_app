@@ -1,18 +1,13 @@
 <template>
   <div>
-    <!-- Start Page Title Area -->
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li><nuxt-link to="/">Home</nuxt-link></li>
-          <li>Exhibitions</li>
-          <li>{{ exhibition.title }}</li>
-          <li>Submissions</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs
+      :items="[
+        { text: 'Exhibitions', url: '/exhibitions' },
+        { text: exhibition.title, url: exhibition.url },
+        { text: 'Submissions', url: '' },
+      ]"
+    />
 
-    <!-- Start Checkout Area -->
     <section class="checkout-area ptb-60">
       <div class="container">
         <!-- logged in message  -->
@@ -203,6 +198,7 @@
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import Email from "@/components/UI/Email.vue"
 import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
@@ -213,7 +209,7 @@ import InputControl from "@/components/UI/InputControl"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal, InputControl },
+  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal, InputControl, BreadCrumbs },
   data() {
     return {
       address: {},
