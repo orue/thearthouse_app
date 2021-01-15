@@ -7,13 +7,13 @@
     - data table:
       - get status to show up in the table
   - Artworks tab
-    - include submissionArtworks where reviewStatus === "Approved"
+    - include submissionArtworks where reviewStatus === "Accepted"
 
 
 - CMS Submission detail page (MR)
   - add send email functionality
   - add cms settings templates
-    - Approved
+    - Accepted
     - Rejected
 
 

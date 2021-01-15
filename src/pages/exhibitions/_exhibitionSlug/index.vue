@@ -59,7 +59,7 @@
             </div>
           </div>
 
-          <div v-show="!exhibition.submissionDeadline" class="container-fluid p-4">
+          <div v-show="isLive" class="container-fluid p-4">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="exhibition.artworks"
