@@ -58,14 +58,13 @@
                 </div>
               </div>
               <div class="row b-flex justify-content-around p-2">
-                <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
+                <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" />Enter the Viewing Room</nuxt-link>
                 <a href="#" class="p-2" @click="favoriteArtwork"><i class="ti-heart" /> {{ favoriteArtworkMessage }} </a>
                 <a href="#" class="p-2"><i class="ti-share" /> Share</a>
               </div>
             </div>
           </client-only>
 
-          <!-- somthing in here is broken -->
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <h2 class="text-primary">
@@ -97,15 +96,13 @@
               <hr />
 
               <div class="row my-5 py-1">
-                <div class="col-md-6 item pt-1">
-                  <b-button block class="btn btn-warning rounded-0 text-white" @click="contactArtist">
-                    <span>Contact Artist</span>
-                  </b-button>
-                </div>
+                <ContactModal title="Contact this Artist" description="" :artist-id="'7'" />
+                <a class="nav-link" :href="artwork.artistUrl" target="_blank">
+                  <span class="menu-title">Visit the Artist's Website</span>
+                </a>
               </div>
             </div>
           </div>
-          <!-- somthing in here is broken -->
 
           <div class="col-lg-12 col-md-12 mt-3 pt-4">
             <b-tabs
@@ -148,10 +145,11 @@ import moments from "@/mixins/moments"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
+import ContactModal from "@/components/frontEnd/ContactModal.vue"
 
 export default {
   name: "Artwork",
-  components: { BreadCrumbs, EventCard, CKViewer },
+  components: { BreadCrumbs, EventCard, CKViewer, ContactModal },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
