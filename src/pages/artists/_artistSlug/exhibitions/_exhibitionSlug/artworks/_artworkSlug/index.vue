@@ -68,7 +68,7 @@
           <!-- somthing in here is broken -->
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
-              <h2>
+              <h2 class="text-primary">
                 {{ artistName }}
               </h2>
               <br />
