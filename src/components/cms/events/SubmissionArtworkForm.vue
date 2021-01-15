@@ -333,7 +333,7 @@ export default {
         })
         this.$snotify.success("Email Sent")
       } catch (error) {
-        this.$snotify.error(error.message)
+        this.$snotify.error(error.response.data)
       }
     },
   },
