@@ -279,7 +279,7 @@ export default {
       this.$store
         .dispatch("cms/exhibitions/editSubmissionArtwork", {
           exhibitionSlug: this.exhibitionSlug,
-          submissionId: this.artwork.submissionId,
+          submissionId: this.$route.params.submissionId,
           artwork: { ...this.editedArtwork, artistName: this.artistName },
         })
         .then((newEditedArtwork) => {
