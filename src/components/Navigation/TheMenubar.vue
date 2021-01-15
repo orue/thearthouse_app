@@ -81,20 +81,13 @@
 
 <script>
 import { mapGetters } from "vuex"
+const artists = require("@/assets/artists.json")
 
 export default {
   data() {
     return {
       isSticky: false,
-      artists: [
-        { name: "All Artists", url: "/artists" },
-        { name: "Sarah Berman", url: "/artists/sarah-berman" },
-        { name: "Stasi Bobo-Ligon", url: "/artists/stasi-bobo-ligon" },
-        { name: "Rebecca George", url: "/artists/rebecca-george" },
-        { name: "Ken Hogrefe", url: "/artists/ken-hogrefe" },
-        { name: "Daniel Martin Sullivan", url: "/artists/daniel-martin-sullivan" },
-        { name: "Steven Tritt", url: "/artists/steven-tritt" },
-      ],
+      artists: artists,
     }
   },
   computed: { ...mapGetters("user", ["itemsInCart"]), ...mapGetters("auth", ["isLoggedIn"]) },

@@ -1,3 +1,5 @@
+const artists = require("@/assets/artists.json")
+
 export const state = () => ({
   homePage: {},
   galleryContactInfo: {},
@@ -149,6 +151,13 @@ export const mutations = {
     state.auctionEndedTemplate = payload.auctionEndedTemplate
     state.auctionWonTemplate = payload.auctionWonTemplate
     state.seoData = payload.seoData
+
+    console.log("setAll")
+    console.log({ artists })
+    artists.forEach((artist) => {
+      if (state.seoData.artists[artist.slug] == undefined) state.seoData.artists[artist.slug] = ""
+    })
+    console.log(state.seoData)
   },
 }
 
@@ -209,6 +218,7 @@ export const getters = {
     return state.auctionWonTemplate
   },
   seoData(state) {
+    console.log(state.seoData)
     return state.seoData
   },
 }
