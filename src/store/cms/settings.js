@@ -152,12 +152,9 @@ export const mutations = {
     state.auctionWonTemplate = payload.auctionWonTemplate
     state.seoData = payload.seoData
 
-    console.log("setAll")
-    console.log({ artists })
     artists.forEach((artist) => {
       if (state.seoData.artists[artist.slug] == undefined) state.seoData.artists[artist.slug] = ""
     })
-    console.log(state.seoData)
   },
 }
 
@@ -218,7 +215,6 @@ export const getters = {
     return state.auctionWonTemplate
   },
   seoData(state) {
-    console.log(state.seoData)
     return state.seoData
   },
 }
