@@ -130,15 +130,19 @@
                   />
                   <hr />
                   <b-form-group label="Review Status: ">
-                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Approved">
-                      Approved
+                    <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Accepted">
+                      Accepted
                     </b-form-radio>
                     <b-form-radio v-model="editedArtwork.reviewStatus" name="reviewStatus" value="Rejected">
                       Rejected
                     </b-form-radio>
                   </b-form-group>
                   <hr />
-                  <b-btn variant="primary" :disabled="editedArtwork.reviewStatus === undefined" @click="sendEmail">
+                  <b-btn
+                    variant="primary"
+                    :disabled="editedArtwork.reviewStatus === undefined || editedArtwork.dateEmailed !== undefined"
+                    @click="sendEmail"
+                  >
                     Send Email
                   </b-btn>
                 </b-tab>
@@ -275,7 +279,7 @@ export default {
       this.$store
         .dispatch("cms/exhibitions/editSubmissionArtwork", {
           exhibitionSlug: this.exhibitionSlug,
-          submissionId: this.artwork.submissionId,
+          submissionId: this.$route.params.submissionId,
           artwork: { ...this.editedArtwork, artistName: this.artistName },
         })
         .then((newEditedArtwork) => {
@@ -324,8 +328,17 @@ export default {
       this.editedArtwork.reviewStatus = reviewStatus
       this.$snotify.success("Successfully set submission status")
     },
-    sendEmail() {
-      this.$snotify.error("this feature is not implemented yet")
+    async sendEmail() {
+      try {
+        await this.$store.dispatch("cms/exhibitions/sendSubmissionReviewEmail", {
+          exhibitionSlug: this.$route.params.slug,
+          submissionId: this.$route.params.submissionId,
+          artworkId: this.artwork.id,
+        })
+        this.$snotify.success("Email Sent")
+      } catch (error) {
+        this.$snotify.error(error.response.data)
+      }
     },
   },
 }

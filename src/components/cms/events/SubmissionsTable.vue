@@ -73,6 +73,7 @@ export default {
         { key: "artistName", sortable: false },
         { key: "coverImageUrl", label: "Title", sortable: true },
         { key: "reviewStatus", sortable: true },
+        { key: "dateEmailed", sortable: true },
       ],
     }
   },

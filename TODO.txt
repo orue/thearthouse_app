@@ -2,26 +2,11 @@
 - Front end submission form styling (CO)
 
 
-- CMS EventForm (MR)
-  - Submissions tab
-    - data table:
-      - get status to show up in the table
-  - Artworks tab
-    - include submissionArtworks where reviewStatus === "Approved"
-
-
-- CMS Submission detail page (MR)
-  - add send email functionality
-  - add cms settings templates
-    - Approved
-    - Rejected
-
-
 - masonry views need to be ordered horizontally (CO + MR)
   - possible solution: https://jbaysolutions.github.io/vue-grid-layout/
 
 
-- outside-artist/artworks/artwork-slug (MR)
+- exhibitions/exhibition-slug/artworks/artwork-slug (MR)
   - Buy Now --> Contact Artist
 
 
@@ -29,3 +14,9 @@
 
 
 - finalize auction - QA all functionality, including scheduling
+
+
+- SEO - hook up specific artists SEO
+
+
+- google analytics - hook it up
