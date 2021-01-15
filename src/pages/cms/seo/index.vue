@@ -20,33 +20,9 @@
                   <template slot="title"><i class="ti-eye" />Artists</template>
 
                   <b-tabs>
-                    <b-tab>
-                      <template slot="title"><i class="ti-eye" />All Artists</template>
-                      <TextControl v-model="editedSeoData.artists" />
-                    </b-tab>
-                    <b-tab>
-                      <template slot="title"><i class="ti-eye" />Sarah Berman</template>
-                      <TextControl v-model="artistData['sarah-berman']" />
-                    </b-tab>
-                    <b-tab>
-                      <template slot="title"><i class="ti-eye" />Stasi Bobo-Ligon</template>
-                      <TextControl v-model="artistData['stasi-bobo-ligon']" />
-                    </b-tab>
-                    <b-tab>
-                      <template slot="title"><i class="ti-eye" />Rebecca George</template>
-                      <TextControl v-model="artistData['rebecca-george']" />
-                    </b-tab>
-                    <b-tab>
-                      <template slot="title"><i class="ti-eye" />Ken Hogrefe</template>
-                      <TextControl v-model="artistData['ken-hogrefe']" />
-                    </b-tab>
-                    <b-tab>
-                      <template slot="title"><i class="ti-eye" />Daniel Martin Sullivan</template>
-                      <TextControl v-model="artistData['daniel-martin-sullivan']" />
-                    </b-tab>
-                    <b-tab>
-                      <template slot="title"><i class="ti-eye" />Steven Tritt</template>
-                      <TextControl v-model="artistData['steven-tritt']" />
+                    <b-tab v-for="artist in artists" :key="artist.slug">
+                      <template slot="title"><i class="ti-eye" />{{ artist.name }}</template>
+                      <TextControl v-model="editedArtistsData[artist.slug]" />
                     </b-tab>
                   </b-tabs>
                 </b-tab>
@@ -89,6 +65,7 @@
 <script>
 import TextControl from "@/components/UI/TextControl"
 import { mapGetters } from "vuex"
+const artists = require("@/assets/artists.json")
 
 export default {
   name: "CmsSettings",
@@ -97,8 +74,9 @@ export default {
   data() {
     return {
       editedSeoData: {},
-      artistData: {},
+      editedArtistsData: {},
       saving: false,
+      artists: artists,
     }
   },
   async middleware({ store, redirect, params }) {
@@ -110,13 +88,14 @@ export default {
   mounted() {
     console.log(this.seoData)
     this.editedSeoData = { ...this.seoData }
+    this.editedArtistsData = { ...this.seoData.artists }
   },
   methods: {
     async onSave() {
       try {
         this.saving = true
         await this.$store.dispatch("cms/settings/updateAll", {
-          seoData: this.editedSeoData,
+          seoData: { ...this.editedSeoData, artists: this.editedArtistsData },
         })
 
         this.$snotify.success("Succesfully updated!", {})
