@@ -90,23 +90,12 @@
                 <li>
                   <span>{{ artwork.classification }}</span>
                 </li>
-                <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
+                <li v-show="artwork.hasCertificateOfAuthenticity">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
               </ul>
               <hr />
 
-              <ul class="product-info">
-                <li v-show="artwork.price && !showCurrentAuction">
-                  <span>Ships from: {{ artwork.location }}</span>
-                </li>
-                <li>
-                  <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
-                </li>
-                <li>
-                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
-                </li>
-              </ul>
               <div class="row my-5 py-1">
                 <div class="col-md-6 item pt-1">
                   <b-button block class="btn btn-warning rounded-0 text-white" @click="contactArtist">
