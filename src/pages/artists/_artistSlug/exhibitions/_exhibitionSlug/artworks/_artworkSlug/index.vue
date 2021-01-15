@@ -9,12 +9,9 @@
       ]"
     />
     <div class="container">
-      <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
-        <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
-          <EventCard event-type="auction" :event="artwork.auction || {}" />
-        </div>
-        <div v-if="artwork.exhibition" class="col-md-6 product-info">
-          <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
+      <div class="row product-details-content-fluid">
+        <div class="col-md-6 product-info">
+          <EventCard event-type="exhibition" :event="exhibition || {}" />
         </div>
       </div>
     </div>
@@ -110,49 +107,11 @@
                   <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
                 </li>
               </ul>
-              <div v-if="showCurrentAuction" class="pt-2">
-                <ArtworkAuction :artwork="artwork" :user="user" :show-bid-history="false" />
-                <hr />
-              </div>
-              <div v-if="showCurrentAuction" class="row my-5 py-1">
-                <div class="col-md-6 pt-3">
-                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
-                </div>
+              <div class="row my-5 py-1">
                 <div class="col-md-6 item pt-1">
-                  <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
-                      <span>Buy now</span>
-                    </b-button>
-                  </div>
-                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
-                  </div>
-                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
-                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
-                      <span>{{ artwork.salesFlag }}</span>
-                    </b-button>
-                  </div>
-                </div>
-              </div>
-              <div v-if="!showCurrentAuction" class="my-5 pt-1">
-                <div class="pt-3">
-                  <span v-show="artwork.price > 0" class="new-price">Price: ${{ artwork.price }}</span>
-                </div>
-                <div class="item pt-2">
-                  <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
-                      <span>Buy now</span>
-                    </b-button>
-                    <!-- <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button> -->
-                  </div>
-                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
-                  </div>
-                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
-                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
-                      <span>{{ artwork.salesFlag }}</span>
-                    </b-button>
-                  </div>
+                  <b-button block class="btn btn-warning rounded-0 text-white" @click="contactArtist">
+                    <span>Contact Artist</span>
+                  </b-button>
                 </div>
               </div>
             </div>
@@ -199,12 +158,11 @@ import moments from "@/mixins/moments"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
-import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "Artwork",
-  components: { BreadCrumbs, EventCard, ArtworkAuction, CKViewer },
+  components: { BreadCrumbs, EventCard, CKViewer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
@@ -266,28 +224,6 @@ export default {
       return `${(this.artwork.size.width * 2.54).toFixed(2)}
        x ${(this.artwork.size.height * 2.54).toFixed(2)} cm.`
     },
-    showCurrentAuction() {
-      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
-      return (
-        this.artwork.auction &&
-        this.artwork.startingBid > 0 &&
-        this.artwork.salesFlag !== "Sold" &&
-        this.artwork.auction.eventStartDate <= currentTime &&
-        this.artwork.auction.eventEndDate >= currentTime
-      )
-    },
-    showUpcomingAuction() {
-      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
-      return (
-        this.artwork.auction &&
-        this.artwork.startingBid > 0 &&
-        this.artwork.salesFlag !== "Sold" &&
-        this.artwork.auction.eventStartDate > currentTime
-      )
-    },
-    showBuyNow() {
-      return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
-    },
   },
   methods: {
     onImgClick(index) {
@@ -300,18 +236,8 @@ export default {
         this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artwork.url, favorite: !this.isUserFavorite })
       }
     },
-    async buyNow() {
-      try {
-        // since you can buy without logging in, generate and store a unique id to reserve for this anonymous user
-        if (!this.user.id) {
-          await this.$store.dispatch("auth/signInAnonymously")
-        }
-        await this.$store.dispatch("user/order", { artwork: this.artwork })
-        this.$router.push("/checkout")
-      } catch (error) {
-        console.error(error.response)
-        this.$snotify.error(error.response.data)
-      }
+    async contactArtist() {
+      this.$snotify.error("this feature is not implemented yet")
     },
   },
   head() {
