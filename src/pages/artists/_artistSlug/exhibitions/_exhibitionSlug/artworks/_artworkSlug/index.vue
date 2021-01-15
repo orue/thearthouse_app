@@ -68,7 +68,7 @@
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <h2 class="text-primary">
-                {{ artistName }}
+                {{ artist.name }}
               </h2>
               <br />
               <div class="artwork-title">
@@ -96,7 +96,7 @@
               <hr />
 
               <div class="row my-5 py-1">
-                <ContactModal title="Contact this Artist" description="" :artist-id="'7'" />
+                <a :href="'mailto:' + artist.email">Contact the Artist</a>
                 <a class="nav-link" :href="artwork.artistUrl" target="_blank">
                   <span class="menu-title">Visit the Artist's Website</span>
                 </a>
@@ -145,11 +145,10 @@ import moments from "@/mixins/moments"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
-import ContactModal from "@/components/frontEnd/ContactModal.vue"
 
 export default {
   name: "Artwork",
-  components: { BreadCrumbs, EventCard, CKViewer, ContactModal },
+  components: { BreadCrumbs, EventCard, CKViewer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
@@ -175,8 +174,8 @@ export default {
         return state.user.user
       },
     }),
-    artistName() {
-      return this.artwork.artistInfo.address.name
+    artist() {
+      return { ...this.artwork.artistInfo, name: this.artwork.artistInfo.address.name }
     },
     otherArtworks() {
       return []
