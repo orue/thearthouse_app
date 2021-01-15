@@ -49,6 +49,66 @@ export default {
         extraPlugins: [this.CustomUploadAdapter],
         extraValues: { imageFolder: this.ImageFolder },
         placeholder: this.placeholder,
+        toolbar: {
+          items: [
+            "heading",
+            "|",
+            "bold",
+            "italic",
+            "underline",
+            "fontColor",
+            "|",
+            "bulletedList",
+            "numberedList",
+            "indent",
+            "outdent",
+            "alignment",
+            "|",
+            "link",
+            "imageUpload",
+            "mediaEmbed",
+            "insertTable",
+            "blockQuote",
+            "horizontalLine",
+            "|",
+            "undo",
+            "redo",
+            "htmlEmbed",
+          ],
+        },
+        fontColor: {
+          colors: [
+            {
+              color: "hsl(0, 0%, 0%)",
+              label: "Black",
+            },
+            {
+              color: "hsl(0, 0%, 30%)",
+              label: "Dim grey",
+            },
+            {
+              color: "hsl(0, 0%, 60%)",
+              label: "Grey",
+            },
+            {
+              color: "hsl(0, 0%, 90%)",
+              label: "Light grey",
+            },
+            {
+              color: "#DF8024",
+              label: "Primary",
+            },
+          ],
+        },
+        heading: {
+          options: [
+            { model: "paragraph", title: "Paragraph", class: "ck-heading_paragraph" },
+            { model: "heading1", view: "h1", title: "Heading 1", class: "ck-heading_heading1" },
+            { model: "heading2", view: "h2", title: "Heading 2", class: "ck-heading_heading2" },
+            { model: "heading3", view: "h3", title: "Heading 3", class: "ck-heading_heading3" },
+            { model: "heading4", view: "h4", title: "Heading 4", class: "ck-heading_heading4" },
+          ],
+        },
       },
       editedBody: this.body ? this.body : "",
     }

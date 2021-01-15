@@ -6,7 +6,7 @@ module.exports = {
   telemetry: false,
   publicRuntimeConfig: {},
   googleAnalytics: {
-    measurementId: env.firebaseConfig.measurementId,
+    id: env.firebaseConfig.measurementId,
   },
 
   /*
@@ -128,6 +128,9 @@ module.exports = {
     },
   },
 
+  sitemap: {
+    exclude: ["/cms/**", "/admin/**"],
+  },
   /*
    ** Axios module configuration
    ** See https://axios.nuxtjs.org/options

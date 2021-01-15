@@ -1,15 +1,6 @@
 <template>
   <div>
-    <!-- Start Page Title Area -->
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li><nuxt-link to="/">Home</nuxt-link></li>
-          <li>Checkout</li>
-        </ul>
-      </div>
-    </div>
-    <!-- Start Checkout Area -->
+    <BreadCrumbs :items="[{ text: 'Checkout', url: '' }]" />
     <section class="checkout-area ptb-60">
       <div class="container">
         <div v-show="!loggedIn" class="row">
@@ -163,7 +154,7 @@
                 slot="finish"
                 type="button"
                 class="wizard-btn"
-                style="background-color: var(--primary); border-color: var(--primary); color: white"
+                style="background-color: var(--primary); border-color: var(--primary); color: white;"
               >
                 Submit Order
               </button>
@@ -178,6 +169,7 @@
 
 <script>
 import { mapGetters, mapState } from "vuex"
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
@@ -187,7 +179,7 @@ import TextModal from "@/components/UI/TextModal"
 
 export default {
   name: "Checkout",
-  components: { Address, Email, CKViewer, TextModal },
+  components: { Address, Email, CKViewer, TextModal, BreadCrumbs },
   data() {
     return {
       promoCodeDiscount: null,

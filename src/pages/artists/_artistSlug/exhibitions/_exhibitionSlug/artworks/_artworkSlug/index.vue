@@ -1,0 +1,370 @@
+<template>
+  <div>
+    <BreadCrumbs
+      :items="[
+        { text: 'Exhibitions', url: '/exhibitions' },
+        { text: exhibition.title, url: exhibition.url },
+        { text: 'Artworks', url: exhibition.url },
+        { text: artwork.title, url: '' },
+      ]"
+    />
+    <div class="container">
+      <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
+        <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
+          <EventCard event-type="auction" :event="artwork.auction || {}" />
+        </div>
+        <div v-if="artwork.exhibition" class="col-md-6 product-info">
+          <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
+        </div>
+      </div>
+    </div>
+    <section class="products-details-area ptb-60">
+      <div class="container">
+        <div class="row" oncontextmenu="return false">
+          <client-only>
+            <CoolLightBox
+              :items="imageUrls"
+              :index="index"
+              :effect="'fade'"
+              :use-zoom-bar="true"
+              :full-screen="true"
+              @close="index = null"
+            />
+            <div class="col-lg-6 col-md-6">
+              <div class="products-page-gallery">
+                <div class="product-page-gallery-main">
+                  <vueper-slides
+                    fade
+                    lazy
+                    arrows-outside
+                    :bullets="false"
+                    :autoplay="false"
+                    :touchable="false"
+                    fixed-height="540px"
+                  >
+                    <template v-slot:arrow-left>
+                      <i class="icon icon-arrow-left" />
+                    </template>
+
+                    <template v-slot:arrow-right>
+                      <i class="icon icon-arrow-right" />
+                    </template>
+                    <vueper-slide
+                      v-for="(img, imgIndex) in artwork.images"
+                      :key="imgIndex"
+                      slide-image-inside
+                      :image="img.imageUrl"
+                      class="slide-img"
+                      @click.native="onImgClick(imgIndex)"
+                    />
+                  </vueper-slides>
+                </div>
+              </div>
+              <div class="row b-flex justify-content-around p-2">
+                <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
+                <a href="#" class="p-2" @click="favoriteArtwork"><i class="ti-heart" /> {{ favoriteArtworkMessage }} </a>
+                <a href="#" class="p-2"><i class="ti-share" /> Share</a>
+              </div>
+            </div>
+          </client-only>
+
+          <!-- somthing in here is broken -->
+          <div class="col-lg-6 col-md-6">
+            <div class="product-details-content mx-4 pl-2">
+              <h2>
+                {{ artistName }}
+              </h2>
+              <br />
+              <div class="artwork-title">
+                <h3>{{ artwork.title }}, {{ artwork.publishYear }}</h3>
+              </div>
+
+              <hr />
+              <ul class="product-info">
+                <li>
+                  <span>{{ artwork.materials }}</span>
+                </li>
+                <li>
+                  <span>{{ dimensionsIn }}</span>
+                </li>
+                <li>
+                  <span>{{ dimensionsCm }}</span>
+                </li>
+                <li>
+                  <span>{{ artwork.classification }}</span>
+                </li>
+                <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
+                  <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
+                </li>
+              </ul>
+              <hr />
+
+              <ul class="product-info">
+                <li v-show="artwork.price && !showCurrentAuction">
+                  <span>Ships from: {{ artwork.location }}</span>
+                </li>
+                <li>
+                  <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
+                </li>
+                <li>
+                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
+                </li>
+              </ul>
+              <div v-if="showCurrentAuction" class="pt-2">
+                <ArtworkAuction :artwork="artwork" :user="user" :show-bid-history="false" />
+                <hr />
+              </div>
+              <div v-if="showCurrentAuction" class="row my-5 py-1">
+                <div class="col-md-6 pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="col-md-6 item pt-1">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
+                  </div>
+                </div>
+              </div>
+              <div v-if="!showCurrentAuction" class="my-5 pt-1">
+                <div class="pt-3">
+                  <span v-show="artwork.price > 0" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="item pt-2">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                    <!-- <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button> -->
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- somthing in here is broken -->
+
+          <div class="col-lg-12 col-md-12 mt-3 pt-4">
+            <b-tabs
+              content-class="mt-1"
+              class="tab-minimal tab-minimal-success pb-3"
+              nav-wrapper-class="w-10"
+              justified
+              small
+            >
+              <b-tab active>
+                <template slot="title">
+                  <span class="text-primary"><i class="ti-brush" />About the Work</span>
+                </template>
+                <div class="text-overflow overflow-auto">
+                  <CKViewer class="text-justify px-2 .scroll-text" :html-content="artwork.description || ''" />
+                </div>
+              </b-tab>
+              <b-tab>
+                <template slot="title">
+                  <span class="text-primary"><i class="ti-palette" />Additional Information</span>
+                </template>
+                <div class="text-overflow overflow-auto">
+                  <p v-show="artwork.signature" class="text-justify px-2 .scroll-text">Signature: {{ artwork.signature }}</p>
+                  <p v-show="artwork.series" class="text-justify px-2 .scroll-text">Series: {{ artwork.series }}</p>
+                  <p v-show="artwork.framed" class="text-justify px-2 .scroll-text">Framed</p>
+                </div>
+              </b-tab>
+            </b-tabs>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script>
+import { mapState } from "vuex"
+import moments from "@/mixins/moments"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
+import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
+
+export default {
+  name: "Artwork",
+  components: { BreadCrumbs, EventCard, ArtworkAuction, CKViewer },
+  async fetch({ store, params }) {
+    await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
+      exhibitionSlug: params.exhibitionSlug,
+      artworkSlug: params.artworkSlug,
+    })
+    await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
+  },
+  data: function () {
+    return {
+      index: null,
+    }
+  },
+  computed: {
+    ...mapState({
+      artwork: (state) => {
+        const artwork = state.frontEnd.exhibitions.submissionArtwork || {}
+        return artwork
+      },
+      exhibition: (state) => {
+        return state.frontEnd.exhibitions.exhibition || {}
+      },
+      user: (state) => {
+        return state.user.user
+      },
+    }),
+    artistName() {
+      return this.artwork.artistInfo.address.name
+    },
+    otherArtworks() {
+      return []
+    },
+    isUserFavorite() {
+      return this.user.savedArtworkUrls && this.user.savedArtworkUrls.includes(this.artwork.url)
+    },
+    favoriteArtworkMessage() {
+      if (this.isUserFavorite) {
+        return "Saved!"
+      } else {
+        return "Save"
+      }
+    },
+    previewUrl() {
+      return `${this.artwork.url}/preview`
+    },
+    imageUrls() {
+      if (this.artwork.images) {
+        return this.artwork.images.map((a) => a.imageUrl)
+      } else {
+        return []
+      }
+    },
+    hasDimensions() {
+      return this.artwork.size.height > 0 && this.artwork.size.width > 0
+    },
+    dimensionsIn() {
+      return `${this.artwork.size.width} x ${this.artwork.size.height} in.`
+    },
+    dimensionsCm() {
+      return `${(this.artwork.size.width * 2.54).toFixed(2)}
+       x ${(this.artwork.size.height * 2.54).toFixed(2)} cm.`
+    },
+    showCurrentAuction() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate <= currentTime &&
+        this.artwork.auction.eventEndDate >= currentTime
+      )
+    },
+    showUpcomingAuction() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate > currentTime
+      )
+    },
+    showBuyNow() {
+      return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+    },
+  },
+  methods: {
+    onImgClick(index) {
+      this.index = index
+    },
+    favoriteArtwork() {
+      if (!this.user.id) {
+        this.$router.push("/login")
+      } else {
+        this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artwork.url, favorite: !this.isUserFavorite })
+      }
+    },
+    async buyNow() {
+      try {
+        // since you can buy without logging in, generate and store a unique id to reserve for this anonymous user
+        if (!this.user.id) {
+          await this.$store.dispatch("auth/signInAnonymously")
+        }
+        await this.$store.dispatch("user/order", { artwork: this.artwork })
+        this.$router.push("/checkout")
+      } catch (error) {
+        console.error(error.response)
+        this.$snotify.error(error.response.data)
+      }
+    },
+  },
+  head() {
+    return {
+      title: `${this.artwork.title} - The Art House Gallery`,
+    }
+  },
+}
+</script>
+<style lang="scss" scoped>
+.scroll-text {
+  max-height: 280px;
+}
+
+.card {
+  border: none;
+}
+
+@media (min-width: 34em) {
+  .card-columns {
+    -webkit-column-count: 3;
+    -moz-column-count: 3;
+    column-count: 4;
+  }
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  background: transparent;
+}
+
+.slide-img {
+  cursor: zoom-in;
+}
+
+.text-overflow {
+  height: 100px;
+  min-height: 130px;
+}
+
+.products-page-gallery .vueperslide,
+.products-page-gallery .vueperslide__image {
+  background-position: center;
+}
+
+.vueperslide {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.ptb-60 {
+  padding-top: 45px;
+}
+</style>

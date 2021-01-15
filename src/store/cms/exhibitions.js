@@ -154,12 +154,12 @@ export const actions = {
       })
   },
 
-  async setSubmissionStatus({ commit, state }, { submissionId, artworkId, status }) {
-    const payload = { status }
+  async setSubmissionStatus({ commit, state }, { exhibitionSlug, submissionId, artworkId, reviewStatus, reviewComments }) {
+    const payload = { reviewStatus, reviewComments }
     await this.$axios
-      .patch(`/exhibitions/${state.exhibition.slug}/submissions/${submissionId}/artworks/${artworkId}`, payload)
+      .patch(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}`, payload)
       .then((res) => {
-        commit("setSubmissionStatus", { submissionId, artworkId, status })
+        commit("setSubmissionStatus", { submissionId, artworkId, reviewStatus, reviewComments })
       })
       .catch((error) => {
         return Promise.reject(error)
@@ -199,7 +199,21 @@ export const actions = {
       return Promise.reject(error)
     }
   },
-
+  async UpdateExhibitionArtworks({ commit, state }, { exhibitionSlug, submissionId, artwork }) {
+    if (artwork.reviewStatus !== state.artwork.reviewStatus) {
+      if (artwork.reviewStatus === "Accepted") {
+        // add artwork to exhibition.artworks
+        await this.$axios.patch(`/exhibitions/${exhibitionSlug}/artworks`)
+      } else if (artwork.reviewStatus === "Rejected") {
+        // remove artwork from exhibition artworks
+      }
+    }
+  },
+  async sendSubmissionReviewEmail(state, { exhibitionSlug, submissionId, artworkId }) {
+    if (exhibitionSlug && submissionId && artworkId) {
+      await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
+    }
+  },
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
@@ -288,9 +302,15 @@ export const mutations = {
     state.submissionArtwork = submissionArtwork
   },
 
-  setSubmissionStatus(state, { submissionId, artworkId, status }) {
+  setSubmissionStatus(state, { submissionId, artworkId, reviewStatus, reviewComments }) {
+    state.submissionArtwork.reviewStatus = reviewStatus
+    state.submissionArtwork.reviewComments = reviewComments
+
     const submissionArtwork = state.submissionArtworks.find((a) => a.id == artworkId)
-    submissionArtwork.status = status
+    if (submissionArtwork) {
+      submissionArtwork.reviewStatus = reviewStatus
+      submissionArtwork.reviewComments = reviewComments
+    }
   },
 }
 

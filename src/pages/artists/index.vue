@@ -1,17 +1,6 @@
 <template>
   <div ref="top">
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Artists</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Artists', url: '' }]" />
     <section class="news-area ptb-60">
       <div class="container">
         <div v-for="artist in artists" :key="artist.id" class="single-blog-post">
@@ -24,12 +13,13 @@
 
 script
 <script>
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import { mapState } from "vuex"
 import ArtistCard from "@/components/frontEnd/artists/ArtistCard"
 
 export default {
   name: "Artists",
-  components: { ArtistCard },
+  components: { BreadCrumbs, ArtistCard },
   async fetch({ store }) {
     await store.dispatch("frontEnd/artists/fetchArtists")
   },

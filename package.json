@@ -50,7 +50,7 @@
     "@nuxtjs/sitemap": "^2.4.0",
     "bootstrap": "^4.4.1",
     "bootstrap-vue": "^2.12.0",
-    "ckeditor5-custom-build": "https://github.com/mrreband/ckeditor5-build.git",
+    "ckeditor5-custom-build": "git+https://github.com/mrreband/ckeditor5-build.git",
     "cookieparser": "^0.1.0",
     "core-js": "^2.5.7",
     "cross-env": "^7.0.2",

@@ -43,6 +43,12 @@ export const mutations = {
   },
   setOrders(state, orders) {
     state.orders = orders
+      .filter((order) => {
+        return order.dateCompleted !== undefined
+      })
+      .sort((a, b) => {
+        return a.dateCompleted <= b.dateCompleted ? 1 : -1
+      })
   },
   setOrder(state, order) {
     state.order = order

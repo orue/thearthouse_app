@@ -143,6 +143,12 @@ export const getters = {
   submissionsText(state) {
     return state.settings.submissionsText
   },
+  submissionAcceptedTemplate(state) {
+    return state.settings.submissionAcceptedTemplate
+  },
+  submissionRejectedTemplate(state) {
+    return state.settings.submissionRejectedTemplate
+  },
   cookiePolicy(state) {
     return state.settings.cookiePolicy
   },
@@ -151,6 +157,9 @@ export const getters = {
   },
   privacyPolicy(state) {
     return state.settings.privacyPolicy
+  },
+  returnPolicy(state) {
+    return state.settings.returnPolicy
   },
   galleryContactInfo(state) {
     return state.settings.galleryContactInfo

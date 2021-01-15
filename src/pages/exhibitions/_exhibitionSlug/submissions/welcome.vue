@@ -1,16 +1,12 @@
 <template>
   <div>
-    <!-- Start Page Title Area -->
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li><nuxt-link to="/">Home</nuxt-link></li>
-          <li>Exhibitions</li>
-          <li>{{ exhibition.title }}</li>
-          <li>Submissions</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs
+      :items="[
+        { text: 'Exhibitions', url: '/exhibitions' },
+        { text: exhibition.title, url: exhibition.url },
+        { text: 'Submissions', url: '' },
+      ]"
+    />
 
     <section class="checkout-area ptb-60">
       <div class="container">
@@ -74,11 +70,12 @@
 import { mapState, mapGetters } from "vuex"
 import moments from "@/mixins/moments"
 
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { CKViewer },
+  components: { CKViewer, BreadCrumbs },
   computed: {
     ...mapState({
       exhibition: (state) => {

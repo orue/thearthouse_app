@@ -1,17 +1,6 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>Cookie Policy</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'Cookie Policy', url: '' }]" />
     <section class="contact-area ptb-60">
       <div class="container">
         <div class="section-title">
@@ -31,12 +20,14 @@
 </template>
 
 <script>
-import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import { mapGetters } from "vuex"
+
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "CookiePolicy",
-  components: { CKViewer },
+  components: { CKViewer, BreadCrumbs },
   computed: {
     ...mapGetters("resources", ["cookiePolicy"]),
   },

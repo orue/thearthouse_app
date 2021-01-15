@@ -1,0 +1,60 @@
+<template>
+  <div class="row ml-3">
+    <CKEditor v-model="editedValue" :body="editedValue" :image-folder="imageFolder" class="col-8" @input="onEditorInput" />
+    <div class="col-4 pl-3">
+      <h6 class="text-primary">
+        Place any of these available options in
+        <span v-pre class="text-muted">
+          {{ double brackets }}
+        </span>
+        for dynamic content:
+      </h6>
+      <ul class="list-unstyled text-muted">
+        <li v-for="dynamicOption in dynamicOptions" :key="dynamicOption">{{ dynamicOption }}</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<script>
+import CKEditor from "@/components/UI/CKEditor"
+const templateOptions = require("@/assets/templateOptions.json")
+
+export default {
+  name: "CMSTemplateEditor",
+  components: { CKEditor },
+  props: {
+    value: { type: String, required: true },
+    imageFolder: { type: String, required: true },
+    templateName: { type: String, required: true },
+    sampleObject: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
+  },
+  data() {
+    return {
+      editedValue: this.value,
+    }
+  },
+  computed: {
+    dynamicOptions() {
+      return templateOptions[this.templateName] || []
+    },
+  },
+  methods: {
+    onEditorInput(newValue) {
+      this.$emit("input", newValue)
+    },
+  },
+}
+</script>
+
+<style lang="scss">
+.ck-editor__editable:not(.ck-editor__nested-editable) {
+  min-height: 500px;
+}
+</style>

@@ -1,17 +1,6 @@
 <template>
   <div>
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li>
-            <nuxt-link to="/">
-              Home
-            </nuxt-link>
-          </li>
-          <li>About</li>
-        </ul>
-      </div>
-    </div>
+    <BreadCrumbs :items="[{ text: 'About', url: '' }]" />
     <section class="contact-area ptb-60">
       <div class="container">
         <div class="section-title">
@@ -31,12 +20,13 @@
 </template>
 
 <script>
+import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import { mapGetters } from "vuex"
 
 export default {
   name: "About",
-  components: { CKViewer },
+  components: { CKViewer, BreadCrumbs },
   data() {
     return {
       seoKeywords:
