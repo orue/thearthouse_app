@@ -2,5 +2,5 @@ import Vue from "vue"
 import VueGtag from "vue-gtag"
 
 Vue.use(VueGtag, {
-  config: { id: process.env.firebaseConfig.measurementId },
+  config: { id: process.env.measurementId },
 })
