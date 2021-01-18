@@ -5,10 +5,6 @@ module.exports = {
   buildDir: "functions/.nuxt",
   telemetry: false,
   publicRuntimeConfig: {},
-  googleAnalytics: {
-    id: env.firebaseConfig.measurementId,
-  },
-
   /*
    ** Headers of the page
    */
@@ -84,13 +80,14 @@ module.exports = {
     { src: "~/plugins/vue-form-wizard", ssr: false },
     { src: "~/plugins/vue-phone-number-input.js", ssr: false },
     { src: "~/plugins/vue-cookie-law.js", ssr: false },
+    { src: "~/plugins/vue-gtag" },
   ],
   router: {
     middleware: ["fire-auth"],
   },
   /*
    ** Nuxt.js dev-modules
-   */ buildModules: ["@nuxtjs/google-analytics"],
+
 
   /*
    ** Nuxt.js modules
