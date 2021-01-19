@@ -56,8 +56,8 @@
         <div class="row">
           <div class="col-md-12 mt-3">
             <div v-show="submission.id">
-              You have a partially-complete submission --
-              <nuxt-link to="../submissions"> continue your submission </nuxt-link>
+              <span class="text-primary mr-2">You have a partially-complete submission </span>
+              <nuxt-link to="../submissions" class="btn btn-primary"> continue your submission </nuxt-link>
             </div>
             <div v-show="!submission.id">
               <nuxt-link to="../submissions" class="btn btn-primary"> Submit your artworks </nuxt-link>

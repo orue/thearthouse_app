@@ -46,6 +46,10 @@
                 <strong>{{ price | formatCurrency }}</strong>
               </li>
             </ul>
+            <h4 class="pl-4 pt-2">
+              Add up to <b-badge pill variant="dark">{{ allowedArtworks }}</b-badge> artworks
+              <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
+            </h4>
           </div>
 
           <!-- Wizard start -->
@@ -57,7 +61,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="submission.formStartIndex || 0"
+              :start-index="submission.formStartIndex || 1"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -114,11 +118,8 @@
               <!-- tab 2 - artwork(s)  -->
               <tab-content lazy title="Your Artworks" icon="ti-gallery" :before-change="checkArtworks">
                 <div class="tabs-style">
-                  <h4 class="mb-3">Your Artworks</h4>
-                  <h5>
-                    <strong>Add up to {{ allowedArtworks }} artworks:</strong>
-                    <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
-                  </h5>
+                  <h3 class="text-primary">Your Artworks</h3>
+                  <hr />
 
                   <AddArtworkModal
                     :enabled="remainingArtworks > 0"
@@ -129,6 +130,7 @@
                     @saveArtwork="SaveArtwork"
                     @AddArtworkPressed="openAddModal"
                   />
+
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
                       <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
