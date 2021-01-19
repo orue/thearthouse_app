@@ -61,7 +61,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="submission.formStartIndex || 3"
+              :start-index="submission.formStartIndex || 1"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -422,6 +422,7 @@ export default {
         return a.id !== artwork.id
       })
       this.AddArtwork(artwork)
+      // TODO: Dispash &(*&#($*)()) artwork HERE, where? HERE
     },
     openEditModal(artwork) {
       this.selectedArtwork = { ...artwork, key: artwork.id }
