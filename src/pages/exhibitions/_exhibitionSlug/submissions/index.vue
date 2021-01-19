@@ -264,7 +264,7 @@ export default {
       return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
     },
     editedSubmission() {
-      return { artistInfo: this.artistInfo, artworks: this.artworks }
+      return { id: this.submission.id, artistInfo: this.artistInfo, artworks: this.artworks }
     },
     paymentIntentSecret() {
       return this.submission.paymentIntentSecret || ""
@@ -406,7 +406,7 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
-    AddArtwork(artwork) {
+    async AddArtwork(artwork) {
       const primaryImage = artwork.images[0]
       artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
       artwork.artistName = ""
@@ -416,13 +416,17 @@ export default {
       }
       this.artworks.push(artwork)
       this.selectedArtwork = undefined
+
+      await this.$store.dispatch("cms/exhibitions/editSubmission", {
+        exhibitionSlug: this.exhibition.slug,
+        submission: { ...this.editedSubmission },
+      })
     },
-    SaveArtwork(artwork) {
+    async SaveArtwork(artwork) {
       this.artworks = this.artworks.filter((a) => {
         return a.id !== artwork.id
       })
-      this.AddArtwork(artwork)
-      // TODO: Dispash &(*&#($*)()) artwork HERE, where? HERE
+      await this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
       this.selectedArtwork = { ...artwork, key: artwork.id }
@@ -444,7 +448,6 @@ export default {
             exhibitionSlug: this.exhibition.slug,
             submission: {
               ...this.editedSubmission,
-              id: this.submission.id,
               status: "Completed Artist Info",
               formStartIndex: 2,
             },
@@ -468,7 +471,6 @@ export default {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
-            id: this.submission.id,
             status: "Added Artworks",
             formStartIndex: 3,
           },
@@ -488,7 +490,6 @@ export default {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
-            id: this.submission.id,
             status: "Created PaymentIntent",
             formStartIndex: 2,
           },
@@ -543,7 +544,6 @@ export default {
                   exhibitionId: self.exhibition.id,
                   submission: {
                     ...self.editedSubmission,
-                    id: self.submission.id,
                     stripeResult: result,
                     status: "Pending Review",
                     formStartIndex: 5,
