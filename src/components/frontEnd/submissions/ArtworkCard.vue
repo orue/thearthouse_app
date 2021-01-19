@@ -4,7 +4,7 @@
       <div class="blog-image" @click="openEditModal()">
         <img :src="artwork.coverImageUrl" :alt="artwork.title" />
       </div>
-      <span class="close" @click="$emit('deleteArtwork')">&times;</span>
+      <span v-if="showDeleteButton" class="close" @click="$emit('deleteArtwork')">&times;</span>
 
       <div class="blog-post-content" @click="openEditModal()">
         <h3 class="text-primary">
@@ -18,7 +18,10 @@
 <script>
 export default {
   name: "ArtworkCard",
-  props: { artwork: { type: Object, required: true } },
+  props: {
+    artwork: { type: Object, required: true },
+    showDeleteButton: { type: Boolean, required: false, default: true },
+  },
   methods: {
     openEditModal() {
       this.$emit("openEditModal")

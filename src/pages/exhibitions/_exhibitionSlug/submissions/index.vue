@@ -174,7 +174,15 @@
                           :key="idx"
                           class="col-lg-3 col-md-3 d-flex align-items-stretch"
                         >
-                          <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                          <ArtworkCard
+                            :artwork="artwork"
+                            :show-delete-button="false"
+                            @openEditModal="
+                              () => {
+                                return false
+                              }
+                            "
+                          />
                         </div>
                       </div>
                     </div>
@@ -184,7 +192,7 @@
                       <label>
                         <TermsModal @agreeToTerms="agreeToTerms = true" />
                       </label>
-                      <i v-show="agreeToTerms" class="fa fa-check" />
+                      <i v-show="agreeToTerms" class="fa fa-check text-success" />
                     </div>
                   </div>
                 </div>
