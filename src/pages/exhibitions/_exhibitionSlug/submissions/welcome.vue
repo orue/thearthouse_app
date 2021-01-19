@@ -8,7 +8,7 @@
       ]"
     />
 
-    <section class="checkout-area ptb-60">
+    <section class="contact-area ptb-60">
       <div class="container">
         <!-- logged in message  -->
         <client-only>
@@ -25,9 +25,13 @@
           </div>
         </client-only>
 
-        <!-- right side -->
         <div class="row">
-          <div ref="rightSummary" class="col-md-4 order-md-2 mb-4">
+          <!-- welcome message -->
+          <div class="col-md-8">
+            <CKViewer :html-content="submissionsText" />
+          </div>
+          <!-- right side -->
+          <div class="col-md-4 mt-4">
             <ul class="list-group mb-3 sticky-top">
               <li class="list-group-item d-flex justify-content-center lh-condensed">
                 <b-img :src="exhibition.thumbUrl" thumbnail rounded="0" />
@@ -48,16 +52,15 @@
               </li>
             </ul>
           </div>
-
-          <!-- welcome message -->
-          <div class="tabs-style">
-            <CKViewer :html-content="submissionsText" />
+        </div>
+        <div class="row">
+          <div class="col-md-12 mt-3">
             <div v-show="submission.id">
-              You have a partially-complete submission --
-              <nuxt-link to="../submissions"> continue your submission </nuxt-link>
+              <span class="text-primary mr-2">You have a partially-complete submission </span>
+              <nuxt-link to="../submissions" class="btn btn-primary"> continue your submission </nuxt-link>
             </div>
             <div v-show="!submission.id">
-              <nuxt-link to="../submissions"> submit your artworks </nuxt-link>
+              <nuxt-link to="../submissions" class="btn btn-primary"> Submit your artworks </nuxt-link>
             </div>
           </div>
         </div>
