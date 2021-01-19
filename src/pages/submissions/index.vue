@@ -4,8 +4,9 @@
 
     <section class="news-area ptb-60">
       <div class="container">
+        <CKViewer :html-content="submissionsText" class="pb-5" />
         <div class="section-title">
-          <h2><span class="dot" />Upcoming Exhibitions - Call for Artists</h2>
+          <h2><span class="dot" />Upcoming Exhibitions with Calls for Artists</h2>
         </div>
         <div class="row">
           <div v-for="item in upcomingExhibitions" :key="item.id" class="col-lg-4 col-md-4 d-flex align-items-stretch">
@@ -23,9 +24,10 @@ import moments from "@/mixins/moments"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "~/components/frontEnd/event/EventCard"
+import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
-  components: { EventCard, BreadCrumbs },
+  components: { EventCard, BreadCrumbs, CKViewer },
 
   async fetch({ store, query }) {
     const filter = {}
@@ -43,6 +45,7 @@ export default {
   },
   computed: {
     ...mapGetters("frontEnd/exhibitions", ["upcomingExhibitions"]),
+    ...mapGetters("resources", ["submissionsText"]),
   },
   head() {
     return {
