@@ -46,10 +46,10 @@
                 <strong>{{ price | formatCurrency }}</strong>
               </li>
             </ul>
-            <h4 class="pl-4 pt-2">
+            <h5 class="pl-4 pt-2">
               Add up to <b-badge pill variant="dark">{{ allowedArtworks }}</b-badge> artworks
               <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
-            </h4>
+            </h5>
           </div>
 
           <!-- Wizard start -->
@@ -61,13 +61,13 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="submission.formStartIndex || 1"
+              :start-index="submission.formStartIndex || 3"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
-                  <h3 class="text-primary">Artist Information</h3>
+                  <h4 class="text-primary mb-3">Artist Information</h4>
                   <hr />
                   <Address :key="address.address1" v-model="address" size="small" title="Address:" />
                   <hr />
@@ -118,7 +118,7 @@
               <!-- tab 2 - artwork(s)  -->
               <tab-content lazy title="Your Artworks" icon="ti-gallery" :before-change="checkArtworks">
                 <div class="tabs-style">
-                  <h3 class="text-primary">Your Artworks</h3>
+                  <h4 class="text-primary mb-3">Your Artworks</h4>
                   <hr />
 
                   <AddArtworkModal
@@ -142,7 +142,8 @@
               <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
                   <h4 class="text-primary mb-3">Payment Information</h4>
-                  <div class="form-group col-md-12 order-md-1">
+                  <hr />
+                  <div class="form-group col-md-12 order-md-1 my-5">
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
@@ -152,7 +153,8 @@
               <!-- tab 4 - review -->
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
-                  <h4>Review Your Submission</h4>
+                  <h4 class="text-primary mb-3">Review Your Submission</h4>
+                  <hr />
                   <div class="row">
                     <div class="artist-info-review col-md-12 pl-5 mt-5">
                       <h5 class="text-primary">Your Info:</h5>
