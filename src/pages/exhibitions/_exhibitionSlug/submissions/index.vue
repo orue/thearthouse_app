@@ -133,7 +133,11 @@
 
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
-                      <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                      <ArtworkCard
+                        :artwork="artwork"
+                        @openEditModal="openEditModal(artwork)"
+                        @deleteArtwork="deleteArtwork(artwork)"
+                      />
                     </div>
                   </div>
                 </div>
@@ -170,21 +174,25 @@
                           :key="idx"
                           class="col-lg-3 col-md-3 d-flex align-items-stretch"
                         >
-                          <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                          <ArtworkCard
+                            :artwork="artwork"
+                            :show-delete-button="false"
+                            @openEditModal="
+                              () => {
+                                return false
+                              }
+                            "
+                          />
                         </div>
                       </div>
                     </div>
                     <ExhibitionCard :exhibition="exhibition" />
 
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">
-                        <a href="#" class="modal-link" @click="$bvModal.show('text-modal')">
-                          I agree to the Terms of Use.
-                        </a>
+                      <label>
+                        <TermsModal @agreeToTerms="agreeToTerms = true" />
                       </label>
-
-                      <TextModal :html-content="termsOfUse" title="Terms of Use" />
+                      <i v-show="agreeToTerms" class="fa fa-check text-success" />
                     </div>
                   </div>
                 </div>
@@ -208,12 +216,21 @@ import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
-import TextModal from "@/components/UI/TextModal"
 import InputControl from "@/components/UI/InputControl"
+import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal, InputControl, BreadCrumbs },
+  components: {
+    Address,
+    Email,
+    AddArtworkModal,
+    ArtworkCard,
+    ExhibitionCard,
+    InputControl,
+    BreadCrumbs,
+    TermsModal,
+  },
   data() {
     return {
       address: {},
@@ -264,7 +281,13 @@ export default {
       return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
     },
     editedSubmission() {
-      return { id: this.submission.id, artistInfo: this.artistInfo, artworks: this.artworks }
+      return {
+        id: this.submission.id,
+        artistInfo: this.artistInfo,
+        artworks: this.artworks,
+        artistStatement: this.artistStatement,
+        cvResume: this.cvResume,
+      }
     },
     paymentIntentSecret() {
       return this.submission.paymentIntentSecret || ""
@@ -423,9 +446,7 @@ export default {
       })
     },
     async SaveArtwork(artwork) {
-      this.artworks = this.artworks.filter((a) => {
-        return a.id !== artwork.id
-      })
+      this.deleteArtwork(artwork)
       await this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
@@ -435,6 +456,11 @@ export default {
     openAddModal() {
       this.selectedArtwork = undefined
       this.$bvModal.show("add-artwork")
+    },
+    deleteArtwork(artwork) {
+      this.artworks = this.artworks.filter((a) => {
+        return a.id !== artwork.id
+      })
     },
     async checkArtistInfo() {
       try {
