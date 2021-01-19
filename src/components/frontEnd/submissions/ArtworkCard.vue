@@ -4,6 +4,7 @@
       <div class="blog-image" @click="openEditModal()">
         <img :src="artwork.coverImageUrl" :alt="artwork.title" />
       </div>
+      <!-- <i v-if="showDeleteButton" @click="$emit('deleteArtwork')" class="fas fa-times-circle"></i> -->
       <span v-if="showDeleteButton" class="close" @click="$emit('deleteArtwork')">&times;</span>
 
       <div class="blog-post-content" @click="openEditModal()">
