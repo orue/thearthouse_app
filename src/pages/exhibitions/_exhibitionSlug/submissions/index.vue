@@ -181,14 +181,10 @@
                     <ExhibitionCard :exhibition="exhibition" />
 
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">
-                        <a href="#" class="modal-link" @click="$bvModal.show('text-modal')">
-                          I agree to the Terms of Use.
-                        </a>
+                      <label>
+                        <TermsModal @agreeToTerms="agreeToTerms = true" />
                       </label>
-
-                      <TextModal :html-content="termsOfUse" title="Terms of Use" />
+                      <i v-show="agreeToTerms" class="fa fa-check" />
                     </div>
                   </div>
                 </div>
@@ -212,12 +208,21 @@ import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
-import TextModal from "@/components/UI/TextModal"
 import InputControl from "@/components/UI/InputControl"
+import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal, InputControl, BreadCrumbs },
+  components: {
+    Address,
+    Email,
+    AddArtworkModal,
+    ArtworkCard,
+    ExhibitionCard,
+    InputControl,
+    BreadCrumbs,
+    TermsModal,
+  },
   data() {
     return {
       address: {},
