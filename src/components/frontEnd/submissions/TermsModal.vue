@@ -50,9 +50,6 @@ export default {
       this.$emit("agreeToTerms")
     },
   },
-  head() {
-    return { title: "Privacy Policy - The Art House Gallery" }
-  },
 }
 </script>
 <style lang="scss">

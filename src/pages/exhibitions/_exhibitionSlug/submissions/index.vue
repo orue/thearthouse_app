@@ -597,6 +597,9 @@ export default {
         })
     },
   },
+  head() {
+    return { title: "Artwork Submission - The Art House Gallery" }
+  },
 }
 </script>
 
