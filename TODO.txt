@@ -17,6 +17,3 @@
 
 
 - SEO - hook up specific artists SEO
-
-
-- google analytics - hook it up
