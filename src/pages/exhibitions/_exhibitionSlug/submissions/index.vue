@@ -133,7 +133,11 @@
 
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
-                      <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                      <ArtworkCard
+                        :artwork="artwork"
+                        @openEditModal="openEditModal(artwork)"
+                        @deleteArtwork="deleteArtwork(artwork)"
+                      />
                     </div>
                   </div>
                 </div>
@@ -264,7 +268,13 @@ export default {
       return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
     },
     editedSubmission() {
-      return { id: this.submission.id, artistInfo: this.artistInfo, artworks: this.artworks }
+      return {
+        id: this.submission.id,
+        artistInfo: this.artistInfo,
+        artworks: this.artworks,
+        artistStatement: this.artistStatement,
+        cvResume: this.cvResume,
+      }
     },
     paymentIntentSecret() {
       return this.submission.paymentIntentSecret || ""
@@ -423,9 +433,7 @@ export default {
       })
     },
     async SaveArtwork(artwork) {
-      this.artworks = this.artworks.filter((a) => {
-        return a.id !== artwork.id
-      })
+      this.deleteArtwork(artwork)
       await this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
@@ -435,6 +443,11 @@ export default {
     openAddModal() {
       this.selectedArtwork = undefined
       this.$bvModal.show("add-artwork")
+    },
+    deleteArtwork(artwork) {
+      this.artworks = this.artworks.filter((a) => {
+        return a.id !== artwork.id
+      })
     },
     async checkArtistInfo() {
       try {

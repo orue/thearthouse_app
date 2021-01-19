@@ -1,11 +1,12 @@
 <template>
-  <div class="artwork-card-div" @click="openEditModal()">
+  <div class="artwork-card-div">
     <div class="single-blog-post">
-      <div class="blog-image">
+      <div class="blog-image" @click="openEditModal()">
         <img :src="artwork.coverImageUrl" :alt="artwork.title" />
       </div>
+      <span class="close" @click="$emit('deleteArtwork')">&times;</span>
 
-      <div class="blog-post-content">
+      <div class="blog-post-content" @click="openEditModal()">
         <h3 class="text-primary">
           {{ artwork.title }}
         </h3>
@@ -40,5 +41,24 @@ export default {
 a {
   text-decoration: none;
   background-color: transparent;
+}
+.close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 100;
+  background-color: #fff;
+  padding: 5px 2px 2px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.2;
+  text-align: center;
+  font-size: 22px;
+  line-height: 10px;
+  border-radius: 50%;
+}
+:hover .close {
+  opacity: 1;
 }
 </style>
