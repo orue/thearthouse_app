@@ -92,6 +92,7 @@
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
+                    <StripeCC ref="StripeCC" div-id="card" error-div-id="card-errors" />
                   </div>
 
                   <Email v-model="email" />
@@ -175,16 +176,15 @@ import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
 import TextModal from "@/components/UI/TextModal"
-import StripeHelper from "@/mixins/StripeHelper.js"
+import StripeCC from "@/components/frontEnd/orders/StripeCC"
 
 export default {
   name: "Checkout",
-  components: { Address, Email, TextModal, BreadCrumbs },
+  components: { Address, Email, TextModal, BreadCrumbs, StripeCC },
   data() {
     return {
       promoCodeDiscount: null,
       expired: null,
-      card: null,
       cardError: null,
       order: {},
       email: "",
@@ -252,6 +252,9 @@ export default {
         else return this.order.totalPrice
       } else return 0
     },
+    card() {
+      return this.$refs.StripeCC.card
+    },
   },
   async middleware({ store, redirect, params, query }) {
     if (query.id) {
@@ -269,9 +272,7 @@ export default {
   async mounted() {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
-
-    this.card = StripeHelper.InitializeCard(this.$stripe)
-    this.card.mount(this.$refs.card)
+    this.$refs.StripeCC.MountCard(this.$refs.card)
   },
   methods: {
     async emptyCart() {
