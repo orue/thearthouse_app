@@ -1,5 +1,5 @@
 export default {
-  InitializeCard(stripe) {
+  InitializeCard(stripe, errorDivId = "card-errors") {
     const elements = stripe.elements()
     const card = elements.create("card", {
       iconStyle: "solid",
@@ -18,7 +18,7 @@ export default {
       },
     })
     card.on("change", function (event) {
-      var displayError = document.getElementById("card-errors")
+      var displayError = document.getElementById(errorDivId)
       if (event.error) {
         console.error(event.error.message)
         displayError.textContent = event.error.message
