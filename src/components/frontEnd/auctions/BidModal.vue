@@ -18,9 +18,16 @@
       @ok="placeBid"
     >
       <div class="container">
-        <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
+        <b-form-input v-model="newBid" :placeholder="minimumBidPlaceholderText" type="number" />
 
         place a bid mmmkay?
+      </div>
+
+      <div class="form-group col-md-12 order-md-1">
+        <label for="card">Credit or debit card</label>
+        <div id="card" ref="card" class="form-control credit-card text-center" />
+        <div id="card-errors" role="alert">&nbsp;</div>
+        <StripeCC ref="StripeCC" v-model="card" div-id="card" error-div-id="card-errors" />
       </div>
     </b-modal>
   </div>
@@ -28,14 +35,27 @@
 
 <script>
 import { mapGetters } from "vuex"
+import StripeCC from "@/components/frontEnd/orders/StripeCC"
 
 export default {
   name: "BidModal",
-  components: {},
+  components: { StripeCC },
   props: {
     artwork: { type: Object, required: true },
-    bid: { type: Number, required: true },
+    bid: {
+      type: Number,
+      required: false,
+      default() {
+        return undefined
+      },
+    },
     currentBidAmount: { type: Number, required: true },
+  },
+  data() {
+    return {
+      card: {},
+      newBid: this.bid,
+    }
   },
   computed: {
     ...mapGetters("resources", ["termsOfUse"]),
@@ -51,7 +71,7 @@ export default {
       this.$bvModal.show("bid-modal")
     },
     placeBid() {
-      this.$emit("placeBid")
+      this.$emit("placeBid", this.newBid)
     },
   },
 }

@@ -108,11 +108,11 @@ export default {
       } else return 0
     },
   },
-  async mounted() {
-    this.order = this.$store.state.user.order
-    this.email = this.userEmail
-    this.$refs.StripeCC.MountCard()
-  },
+  // async mounted() {
+  //   this.order = this.$store.state.user.order
+  //   this.email = this.userEmail
+  //   this.$refs.StripeCC.MountCard()
+  // },
   methods: {
     async emptyCart() {
       await this.$store.dispatch("user/emptyCart")

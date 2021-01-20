@@ -270,7 +270,7 @@ export default {
   async mounted() {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
-    this.$refs.StripeCC.MountCard()
+    // this.$refs.StripeCC.MountCard()
   },
   methods: {
     async emptyCart() {

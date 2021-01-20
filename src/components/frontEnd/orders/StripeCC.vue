@@ -23,6 +23,9 @@ export default {
       this.$emit("input", this.card)
     },
   },
+  mounted() {
+    this.MountCard()
+  },
   methods: {
     MountCard() {
       const elements = this.$stripe.elements()

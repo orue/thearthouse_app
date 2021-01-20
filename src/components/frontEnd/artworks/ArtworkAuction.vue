@@ -13,7 +13,7 @@
           </div>
 
           <div class="buy-checkbox-btn col-md-6">
-            <BidModal :artwork="artwork" :bid="bid" :current-bid-amount="currentBidAmount" />
+            <BidModal ref="BidModal" :artwork="artwork" :bid="bid" :current-bid-amount="currentBidAmount" />
           </div>
         </div>
         <div v-else class="row">
@@ -68,7 +68,7 @@ export default {
       } else return undefined
     },
     currentBidAmount() {
-      if (this.currentBid) {
+      if (this.currentBid !== undefined) {
         return Number(this.currentBid.bid)
       } else return 0
     },
@@ -112,6 +112,12 @@ export default {
       }
     )
   },
+  // mounted() {
+  //   const refs = this.$refs
+  //   const bidModalRef = refs.BidModal
+  //   const stripeCCRef = bidModalRef.$refs.$StripeCC
+  //   stripeCCRef.MountCard()
+  // },
   methods: {
     async placeBid() {
       try {
