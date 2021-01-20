@@ -24,10 +24,10 @@ export default {
     },
   },
   methods: {
-    MountCard(ref) {
+    MountCard() {
       const elements = this.$stripe.elements()
       this.card = StripeHelper.InitializeCard(this.$stripe, this.errorDivId)
-      this.card.mount(ref)
+      this.card.mount(`#${this.divId}`)
     },
   },
 }

@@ -12,7 +12,7 @@
                 <label for="card">Credit or debit card</label>
                 <div id="card" ref="card" class="form-control credit-card text-center" />
                 <div id="card-errors" role="alert">&nbsp;</div>
-                <StripeCC ref="StripeCC" div-id="card" error-div-id="card-errors" />
+                <StripeCC ref="StripeCC" v-model="card" div-id="card" error-div-id="card-errors" />
               </div>
             </div>
           </div>
@@ -39,7 +39,7 @@ export default {
     return {
       promoCodeDiscount: null,
       expired: null,
-      card: null,
+      card: {},
       cardError: null,
       order: {},
       email: "",
@@ -111,7 +111,7 @@ export default {
   async mounted() {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
-    this.$refs.StripeCC.MountCard(this.$refs.card)
+    this.$refs.StripeCC.MountCard()
   },
   methods: {
     async emptyCart() {
