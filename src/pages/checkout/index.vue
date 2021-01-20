@@ -174,12 +174,12 @@ import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
-import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import TextModal from "@/components/UI/TextModal"
+import StripeHelper from "@/mixins/StripeHelper.js"
 
 export default {
   name: "Checkout",
-  components: { Address, Email, CKViewer, TextModal, BreadCrumbs },
+  components: { Address, Email, TextModal, BreadCrumbs },
   data() {
     return {
       promoCodeDiscount: null,
@@ -270,33 +270,7 @@ export default {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
 
-    const elements = this.$stripe.elements()
-    this.card = elements.create("card", {
-      iconStyle: "solid",
-      style: {
-        base: {
-          iconColor: "#df8023 ",
-          fontSize: "16px",
-          fontSmoothing: "antialiased",
-          fontWeight: 300,
-          fontFamily: "Roboto, sans-serif",
-          lineHeight: "1.429",
-          "::placeholder": {
-            color: "#686868",
-          },
-        },
-      },
-    })
-    this.card.on("change", function (event) {
-      var displayError = document.getElementById("card-errors")
-      if (event.error) {
-        console.error(event.error.message)
-        displayError.textContent = event.error.message
-      } else {
-        displayError.textContent = ""
-      }
-    })
-
+    this.card = StripeHelper.InitializeCard(this.$stripe)
     this.card.mount(this.$refs.card)
   },
   methods: {
