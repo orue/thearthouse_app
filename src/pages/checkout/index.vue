@@ -92,7 +92,7 @@
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
-                    <StripeCC ref="StripeCC" div-id="card" error-div-id="card-errors" />
+                    <StripeCC ref="StripeCC" v-model="card" div-id="card" error-div-id="card-errors" />
                   </div>
 
                   <Email v-model="email" />
@@ -186,6 +186,7 @@ export default {
       promoCodeDiscount: null,
       expired: null,
       cardError: null,
+      card: {},
       order: {},
       email: "",
       shippingAddress: {},
@@ -251,9 +252,6 @@ export default {
         if (this.addSalesTax) return this.order.totalPrice * 1.06
         else return this.order.totalPrice
       } else return 0
-    },
-    card() {
-      return this.$refs.StripeCC.card
     },
   },
   async middleware({ store, redirect, params, query }) {

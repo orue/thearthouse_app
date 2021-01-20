@@ -8,6 +8,7 @@ import StripeHelper from "@/mixins/StripeHelper.js"
 export default {
   name: "StripeCC",
   props: {
+    value: { type: Object, required: true },
     divId: { type: String, required: true },
     errorDivId: { type: String, required: true },
   },
@@ -16,6 +17,11 @@ export default {
       card: null,
       cardError: null,
     }
+  },
+  watch: {
+    card() {
+      this.$emit("input", this.card)
+    },
   },
   methods: {
     MountCard(ref) {
