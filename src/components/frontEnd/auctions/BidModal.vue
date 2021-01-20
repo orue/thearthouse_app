@@ -18,6 +18,8 @@
       @ok="placeBid"
     >
       <div class="container">
+        <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
+
         place a bid mmmkay?
       </div>
     </b-modal>
@@ -32,9 +34,17 @@ export default {
   components: {},
   props: {
     artwork: { type: Object, required: true },
+    bid: { type: Number, required: true },
+    currentBidAmount: { type: Number, required: true },
   },
   computed: {
     ...mapGetters("resources", ["termsOfUse"]),
+    minimumBid() {
+      return this.currentBidAmount ? this.currentBidAmount + 1 : this.artwork.startingBid
+    },
+    minimumBidPlaceholderText() {
+      return `Enter $${this.minimumBid} or higher`
+    },
   },
   methods: {
     showModal() {

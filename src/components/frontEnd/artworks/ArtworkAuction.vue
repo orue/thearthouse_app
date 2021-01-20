@@ -13,7 +13,7 @@
           </div>
 
           <div class="buy-checkbox-btn col-md-6">
-            <BidModal :artwork="artwork" />
+            <BidModal :artwork="artwork" :bid="bid" :current-bid-amount="currentBidAmount" />
           </div>
         </div>
         <div v-else class="row">
