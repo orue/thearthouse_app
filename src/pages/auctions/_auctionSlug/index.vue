@@ -44,7 +44,7 @@
                 </li>
                 <li>
                   <div class="text-overflow-bio overflow-auto">
-                    <CKViewer :html-content="auction.body" />
+                    <CKViewer :html-content="auction.body || ''" />
                   </div>
                 </li>
               </ul>
