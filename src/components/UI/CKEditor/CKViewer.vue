@@ -1,5 +1,5 @@
 <template>
-  <div v-html="htmlContent" />
+  <div class="text-justify" v-html="htmlContent" />
 </template>
 
 <script>

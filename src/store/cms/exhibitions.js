@@ -179,7 +179,8 @@ export const actions = {
 
   async editSubmission({ commit, state }, { exhibitionSlug, submission }) {
     try {
-      const res = await this.$axios.patch(`/exhibitions/${exhibitionSlug}/submissions/${submission.id}`, submission)
+      const url = `/exhibitions/${exhibitionSlug}/submissions/${submission.id}`
+      const res = await this.$axios.patch(url, submission)
       commit("setSubmission", res.data)
       return submission
     } catch (error) {

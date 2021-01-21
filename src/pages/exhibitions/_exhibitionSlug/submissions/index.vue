@@ -46,6 +46,10 @@
                 <strong>{{ price | formatCurrency }}</strong>
               </li>
             </ul>
+            <h5 class="pl-4 pt-2">
+              Add up to <b-badge pill variant="dark">{{ allowedArtworks }}</b-badge> artworks
+              <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
+            </h5>
           </div>
 
           <!-- Wizard start -->
@@ -57,13 +61,13 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="submission.formStartIndex || 0"
+              :start-index="submission.formStartIndex || 1"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
-                  <h3 class="text-primary">Artist Information</h3>
+                  <h4 class="text-primary mb-3">Artist Information</h4>
                   <hr />
                   <Address :key="address.address1" v-model="address" size="small" title="Address:" />
                   <hr />
@@ -114,11 +118,8 @@
               <!-- tab 2 - artwork(s)  -->
               <tab-content lazy title="Your Artworks" icon="ti-gallery" :before-change="checkArtworks">
                 <div class="tabs-style">
-                  <h4 class="mb-3">Your Artworks</h4>
-                  <h5>
-                    <strong>Add up to {{ allowedArtworks }} artworks:</strong>
-                    <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
-                  </h5>
+                  <h4 class="text-primary mb-3">Your Artworks</h4>
+                  <hr />
 
                   <AddArtworkModal
                     :enabled="remainingArtworks > 0"
@@ -129,9 +130,14 @@
                     @saveArtwork="SaveArtwork"
                     @AddArtworkPressed="openAddModal"
                   />
+
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
-                      <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                      <ArtworkCard
+                        :artwork="artwork"
+                        @openEditModal="openEditModal(artwork)"
+                        @deleteArtwork="deleteArtwork(artwork)"
+                      />
                     </div>
                   </div>
                 </div>
@@ -140,7 +146,8 @@
               <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
                   <h4 class="text-primary mb-3">Payment Information</h4>
-                  <div class="form-group col-md-12 order-md-1">
+                  <hr />
+                  <div class="form-group col-md-12 order-md-1 my-5">
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
@@ -150,7 +157,8 @@
               <!-- tab 4 - review -->
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
-                  <h4>Review Your Submission</h4>
+                  <h4 class="text-primary mb-3">Review Your Submission</h4>
+                  <hr />
                   <div class="row">
                     <div class="artist-info-review col-md-12 pl-5 mt-5">
                       <h5 class="text-primary">Your Info:</h5>
@@ -166,21 +174,25 @@
                           :key="idx"
                           class="col-lg-3 col-md-3 d-flex align-items-stretch"
                         >
-                          <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                          <ArtworkCard
+                            :artwork="artwork"
+                            :show-delete-button="false"
+                            @openEditModal="
+                              () => {
+                                return false
+                              }
+                            "
+                          />
                         </div>
                       </div>
                     </div>
                     <ExhibitionCard :exhibition="exhibition" />
 
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">
-                        <a href="#" class="modal-link" @click="$bvModal.show('text-modal')">
-                          I agree to the Terms of Use.
-                        </a>
+                      <label>
+                        <TermsModal @agreeToTerms="agreeToTerms = true" />
                       </label>
-
-                      <TextModal :html-content="termsOfUse" title="Terms of Use" />
+                      <i v-show="agreeToTerms" class="fa fa-check text-success" />
                     </div>
                   </div>
                 </div>
@@ -204,12 +216,21 @@ import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
-import TextModal from "@/components/UI/TextModal"
 import InputControl from "@/components/UI/InputControl"
+import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal, InputControl, BreadCrumbs },
+  components: {
+    Address,
+    Email,
+    AddArtworkModal,
+    ArtworkCard,
+    ExhibitionCard,
+    InputControl,
+    BreadCrumbs,
+    TermsModal,
+  },
   data() {
     return {
       address: {},
@@ -260,7 +281,13 @@ export default {
       return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
     },
     editedSubmission() {
-      return { artistInfo: this.artistInfo, artworks: this.artworks }
+      return {
+        id: this.submission.id,
+        artistInfo: this.artistInfo,
+        artworks: this.artworks,
+        artistStatement: this.artistStatement,
+        cvResume: this.cvResume,
+      }
     },
     paymentIntentSecret() {
       return this.submission.paymentIntentSecret || ""
@@ -402,7 +429,7 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
-    AddArtwork(artwork) {
+    async AddArtwork(artwork) {
       const primaryImage = artwork.images[0]
       artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
       artwork.artistName = ""
@@ -412,12 +439,15 @@ export default {
       }
       this.artworks.push(artwork)
       this.selectedArtwork = undefined
-    },
-    SaveArtwork(artwork) {
-      this.artworks = this.artworks.filter((a) => {
-        return a.id !== artwork.id
+
+      await this.$store.dispatch("cms/exhibitions/editSubmission", {
+        exhibitionSlug: this.exhibition.slug,
+        submission: { ...this.editedSubmission },
       })
-      this.AddArtwork(artwork)
+    },
+    async SaveArtwork(artwork) {
+      this.deleteArtwork(artwork)
+      await this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
       this.selectedArtwork = { ...artwork, key: artwork.id }
@@ -426,6 +456,11 @@ export default {
     openAddModal() {
       this.selectedArtwork = undefined
       this.$bvModal.show("add-artwork")
+    },
+    deleteArtwork(artwork) {
+      this.artworks = this.artworks.filter((a) => {
+        return a.id !== artwork.id
+      })
     },
     async checkArtistInfo() {
       try {
@@ -439,7 +474,6 @@ export default {
             exhibitionSlug: this.exhibition.slug,
             submission: {
               ...this.editedSubmission,
-              id: this.submission.id,
               status: "Completed Artist Info",
               formStartIndex: 2,
             },
@@ -463,7 +497,6 @@ export default {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
-            id: this.submission.id,
             status: "Added Artworks",
             formStartIndex: 3,
           },
@@ -483,7 +516,6 @@ export default {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
-            id: this.submission.id,
             status: "Created PaymentIntent",
             formStartIndex: 2,
           },
@@ -538,7 +570,6 @@ export default {
                   exhibitionId: self.exhibition.id,
                   submission: {
                     ...self.editedSubmission,
-                    id: self.submission.id,
                     stripeResult: result,
                     status: "Pending Review",
                     formStartIndex: 5,
@@ -565,6 +596,9 @@ export default {
           self.$snotify.error(error)
         })
     },
+  },
+  head() {
+    return { title: "Artwork Submission - The Art House Gallery" }
   },
 }
 </script>
