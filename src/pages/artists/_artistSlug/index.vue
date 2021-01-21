@@ -26,7 +26,7 @@
               <div class="col-md-8">
                 <h5 class="artist-details text-primary">Bio</h5>
                 <div class="text-overflow-bio overflow-auto">
-                  <CKViewer :html-content="artist.bio" />
+                  <CKViewer :html-content="artist.bio" class="text-muted" />
                 </div>
                 <div class="social-btn">
                   <b-button class="btn btn-warning rounded-0 text-white" @click="followArtist">
@@ -59,7 +59,7 @@
                       <span class="artist-details"> <i class="ti-brush" />Artist Statement</span>
                     </template>
                     <div class="text-overflow overflow-auto">
-                      <CKViewer :html-content="artist.artistStatement" />
+                      <CKViewer :html-content="artist.artistStatement" class="text-muted" />
                     </div>
                   </b-tab>
                   <b-tab lazy>
@@ -75,11 +75,13 @@
                       <span class="artist-details"> <i class="ti-gallery" />Exhibitions</span>
                     </template>
                     <div class="text-overflow overflow-auto">
-                      <ul v-for="exhibition in artist.exhibitions" :key="exhibition.title">
-                        <li>
-                          <nuxt-link :to="exhibition.url"> {{ exhibition.title }} </nuxt-link>
-                        </li>
-                      </ul>
+                      <b-list-group v-for="exhibition in artist.exhibitions" :key="exhibition.title" class="list-unstyled">
+                        <b-list-item class="text-primary">
+                          <nuxt-link :to="exhibition.url" class="text-reset">
+                            <span class="text-primary">{{ exhibition.title }}</span>
+                          </nuxt-link>
+                        </b-list-item>
+                      </b-list-group>
                     </div>
                   </b-tab>
                 </b-tabs>
