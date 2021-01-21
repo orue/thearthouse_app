@@ -6,29 +6,21 @@
       </b-button>
     </div>
 
-    <b-modal
-      id="bid-modal"
-      button-size="sm"
-      size="sm"
-      ok-title="Place Bid"
-      hide-backdrop
-      class="modal-sm"
-      content-class="shadow"
-      title="Place a Bid"
-      @ok="placeBid"
-    >
-      <div class="container">
-        <b-form-input v-model="newBid" :placeholder="minimumBidPlaceholderText" type="number" />
+    <b-modal id="bid-modal" ok-title="Place Bid" hide-backdrop content-class="shadow" title="Place a Bid" @ok="placeBid">
+      <span>Current bid: ${{ currentBidAmount }}</span>
+      <b-form-input v-model="newBid" :placeholder="minimumBidPlaceholderText" type="number" />
 
-        place a bid mmmkay?
-      </div>
-
+      <hr />
       <div class="form-group col-md-12 order-md-1">
         <label for="card">Credit or debit card</label>
         <div id="card" ref="card" class="form-control credit-card text-center" />
         <div id="card-errors" role="alert">&nbsp;</div>
         <StripeCC ref="StripeCC" v-model="card" div-id="card" error-div-id="card-errors" />
       </div>
+
+      <a target="_blank" href="/policies/TermsOfUse" class="text-primary">
+        <span>By placing a bid you agree to the terms of use.</span>
+      </a>
     </b-modal>
   </div>
 </template>
