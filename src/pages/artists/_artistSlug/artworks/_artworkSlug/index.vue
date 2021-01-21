@@ -112,7 +112,7 @@
                 </li>
               </ul>
               <div v-if="showCurrentAuction" class="pt-2">
-                <ArtworkAuction :artwork="artwork" :user="user" :show-bid-history="false" />
+                <ArtworkAuction ref="ArtworkAuction" :artwork="artwork" :user="user" :show-bid-history="false" />
                 <hr />
               </div>
               <div v-if="showCurrentAuction" class="row my-5 py-1">
@@ -299,6 +299,14 @@ export default {
       return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
     },
   },
+  // mounted() {
+  //   const refs = this.$refs
+  //   debugger
+  //   const artworkAuctionRef = refs.ArtworkAuction
+  //   const bidModalRef = artworkAuctionRef.$refs.BidModal
+  //   const stripeCCRef = bidModalRef.$refs.$StripeCC
+  //   stripeCCRef.MountCard()
+  // },
   methods: {
     onImgClick(index) {
       this.index = index

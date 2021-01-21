@@ -13,11 +13,7 @@
           </div>
 
           <div class="buy-checkbox-btn col-md-6">
-            <div class="item">
-              <b-button block class="btn btn-warning rounded-0 text-white" @click="placeBid">
-                <span>Place Bid</span>
-              </b-button>
-            </div>
+            <BidModal ref="BidModal" :artwork="artwork" :bid="bid" :current-bid-amount="currentBidAmount" />
           </div>
         </div>
         <div v-else class="row">
@@ -44,10 +40,11 @@
 <script>
 import moments from "@/mixins/moments"
 import Timer from "@/components/shared/Timer"
+import BidModal from "@/components/frontEnd/auctions/BidModal.vue"
 
 export default {
   name: "ArtworkAuction",
-  components: { Timer },
+  components: { Timer, BidModal },
   props: {
     artwork: { type: Object, required: true },
     user: { type: Object, required: true },
@@ -68,10 +65,10 @@ export default {
     currentBid() {
       if (this.currentBidId) {
         return this.bids[this.currentBidId]
-      } else return {}
+      } else return undefined
     },
     currentBidAmount() {
-      if (this.currentBid) {
+      if (this.currentBid !== undefined) {
         return Number(this.currentBid.bid)
       } else return 0
     },
@@ -82,7 +79,7 @@ export default {
       return `Enter $${this.minimumBid} or higher`
     },
     highestBidder() {
-      return this.user.id === this.currentBid.userId
+      return this.currentBid && this.user.id === this.currentBid.userId
     },
     wonAuction() {
       return this.expired && this.highestBidder
@@ -115,6 +112,12 @@ export default {
       }
     )
   },
+  // mounted() {
+  //   const refs = this.$refs
+  //   const bidModalRef = refs.BidModal
+  //   const stripeCCRef = bidModalRef.$refs.$StripeCC
+  //   stripeCCRef.MountCard()
+  // },
   methods: {
     async placeBid() {
       try {
