@@ -94,7 +94,7 @@
                 <li>
                   <span>{{ artwork.classification }}</span>
                 </li>
-                <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
+                <li v-show="artwork.hasCertificateOfAuthenticity">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
               </ul>
