@@ -16,4 +16,3 @@
 - finalize auction - QA all functionality, including scheduling
 
 
-- SEO - hook up specific artists SEO
