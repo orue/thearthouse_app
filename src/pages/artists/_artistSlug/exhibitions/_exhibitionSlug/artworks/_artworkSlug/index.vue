@@ -9,9 +9,12 @@
       ]"
     />
     <div class="container">
-      <div class="row product-details-content-fluid">
-        <div class="col-md-6 product-info">
-          <EventCard event-type="exhibition" :event="exhibition || {}" />
+      <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
+        <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
+          <EventCard event-type="auction" :event="artwork.auction || {}" />
+        </div>
+        <div v-if="artwork.exhibition" class="col-md-6 product-info">
+          <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
         </div>
       </div>
     </div>
@@ -65,6 +68,7 @@
             </div>
           </client-only>
 
+          <!-- somthing in here is broken -->
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
               <h2 class="text-primary">
@@ -89,20 +93,80 @@
                 <li>
                   <span>{{ artwork.classification }}</span>
                 </li>
-                <li v-show="artwork.hasCertificateOfAuthenticity">
+                <li v-show="artwork.hasCertificateOfAuthenticity && artwork.price">
                   <span><i class="ti-medall-alt" /> This work includes a certificate of authenticity.</span>
                 </li>
               </ul>
               <hr />
 
-              <div class="row my-5 py-1">
-                <a :href="'mailto:' + artist.email">Contact the Artist</a>
-                <a class="nav-link" :href="artwork.artistUrl" target="_blank">
-                  <span class="menu-title">Visit the Artist's Website</span>
-                </a>
+              <a :href="'mailto:' + artist.email" class="pt-1">
+                <i class="ti-email text-primary" />
+                <span class="menu-title">Contact the Artist</span>
+              </a>
+              <a :href="artwork.artistUrl" target="_blank" class="pt-3">
+                <i class="ti-world text-primary" />
+                <span class="menu-title">Visit the Artist's Website</span>
+              </a>
+
+              <ul class="product-info">
+                <li v-show="artwork.price && !showCurrentAuction">
+                  <span>Ships from: {{ artwork.location }}</span>
+                </li>
+                <li>
+                  <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
+                </li>
+                <li>
+                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
+                </li>
+              </ul>
+              <div v-if="showCurrentAuction" class="pt-2">
+                <ArtworkAuction :artwork="artwork" :user="user" :show-bid-history="false" />
+                <hr />
+              </div>
+              <div v-if="showCurrentAuction" class="row my-5 py-1">
+                <div class="col-md-6 pt-3">
+                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="col-md-6 item pt-1">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
+                  </div>
+                </div>
+              </div>
+              <div v-if="!showCurrentAuction" class="my-5 pt-1">
+                <div class="pt-3">
+                  <span v-show="artwork.price > 0" class="new-price">Price: ${{ artwork.price }}</span>
+                </div>
+                <div class="item pt-2">
+                  <div v-if="showBuyNow">
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                      <span>Buy now</span>
+                    </b-button>
+                    <!-- <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button> -->
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                  </div>
+                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                      <span>{{ artwork.salesFlag }}</span>
+                    </b-button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          <!-- somthing in here is broken -->
 
           <div class="col-lg-12 col-md-12 mt-3 pt-4">
             <b-tabs
@@ -144,11 +208,12 @@ import moments from "@/mixins/moments"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
+import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "Artwork",
-  components: { BreadCrumbs, EventCard, CKViewer },
+  components: { BreadCrumbs, EventCard, ArtworkAuction, CKViewer },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
@@ -175,7 +240,7 @@ export default {
       },
     }),
     artist() {
-      return { ...this.artwork.artistInfo, name: this.artwork.artistInfo.address.name }
+      return { ...this.artwork.artistInfo, ...this.artwork.artistInfo.address }
     },
     otherArtworks() {
       return []
@@ -210,6 +275,28 @@ export default {
       return `${(this.artwork.size.width * 2.54).toFixed(2)}
        x ${(this.artwork.size.height * 2.54).toFixed(2)} cm.`
     },
+    showCurrentAuction() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate <= currentTime &&
+        this.artwork.auction.eventEndDate >= currentTime
+      )
+    },
+    showUpcomingAuction() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return (
+        this.artwork.auction &&
+        this.artwork.startingBid > 0 &&
+        this.artwork.salesFlag !== "Sold" &&
+        this.artwork.auction.eventStartDate > currentTime
+      )
+    },
+    showBuyNow() {
+      return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+    },
   },
   methods: {
     onImgClick(index) {
@@ -222,8 +309,18 @@ export default {
         this.$store.dispatch("user/favoriteArtwork", { artworkUrl: this.artwork.url, favorite: !this.isUserFavorite })
       }
     },
-    async contactArtist() {
-      this.$snotify.error("this feature is not implemented yet")
+    async buyNow() {
+      try {
+        // since you can buy without logging in, generate and store a unique id to reserve for this anonymous user
+        if (!this.user.id) {
+          await this.$store.dispatch("auth/signInAnonymously")
+        }
+        await this.$store.dispatch("user/order", { artwork: this.artwork })
+        this.$router.push("/checkout")
+      } catch (error) {
+        console.error(error.response)
+        this.$snotify.error(error.response.data)
+      }
     },
   },
   head() {
