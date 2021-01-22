@@ -95,6 +95,7 @@
                     <hr />
                     <div class="mb-6">
                       <b-form-file
+                        id="artistStatement"
                         v-model="artistStatement"
                         placeholder="Upload your artist statement (pdf only)..."
                         drop-placeholder="Drop file here..."
@@ -106,6 +107,7 @@
                     <hr />
                     <div class="mt-6">
                       <b-form-file
+                        id="cvResume"
                         v-model="cvResume"
                         placeholder="Upload your CV / resume (pdf only)..."
                         drop-placeholder="Drop file here..."
@@ -287,8 +289,6 @@ export default {
         id: this.submission.id,
         artistInfo: this.artistInfo,
         artworks: this.artworks,
-        artistStatement: this.artistStatement,
-        cvResume: this.cvResume,
       }
     },
     paymentIntentSecret() {
@@ -470,6 +470,7 @@ export default {
       })
     },
     UploadFile(event) {
+      const attribute = event.target.id
       const file = event.target.files[0]
       const metadata = {
         contentType: "application/pdf",
@@ -480,7 +481,11 @@ export default {
       const targetFilePath = `${submissionFilePath}/${file.name}`
       const fireStorage = require("firebase/app").storage()
       const uploadTask = fireStorage.ref().child(targetFilePath).put(file, metadata)
-      this.fileUploadTasks.push(uploadTask)
+
+      const fileBaseUrl = process.env.fileBaseUrl
+      const fullPath = `${fileBaseUrl}/${targetFilePath}`
+
+      this.fileUploadTasks.push({ promise: uploadTask, attribute, targetPath: fullPath })
     },
     async checkArtistInfo() {
       try {
