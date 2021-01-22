@@ -94,33 +94,35 @@
                     </p>
                     <hr />
                     <div class="mb-6">
-                      <b-form-file
-                        id="artistStatement"
-                        ref="artistStatement"
-                        v-model="artistStatement"
-                        :placeholder="
-                          artistStatement ? artistStatement.split('/').pop() : 'Upload your artist statement (pdf only)...'
-                        "
-                        :browse-text="artistStatement ? 'Change' : 'Browse'"
-                        drop-placeholder="Drop file here..."
-                        accept=".pdf"
-                        size="sm"
-                        @change="UploadFile"
-                      />
-                      <!-- <label v-show="artistStatement !== undefined"> {{ (artistStatement || "").split("/").pop() }} </label>
-                      <b-button> Change </b-button> -->
+                      <b-form-group horizontal label="Artist Statement">
+                        <b-form-file
+                          id="artistStatement"
+                          ref="artistStatement"
+                          v-model="artistStatement"
+                          :placeholder="
+                            artistStatement ? artistStatement.split('/').pop() : 'Upload your artist statement (pdf only)...'
+                          "
+                          :browse-text="artistStatement ? 'Change' : 'Browse'"
+                          drop-placeholder="Drop file here..."
+                          accept=".pdf"
+                          size="sm"
+                          @change="UploadFile"
+                        />
+                      </b-form-group>
                     </div>
 
                     <hr />
                     <div class="mt-6">
-                      <b-form-file
-                        id="cvResume"
-                        v-model="cvResume"
-                        placeholder="Upload your CV / resume (pdf only)..."
-                        drop-placeholder="Drop file here..."
-                        accept=".pdf"
-                        size="sm"
-                      />
+                      <b-form-group horizontal label="CV / Resume">
+                        <b-form-file
+                          id="cvResume"
+                          v-model="cvResume"
+                          placeholder="Upload your CV / resume (pdf only)..."
+                          drop-placeholder="Drop file here..."
+                          accept=".pdf"
+                          size="sm"
+                        />
+                      </b-form-group>
                     </div>
                   </div>
                 </div>
