@@ -132,7 +132,7 @@
                   />
 
                   <div class="row">
-                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-4 col-md-4 d-flex align-items-stretch">
                       <ArtworkCard
                         :artwork="artwork"
                         @openEditModal="openEditModal(artwork)"
@@ -172,7 +172,7 @@
                         <div
                           v-for="(artwork, idx) in artworks"
                           :key="idx"
-                          class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                          class="col-lg-4 col-md-4 d-flex align-items-stretch"
                         >
                           <ArtworkCard
                             :artwork="artwork"
