@@ -96,14 +96,19 @@
                     <div class="mb-6">
                       <b-form-file
                         id="artistStatement"
+                        ref="artistStatement"
                         v-model="artistStatement"
-                        placeholder="Upload your artist statement (pdf only)..."
+                        :placeholder="artistStatementPlaceholder"
+                        :browse-text="artistStatementBrowseText"
                         drop-placeholder="Drop file here..."
                         accept=".pdf"
                         size="sm"
                         @change="UploadFile"
                       />
+                      <!-- <label v-show="artistStatement !== undefined"> {{ (artistStatement || "").split("/").pop() }} </label>
+                      <b-button> Change </b-button> -->
                     </div>
+
                     <hr />
                     <div class="mt-6">
                       <b-form-file
@@ -244,6 +249,8 @@ export default {
       artworks: [],
       selectedArtwork: undefined,
       artistStatement: null,
+      artistStatementText: "Upload your artist statement (pdf only)...",
+      artistStatementBrowseText: "Browse",
       cvResume: null,
       fileUploadTasks: [],
     }
@@ -334,6 +341,13 @@ export default {
           this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
         }
       }
+      if (this.submission.artistStatement) {
+        const fileName = this.submission.artistStatement.split("/").pop()
+        this.artistStatement = new File([""], this.submission.artistStatement.split("/").pop())
+        this.artistStatementPlaceholder = fileName
+        this.artistStatementBrowseText = "Change"
+      }
+      if (this.submission.cvResume) this.cvResume = this.submission.cvResume
     },
   },
   async middleware({ store, redirect, params }) {
@@ -353,7 +367,6 @@ export default {
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
     if (submission) {
-      console.log({ submission })
       if (submission.formStartIndex && submission.formStartIndex === 5) {
         return redirect(`/submissions/success?submissionId=${submission.id}`)
       }
