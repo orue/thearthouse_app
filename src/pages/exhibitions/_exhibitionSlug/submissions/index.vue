@@ -94,35 +94,36 @@
                     </p>
                     <hr />
                     <div class="mb-6">
-                      <b-form-group horizontal label="Artist Statement">
-                        <b-form-file
-                          id="artistStatement"
-                          ref="artistStatement"
-                          v-model="artistStatement"
-                          :placeholder="
-                            artistStatement ? artistStatement.split('/').pop() : 'Upload your artist statement (pdf only)...'
-                          "
-                          :browse-text="artistStatement ? 'Change' : 'Browse'"
-                          drop-placeholder="Drop file here..."
-                          accept=".pdf"
-                          size="sm"
-                          @change="UploadFile"
-                        />
-                      </b-form-group>
+                      <ArtistFileUploader
+                        title="Artist Statement"
+                        attribute-name="artistStatement"
+                        placeholder="Upload your artist statement (pdf only)..."
+                        :file-name="artistStatement"
+                        :exhibition-slug="$route.params.exhibitionSlug"
+                        :submission-id="$route.params.submissionId || ''"
+                        @fileUploadTask="
+                          (task) => {
+                            fileUploadTasks.push(task)
+                          }
+                        "
+                      />
                     </div>
 
                     <hr />
-                    <div class="mt-6">
-                      <b-form-group horizontal label="CV / Resume">
-                        <b-form-file
-                          id="cvResume"
-                          v-model="cvResume"
-                          placeholder="Upload your CV / resume (pdf only)..."
-                          drop-placeholder="Drop file here..."
-                          accept=".pdf"
-                          size="sm"
-                        />
-                      </b-form-group>
+                    <div class="mb-6">
+                      <ArtistFileUploader
+                        title="CV / Resume"
+                        attribute-name="cvResume"
+                        placeholder="Upload your CV or resume (pdf only)..."
+                        :file-name="cvResume"
+                        :exhibition-slug="$route.params.exhibitionSlug"
+                        :submission-id="$route.params.submissionId || ''"
+                        @fileUploadTask="
+                          (task) => {
+                            fileUploadTasks.push(task)
+                          }
+                        "
+                      />
                     </div>
                   </div>
                 </div>
@@ -231,6 +232,7 @@ import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
 import InputControl from "@/components/UI/InputControl"
 import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
+import ArtistFileUploader from "@/components/frontEnd/submissions/ArtistFileUploader"
 
 export default {
   name: "ExhibitionSubmissions",
@@ -243,6 +245,7 @@ export default {
     InputControl,
     BreadCrumbs,
     TermsModal,
+    ArtistFileUploader,
   },
   data() {
     return {
@@ -443,24 +446,6 @@ export default {
       this.artworks = this.artworks.filter((a) => {
         return a.id !== artwork.id
       })
-    },
-    UploadFile(event) {
-      const attribute = event.target.id
-      const file = event.target.files[0]
-      const metadata = {
-        contentType: "application/pdf",
-      }
-
-      const exhibitionFilePath = `exhibitions/${this.$route.params.exhibitionSlug}/`
-      const submissionFilePath = `${exhibitionFilePath}submissions/${this.submission.id}`
-      const targetFilePath = `${submissionFilePath}/${file.name}`
-      const fireStorage = require("firebase/app").storage()
-      const uploadTask = fireStorage.ref().child(targetFilePath).put(file, metadata)
-
-      const fileBaseUrl = process.env.fileBaseUrl
-      const fullPath = `${fileBaseUrl}/${targetFilePath}`
-
-      this.fileUploadTasks.push({ promise: uploadTask, attribute, targetPath: fullPath })
     },
     async checkArtistInfo() {
       try {
