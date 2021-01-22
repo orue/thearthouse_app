@@ -158,8 +158,9 @@ export default {
       this.$emit("closeModal")
     },
     saveChanges() {
-      if (this.artwork === undefined) this.$emit("addArtwork", this.editedArtwork)
-      else this.$emit("saveArtwork", this.editedArtwork)
+      if (this.artwork === undefined) this.$emit("addArtwork", { ...this.editedArtwork })
+      else this.$emit("saveArtwork", { ...this.editedArtwork })
+      this.initData()
     },
     fileUploadStarted() {
       console.log("fileUploadStarted")

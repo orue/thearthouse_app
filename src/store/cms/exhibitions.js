@@ -215,6 +215,17 @@ export const actions = {
       await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
     }
   },
+
+  async deleteSubmission({ commit }, { exhibitionSlug, submissionId }) {
+    try {
+      const url = `/exhibitions/${exhibitionSlug}/submissions/${submissionId}`
+      await this.$axios.$delete(url)
+      commit("deleteSubmission")
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
@@ -312,6 +323,13 @@ export const mutations = {
       submissionArtwork.reviewStatus = reviewStatus
       submissionArtwork.reviewComments = reviewComments
     }
+  },
+
+  deleteSubmission(state) {
+    state.submission = {}
+    state.submissionArtworks = []
+    state.submissionArtworkId = undefined
+    state.submissionArtwork = {}
   },
 }
 
