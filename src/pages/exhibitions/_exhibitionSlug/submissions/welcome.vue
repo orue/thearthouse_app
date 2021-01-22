@@ -58,6 +58,7 @@
             <div v-show="submission.id">
               <span class="text-primary mr-2">You have a partially-complete submission </span>
               <nuxt-link to="../submissions" class="btn btn-primary"> continue your submission </nuxt-link>
+              <a href="#" class="btn btn-danger" @click="DeleteSubmission"> delete your submission </a>
             </div>
             <div v-show="!submission.id">
               <nuxt-link to="../submissions" class="btn btn-primary"> Submit your artworks </nuxt-link>
@@ -134,6 +135,14 @@ export default {
     if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
       return redirect(`/submissions/success?submissionId=${submission.id}`)
     }
+  },
+  methods: {
+    async DeleteSubmission() {
+      await this.$store.dispatch("cms/exhibitions/deleteSubmission", {
+        exhibitionSlug: this.exhibition.slug,
+        submissionId: this.submission.id,
+      })
+    },
   },
   head() {
     return {
