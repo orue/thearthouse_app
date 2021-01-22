@@ -166,12 +166,12 @@ export const actions = {
       })
   },
 
-  async addSubmission({ commit, state }, { exhibitionSlug, submission }) {
+  async addSubmission({ commit, state }, { exhibitionSlug }) {
     try {
-      const payload = { artistInfo: submission.artistInfo, status: submission.status }
+      const payload = { status: "started submission" }
       const res = await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions`, payload)
       commit("setSubmission", res.data)
-      return submission
+      return res.data
     } catch (error) {
       return Promise.reject(error)
     }

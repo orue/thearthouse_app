@@ -100,6 +100,7 @@
                         drop-placeholder="Drop file here..."
                         accept=".pdf"
                         size="sm"
+                        @change="UploadFile()"
                       />
                     </div>
                     <hr />
@@ -350,8 +351,13 @@ export default {
     }
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
-    if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
-      return redirect(`/submissions/success?submissionId=${submission.id}`)
+    if (submission) {
+      console.log({ submission })
+      if (submission.formStartIndex && submission.formStartIndex === 5) {
+        return redirect(`/submissions/success?submissionId=${submission.id}`)
+      }
+    } else {
+      await store.dispatch("cms/exhibitions/addSubmission", { exhibitionSlug: params.exhibitionSlug })
     }
   },
   async beforeRouteLeave(to, from, next) {
@@ -462,6 +468,9 @@ export default {
         return a.id !== artwork.id
       })
     },
+    UploadFile() {
+      console.log(this.artistStatement)
+    },
     async checkArtistInfo() {
       try {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
@@ -469,21 +478,15 @@ export default {
         if (!this.phone) throw new Error("Please provide a valid phone number")
         if (!this.artistStatement && !this.cvResume) throw new Error("Plesae provide an artist statement or a CV")
 
-        if (this.submission.formStartIndex && this.submission.formStartIndex > 1) {
-          await this.$store.dispatch("cms/exhibitions/editSubmission", {
-            exhibitionSlug: this.exhibition.slug,
-            submission: {
-              ...this.editedSubmission,
-              status: "Completed Artist Info",
-              formStartIndex: 2,
-            },
-          })
-        } else {
-          await this.$store.dispatch("cms/exhibitions/addSubmission", {
-            exhibitionSlug: this.exhibition.slug,
-            submission: { ...this.editedSubmission, status: "Completed Artist Info", formStartIndex: 2 },
-          })
-        }
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionSlug: this.exhibition.slug,
+          submission: {
+            ...this.editedSubmission,
+            status: "Completed Artist Info",
+            formStartIndex: 2,
+          },
+        })
+
         return true
       } catch (error) {
         this.$snotify.error(error.message)
