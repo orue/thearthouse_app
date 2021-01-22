@@ -98,8 +98,10 @@
                         id="artistStatement"
                         ref="artistStatement"
                         v-model="artistStatement"
-                        :placeholder="artistStatementPlaceholder"
-                        :browse-text="artistStatementBrowseText"
+                        :placeholder="
+                          artistStatement ? artistStatement.split('/').pop() : 'Upload your artist statement (pdf only)...'
+                        "
+                        :browse-text="artistStatement ? 'Change' : 'Browse'"
                         drop-placeholder="Drop file here..."
                         accept=".pdf"
                         size="sm"
@@ -249,8 +251,6 @@ export default {
       artworks: [],
       selectedArtwork: undefined,
       artistStatement: null,
-      artistStatementText: "Upload your artist statement (pdf only)...",
-      artistStatementBrowseText: "Browse",
       cvResume: null,
       fileUploadTasks: [],
     }
@@ -341,12 +341,7 @@ export default {
           this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
         }
       }
-      if (this.submission.artistStatement) {
-        const fileName = this.submission.artistStatement.split("/").pop()
-        this.artistStatement = new File([""], this.submission.artistStatement.split("/").pop())
-        this.artistStatementPlaceholder = fileName
-        this.artistStatementBrowseText = "Change"
-      }
+      if (this.submission.artistStatement) this.artistStatement = this.submission.artistStatement
       if (this.submission.cvResume) this.cvResume = this.submission.cvResume
     },
   },
