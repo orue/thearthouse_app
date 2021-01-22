@@ -180,7 +180,14 @@ export const actions = {
   async editSubmission({ commit, state }, { exhibitionSlug, submission, fileUploadTasks }) {
     try {
       if (fileUploadTasks.length > 0) {
-        debugger
+        const fileUploadResults = await Promise.all(fileUploadTasks)
+        const fileBaseUrl = process.env.fileBaseUrl
+        const uploadedFiles = []
+        fileUploadResults.forEach((fileUploadResult) => {
+          const fullPath = `${fileBaseUrl}/${fileUploadResult.ref.fullPath}`
+          uploadedFiles.push(fullPath)
+        })
+        submission.uploadedFiles = uploadedFiles
       }
       const url = `/exhibitions/${exhibitionSlug}/submissions/${submission.id}`
       const res = await this.$axios.patch(url, submission)
