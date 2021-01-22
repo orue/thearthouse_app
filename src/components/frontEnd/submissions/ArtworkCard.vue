@@ -11,6 +11,7 @@
         <h3 class="text-primary">
           {{ artwork.title }}
         </h3>
+        <b-button @click="openEditModal()"> EDIT </b-button>
       </div>
     </div>
   </div>
