@@ -100,7 +100,7 @@
                         drop-placeholder="Drop file here..."
                         accept=".pdf"
                         size="sm"
-                        @change="UploadFile()"
+                        @change="UploadFile"
                       />
                     </div>
                     <hr />
@@ -243,6 +243,7 @@ export default {
       selectedArtwork: undefined,
       artistStatement: null,
       cvResume: null,
+      fileUploadTasks: [],
     }
   },
   computed: {
@@ -468,8 +469,19 @@ export default {
         return a.id !== artwork.id
       })
     },
-    UploadFile() {
-      console.log(this.artistStatement)
+    UploadFile(event) {
+      const file = event.target.files[0]
+      const metadata = {
+        contentType: "application/pdf",
+      }
+
+      const rootStorageUrl = process.env.cloudStorageBaseUrl
+      const exhibitionFilePath = `${rootStorageUrl}exhibitions/${this.$route.params.exhibitionSlug}/`
+      const submissionFilePath = `${exhibitionFilePath}submissions/${this.submission.id}`
+      const targetFilePath = `${submissionFilePath}/file.name`
+      const fireStorage = require("firebase/app").storage()
+      const uploadTask = fireStorage.ref().child(targetFilePath).put(file, metadata)
+      this.fileUploadTasks.push(uploadTask)
     },
     async checkArtistInfo() {
       try {
@@ -485,6 +497,7 @@ export default {
             status: "Completed Artist Info",
             formStartIndex: 2,
           },
+          fileUploadTasks: this.fileUploadTasks,
         })
 
         return true
@@ -501,7 +514,7 @@ export default {
           submission: {
             ...this.editedSubmission,
             status: "Added Artworks",
-            formStartIndex: 3,
+            formStartIndex: 2,
           },
         })
         return true

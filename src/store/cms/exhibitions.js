@@ -177,8 +177,11 @@ export const actions = {
     }
   },
 
-  async editSubmission({ commit, state }, { exhibitionSlug, submission }) {
+  async editSubmission({ commit, state }, { exhibitionSlug, submission, fileUploadTasks }) {
     try {
+      if (fileUploadTasks.length > 0) {
+        debugger
+      }
       const url = `/exhibitions/${exhibitionSlug}/submissions/${submission.id}`
       const res = await this.$axios.patch(url, submission)
       commit("setSubmission", res.data)
