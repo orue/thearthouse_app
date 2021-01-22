@@ -475,10 +475,9 @@ export default {
         contentType: "application/pdf",
       }
 
-      const rootStorageUrl = process.env.cloudStorageBaseUrl
-      const exhibitionFilePath = `${rootStorageUrl}exhibitions/${this.$route.params.exhibitionSlug}/`
+      const exhibitionFilePath = `exhibitions/${this.$route.params.exhibitionSlug}/`
       const submissionFilePath = `${exhibitionFilePath}submissions/${this.submission.id}`
-      const targetFilePath = `${submissionFilePath}/file.name`
+      const targetFilePath = `${submissionFilePath}/${file.name}`
       const fireStorage = require("firebase/app").storage()
       const uploadTask = fireStorage.ref().child(targetFilePath).put(file, metadata)
       this.fileUploadTasks.push(uploadTask)
