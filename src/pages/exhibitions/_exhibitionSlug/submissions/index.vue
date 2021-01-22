@@ -328,27 +328,7 @@ export default {
       if (this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
     },
     submission() {
-      if (this.submission.artistInfo) {
-        this.address = { ...this.submission.artistInfo.address }
-        this.email = this.submission.artistInfo.email
-        this.phone = this.submission.artistInfo.phone
-        this.artistUrl = this.submission.artistInfo.artistUrl || ""
-      }
-      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
-      if (this.submission.email) this.artworks = this.submission.email
-      if (this.submission.phone) this.artworks = this.submission.phone
-      if (this.submission.formStartIndex > 1) {
-        if (this.submission.formStartIndex < 5) {
-          // const formWizard = this.$refs.formWizard
-          // for (let i = 0; i <= this.submission.formStartIndex; i++) {
-          //   formWizard.activateTabAndCheckStep(i)
-          // }
-        } else {
-          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
-        }
-      }
-      if (this.submission.artistStatement) this.artistStatement = this.submission.artistStatement
-      if (this.submission.cvResume) this.cvResume = this.submission.cvResume
+      this.refreshSubmissionData()
     },
   },
   async middleware({ store, redirect, params }) {
@@ -402,7 +382,8 @@ export default {
     }
   },
   async mounted() {
-    await this.$store.dispatch("cms/settings/fetchAll")
+    this.refreshSubmissionData()
+    this.$store.dispatch("cms/settings/fetchAll")
 
     this.email = this.userEmail
     if (this.user.name && !this.name) this.name = this.user.name
@@ -414,6 +395,29 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
+    refreshSubmissionData() {
+      if (this.submission.artistInfo) {
+        this.address = { ...this.submission.artistInfo.address }
+        this.email = this.submission.artistInfo.email
+        this.phone = this.submission.artistInfo.phone
+        this.artistUrl = this.submission.artistInfo.artistUrl || ""
+      }
+      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
+      if (this.submission.email) this.artworks = this.submission.email
+      if (this.submission.phone) this.artworks = this.submission.phone
+      if (this.submission.formStartIndex > 1) {
+        if (this.submission.formStartIndex < 5) {
+          // const formWizard = this.$refs.formWizard
+          // for (let i = 0; i <= this.submission.formStartIndex; i++) {
+          //   formWizard.activateTabAndCheckStep(i)
+          // }
+        } else {
+          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
+        }
+      }
+      if (this.submission.artistStatement) this.artistStatement = this.submission.artistStatement
+      if (this.submission.cvResume) this.cvResume = this.submission.cvResume
+    },
     async AddArtwork(artwork) {
       const primaryImage = artwork.images[0]
       artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
@@ -521,22 +525,7 @@ export default {
     },
     submitPayment() {
       const self = this
-      this.$stripe
-        .confirmCardPayment(this.paymentIntentSecret, {
-          payment_method: {
-            card: this.card,
-            billing_details: {
-              name: `${this.fullName}`,
-              email: this.email,
-            },
-          },
-          shipping: {
-            name: `${this.fullName}`,
-            phone: this.phone,
-            address: this.stripeAddress,
-          },
-          receipt_email: this.email,
-        })
+      StripeHelper.submitPayment(this)
         .then(function (result) {
           if (result.error) {
             // Show error to your customer (e.g., insufficient funds)
