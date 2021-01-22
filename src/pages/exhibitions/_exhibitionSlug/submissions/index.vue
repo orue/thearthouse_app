@@ -61,7 +61,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="submission.formStartIndex || 1"
+              :start-index="submission.formStartIndex || 0"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -221,6 +221,7 @@
 <script>
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
+import StripeHelper from "@/mixins/StripeHelper"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import Email from "@/components/UI/Email.vue"
@@ -416,33 +417,7 @@ export default {
     if (this.submission.email) this.artworks = this.submission.email
     if (this.submission.phone) this.artworks = this.submission.phone
 
-    const elements = this.$stripe.elements()
-    this.card = elements.create("card", {
-      iconStyle: "solid",
-      style: {
-        base: {
-          iconColor: "#df8023 ",
-          fontSize: "16px",
-          fontSmoothing: "antialiased",
-          fontWeight: 300,
-          fontFamily: "Roboto, sans-serif",
-          lineHeight: "1.429",
-          "::placeholder": {
-            color: "#686868",
-          },
-        },
-      },
-    })
-    this.card.on("change", function (event) {
-      var displayError = document.getElementById("card-errors")
-      if (event.error) {
-        console.error(event.error.message)
-        displayError.textContent = event.error.message
-      } else {
-        displayError.textContent = ""
-      }
-    })
-
+    this.card = StripeHelper.InitializeCard(this.$stripe)
     this.card.mount(this.$refs.card)
   },
   methods: {
