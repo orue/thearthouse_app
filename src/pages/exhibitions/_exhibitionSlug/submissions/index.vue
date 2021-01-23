@@ -61,7 +61,7 @@
               subtitle=""
               next-button-text="Continue"
               finish-button-text="Submit Application"
-              :start-index="submission.formStartIndex || 1"
+              :start-index="submission.formStartIndex || 0"
               @on-complete="submitPayment"
             >
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
@@ -498,7 +498,7 @@ export default {
           submission: {
             ...this.editedSubmission,
             status: "Added Artworks",
-            formStartIndex: 3,
+            formStartIndex: 2,
           },
         })
         return true

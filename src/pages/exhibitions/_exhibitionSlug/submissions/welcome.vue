@@ -56,7 +56,7 @@
         <div class="row">
           <div class="col-md-12 mt-3">
             <div v-show="submission.id">
-              <span class="text-primary mr-2">You have a partially-complete submission </span>
+              <div class="text-warning mr-2">You have a partially-complete submission</div>
               <nuxt-link to="../submissions" class="btn btn-primary"> continue your submission </nuxt-link>
               <a href="#" class="btn btn-danger" @click="DeleteSubmission"> delete your submission </a>
             </div>
