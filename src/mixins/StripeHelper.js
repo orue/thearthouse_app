@@ -28,4 +28,22 @@ export default {
     })
     return card
   },
+
+  async ProcessPayment(stripe, self) {
+    return stripe.confirmCardPayment(self.paymentIntentSecret, {
+      payment_method: {
+        card: self.card,
+        billing_details: {
+          name: `${self.fullName}`,
+          email: self.email,
+        },
+      },
+      shipping: {
+        name: `${self.fullName}`,
+        phone: self.phone,
+        address: self.stripeAddress,
+      },
+      receipt_email: self.email,
+    })
+  },
 }
