@@ -1,7 +1,7 @@
 <template>
-  <div class="d-flex align-items-center p-3">
+  <div class="d-flex align-items-center pb-5">
     <b-btn class="btn rounded-0" variant="primary" :disabled="!enabled" @click="initThenShowModal">
-      <span>Add Artwork&nbsp;&nbsp;&nbsp;</span><i class="far fa-plus-square" />
+      <span>Add Artwork </span>
     </b-btn>
     <b-modal
       id="add-artwork"
@@ -158,8 +158,9 @@ export default {
       this.$emit("closeModal")
     },
     saveChanges() {
-      if (this.artwork === undefined) this.$emit("addArtwork", this.editedArtwork)
-      else this.$emit("saveArtwork", this.editedArtwork)
+      if (this.artwork === undefined) this.$emit("addArtwork", { ...this.editedArtwork })
+      else this.$emit("saveArtwork", { ...this.editedArtwork })
+      this.initData()
     },
     fileUploadStarted() {
       console.log("fileUploadStarted")

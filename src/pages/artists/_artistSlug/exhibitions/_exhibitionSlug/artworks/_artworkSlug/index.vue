@@ -61,7 +61,7 @@
                 </div>
               </div>
               <div class="row b-flex justify-content-around p-2">
-                <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" /> Enter the Viewing Room</nuxt-link>
+                <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" />Enter the Viewing Room</nuxt-link>
                 <a href="#" class="p-2" @click="favoriteArtwork"><i class="ti-heart" /> {{ favoriteArtworkMessage }} </a>
                 <a href="#" class="p-2"><i class="ti-share" /> Share</a>
               </div>
@@ -71,8 +71,8 @@
           <!-- somthing in here is broken -->
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
-              <h2>
-                {{ artistName }}
+              <h2 class="text-primary">
+                {{ artist.name }}
               </h2>
               <br />
               <div class="artwork-title">
@@ -98,6 +98,15 @@
                 </li>
               </ul>
               <hr />
+
+              <a :href="'mailto:' + artist.email" class="pt-1">
+                <i class="ti-email text-primary" />
+                <span class="menu-title">Contact the Artist</span>
+              </a>
+              <a :href="artwork.artistUrl" target="_blank" class="pt-3">
+                <i class="ti-world text-primary" />
+                <span class="menu-title">Visit the Artist's Website</span>
+              </a>
 
               <ul class="product-info">
                 <li v-show="artwork.price && !showCurrentAuction">
@@ -230,8 +239,8 @@ export default {
         return state.user.user
       },
     }),
-    artistName() {
-      return this.artwork.artistInfo.address.name
+    artist() {
+      return { ...this.artwork.artistInfo, ...this.artwork.artistInfo.address }
     },
     otherArtworks() {
       return []

@@ -166,20 +166,29 @@ export const actions = {
       })
   },
 
-  async addSubmission({ commit, state }, { exhibitionSlug, submission }) {
+  async addSubmission({ commit, state }, { exhibitionSlug }) {
     try {
-      const payload = { artistInfo: submission.artistInfo, status: submission.status }
+      const payload = { status: "started submission" }
       const res = await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions`, payload)
       commit("setSubmission", res.data)
-      return submission
+      return res.data
     } catch (error) {
       return Promise.reject(error)
     }
   },
 
-  async editSubmission({ commit, state }, { exhibitionSlug, submission }) {
+  async editSubmission({ commit, state }, { exhibitionSlug, submission, fileUploadTasks }) {
     try {
-      const res = await this.$axios.patch(`/exhibitions/${exhibitionSlug}/submissions/${submission.id}`, submission)
+      if (fileUploadTasks.length > 0) {
+        const fileUploadPromises = fileUploadTasks.map((t) => t.promise)
+        await Promise.all(fileUploadPromises)
+
+        for (const fileUploadTask of fileUploadTasks) {
+          submission[fileUploadTask.attribute] = fileUploadTask.targetPath
+        }
+      }
+      const url = `/exhibitions/${exhibitionSlug}/submissions/${submission.id}`
+      const res = await this.$axios.patch(url, submission)
       commit("setSubmission", res.data)
       return submission
     } catch (error) {
@@ -214,6 +223,17 @@ export const actions = {
       await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
     }
   },
+
+  async deleteSubmission({ commit }, { exhibitionSlug, submissionId }) {
+    try {
+      const url = `/exhibitions/${exhibitionSlug}/submissions/${submissionId}`
+      await this.$axios.$delete(url)
+      commit("deleteSubmission")
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
   async createThumbnails({ commit, dispatch, state }, { imageUrl }) {
     try {
       const cmsResizeResponse = await this.$axios.post("/images/resize", {
@@ -311,6 +331,13 @@ export const mutations = {
       submissionArtwork.reviewStatus = reviewStatus
       submissionArtwork.reviewComments = reviewComments
     }
+  },
+
+  deleteSubmission(state) {
+    state.submission = {}
+    state.submissionArtworks = []
+    state.submissionArtworkId = undefined
+    state.submissionArtwork = {}
   },
 }
 

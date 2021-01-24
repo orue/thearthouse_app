@@ -80,7 +80,7 @@
             >
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
-                  <Address v-model="shippingAddress" title="Shipping Information" />
+                  <Address :key="shippingAddress.address1" v-model="shippingAddress" title="Shipping Information" />
                 </div>
               </tab-content>
               <tab-content title="Billing" icon="ti-credit-card" :before-change="checkBilling">
@@ -92,6 +92,7 @@
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
+                    <StripeCC ref="StripeCC" v-model="card" div-id="card" error-div-id="card-errors" />
                   </div>
 
                   <Email v-model="email" />
@@ -174,18 +175,18 @@ import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
-import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import TextModal from "@/components/UI/TextModal"
+import StripeCC from "@/components/frontEnd/orders/StripeCC"
 
 export default {
   name: "Checkout",
-  components: { Address, Email, CKViewer, TextModal, BreadCrumbs },
+  components: { Address, Email, TextModal, BreadCrumbs, StripeCC },
   data() {
     return {
       promoCodeDiscount: null,
       expired: null,
-      card: null,
       cardError: null,
+      card: {},
       order: {},
       email: "",
       shippingAddress: {},
@@ -269,35 +270,7 @@ export default {
   async mounted() {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
-
-    const elements = this.$stripe.elements()
-    this.card = elements.create("card", {
-      iconStyle: "solid",
-      style: {
-        base: {
-          iconColor: "#df8023 ",
-          fontSize: "16px",
-          fontSmoothing: "antialiased",
-          fontWeight: 300,
-          fontFamily: "Roboto, sans-serif",
-          lineHeight: "1.429",
-          "::placeholder": {
-            color: "#686868",
-          },
-        },
-      },
-    })
-    this.card.on("change", function (event) {
-      var displayError = document.getElementById("card-errors")
-      if (event.error) {
-        console.error(event.error.message)
-        displayError.textContent = event.error.message
-      } else {
-        displayError.textContent = ""
-      }
-    })
-
-    this.card.mount(this.$refs.card)
+    if (this.user && this.user.address) this.shippingAddress = { ...this.user.address }
   },
   methods: {
     async emptyCart() {

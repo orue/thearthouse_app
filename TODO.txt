@@ -8,6 +8,7 @@
 
 - exhibitions/exhibition-slug/artworks/artwork-slug (MR)
   - Buy Now --> Contact Artist
+  - add submission url ("visit the artist's website")
 
 
 - auction functionality - add new modal - require payment info in order to place a bid
@@ -16,7 +17,3 @@
 - finalize auction - QA all functionality, including scheduling
 
 
-- SEO - hook up specific artists SEO
-
-
-- google analytics - hook it up

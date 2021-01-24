@@ -6,16 +6,6 @@
         { text: 'Success', url: '' },
       ]"
     />
-
-    <!-- Start Page Title Area -->
-    <div class="page-title-area">
-      <div class="container">
-        <ul>
-          <li><nuxt-link to="/">Home</nuxt-link></li>
-          <li>Order details</li>
-        </ul>
-      </div>
-    </div>
     <section class="contact-area ptb-60">
       <div class="container">
         <div class="section-title">

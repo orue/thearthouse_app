@@ -46,6 +46,10 @@
                 <strong>{{ price | formatCurrency }}</strong>
               </li>
             </ul>
+            <h5 class="pl-4 pt-2">
+              Add up to <b-badge pill variant="dark">{{ allowedArtworks }}</b-badge> artworks
+              <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
+            </h5>
           </div>
 
           <!-- Wizard start -->
@@ -63,7 +67,7 @@
               <!-- tab 1 - artist (contact info, bio, etc.)  -->
               <tab-content title="Your info" icon="ti-user" :before-change="checkArtistInfo">
                 <div class="tabs-style">
-                  <h3 class="text-primary">Artist Information</h3>
+                  <h4 class="text-primary mb-3">Artist Information</h4>
                   <hr />
                   <Address :key="address.address1" v-model="address" size="small" title="Address:" />
                   <hr />
@@ -90,22 +94,35 @@
                     </p>
                     <hr />
                     <div class="mb-6">
-                      <b-form-file
-                        v-model="artistStatement"
+                      <ArtistFileUploader
+                        title="Artist Statement"
+                        attribute-name="artistStatement"
                         placeholder="Upload your artist statement (pdf only)..."
-                        drop-placeholder="Drop file here..."
-                        accept=".pdf"
-                        size="sm"
+                        :file-name="artistStatement"
+                        :exhibition-slug="$route.params.exhibitionSlug"
+                        :submission-id="$route.params.submissionId || ''"
+                        @fileUploadTask="
+                          (task) => {
+                            fileUploadTasks.push(task)
+                          }
+                        "
                       />
                     </div>
+
                     <hr />
-                    <div class="mt-6">
-                      <b-form-file
-                        v-model="cvResume"
-                        placeholder="Upload your CV / resume (pdf only)..."
-                        drop-placeholder="Drop file here..."
-                        accept=".pdf"
-                        size="sm"
+                    <div class="mb-6">
+                      <ArtistFileUploader
+                        title="CV / Resume"
+                        attribute-name="cvResume"
+                        placeholder="Upload your CV or resume (pdf only)..."
+                        :file-name="cvResume"
+                        :exhibition-slug="$route.params.exhibitionSlug"
+                        :submission-id="$route.params.submissionId || ''"
+                        @fileUploadTask="
+                          (task) => {
+                            fileUploadTasks.push(task)
+                          }
+                        "
                       />
                     </div>
                   </div>
@@ -114,11 +131,8 @@
               <!-- tab 2 - artwork(s)  -->
               <tab-content lazy title="Your Artworks" icon="ti-gallery" :before-change="checkArtworks">
                 <div class="tabs-style">
-                  <h4 class="mb-3">Your Artworks</h4>
-                  <h5>
-                    <strong>Add up to {{ allowedArtworks }} artworks:</strong>
-                    <span v-show="artworks.length > 0">({{ remainingArtworks }} left)</span>
-                  </h5>
+                  <h4 class="text-primary mb-3">Your Artworks</h4>
+                  <hr />
 
                   <AddArtworkModal
                     :enabled="remainingArtworks > 0"
@@ -129,9 +143,14 @@
                     @saveArtwork="SaveArtwork"
                     @AddArtworkPressed="openAddModal"
                   />
+
                   <div class="row">
                     <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
-                      <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                      <ArtworkCard
+                        :artwork="artwork"
+                        @openEditModal="openEditModal(artwork)"
+                        @deleteArtwork="deleteArtwork(artwork)"
+                      />
                     </div>
                   </div>
                 </div>
@@ -140,7 +159,8 @@
               <tab-content title="Payment Info" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
                   <h4 class="text-primary mb-3">Payment Information</h4>
-                  <div class="form-group col-md-12 order-md-1">
+                  <hr />
+                  <div class="form-group col-md-12 order-md-1 my-5">
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
@@ -150,7 +170,8 @@
               <!-- tab 4 - review -->
               <tab-content title="Review" icon="ti-check-box" :before-change="checkReview">
                 <div class="tabs-style">
-                  <h4>Review Your Submission</h4>
+                  <h4 class="text-primary mb-3">Review Your Submission</h4>
+                  <hr />
                   <div class="row">
                     <div class="artist-info-review col-md-12 pl-5 mt-5">
                       <h5 class="text-primary">Your Info:</h5>
@@ -166,21 +187,25 @@
                           :key="idx"
                           class="col-lg-3 col-md-3 d-flex align-items-stretch"
                         >
-                          <ArtworkCard :artwork="artwork" @openEditModal="openEditModal(artwork)" />
+                          <ArtworkCard
+                            :artwork="artwork"
+                            :show-delete-button="false"
+                            @openEditModal="
+                              () => {
+                                return false
+                              }
+                            "
+                          />
                         </div>
                       </div>
                     </div>
                     <ExhibitionCard :exhibition="exhibition" />
 
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <input id="agreement" v-model="agreeToTerms" type="checkbox" class="form-check-input" />
-                      <label for="agreement">
-                        <a href="#" class="modal-link" @click="$bvModal.show('text-modal')">
-                          I agree to the Terms of Use.
-                        </a>
+                      <label>
+                        <TermsModal @agreeToTerms="agreeToTerms = true" />
                       </label>
-
-                      <TextModal :html-content="termsOfUse" title="Terms of Use" />
+                      <i v-show="agreeToTerms" class="fa fa-check text-success" />
                     </div>
                   </div>
                 </div>
@@ -197,6 +222,7 @@
 <script>
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
+import StripeHelper from "@/mixins/StripeHelper"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import Email from "@/components/UI/Email.vue"
@@ -204,12 +230,23 @@ import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
-import TextModal from "@/components/UI/TextModal"
 import InputControl from "@/components/UI/InputControl"
+import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
+import ArtistFileUploader from "@/components/frontEnd/submissions/ArtistFileUploader"
 
 export default {
   name: "ExhibitionSubmissions",
-  components: { Address, Email, AddArtworkModal, ArtworkCard, ExhibitionCard, TextModal, InputControl, BreadCrumbs },
+  components: {
+    Address,
+    Email,
+    AddArtworkModal,
+    ArtworkCard,
+    ExhibitionCard,
+    InputControl,
+    BreadCrumbs,
+    TermsModal,
+    ArtistFileUploader,
+  },
   data() {
     return {
       address: {},
@@ -221,6 +258,7 @@ export default {
       selectedArtwork: undefined,
       artistStatement: null,
       cvResume: null,
+      fileUploadTasks: [],
     }
   },
   computed: {
@@ -260,7 +298,11 @@ export default {
       return { address: this.address, email: this.email, phone: this.phone, artistUrl: this.artistUrl }
     },
     editedSubmission() {
-      return { artistInfo: this.artistInfo, artworks: this.artworks }
+      return {
+        id: this.submission.id,
+        artistInfo: this.artistInfo,
+        artworks: this.artworks,
+      }
     },
     paymentIntentSecret() {
       return this.submission.paymentIntentSecret || ""
@@ -286,25 +328,7 @@ export default {
       if (this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
     },
     submission() {
-      if (this.submission.artistInfo) {
-        this.address = { ...this.submission.artistInfo.address }
-        this.email = this.submission.artistInfo.email
-        this.phone = this.submission.artistInfo.phone
-        this.artistUrl = this.submission.artistInfo.artistUrl || ""
-      }
-      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
-      if (this.submission.email) this.artworks = this.submission.email
-      if (this.submission.phone) this.artworks = this.submission.phone
-      if (this.submission.formStartIndex > 1) {
-        if (this.submission.formStartIndex < 5) {
-          const formWizard = this.$refs.formWizard
-          for (let i = 0; i <= this.submission.formStartIndex; i++) {
-            formWizard.activateTabAndCheckStep(i)
-          }
-        } else {
-          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
-        }
-      }
+      this.refreshSubmissionData()
     },
   },
   async middleware({ store, redirect, params }) {
@@ -323,8 +347,12 @@ export default {
     }
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
-    if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
-      return redirect(`/submissions/success?submissionId=${submission.id}`)
+    if (submission) {
+      if (submission.formStartIndex && submission.formStartIndex === 5) {
+        return redirect(`/submissions/success?submissionId=${submission.id}`)
+      }
+    } else {
+      await store.dispatch("cms/exhibitions/addSubmission", { exhibitionSlug: params.exhibitionSlug })
     }
   },
   async beforeRouteLeave(to, from, next) {
@@ -354,7 +382,8 @@ export default {
     }
   },
   async mounted() {
-    await this.$store.dispatch("cms/settings/fetchAll")
+    this.refreshSubmissionData()
+    this.$store.dispatch("cms/settings/fetchAll")
 
     this.email = this.userEmail
     if (this.user.name && !this.name) this.name = this.user.name
@@ -362,47 +391,34 @@ export default {
     if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
     if (this.user.address && this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
 
-    if (this.submission.artistInfo && this.submission.artistInfo.address) {
-      this.address = { ...this.submission.artistInfo.address }
-      this.email = this.submission.artistInfo.email
-      this.phone = this.submission.artistInfo.phone
-      this.artistUrl = this.submission.artistInfo.artistUrl || ""
-    }
-    if (this.submission.artworks) this.artworks = [...this.submission.artworks]
-    if (this.submission.email) this.artworks = this.submission.email
-    if (this.submission.phone) this.artworks = this.submission.phone
-
-    const elements = this.$stripe.elements()
-    this.card = elements.create("card", {
-      iconStyle: "solid",
-      style: {
-        base: {
-          iconColor: "#df8023 ",
-          fontSize: "16px",
-          fontSmoothing: "antialiased",
-          fontWeight: 300,
-          fontFamily: "Roboto, sans-serif",
-          lineHeight: "1.429",
-          "::placeholder": {
-            color: "#686868",
-          },
-        },
-      },
-    })
-    this.card.on("change", function (event) {
-      var displayError = document.getElementById("card-errors")
-      if (event.error) {
-        console.error(event.error.message)
-        displayError.textContent = event.error.message
-      } else {
-        displayError.textContent = ""
-      }
-    })
-
+    this.card = StripeHelper.InitializeCard(this.$stripe)
     this.card.mount(this.$refs.card)
   },
   methods: {
-    AddArtwork(artwork) {
+    refreshSubmissionData() {
+      if (this.submission.artistInfo) {
+        this.address = { ...this.submission.artistInfo.address }
+        this.email = this.submission.artistInfo.email
+        this.phone = this.submission.artistInfo.phone
+        this.artistUrl = this.submission.artistInfo.artistUrl || ""
+      }
+      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
+      if (this.submission.email) this.artworks = this.submission.email
+      if (this.submission.phone) this.artworks = this.submission.phone
+      if (this.submission.formStartIndex > 1) {
+        if (this.submission.formStartIndex < 5) {
+          // const formWizard = this.$refs.formWizard
+          // for (let i = 0; i <= this.submission.formStartIndex; i++) {
+          //   formWizard.activateTabAndCheckStep(i)
+          // }
+        } else {
+          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
+        }
+      }
+      if (this.submission.artistStatement) this.artistStatement = this.submission.artistStatement
+      if (this.submission.cvResume) this.cvResume = this.submission.cvResume
+    },
+    async AddArtwork(artwork) {
       const primaryImage = artwork.images[0]
       artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
       artwork.artistName = ""
@@ -412,12 +428,15 @@ export default {
       }
       this.artworks.push(artwork)
       this.selectedArtwork = undefined
-    },
-    SaveArtwork(artwork) {
-      this.artworks = this.artworks.filter((a) => {
-        return a.id !== artwork.id
+
+      await this.$store.dispatch("cms/exhibitions/editSubmission", {
+        exhibitionSlug: this.exhibition.slug,
+        submission: { ...this.editedSubmission },
       })
-      this.AddArtwork(artwork)
+    },
+    async SaveArtwork(artwork) {
+      this.deleteArtwork(artwork)
+      await this.AddArtwork(artwork)
     },
     openEditModal(artwork) {
       this.selectedArtwork = { ...artwork, key: artwork.id }
@@ -427,6 +446,11 @@ export default {
       this.selectedArtwork = undefined
       this.$bvModal.show("add-artwork")
     },
+    deleteArtwork(artwork) {
+      this.artworks = this.artworks.filter((a) => {
+        return a.id !== artwork.id
+      })
+    },
     async checkArtistInfo() {
       try {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
@@ -434,22 +458,16 @@ export default {
         if (!this.phone) throw new Error("Please provide a valid phone number")
         if (!this.artistStatement && !this.cvResume) throw new Error("Plesae provide an artist statement or a CV")
 
-        if (this.submission.formStartIndex && this.submission.formStartIndex > 1) {
-          await this.$store.dispatch("cms/exhibitions/editSubmission", {
-            exhibitionSlug: this.exhibition.slug,
-            submission: {
-              ...this.editedSubmission,
-              id: this.submission.id,
-              status: "Completed Artist Info",
-              formStartIndex: 2,
-            },
-          })
-        } else {
-          await this.$store.dispatch("cms/exhibitions/addSubmission", {
-            exhibitionSlug: this.exhibition.slug,
-            submission: { ...this.editedSubmission, status: "Completed Artist Info", formStartIndex: 2 },
-          })
-        }
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionSlug: this.exhibition.slug,
+          submission: {
+            ...this.editedSubmission,
+            status: "Completed Artist Info",
+            formStartIndex: 2,
+          },
+          fileUploadTasks: this.fileUploadTasks,
+        })
+
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -463,9 +481,8 @@ export default {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
-            id: this.submission.id,
             status: "Added Artworks",
-            formStartIndex: 3,
+            formStartIndex: 2,
           },
         })
         return true
@@ -483,7 +500,6 @@ export default {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
-            id: this.submission.id,
             status: "Created PaymentIntent",
             formStartIndex: 2,
           },
@@ -509,22 +525,7 @@ export default {
     },
     submitPayment() {
       const self = this
-      this.$stripe
-        .confirmCardPayment(this.paymentIntentSecret, {
-          payment_method: {
-            card: this.card,
-            billing_details: {
-              name: `${this.fullName}`,
-              email: this.email,
-            },
-          },
-          shipping: {
-            name: `${this.fullName}`,
-            phone: this.phone,
-            address: this.stripeAddress,
-          },
-          receipt_email: this.email,
-        })
+      StripeHelper.submitPayment(this)
         .then(function (result) {
           if (result.error) {
             // Show error to your customer (e.g., insufficient funds)
@@ -538,7 +539,6 @@ export default {
                   exhibitionId: self.exhibition.id,
                   submission: {
                     ...self.editedSubmission,
-                    id: self.submission.id,
                     stripeResult: result,
                     status: "Pending Review",
                     formStartIndex: 5,
@@ -565,6 +565,9 @@ export default {
           self.$snotify.error(error)
         })
     },
+  },
+  head() {
+    return { title: "Artwork Submission - The Art House Gallery" }
   },
 }
 </script>
