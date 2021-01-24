@@ -94,22 +94,35 @@
                     </p>
                     <hr />
                     <div class="mb-6">
-                      <b-form-file
-                        v-model="artistStatement"
+                      <ArtistFileUploader
+                        title="Artist Statement"
+                        attribute-name="artistStatement"
                         placeholder="Upload your artist statement (pdf only)..."
-                        drop-placeholder="Drop file here..."
-                        accept=".pdf"
-                        size="sm"
+                        :file-name="artistStatement"
+                        :exhibition-slug="$route.params.exhibitionSlug"
+                        :submission-id="$route.params.submissionId || ''"
+                        @fileUploadTask="
+                          (task) => {
+                            fileUploadTasks.push(task)
+                          }
+                        "
                       />
                     </div>
+
                     <hr />
-                    <div class="mt-6">
-                      <b-form-file
-                        v-model="cvResume"
-                        placeholder="Upload your CV / resume (pdf only)..."
-                        drop-placeholder="Drop file here..."
-                        accept=".pdf"
-                        size="sm"
+                    <div class="mb-6">
+                      <ArtistFileUploader
+                        title="CV / Resume"
+                        attribute-name="cvResume"
+                        placeholder="Upload your CV or resume (pdf only)..."
+                        :file-name="cvResume"
+                        :exhibition-slug="$route.params.exhibitionSlug"
+                        :submission-id="$route.params.submissionId || ''"
+                        @fileUploadTask="
+                          (task) => {
+                            fileUploadTasks.push(task)
+                          }
+                        "
                       />
                     </div>
                   </div>
@@ -209,6 +222,7 @@
 <script>
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
+import StripeHelper from "@/mixins/StripeHelper"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import Email from "@/components/UI/Email.vue"
@@ -218,6 +232,7 @@ import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
 import InputControl from "@/components/UI/InputControl"
 import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
+import ArtistFileUploader from "@/components/frontEnd/submissions/ArtistFileUploader"
 
 export default {
   name: "ExhibitionSubmissions",
@@ -230,6 +245,7 @@ export default {
     InputControl,
     BreadCrumbs,
     TermsModal,
+    ArtistFileUploader,
   },
   data() {
     return {
@@ -242,6 +258,7 @@ export default {
       selectedArtwork: undefined,
       artistStatement: null,
       cvResume: null,
+      fileUploadTasks: [],
     }
   },
   computed: {
@@ -285,8 +302,6 @@ export default {
         id: this.submission.id,
         artistInfo: this.artistInfo,
         artworks: this.artworks,
-        artistStatement: this.artistStatement,
-        cvResume: this.cvResume,
       }
     },
     paymentIntentSecret() {
@@ -313,25 +328,7 @@ export default {
       if (this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
     },
     submission() {
-      if (this.submission.artistInfo) {
-        this.address = { ...this.submission.artistInfo.address }
-        this.email = this.submission.artistInfo.email
-        this.phone = this.submission.artistInfo.phone
-        this.artistUrl = this.submission.artistInfo.artistUrl || ""
-      }
-      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
-      if (this.submission.email) this.artworks = this.submission.email
-      if (this.submission.phone) this.artworks = this.submission.phone
-      if (this.submission.formStartIndex > 1) {
-        if (this.submission.formStartIndex < 5) {
-          const formWizard = this.$refs.formWizard
-          for (let i = 0; i <= this.submission.formStartIndex; i++) {
-            formWizard.activateTabAndCheckStep(i)
-          }
-        } else {
-          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
-        }
-      }
+      this.refreshSubmissionData()
     },
   },
   async middleware({ store, redirect, params }) {
@@ -350,8 +347,12 @@ export default {
     }
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
-    if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
-      return redirect(`/submissions/success?submissionId=${submission.id}`)
+    if (submission) {
+      if (submission.formStartIndex && submission.formStartIndex === 5) {
+        return redirect(`/submissions/success?submissionId=${submission.id}`)
+      }
+    } else {
+      await store.dispatch("cms/exhibitions/addSubmission", { exhibitionSlug: params.exhibitionSlug })
     }
   },
   async beforeRouteLeave(to, from, next) {
@@ -381,7 +382,8 @@ export default {
     }
   },
   async mounted() {
-    await this.$store.dispatch("cms/settings/fetchAll")
+    this.refreshSubmissionData()
+    this.$store.dispatch("cms/settings/fetchAll")
 
     this.email = this.userEmail
     if (this.user.name && !this.name) this.name = this.user.name
@@ -389,46 +391,33 @@ export default {
     if (this.user.phone && !this.phone) this.phone = this.user.phone.replace("(", "").replace(")", "").replace(" ", "")
     if (this.user.address && this.user.address.address1 && !this.address.address1) this.address = { ...this.user.address }
 
-    if (this.submission.artistInfo && this.submission.artistInfo.address) {
-      this.address = { ...this.submission.artistInfo.address }
-      this.email = this.submission.artistInfo.email
-      this.phone = this.submission.artistInfo.phone
-      this.artistUrl = this.submission.artistInfo.artistUrl || ""
-    }
-    if (this.submission.artworks) this.artworks = [...this.submission.artworks]
-    if (this.submission.email) this.artworks = this.submission.email
-    if (this.submission.phone) this.artworks = this.submission.phone
-
-    const elements = this.$stripe.elements()
-    this.card = elements.create("card", {
-      iconStyle: "solid",
-      style: {
-        base: {
-          iconColor: "#df8023 ",
-          fontSize: "16px",
-          fontSmoothing: "antialiased",
-          fontWeight: 300,
-          fontFamily: "Roboto, sans-serif",
-          lineHeight: "1.429",
-          "::placeholder": {
-            color: "#686868",
-          },
-        },
-      },
-    })
-    this.card.on("change", function (event) {
-      var displayError = document.getElementById("card-errors")
-      if (event.error) {
-        console.error(event.error.message)
-        displayError.textContent = event.error.message
-      } else {
-        displayError.textContent = ""
-      }
-    })
-
+    this.card = StripeHelper.InitializeCard(this.$stripe)
     this.card.mount(this.$refs.card)
   },
   methods: {
+    refreshSubmissionData() {
+      if (this.submission.artistInfo) {
+        this.address = { ...this.submission.artistInfo.address }
+        this.email = this.submission.artistInfo.email
+        this.phone = this.submission.artistInfo.phone
+        this.artistUrl = this.submission.artistInfo.artistUrl || ""
+      }
+      if (this.submission.artworks) this.artworks = [...this.submission.artworks]
+      if (this.submission.email) this.artworks = this.submission.email
+      if (this.submission.phone) this.artworks = this.submission.phone
+      if (this.submission.formStartIndex > 1) {
+        if (this.submission.formStartIndex < 5) {
+          // const formWizard = this.$refs.formWizard
+          // for (let i = 0; i <= this.submission.formStartIndex; i++) {
+          //   formWizard.activateTabAndCheckStep(i)
+          // }
+        } else {
+          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
+        }
+      }
+      if (this.submission.artistStatement) this.artistStatement = this.submission.artistStatement
+      if (this.submission.cvResume) this.cvResume = this.submission.cvResume
+    },
     async AddArtwork(artwork) {
       const primaryImage = artwork.images[0]
       artwork.coverImageUrl = primaryImage ? primaryImage.imageUrl : ""
@@ -469,21 +458,16 @@ export default {
         if (!this.phone) throw new Error("Please provide a valid phone number")
         if (!this.artistStatement && !this.cvResume) throw new Error("Plesae provide an artist statement or a CV")
 
-        if (this.submission.formStartIndex && this.submission.formStartIndex > 1) {
-          await this.$store.dispatch("cms/exhibitions/editSubmission", {
-            exhibitionSlug: this.exhibition.slug,
-            submission: {
-              ...this.editedSubmission,
-              status: "Completed Artist Info",
-              formStartIndex: 2,
-            },
-          })
-        } else {
-          await this.$store.dispatch("cms/exhibitions/addSubmission", {
-            exhibitionSlug: this.exhibition.slug,
-            submission: { ...this.editedSubmission, status: "Completed Artist Info", formStartIndex: 2 },
-          })
-        }
+        await this.$store.dispatch("cms/exhibitions/editSubmission", {
+          exhibitionSlug: this.exhibition.slug,
+          submission: {
+            ...this.editedSubmission,
+            status: "Completed Artist Info",
+            formStartIndex: 2,
+          },
+          fileUploadTasks: this.fileUploadTasks,
+        })
+
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -541,22 +525,7 @@ export default {
     },
     submitPayment() {
       const self = this
-      this.$stripe
-        .confirmCardPayment(this.paymentIntentSecret, {
-          payment_method: {
-            card: this.card,
-            billing_details: {
-              name: `${this.fullName}`,
-              email: this.email,
-            },
-          },
-          shipping: {
-            name: `${this.fullName}`,
-            phone: this.phone,
-            address: this.stripeAddress,
-          },
-          receipt_email: this.email,
-        })
+      StripeHelper.submitPayment(this)
         .then(function (result) {
           if (result.error) {
             // Show error to your customer (e.g., insufficient funds)
