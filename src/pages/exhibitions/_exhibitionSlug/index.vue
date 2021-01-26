@@ -38,7 +38,7 @@
                       <CKViewer :html-content="exhibition.upcomingDescription" />
                     </div>
                   </li>
-                  <li class="pb-3">
+                  <li v-show="exhibition.submissionDeadline" class="pb-3">
                     Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
                   </li>
                   <li class="pb-3">
