@@ -187,15 +187,7 @@
                           :key="idx"
                           class="col-lg-3 col-md-3 d-flex align-items-stretch"
                         >
-                          <ArtworkCard
-                            :artwork="artwork"
-                            :show-delete-button="false"
-                            @openEditModal="
-                              () => {
-                                return false
-                              }
-                            "
-                          />
+                          <ArtworkCard :artwork="artwork" :show-delete-button="false" :show-edit-button="false" />
                         </div>
                       </div>
                     </div>
@@ -463,7 +455,7 @@ export default {
           submission: {
             ...this.editedSubmission,
             status: "Completed Artist Info",
-            formStartIndex: 2,
+            formStartIndex: 1,
           },
           fileUploadTasks: this.fileUploadTasks,
         })

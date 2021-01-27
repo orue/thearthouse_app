@@ -11,7 +11,7 @@
         <h3 class="text-primary">
           {{ artwork.title }}
         </h3>
-        <b-button @click="openEditModal()"> EDIT </b-button>
+        <b-button v-show="showEditButton" @click="openEditModal()"> EDIT </b-button>
       </div>
     </div>
   </div>
@@ -23,6 +23,7 @@ export default {
   props: {
     artwork: { type: Object, required: true },
     showDeleteButton: { type: Boolean, required: false, default: true },
+    showEditButton: { type: Boolean, required: false, default: true },
   },
   methods: {
     openEditModal() {
