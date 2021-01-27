@@ -126,7 +126,9 @@
                     </b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="$router.push('/contact')">
+                      <span>Contact Gallery</span>
+                    </b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
                     <b-button block disabled class="btn btn-warning rounded-0 text-white">
@@ -147,7 +149,9 @@
                     <!-- <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button> -->
                   </div>
                   <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
-                    <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button>
+                    <b-button block class="btn btn-warning rounded-0 text-white" @click="$router.push('/contact')">
+                      <span>Contact Gallery</span>
+                    </b-button>
                   </div>
                   <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
                     <b-button block disabled class="btn btn-warning rounded-0 text-white">
