@@ -179,7 +179,7 @@ export const actions = {
 
   async editSubmission({ commit, state }, { exhibitionSlug, submission, fileUploadTasks }) {
     try {
-      if (fileUploadTasks.length > 0) {
+      if (fileUploadTasks && fileUploadTasks.length > 0) {
         const fileUploadPromises = fileUploadTasks.map((t) => t.promise)
         await Promise.all(fileUploadPromises)
 
