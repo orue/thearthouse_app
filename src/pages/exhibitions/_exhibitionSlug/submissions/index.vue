@@ -489,19 +489,19 @@ export default {
         if (document.getElementById("card-errors").textContent !== "")
           throw new Error("Please complete the required payment information.")
 
+        if (!this.agreeToTerms) {
+          this.$snotify.error("Please agree to the terms of use before continuing.")
+          return false
+        }
+
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
             status: "Created PaymentIntent",
-            formStartIndex: 2,
+            formStartIndex: 3,
           },
         })
-
-        if (!this.agreeToTerms) {
-          this.$snotify.error("Please agree to the terms of use before continuing.")
-          return false
-        }
 
         return true
       } catch (error) {
