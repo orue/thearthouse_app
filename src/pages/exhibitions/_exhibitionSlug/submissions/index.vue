@@ -170,7 +170,7 @@
                     <label>
                       <TermsModal @agreeToTerms="agreeToTerms = true" />
                     </label>
-                    <i v-show="agreeToTerms" class="fa fa-check text-success" />
+                    <i v-show="agreeToTerms" class="fas fa-check-square text-primary pl-2" />
                   </div>
                 </div>
               </tab-content>
