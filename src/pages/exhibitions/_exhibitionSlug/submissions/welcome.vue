@@ -11,19 +11,18 @@
     <section class="contact-area ptb-60">
       <div class="container">
         <!-- logged in message  -->
-        <client-only>
-          <div v-show="!loggedIn" class="row">
-            <div class="col-lg-12 col-ms-12">
-              <div class="user-actions">
-                <i class="fas fa-sign-in-alt" />
-                <span>
-                  Submit your artwork for publication in this exhibition.
-                  <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link>
-                </span>
-              </div>
+
+        <div v-show="!loggedIn" class="row">
+          <div class="col-lg-12 col-ms-12">
+            <div class="user-actions">
+              <i class="fas fa-sign-in-alt" />
+              <span>
+                Submit your artwork for publication in this exhibition.
+                <nuxt-link to="/login" class="text-primary">Click here to login or create an account</nuxt-link>
+              </span>
             </div>
           </div>
-        </client-only>
+        </div>
 
         <div class="row">
           <!-- welcome message -->
@@ -56,7 +55,7 @@
         <div class="row">
           <div class="col-md-12 mt-3">
             <div v-show="submission.id">
-              <span class="text-primary mr-2">You have a partially-complete submission </span>
+              <div class="text-warning mr-2 pb-3">You have a partially-complete submission</div>
               <nuxt-link to="../submissions" class="btn btn-primary"> continue your submission </nuxt-link>
               <a href="#" class="btn btn-danger" @click="DeleteSubmission"> delete your submission </a>
             </div>

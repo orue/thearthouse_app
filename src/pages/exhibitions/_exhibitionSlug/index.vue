@@ -38,13 +38,12 @@
                       <CKViewer :html-content="exhibition.upcomingDescription" />
                     </div>
                   </li>
-                  <li class="pb-3">
+                  <li v-show="exhibition.submissionDeadline" class="pb-3">
                     Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
                   </li>
                   <li class="pb-3">
-                    For Artworks Submission
                     <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions/welcome`" class="text-primary">
-                      <span class="text-primary">click here</span>
+                      <span class="text-primary">Submit artwork to this exhibition</span>
                     </nuxt-link>
                   </li>
                 </div>

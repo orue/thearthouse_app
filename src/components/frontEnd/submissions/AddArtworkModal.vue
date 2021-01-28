@@ -163,13 +163,13 @@ export default {
       this.initData()
     },
     fileUploadStarted() {
-      console.log("fileUploadStarted")
+      // console.log("fileUploadStarted")
     },
     fileUploadFinished() {
-      console.log("fileUploadFinished")
+      // console.log("fileUploadFinished")
     },
     showUploadErrorMessage() {
-      console.log("showUploadErrorMessage")
+      // console.log("showUploadErrorMessage")
     },
   },
 }

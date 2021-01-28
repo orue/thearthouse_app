@@ -37,6 +37,7 @@
                 name="password"
                 autocomplete="current-password"
                 @blur="$v.form.password.$touch()"
+                @keyup.enter="loginWithEmail()"
               />
               <div v-if="$v.form.password.$error">
                 <span class="hasError">Password is required</span>
@@ -104,9 +105,17 @@ export default {
       return !this.$v.$invalid
     },
     referrer() {
-      if (this.$route.query.redirect) return this.$route.query.redirect
-      else if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath
-      else return "/"
+      if (this.$route.query.redirect) {
+        return this.$route.query.redirect
+      } else if (
+        this.$nuxt.context.from &&
+        this.$nuxt.context.from.fullPath &&
+        this.$nuxt.context.from.fullPath !== "/login"
+      ) {
+        return this.$nuxt.context.from.fullPath
+      } else {
+        return "/"
+      }
     },
   },
   mounted() {
@@ -120,7 +129,7 @@ export default {
         if (!document.cookie.toString().includes("__session")) {
           self.redirectAfterLogin()
         } else {
-          self.$router.push(this.referrer)
+          self.$router.push(self.referrer)
         }
       }, 1000)
 

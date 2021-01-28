@@ -179,7 +179,7 @@ export const actions = {
 
   async editSubmission({ commit, state }, { exhibitionSlug, submission, fileUploadTasks }) {
     try {
-      if (fileUploadTasks.length > 0) {
+      if (fileUploadTasks && fileUploadTasks.length > 0) {
         const fileUploadPromises = fileUploadTasks.map((t) => t.promise)
         await Promise.all(fileUploadPromises)
 
@@ -221,6 +221,15 @@ export const actions = {
   async sendSubmissionReviewEmail(state, { exhibitionSlug, submissionId, artworkId }) {
     if (exhibitionSlug && submissionId && artworkId) {
       await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
+    }
+  },
+
+  async sendSubmissionReceiptEmail(state, { exhibitionSlug, submissionId }) {
+    try {
+      const sendReceiptUrl = `/exhibitions/${exhibitionSlug}/submissions/${submissionId}/sendReceipt`
+      await this.$axios.post(sendReceiptUrl)
+    } catch (error) {
+      console.error(error)
     }
   },
 

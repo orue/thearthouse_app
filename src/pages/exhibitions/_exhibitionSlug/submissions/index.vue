@@ -145,7 +145,7 @@
                   />
 
                   <div class="row">
-                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-4 col-md-4 d-flex align-items-stretch">
                       <ArtworkCard
                         :artwork="artwork"
                         @openEditModal="openEditModal(artwork)"
@@ -164,6 +164,13 @@
                     <label for="card">Credit or debit card</label>
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
+                  </div>
+
+                  <div class="form-check col-md-12 pl-3 mt-5 pb-4">
+                    <label>
+                      <TermsModal @agreeToTerms="agreeToTerms = true" />
+                    </label>
+                    <i v-show="agreeToTerms" class="fas fa-check-square text-primary pl-2" />
                   </div>
                 </div>
               </tab-content>
@@ -185,28 +192,13 @@
                         <div
                           v-for="(artwork, idx) in artworks"
                           :key="idx"
-                          class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                          class="col-lg-4 col-md-4 d-flex align-items-stretch"
                         >
-                          <ArtworkCard
-                            :artwork="artwork"
-                            :show-delete-button="false"
-                            @openEditModal="
-                              () => {
-                                return false
-                              }
-                            "
-                          />
+                          <ArtworkCard :artwork="artwork" :show-delete-button="false" :show-edit-button="false" />
                         </div>
                       </div>
                     </div>
                     <ExhibitionCard :exhibition="exhibition" />
-
-                    <div class="form-check col-md-12 pl-5 mt-5">
-                      <label>
-                        <TermsModal @agreeToTerms="agreeToTerms = true" />
-                      </label>
-                      <i v-show="agreeToTerms" class="fa fa-check text-success" />
-                    </div>
                   </div>
                 </div>
               </tab-content>
@@ -407,10 +399,10 @@ export default {
       if (this.submission.phone) this.artworks = this.submission.phone
       if (this.submission.formStartIndex > 1) {
         if (this.submission.formStartIndex < 5) {
-          // const formWizard = this.$refs.formWizard
-          // for (let i = 0; i <= this.submission.formStartIndex; i++) {
-          //   formWizard.activateTabAndCheckStep(i)
-          // }
+          const formWizard = this.$refs.formWizard
+          for (let i = 0; i < this.submission.formStartIndex; i++) {
+            formWizard.activateTabAndCheckStep(i)
+          }
         } else {
           this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
         }
@@ -456,14 +448,15 @@ export default {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
-        if (!this.artistStatement && !this.cvResume) throw new Error("Plesae provide an artist statement or a CV")
+        if (!this.artistStatement && !this.cvResume && this.fileUploadTasks.length == 0)
+          throw new Error("Please provide an artist statement or a CV")
 
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
             status: "Completed Artist Info",
-            formStartIndex: 2,
+            formStartIndex: 1,
           },
           fileUploadTasks: this.fileUploadTasks,
         })
@@ -496,12 +489,17 @@ export default {
         if (document.getElementById("card-errors").textContent !== "")
           throw new Error("Please complete the required payment information.")
 
+        if (!this.agreeToTerms) {
+          this.$snotify.error("Please agree to the terms of use before continuing.")
+          return false
+        }
+
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
           exhibitionSlug: this.exhibition.slug,
           submission: {
             ...this.editedSubmission,
             status: "Created PaymentIntent",
-            formStartIndex: 2,
+            formStartIndex: 3,
           },
         })
 
@@ -512,31 +510,21 @@ export default {
       }
     },
     checkReview() {
-      try {
-        if (!this.agreeToTerms) {
-          this.$snotify.error("Please agree to the terms and conditions before continuing.")
-          return false
-        }
-        return true
-      } catch (error) {
-        this.$snotify.error(error.message)
-        return false
-      }
+      return true
     },
     submitPayment() {
       const self = this
-      StripeHelper.submitPayment(this)
+      StripeHelper.ProcessPayment(this.$stripe, this)
         .then(function (result) {
           if (result.error) {
-            // Show error to your customer (e.g., insufficient funds)
-            console.error(result.error.message)
+            console.error(result.error)
             self.$snotify.error(result.error.message)
           } else {
             // The payment has been processed!
             if (result.paymentIntent.status === "succeeded") {
               self.$store
                 .dispatch("cms/exhibitions/editSubmission", {
-                  exhibitionId: self.exhibition.id,
+                  exhibitionSlug: self.exhibition.slug,
                   submission: {
                     ...self.editedSubmission,
                     stripeResult: result,
@@ -545,8 +533,14 @@ export default {
                   },
                 })
                 .then((completedOrder) => {
-                  self.$snotify.success("Success -- your submission has been received")
-                  self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                  self.$store
+                    .dispatch("cms/exhibitions/sendSubmissionReceiptEmail", {
+                      exhibitionSlug: self.exhibition.slug,
+                      submissionId: self.submission.id,
+                    })
+                    .then((_) => {
+                      self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                    })
                 })
                 .catch((error) => {
                   console.error({ error })
