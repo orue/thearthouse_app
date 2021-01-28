@@ -1,16 +1,14 @@
 <template>
   <div>
     <a href="#" class="text-primary" @click="showModal">
-      <span>Please agree to the terms of use before proceeding</span>
+      <span>Click here to agree to the terms of use.</span>
     </a>
 
     <b-modal
       id="terms-modal"
-      button-size="sm"
-      size="lg"
       ok-title="I agree"
+      size="lg"
       hide-backdrop
-      class="modal-sm"
       content-class="shadow"
       title="Terms of Use"
       @ok="agreeToTerms"
