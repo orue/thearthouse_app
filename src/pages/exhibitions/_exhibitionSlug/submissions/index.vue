@@ -518,7 +518,7 @@ export default {
     },
     submitPayment() {
       const self = this
-      StripeHelper.submitPayment(this)
+      StripeHelper.ProcessPayment(this)
         .then(function (result) {
           if (result.error) {
             // Show error to your customer (e.g., insufficient funds)
