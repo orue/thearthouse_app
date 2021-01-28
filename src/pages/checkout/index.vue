@@ -80,7 +80,7 @@
             >
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
-                  <Address :key="shippingAddress.address1" v-model="shippingAddress" title="Shipping Information" />
+                  <Address :key="shippingAddress.key" v-model="shippingAddress" title="Shipping Information" />
                 </div>
               </tab-content>
               <tab-content title="Billing" icon="ti-credit-card" :before-change="checkBilling">
@@ -270,7 +270,8 @@ export default {
   async mounted() {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
-    if (this.user && this.user.address) this.shippingAddress = { ...this.user.address }
+    if (this.user && this.user.address)
+      this.shippingAddress = { ...this.user.address, key: this.user.address.address1 || "" }
   },
   methods: {
     async emptyCart() {

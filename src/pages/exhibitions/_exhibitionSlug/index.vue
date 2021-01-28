@@ -113,7 +113,12 @@ export default {
       else return undefined
     },
     isOpenForSubmissions() {
-      return this.submissionDeadline && this.submissionDeadline >= this.currentTime
+      return (
+        this.submissionAllowedArtworks !== undefined &&
+        this.submissionFee !== undefined &&
+        this.submissionDeadline !== undefined &&
+        this.submissionDeadline >= this.currentTime
+      )
     },
     isUpcoming() {
       return this.exhibition.eventStartDate > this.currentTime
