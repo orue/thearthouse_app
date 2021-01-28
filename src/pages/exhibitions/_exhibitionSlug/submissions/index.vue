@@ -165,6 +165,13 @@
                     <div id="card" ref="card" class="form-control credit-card text-center" />
                     <div id="card-errors" role="alert">&nbsp;</div>
                   </div>
+
+                  <div class="form-check col-md-12 pl-3 mt-5 pb-4">
+                    <label>
+                      <TermsModal @agreeToTerms="agreeToTerms = true" />
+                    </label>
+                    <i v-show="agreeToTerms" class="fa fa-check text-success" />
+                  </div>
                 </div>
               </tab-content>
               <!-- tab 4 - review -->
@@ -192,13 +199,6 @@
                       </div>
                     </div>
                     <ExhibitionCard :exhibition="exhibition" />
-
-                    <div class="form-check col-md-12 pl-5 mt-5">
-                      <label>
-                        <TermsModal @agreeToTerms="agreeToTerms = true" />
-                      </label>
-                      <i v-show="agreeToTerms" class="fa fa-check text-success" />
-                    </div>
                   </div>
                 </div>
               </tab-content>
@@ -498,6 +498,11 @@ export default {
           },
         })
 
+        if (!this.agreeToTerms) {
+          this.$snotify.error("Please agree to the terms of use before continuing.")
+          return false
+        }
+
         return true
       } catch (error) {
         this.$snotify.error(error.message)
@@ -505,23 +510,13 @@ export default {
       }
     },
     checkReview() {
-      try {
-        if (!this.agreeToTerms) {
-          this.$snotify.error("Please agree to the terms and conditions before continuing.")
-          return false
-        }
-        return true
-      } catch (error) {
-        this.$snotify.error(error.message)
-        return false
-      }
+      return true
     },
     submitPayment() {
       const self = this
-      StripeHelper.ProcessPayment(this)
+      StripeHelper.ProcessPayment(this.$stripe, this)
         .then(function (result) {
           if (result.error) {
-            // Show error to your customer (e.g., insufficient funds)
             console.error(result.error.message)
             self.$snotify.error(result.error.message)
           } else {
@@ -529,7 +524,7 @@ export default {
             if (result.paymentIntent.status === "succeeded") {
               self.$store
                 .dispatch("cms/exhibitions/editSubmission", {
-                  exhibitionId: self.exhibition.id,
+                  exhibitionSlug: self.exhibition.slug,
                   submission: {
                     ...self.editedSubmission,
                     stripeResult: result,
