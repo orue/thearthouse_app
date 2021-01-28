@@ -1,19 +1,20 @@
 <template>
-  <div class="artwork-card-div">
-    <div class="single-blog-post">
-      <div class="blog-image" @click="openEditModal()">
-        <img :src="artwork.coverImageUrl" :alt="artwork.title" />
-      </div>
-      <!-- <i v-if="showDeleteButton" @click="$emit('deleteArtwork')" class="fas fa-times-circle"></i> -->
-      <span v-if="showDeleteButton" class="close" @click="$emit('deleteArtwork')">&times;</span>
-
-      <div class="blog-post-content" @click="openEditModal()">
-        <h3 class="text-primary">
-          {{ artwork.title }}
-        </h3>
-        <b-button v-show="showEditButton" @click="openEditModal()"> EDIT </b-button>
-      </div>
-    </div>
+  <div class="mt-3">
+    <b-card :img-src="artwork.coverImageUrl" :img-alt="artwork.title" img-top class="mb-4" no-body>
+      <b-card-body>
+        <b-card-title>
+          <h4>
+            {{ artwork.title }}
+          </h4>
+        </b-card-title>
+        <a v-show="showEditButton" href="#" class="card-link text-primary" @click="openEditModal()">
+          <i class="ti-pencil-alt" /> Edit</a
+        >
+        <a v-show="showDeleteButton" href="#" class="card-link text-primary" @click="$emit('deleteArtwork')"
+          ><i class="ti-trash" /> Remove</a
+        >
+      </b-card-body>
+    </b-card>
   </div>
 </template>
 
