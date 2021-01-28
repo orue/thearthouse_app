@@ -517,7 +517,7 @@ export default {
       StripeHelper.ProcessPayment(this.$stripe, this)
         .then(function (result) {
           if (result.error) {
-            console.error(result.error.message)
+            console.error(result.error)
             self.$snotify.error(result.error.message)
           } else {
             // The payment has been processed!
