@@ -533,14 +533,12 @@ export default {
                   },
                 })
                 .then((completedOrder) => {
-                  const sendReceiptUrl = `/exhibitions/${self.exhibition.slug}/submissions/${self.submission.id}/sendReceipt`
-                  self.$axios
-                    .post(sendReceiptUrl)
-                    .then((response) => {
-                      self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                  self.$store
+                    .dispatch("cms/exhibitions/sendSubmissionReceiptEmail", {
+                      exhibitionSlug: self.exhibition.slug,
+                      submissionId: self.submission.id,
                     })
-                    .catch((error) => {
-                      console.error(error)
+                    .then((_) => {
                       self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
                     })
                 })

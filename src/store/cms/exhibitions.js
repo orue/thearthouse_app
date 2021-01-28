@@ -224,6 +224,15 @@ export const actions = {
     }
   },
 
+  async sendSubmissionReceiptEmail(state, { exhibitionSlug, submissionId }) {
+    try {
+      const sendReceiptUrl = `/exhibitions/${exhibitionSlug}/submissions/${submissionId}/sendReceipt`
+      await this.$axios.post(sendReceiptUrl)
+    } catch (error) {
+      console.error(error)
+    }
+  },
+
   async deleteSubmission({ commit }, { exhibitionSlug, submissionId }) {
     try {
       const url = `/exhibitions/${exhibitionSlug}/submissions/${submissionId}`
