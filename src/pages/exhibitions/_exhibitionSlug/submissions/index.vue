@@ -145,7 +145,7 @@
                   />
 
                   <div class="row">
-                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-3 col-md-3 d-flex align-items-stretch">
+                    <div v-for="(artwork, idx) in artworks" :key="idx" class="col-lg-4 col-md-4 d-flex align-items-stretch">
                       <ArtworkCard
                         :artwork="artwork"
                         @openEditModal="openEditModal(artwork)"
@@ -185,7 +185,7 @@
                         <div
                           v-for="(artwork, idx) in artworks"
                           :key="idx"
-                          class="col-lg-3 col-md-3 d-flex align-items-stretch"
+                          class="col-lg-4 col-md-4 d-flex align-items-stretch"
                         >
                           <ArtworkCard :artwork="artwork" :show-delete-button="false" :show-edit-button="false" />
                         </div>
@@ -448,7 +448,8 @@ export default {
         if (!this.address.isValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
-        if (!this.artistStatement && !this.cvResume) throw new Error("Plesae provide an artist statement or a CV")
+        if (!this.artistStatement && !this.cvResume && this.fileUploadTasks.length == 0)
+          throw new Error("Please provide an artist statement or a CV")
 
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
           exhibitionSlug: this.exhibition.slug,
@@ -517,7 +518,7 @@ export default {
     },
     submitPayment() {
       const self = this
-      StripeHelper.submitPayment(this)
+      StripeHelper.ProcessPayment(this)
         .then(function (result) {
           if (result.error) {
             // Show error to your customer (e.g., insufficient funds)
