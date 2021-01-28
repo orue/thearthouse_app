@@ -533,8 +533,16 @@ export default {
                   },
                 })
                 .then((completedOrder) => {
-                  self.$snotify.success("Success -- your submission has been received")
-                  self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                  const sendReceiptUrl = `/exhibitions/${self.exhibition.slug}/submissions/${self.submission.id}/sendReceipt`
+                  this.$axios
+                    .post(sendReceiptUrl)
+                    .then((response) => {
+                      self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                    })
+                    .catch((error) => {
+                      console.error(error)
+                      self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                    })
                 })
                 .catch((error) => {
                   console.error({ error })
