@@ -399,10 +399,10 @@ export default {
       if (this.submission.phone) this.artworks = this.submission.phone
       if (this.submission.formStartIndex > 1) {
         if (this.submission.formStartIndex < 5) {
-          // const formWizard = this.$refs.formWizard
-          // for (let i = 0; i <= this.submission.formStartIndex; i++) {
-          //   formWizard.activateTabAndCheckStep(i)
-          // }
+          const formWizard = this.$refs.formWizard
+          for (let i = 0; i <= this.submission.formStartIndex; i++) {
+            formWizard.activateTabAndCheckStep(i)
+          }
         } else {
           this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
         }
@@ -534,7 +534,7 @@ export default {
                 })
                 .then((completedOrder) => {
                   const sendReceiptUrl = `/exhibitions/${self.exhibition.slug}/submissions/${self.submission.id}/sendReceipt`
-                  this.$axios
+                  self.$axios
                     .post(sendReceiptUrl)
                     .then((response) => {
                       self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
