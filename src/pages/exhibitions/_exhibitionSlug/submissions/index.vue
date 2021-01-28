@@ -400,7 +400,7 @@ export default {
       if (this.submission.formStartIndex > 1) {
         if (this.submission.formStartIndex < 5) {
           const formWizard = this.$refs.formWizard
-          for (let i = 0; i <= this.submission.formStartIndex; i++) {
+          for (let i = 0; i < this.submission.formStartIndex; i++) {
             formWizard.activateTabAndCheckStep(i)
           }
         } else {
