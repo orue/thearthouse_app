@@ -114,10 +114,10 @@ export default {
     },
     isOpenForSubmissions() {
       return (
-        this.submissionAllowedArtworks !== undefined &&
-        this.submissionFee !== undefined &&
-        this.submissionDeadline !== undefined &&
-        this.submissionDeadline >= this.currentTime
+        this.exhibition.submissionAllowedArtworks !== undefined &&
+        this.exhibition.submissionFee !== undefined &&
+        this.exhibition.submissionDeadline !== undefined &&
+        this.exhibition.submissionDeadline >= this.currentTime
       )
     },
     isUpcoming() {
