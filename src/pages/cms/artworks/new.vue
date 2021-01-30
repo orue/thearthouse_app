@@ -33,8 +33,11 @@ export default {
     }),
     referrer() {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) {
-        if (!this.$nuxt.context.from.fullPath.endsWith("/new")) return "/cms/artworks"
-        else return this.$nuxt.context.from.fullPath
+        if (this.$nuxt.context.from.fullPath.endsWith("/new")) {
+          return "/cms/artworks"
+        } else {
+          return this.$nuxt.context.from.fullPath
+        }
       } else return "/cms/artworks"
     },
   },

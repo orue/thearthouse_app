@@ -425,8 +425,9 @@ export default {
     },
     addAnother() {
       if (this.artistSlug) {
+        this.onSave()
         this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
-        const url = `/cms/artworks/new`
+        const url = `/cms/artworks/new?artist=${this.artistSlug}`
         this.$router.push(url)
       }
     },
