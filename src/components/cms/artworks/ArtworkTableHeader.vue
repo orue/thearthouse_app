@@ -103,13 +103,21 @@ export default {
     }
   },
   computed: {
-    ...mapGetters({ artistNameSlugs: "cms/artists/artistNameSlugs" }),
+    ...mapGetters({
+      artistNameSlugs: "cms/artists/artistNameSlugs",
+      artistSlugNames: "cms/artists/artistSlugNames",
+    }),
     artistNames() {
       return Object.keys(this.artistNameSlugs)
     },
     artistSlug() {
       return this.artistNameSlugs[this.artistName]
     },
+  },
+  mounted() {
+    if (this.initialArtistSlug && this.artistSlugNames) {
+      this.artistName = this.artistSlugNames[this.initialArtistSlug]
+    }
   },
   methods: {
     handleOk() {
