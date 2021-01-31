@@ -1,5 +1,6 @@
 <template>
   <ArtworkForm
+    :key="artwork.id"
     :artwork="artwork"
     :title="'New Artwork'"
     :cancel-button="'cancelNew'"

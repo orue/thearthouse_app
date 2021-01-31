@@ -355,7 +355,7 @@ export default {
       if (coverImage) return coverImage
       else return { fileName: "", coverImageUrl: "" }
     },
-    onSave() {
+    async onSave() {
       this.editedArtwork.height = this.size.height
       this.editedArtwork.width = this.size.width
       this.editedArtwork.depth = this.size.depth
@@ -372,24 +372,16 @@ export default {
       }
       this.editedArtwork.publishDate = moments.ToDateMoment(this.editedArtwork.publishDate)
 
-      this.$store
-        .dispatch("cms/artworks/editArtwork", this.editedArtwork)
-        .then((newEditedArtwork) => {
-          this.currentCancelButton = "cancelEdit"
-          this.editedArtwork = { ...newEditedArtwork }
-          this.$snotify.success("Succesfully updated!", {
-            timeout: 2000,
-            showProgressBar: false,
-            closeOnClick: false,
-            pauseOnHover: true,
-          })
-        })
-        .catch((error) => {
-          this.$snotify.error(error.message, { duration: 3000 })
-        })
-        .finally(() => {
-          this.saving = false
-        })
+      try {
+        const newEditedArtwork = await this.$store.dispatch("cms/artworks/editArtwork", this.editedArtwork)
+        this.currentCancelButton = "cancelEdit"
+        this.editedArtwork = { ...newEditedArtwork }
+        this.$snotify.success("Succesfully updated!")
+      } catch (error) {
+        this.$snotify.error(error.message, { duration: 3000 })
+      }
+
+      this.saving = false
     },
     onCancelEdit() {
       this.$emit("cancelEdit", this.editedArtwork)
@@ -423,13 +415,27 @@ export default {
         console.error(error)
       }
     },
-    addAnother() {
-      if (this.artistSlug) {
-        this.onSave()
-        this.$store.commit("cms/artworks/setArtistSlug", this.artistSlug)
-        const url = `/cms/artworks/new?artist=${this.artistSlug}`
-        this.$router.push(url)
-      }
+    async addAnother() {
+      this.onSave()
+        .then((_) => {
+          this.$store
+            .dispatch("cms/artworks/addArtwork", {
+              title: "",
+              artist: { slug: this.artistSlug, name: this.artistName },
+              images: [],
+              isEditioned: false,
+              isFramed: false,
+            })
+            .then((_) => {
+              this.$snotify.success(`Created a new artwork for ${this.artistName}`)
+            })
+            .catch((error) => {
+              this.$snotify.error(error.message)
+            })
+        })
+        .catch((error) => {
+          this.$snotify.error(error.message)
+        })
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
