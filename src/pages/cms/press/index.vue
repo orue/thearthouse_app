@@ -21,6 +21,9 @@ export default {
   async fetch({ store }) {
     await store.dispatch("cms/press/fetchPress")
   },
+  head() {
+    return { title: "CMS Press - The Art House Gallery" }
+  },
 }
 </script>
 

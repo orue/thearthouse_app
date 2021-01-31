@@ -14,6 +14,7 @@ export const state = () => ({
   submission: {},
   submissionArtworkId: undefined,
   submissionArtwork: {},
+  submissionReceiptHtml: "",
 })
 
 export const actions = {
@@ -218,9 +219,20 @@ export const actions = {
       }
     }
   },
+
   async sendSubmissionReviewEmail(state, { exhibitionSlug, submissionId, artworkId }) {
     if (exhibitionSlug && submissionId && artworkId) {
       await this.$axios.post(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}/sendEmail`)
+    }
+  },
+
+  async fetchSubmissionReceiptHtml({ commit }, { exhibitionSlug, submissionId }) {
+    try {
+      const getReceiptUrl = `/exhibitions/${exhibitionSlug}/submissions/${submissionId}/receipt`
+      const receiptHtmlResponse = await this.$axios.get(getReceiptUrl)
+      commit("setSubmissionReceiptHtml", receiptHtmlResponse.data)
+    } catch (error) {
+      console.error(error)
     }
   },
 
@@ -348,6 +360,10 @@ export const mutations = {
     state.submissionArtworkId = undefined
     state.submissionArtwork = {}
   },
+
+  setSubmissionReceiptHtml(state, submissionReceiptHtml) {
+    state.submissionReceiptHtml = submissionReceiptHtml
+  },
 }
 
 export const getters = {
@@ -371,5 +387,8 @@ export const getters = {
         return a.id == state.submissionArtworkId
       })
     else return {}
+  },
+  submissionReceiptHtml(state) {
+    return state.submissionReceiptHtml
   },
 }

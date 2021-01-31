@@ -21,5 +21,8 @@ export default {
   async fetch({ store }) {
     await store.dispatch("cms/artists/fetchArtists")
   },
+  head() {
+    return { title: "CMS Artists - The Art House Gallery" }
+  },
 }
 </script>

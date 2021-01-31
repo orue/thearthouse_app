@@ -86,10 +86,16 @@
                   <span>{{ artwork.materials }}</span>
                 </li>
                 <li>
-                  <span>{{ dimensionsIn }}</span>
+                  <span>
+                    <strong>H:</strong> {{ artwork.height }} in. x <strong>W:</strong> {{ artwork.width }} in.
+                    <span v-show="artwork.depth"> x <strong>D:</strong> {{ artwork.depth }} in.</span>
+                  </span>
                 </li>
                 <li>
-                  <span>{{ dimensionsCm }}</span>
+                  <span>
+                    <strong>H:</strong> {{ artwork.height * 2.54 }} cm. x <strong>W:</strong> {{ artwork.width * 2.54 }} cm.
+                    <span v-show="artwork.depth"> x <strong>D:</strong> {{ artwork.depth * 2.54 }} cm.</span>
+                  </span>
                 </li>
                 <li>
                   <span>{{ artwork.classification }}</span>
@@ -274,11 +280,19 @@ export default {
       return this.artwork.height > 0 && this.artwork.width > 0
     },
     dimensionsIn() {
-      return `${this.artwork.width} x ${this.artwork.height} in.`
+      let dimensions = `H: ${this.artwork.width} in. x W: ${this.artwork.height} in.`
+      if (this.artwork.depth) dimensions = `${dimensions} x D: ${this.artwork.depth} in.`
+      return dimensions
     },
     dimensionsCm() {
-      return `${(this.artwork.width * 2.54).toFixed(2)}
-       x ${(this.artwork.height * 2.54).toFixed(2)} cm.`
+      const width = this.artwork.width * 2.54
+      const height = this.artwork.height * 2.54
+      let dimensions = `H: ${height} cm. x W: ${width} cm. `
+      if (this.artwork.depth) {
+        const depth = this.artwork.depth * 2.54
+        dimensions = `${dimensions} x D: ${depth} cm.`
+      }
+      return dimensions
     },
     showCurrentAuction() {
       const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")

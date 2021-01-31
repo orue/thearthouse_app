@@ -62,5 +62,8 @@ export default {
       this.published = published
     },
   },
+  head() {
+    return { title: "CMS Artworks - The Art House Gallery" }
+  },
 }
 </script>

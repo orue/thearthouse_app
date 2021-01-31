@@ -42,6 +42,9 @@ export default {
       return this.auctions.length
     },
   },
+  head() {
+    return { title: "CMS Auctions - The Art House Gallery" }
+  },
 }
 </script>
 
