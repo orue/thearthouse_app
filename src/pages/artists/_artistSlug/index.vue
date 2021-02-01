@@ -35,6 +35,7 @@
                   <b-button class="btn btn-warning rounded-0 text-white">
                     <span><i class="fas fa-share-alt" /> Share</span>
                   </b-button>
+                  HERE
                 </div>
               </div>
               <div class="col-md-12 artist-info">
