@@ -32,10 +32,11 @@
                   <b-button class="btn btn-warning rounded-0 text-white" @click="followArtist">
                     <span>{{ followArtistMessage }}</span>
                   </b-button>
-                  <b-button class="btn btn-warning rounded-0 text-white">
+                  <!-- <b-button class="btn btn-warning rounded-0 text-white">
                     <span><i class="fas fa-share-alt" /> Share</span>
-                  </b-button>
-                  HERE
+                  </b-button> -->
+                  <!-- Social Share Modal -->
+                  <social-modal />
                 </div>
               </div>
               <div class="col-md-12 artist-info">
@@ -122,10 +123,11 @@ import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import BehindTheScenes from "@/components/frontEnd/artists/BehindTheScenes.vue"
+import SocialModal from "@/components/frontEnd/SocialModal.vue"
 
 export default {
   name: "Artist",
-  components: { ArtworkCardGroup, BehindTheScenes, CKViewer, BreadCrumbs },
+  components: { ArtworkCardGroup, BehindTheScenes, CKViewer, BreadCrumbs, SocialModal },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     const artist = store.state.frontEnd.artists.artist
