@@ -42,6 +42,9 @@ export default {
       return this.exhibitions.length
     },
   },
+  head() {
+    return { title: "CMS Exhibitions - The Art House Gallery" }
+  },
 }
 </script>
 

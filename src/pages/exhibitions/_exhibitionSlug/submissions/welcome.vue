@@ -132,7 +132,7 @@ export default {
 
     const submission = await store.dispatch("cms/exhibitions/fetchSubmissionByUserId", params.exhibitionSlug)
     if (submission && submission.formStartIndex && submission.formStartIndex === 5) {
-      return redirect(`/submissions/success?submissionId=${submission.id}`)
+      return redirect(`/exhibitions/${params.exhibitionSlug}/submissions/${submission.id}/success`)
     }
   },
   methods: {
