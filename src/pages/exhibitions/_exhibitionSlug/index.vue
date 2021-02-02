@@ -17,7 +17,7 @@
               <a href="#" class="btn text-primary p-2" @click="followExhibition"
                 ><i class="ti-heart" /> {{ followExhibitionMethod }}
               </a>
-              <social-modal />
+              <social-modal :title="exhibition.title" />
             </div>
           </div>
           <div class="col-md-8">

@@ -68,7 +68,7 @@
                   ><i class="ti-heart" /> {{ favoriteArtworkMessage }}
                 </a>
                 <!-- <a href="#" class="p-2"><i class="ti-share" /> Share</a> -->
-                <social-modal />
+                <social-modal :title="artwork.title" />
               </div>
             </div>
           </client-only>

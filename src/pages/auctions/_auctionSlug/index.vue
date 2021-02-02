@@ -28,7 +28,7 @@
                 ><i class="ti-heart" /> {{ followAuctionMethod }}
               </a>
               <!-- <a href="#" class="p-2"><i class="ti-share" /> Share</a> -->
-              <social-modal />
+              <social-modal :title="auction.title" />
             </div>
           </div>
           <div class="col-md-8">

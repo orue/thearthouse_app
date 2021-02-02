@@ -63,7 +63,7 @@
               <div class="row b-flex justify-content-around p-2">
                 <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" />Enter the Viewing Room</nuxt-link>
                 <a href="#" class="p-2" @click="favoriteArtwork"><i class="ti-heart" /> {{ favoriteArtworkMessage }} </a>
-                <social-modal />
+                <social-modal :title="artwork.title" />
               </div>
             </div>
           </client-only>
