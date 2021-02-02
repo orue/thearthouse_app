@@ -78,6 +78,7 @@
     "vue-phone-number-input": "^1.1.10",
     "vue-slick": "^1.1.15",
     "vue-snotify": "^3.2.1",
+    "vue-social-sharing": "^3.0.4",
     "vue-sorted-table": "^1.2.0",
     "vue-sweetalert2": "^3.0.3",
     "vue2-datepicker": "^3.5.0",
