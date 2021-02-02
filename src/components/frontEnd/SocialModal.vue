@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a v-b-modal.modal-social-share href="#" class="btn text-primary"><i class="ti-share" /> Share</a>
+    <a v-b-modal.modal-social-share href="#" class="btn text-primary p-2"><i class="ti-share" /> Share</a>
 
     <b-modal
       id="modal-social-share"
@@ -9,7 +9,6 @@
       title="Share on Social Media"
       content-class="shadow"
       button-size="sm"
-      centered="true"
     >
       <ShareNetwork
         v-for="network in networks"

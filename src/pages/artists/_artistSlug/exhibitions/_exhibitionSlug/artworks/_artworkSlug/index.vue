@@ -63,7 +63,7 @@
               <div class="row b-flex justify-content-around p-2">
                 <nuxt-link class="p-2" :to="previewUrl"><i class="ti-eye" />Enter the Viewing Room</nuxt-link>
                 <a href="#" class="p-2" @click="favoriteArtwork"><i class="ti-heart" /> {{ favoriteArtworkMessage }} </a>
-                <a href="#" class="p-2"><i class="ti-share" /> Share</a>
+                <social-modal />
               </div>
             </div>
           </client-only>
@@ -210,10 +210,11 @@ import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
 import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
+import SocialModal from "@/components/frontEnd/SocialModal.vue"
 
 export default {
   name: "Artwork",
-  components: { BreadCrumbs, EventCard, ArtworkAuction, CKViewer },
+  components: { BreadCrumbs, EventCard, ArtworkAuction, CKViewer, SocialModal },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,

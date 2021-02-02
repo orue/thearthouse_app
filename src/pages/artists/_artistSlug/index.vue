@@ -29,7 +29,7 @@
                   <CKViewer :html-content="artist.bio" class="text-muted" />
                 </div>
                 <div class="row b-flex justify-content-left pt-5">
-                  <a href="#" class="btn text-primary" @click="followArtist"
+                  <a href="#" class="btn text-primary p-2" @click="followArtist"
                     ><i class="ti-heart" /> {{ followArtistMessage }}</a
                   >
                   <social-modal />

@@ -14,8 +14,10 @@
               <img :src="exhibition.featureImageUrl" :alt="exhibition.title" class="img-thumbnail" />
             </div>
             <div class="row b-flex justify-content-around p-2">
-              <a href="#" class="p-2" @click="followExhibition"><i class="ti-heart" /> {{ followExhibitionMethod }} </a>
-              <a href="#" class="p-2"><i class="ti-share" /> Share</a>
+              <a href="#" class="btn text-primary p-2" @click="followExhibition"
+                ><i class="ti-heart" /> {{ followExhibitionMethod }}
+              </a>
+              <social-modal />
             </div>
           </div>
           <div class="col-md-8">
@@ -81,10 +83,11 @@ import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import moments from "@/mixins/moments"
+import SocialModal from "@/components/frontEnd/SocialModal.vue"
 
 export default {
   name: "Exhibition",
-  components: { ArtworkCardGroup, CKViewer, BreadCrumbs },
+  components: { ArtworkCardGroup, CKViewer, BreadCrumbs, SocialModal },
   computed: {
     ...mapState({
       exhibition: (state) => {

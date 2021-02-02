@@ -24,8 +24,11 @@
               <img :src="auction.featureImageUrl" :alt="auction.title" class="img-thumbnail" />
             </div>
             <div class="row b-flex justify-content-around p-2">
-              <a href="#" class="p-2" @click="followAuction"><i class="ti-heart" /> {{ followAuctionMethod }} </a>
-              <a href="#" class="p-2"><i class="ti-share" /> Share</a>
+              <a href="#" class="btn text-primary p-2" @click="followAuction"
+                ><i class="ti-heart" /> {{ followAuctionMethod }}
+              </a>
+              <!-- <a href="#" class="p-2"><i class="ti-share" /> Share</a> -->
+              <social-modal />
             </div>
           </div>
           <div class="col-md-8">
@@ -73,10 +76,11 @@ import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import Timer from "@/components/shared/Timer"
 import moments from "@/mixins/moments"
+import SocialModal from "@/components/frontEnd/SocialModal.vue"
 
 export default {
   name: "Auction",
-  components: { ArtworkCardGroup, Timer, CKViewer, BreadCrumbs },
+  components: { ArtworkCardGroup, Timer, CKViewer, BreadCrumbs, SocialModal },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/auctions/fetchAuctionBySlug", params.auctionSlug)
     const auction = store.state.frontEnd.auctions.auction
