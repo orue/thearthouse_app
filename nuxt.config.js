@@ -106,6 +106,7 @@ module.exports = {
     ],
     // Site Map for better SEO
     "@nuxtjs/sitemap",
+    "vue-social-sharing/nuxt",
   ],
 
   //Nuxt-Fire Module Options
