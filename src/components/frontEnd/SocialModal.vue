@@ -19,7 +19,7 @@
         :url="sharing.url"
         :title="sharing.title"
       >
-        <div class="h4 my-3 ml-2 pl-4 social">
+        <div class="my-3 pl-4 social">
           <i :class="network.icon" />
           <span>{{ network.name }}</span>
         </div>
@@ -37,14 +37,18 @@ export default {
         title: "The Art House Gallery",
       },
       networks: [
-        { network: "email", name: "Email", icon: "far fah fa-lg fa-envelope", color: "#333333" },
         { network: "facebook", name: "Facebook", icon: "fab fah fa-lg fa-facebook-f", color: "#1877f2" },
         { network: "twitter", name: "Twitter", icon: "fab fah fa-lg fa-twitter", color: "#1da1f2" },
         { network: "linkedin", name: "LinkedIn", icon: "fab fah fa-lg fa-linkedin", color: "#007bb5" },
+        { network: "email", name: "Email", icon: "far fah fa-lg fa-envelope", color: "#333333" },
+        { network: "buffer", name: "Buffer", icon: "fab fah fa-lg fa-buffer", color: "#323b43" },
         { network: "pinterest", name: "Pinterest", icon: "fab fah fa-lg fa-pinterest", color: "#bd081c" },
+        { network: "pocket", name: "Pocket", icon: "fab fah fa-lg fa-get-pocket", color: "#ef4056" },
         { network: "sms", name: "SMS", icon: "far fah fa-lg fa-comment-dots", color: "#333333" },
+        { network: "skype", name: "Skype", icon: "fab fah fa-lg fa-skype", color: "#00aff0" },
         { network: "telegram", name: "Telegram", icon: "fab fah fa-lg fa-telegram-plane", color: "#0088cc" },
         { network: "whatsapp", name: "Whatsapp", icon: "fab fah fa-lg fa-whatsapp", color: "#25d366" },
+        { network: "yammer", name: "Yammer", icon: "fab fah fa-lg fa-yammer", color: "#0072c6" },
       ],
     }
   },
