@@ -1,6 +1,12 @@
 <template>
   <div class="row ml-3">
-    <CKEditor v-model="editedValue" :body="editedValue" :image-folder="imageFolder" class="col-8" @input="onEditorInput" />
+    <CKEditor
+      v-model="editedValue.emailBody"
+      :body="editedValue.emailBody"
+      :image-folder="imageFolder"
+      class="col-8"
+      @input="onEditorInput"
+    />
     <div class="col-4 pl-3">
       <h6 class="text-primary">
         Place any of these available options in
@@ -24,7 +30,7 @@ export default {
   name: "CMSTemplateEditor",
   components: { CKEditor },
   props: {
-    value: { type: String, required: true },
+    value: { type: Object, required: true },
     imageFolder: { type: String, required: true },
     templateName: { type: String, required: true },
     sampleObject: {
@@ -37,7 +43,7 @@ export default {
   },
   data() {
     return {
-      editedValue: this.value,
+      editedValue: { ...this.value },
     }
   },
   computed: {
@@ -47,7 +53,7 @@ export default {
   },
   methods: {
     onEditorInput(newValue) {
-      this.$emit("input", newValue)
+      this.$emit("input", { ...this.editedValue, emailBody: newValue })
     },
   },
 }

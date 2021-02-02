@@ -16,6 +16,7 @@ export const state = () => ({
   auctionEndedTemplate: "",
   auctionWonTemplate: "",
   seoData: {},
+  emailTemplates: {},
 })
 
 export const actions = {
@@ -27,6 +28,13 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
+
+  async fetchEmailTemplates({ commit }) {
+    const res = await this.$axios.get("/cms/settings/emailTemplates")
+    const emailTemplates = res.data
+    commit("setEmailTemplates", emailTemplates)
+  },
+
   async updateAll(
     { commit, state },
     {
@@ -39,12 +47,6 @@ export const actions = {
       privacyPolicy,
       termsOfUse,
       returnPolicy,
-      checkoutEmailTemplate,
-      submissionEmailTemplate,
-      submissionAcceptedTemplate,
-      submissionRejectedTemplate,
-      auctionEndedTemplate,
-      auctionWonTemplate,
       seoData,
     }
   ) {
@@ -82,6 +84,46 @@ export const actions = {
         payload.seoData = seoData
       }
 
+      if (bannerImages || homePageTiles) {
+        payload.homePage = { bannerImages: state.homePage.bannerImages, tiles: state.homePage.tiles }
+        if (bannerImages && bannerImages !== state.homePage.bannerImages) {
+          payload.homePage.bannerImages = bannerImages
+        }
+        if (homePageTiles && homePageTiles !== state.homePage.tiles) {
+          payload.homePage.tiles = homePageTiles.map((t) => {
+            return {
+              title: t.title,
+              rowId: Math.ceil(t.orderId / 4),
+              columnId: t.orderId % 4 || 4,
+              imageUrl: t.imageUrl,
+              url: t.url,
+            }
+          })
+        }
+      }
+
+      if (Object.keys(payload).length > 0) {
+        await this.$axios.patch("/cms/settings", payload)
+      }
+      return true
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async updateEmailTemplates(
+    { commit, state },
+    {
+      checkoutEmailTemplate,
+      submissionEmailTemplate,
+      submissionAcceptedTemplate,
+      submissionRejectedTemplate,
+      auctionEndedTemplate,
+      auctionWonTemplate,
+    }
+  ) {
+    try {
+      const payload = {}
       if (checkoutEmailTemplate && checkoutEmailTemplate !== state.checkoutEmailTemplate) {
         payload.checkoutEmailTemplate = checkoutEmailTemplate
       }
@@ -104,24 +146,6 @@ export const actions = {
 
       if (auctionWonTemplate && auctionWonTemplate !== state.auctionWonTemplate) {
         payload.auctionWonTemplate = auctionWonTemplate
-      }
-
-      if (bannerImages || homePageTiles) {
-        payload.homePage = { bannerImages: state.homePage.bannerImages, tiles: state.homePage.tiles }
-        if (bannerImages && bannerImages !== state.homePage.bannerImages) {
-          payload.homePage.bannerImages = bannerImages
-        }
-        if (homePageTiles && homePageTiles !== state.homePage.tiles) {
-          payload.homePage.tiles = homePageTiles.map((t) => {
-            return {
-              title: t.title,
-              rowId: Math.ceil(t.orderId / 4),
-              columnId: t.orderId % 4 || 4,
-              imageUrl: t.imageUrl,
-              url: t.url,
-            }
-          })
-        }
       }
 
       if (Object.keys(payload).length > 0) {
@@ -155,6 +179,9 @@ export const mutations = {
     artists.forEach((artist) => {
       if (state.seoData.artists[artist.slug] == undefined) state.seoData.artists[artist.slug] = ""
     })
+  },
+  setEmailTemplates(state, emailTemplates) {
+    state.emailTemplates = emailTemplates
   },
 }
 
@@ -216,5 +243,8 @@ export const getters = {
   },
   seoData(state) {
     return state.seoData
+  },
+  emailTemplates(state) {
+    return state.emailTemplates
   },
 }
