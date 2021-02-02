@@ -12,14 +12,6 @@
         <div class="text-overflow-bio overflow-auto">
           <CKViewer :html-content="artist.btsArtistPhilosophy" />
         </div>
-        <div class="social-btn">
-          <b-button class="btn btn-warning rounded-0 text-white">
-            <span>Follow this Artist</span>
-          </b-button>
-          <b-button class="btn btn-warning rounded-0 text-white">
-            <span><i class="fas fa-share-alt" /> Share</span>
-          </b-button>
-        </div>
 
         <!-- <div class="col-lg-12 col-md-12">
           <b-button v-b-modal.contact-artist class="btn btn-warning rounded-0 text-white">
@@ -103,8 +95,7 @@ h5,
 }
 .text-overflow-bio {
   padding: 5px;
-  height: 165px;
-  min-height: 175px;
+  height: 275px;
 }
 .text-overflow {
   padding: 5px;
