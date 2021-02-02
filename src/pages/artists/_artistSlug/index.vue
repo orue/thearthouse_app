@@ -32,7 +32,7 @@
                   <a href="#" class="btn text-primary p-2" @click="followArtist"
                     ><i class="ti-heart" /> {{ followArtistMessage }}</a
                   >
-                  <social-modal />
+                  <social-modal :title="artist.name" />
                 </div>
               </div>
               <div class="col-md-12 artist-info">

@@ -29,11 +29,17 @@
 
 <script>
 export default {
+  props: {
+    title: {
+      type: String,
+      required: true,
+    },
+  },
   data() {
     return {
       sharing: {
-        url: "https://thearthouse.us/",
-        title: "The Art House Gallery",
+        url: process.env.rootUrl + this.$route.fullPath,
+        title: `The Art House Gallery - ${this.title}`,
       },
       networks: [
         { network: "facebook", name: "Facebook", icon: "fab fah fa-lg fa-facebook-f", color: "#1877f2" },
