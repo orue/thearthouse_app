@@ -16,6 +16,7 @@ export const state = () => ({
   auctionEndedTemplate: "",
   auctionWonTemplate: "",
   seoData: {},
+  emailTemplates: {},
 })
 
 export const actions = {
@@ -27,6 +28,13 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
+
+  async fetchEmailTemplates({ commit }) {
+    const res = await this.$axios.get("/cms/settings/emailTemplates")
+    const emailTemplates = res.data
+    commit("setEmailTemplates", emailTemplates)
+  },
+
   async updateAll(
     { commit, state },
     {
@@ -39,12 +47,6 @@ export const actions = {
       privacyPolicy,
       termsOfUse,
       returnPolicy,
-      checkoutEmailTemplate,
-      submissionEmailTemplate,
-      submissionAcceptedTemplate,
-      submissionRejectedTemplate,
-      auctionEndedTemplate,
-      auctionWonTemplate,
       seoData,
     }
   ) {
@@ -82,30 +84,6 @@ export const actions = {
         payload.seoData = seoData
       }
 
-      if (checkoutEmailTemplate && checkoutEmailTemplate !== state.checkoutEmailTemplate) {
-        payload.checkoutEmailTemplate = checkoutEmailTemplate
-      }
-
-      if (submissionEmailTemplate && submissionEmailTemplate !== state.submissionEmailTemplate) {
-        payload.submissionEmailTemplate = submissionEmailTemplate
-      }
-
-      if (submissionAcceptedTemplate && submissionAcceptedTemplate !== state.submissionAcceptedTemplate) {
-        payload.submissionAcceptedTemplate = submissionAcceptedTemplate
-      }
-
-      if (submissionRejectedTemplate && submissionRejectedTemplate !== state.submissionRejectedTemplate) {
-        payload.submissionRejectedTemplate = submissionRejectedTemplate
-      }
-
-      if (auctionEndedTemplate && auctionEndedTemplate !== state.auctionEndedTemplate) {
-        payload.auctionEndedTemplate = auctionEndedTemplate
-      }
-
-      if (auctionWonTemplate && auctionWonTemplate !== state.auctionWonTemplate) {
-        payload.auctionWonTemplate = auctionWonTemplate
-      }
-
       if (bannerImages || homePageTiles) {
         payload.homePage = { bannerImages: state.homePage.bannerImages, tiles: state.homePage.tiles }
         if (bannerImages && bannerImages !== state.homePage.bannerImages) {
@@ -132,6 +110,56 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async updateEmailTemplates(
+    { commit, state },
+    {
+      checkoutEmailTemplate,
+      submissionEmailTemplate,
+      submissionAcceptedTemplate,
+      submissionRejectedTemplate,
+      auctionEndedTemplate,
+      auctionWonTemplate,
+    }
+  ) {
+    try {
+      const payload = {}
+      if (checkoutEmailTemplate && checkoutEmailTemplate !== state.checkoutEmailTemplate) {
+        payload.checkoutEmailTemplate = checkoutEmailTemplate
+      }
+
+      if (submissionEmailTemplate && submissionEmailTemplate !== state.submissionEmailTemplate) {
+        payload.submissionEmailTemplate = submissionEmailTemplate
+      }
+
+      if (submissionAcceptedTemplate && submissionAcceptedTemplate !== state.submissionAcceptedTemplate) {
+        payload.submissionAcceptedTemplate = submissionAcceptedTemplate
+      }
+
+      if (submissionRejectedTemplate && submissionRejectedTemplate !== state.submissionRejectedTemplate) {
+        payload.submissionRejectedTemplate = submissionRejectedTemplate
+      }
+
+      if (auctionEndedTemplate && auctionEndedTemplate !== state.auctionEndedTemplate) {
+        payload.auctionEndedTemplate = auctionEndedTemplate
+      }
+
+      if (auctionWonTemplate && auctionWonTemplate !== state.auctionWonTemplate) {
+        payload.auctionWonTemplate = auctionWonTemplate
+      }
+
+      if (Object.keys(payload).length > 0) {
+        await this.$axios.patch("/cms/settings/emailTemplates", payload)
+      }
+      return true
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async sendTestEmail({ commit }, emailTemplate) {
+    await this.$axios.post("/cms/settings/sendTestEmail", { emailTemplate })
+  },
 }
 
 export const mutations = {
@@ -155,6 +183,9 @@ export const mutations = {
     artists.forEach((artist) => {
       if (state.seoData.artists[artist.slug] == undefined) state.seoData.artists[artist.slug] = ""
     })
+  },
+  setEmailTemplates(state, emailTemplates) {
+    state.emailTemplates = emailTemplates
   },
 }
 
@@ -216,5 +247,8 @@ export const getters = {
   },
   seoData(state) {
     return state.seoData
+  },
+  emailTemplates(state) {
+    return state.emailTemplates
   },
 }

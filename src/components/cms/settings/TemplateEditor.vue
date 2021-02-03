@@ -1,18 +1,31 @@
 <template>
-  <div class="row ml-3">
-    <CKEditor v-model="editedValue" :body="editedValue" :image-folder="imageFolder" class="col-8" @input="onEditorInput" />
-    <div class="col-4 pl-3">
-      <h6 class="text-primary">
-        Place any of these available options in
-        <span v-pre class="text-muted">
-          {{ double brackets }}
-        </span>
-        for dynamic content:
-      </h6>
-      <ul class="list-unstyled text-muted">
-        <li v-for="dynamicOption in dynamicOptions" :key="dynamicOption">{{ dynamicOption }}</li>
-      </ul>
+  <div>
+    Email Subject:
+    <b-form-input v-model="editedValue.subject" @keydown.enter.prevent="() => {}" @input="onSubjectInput" />
+
+    Email Body:
+    <div class="row ml-3">
+      <CKEditor
+        v-model="editedValue.emailBody"
+        :body="editedValue.emailBody"
+        :image-folder="imageFolder"
+        class="col-8"
+        @input="onEmailBodyInput"
+      />
+      <div class="col-4 pl-3">
+        <h6 class="text-primary">
+          Place any of these available options in
+          <span v-pre class="text-muted">
+            {{ double brackets }}
+          </span>
+          for dynamic content:
+        </h6>
+        <ul class="list-unstyled text-muted">
+          <li v-for="dynamicOption in dynamicOptions" :key="dynamicOption">{{ dynamicOption }}</li>
+        </ul>
+      </div>
     </div>
+    <b-btn class="mr-2" @click="SendTestEmail()"> Send Test Email </b-btn>
   </div>
 </template>
 
@@ -24,7 +37,7 @@ export default {
   name: "CMSTemplateEditor",
   components: { CKEditor },
   props: {
-    value: { type: String, required: true },
+    value: { type: Object, required: true },
     imageFolder: { type: String, required: true },
     templateName: { type: String, required: true },
     sampleObject: {
@@ -37,7 +50,7 @@ export default {
   },
   data() {
     return {
-      editedValue: this.value,
+      editedValue: { ...this.value },
     }
   },
   computed: {
@@ -46,8 +59,19 @@ export default {
     },
   },
   methods: {
-    onEditorInput(newValue) {
-      this.$emit("input", newValue)
+    onEmailBodyInput(newValue) {
+      this.$emit("input", { ...this.editedValue, emailBody: newValue })
+    },
+    onSubjectInput(newValue) {
+      this.$emit("input", { ...this.editedValue, subject: newValue })
+    },
+    async SendTestEmail() {
+      try {
+        await this.$store.dispatch("cms/settings/sendTestEmail", this.editedValue)
+        this.$snotify.success("Email Sent to the gallery contacts")
+      } catch (error) {
+        this.$snotify.error("an error occurred in send email")
+      }
     },
   },
 }

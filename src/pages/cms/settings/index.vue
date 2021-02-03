@@ -75,6 +75,7 @@
                       <TemplateEditor
                         v-model="checkoutEmailTemplate"
                         template-name="checkoutEmailOptions"
+                        :body="checkoutEmailTemplate"
                         :image-folder="resourceImageFolder"
                       />
                     </b-tab>
@@ -266,6 +267,7 @@ export default {
       cookiePolicy: "",
       privacyPolicy: "",
       returnPolicy: "",
+      emailTemplates: {},
       checkoutEmailTemplate: "",
       submissionEmailTemplate: "",
       submissionAcceptedTemplate: "",
@@ -281,6 +283,8 @@ export default {
   },
   async created() {
     await this.$store.dispatch("cms/settings/fetchAll")
+    await this.$store.dispatch("cms/settings/fetchEmailTemplates")
+
     // home page banner and tiles
     this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
     this.homePageTiles = this.$store.getters["cms/settings/homePageTiles"]
@@ -292,12 +296,13 @@ export default {
     this.privacyPolicy = this.$store.getters["cms/settings/privacyPolicy"]
     this.termsOfUse = this.$store.getters["cms/settings/termsOfUse"]
     this.returnPolicy = this.$store.getters["cms/settings/returnPolicy"]
-    this.checkoutEmailTemplate = this.$store.getters["cms/settings/checkoutEmailTemplate"]
-    this.submissionEmailTemplate = this.$store.getters["cms/settings/submissionEmailTemplate"]
-    this.submissionAcceptedTemplate = this.$store.getters["cms/settings/submissionAcceptedTemplate"]
-    this.submissionRejectedTemplate = this.$store.getters["cms/settings/submissionRejectedTemplate"]
-    this.auctionEndedTemplate = this.$store.getters["cms/settings/auctionEndedTemplate"]
-    this.auctionWonTemplate = this.$store.getters["cms/settings/auctionWonTemplate"]
+    this.emailTemplates = this.$store.getters["cms/settings/emailTemplates"]
+    this.checkoutEmailTemplate = { ...this.emailTemplates.checkoutEmailTemplate }
+    this.submissionEmailTemplate = { ...this.emailTemplates.submissionEmailTemplate }
+    this.submissionAcceptedTemplate = { ...this.emailTemplates.submissionAcceptedTemplate }
+    this.submissionRejectedTemplate = { ...this.emailTemplates.submissionRejectedTemplate }
+    this.auctionEndedTemplate = { ...this.emailTemplates.auctionEndedTemplate }
+    this.auctionWonTemplate = { ...this.emailTemplates.auctionWonTemplate }
 
     this.press = this.cloneLists(this.$store.getters["resources/press"])
     this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
@@ -316,13 +321,15 @@ export default {
           privacyPolicy: this.privacyPolicy,
           termsOfUse: this.termsOfUse,
           returnPolicy: this.returnPolicy,
+          galleryContactInfo: this.editedContactInfo,
+        })
+        await this.$store.dispatch("cms/settings/updateEmailTemplates", {
           checkoutEmailTemplate: this.checkoutEmailTemplate,
           submissionEmailTemplate: this.submissionEmailTemplate,
           submissionAcceptedTemplate: this.submissionAcceptedTemplate,
           submissionRejectedTemplate: this.submissionRejectedTemplate,
           auctionWonTemplate: this.auctionWonTemplate,
           auctionEndedTemplate: this.auctionEndedTemplate,
-          galleryContactInfo: this.editedContactInfo,
         })
         await this.patchLists("press", this.press)
         await this.patchLists("artworks", this.artworks)
