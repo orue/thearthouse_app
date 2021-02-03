@@ -31,7 +31,7 @@
         </ul>
       </div>
     </div>
-    <b-btn @click="SendTestEmail()"> Send Test Email </b-btn>
+    <b-btn class="btn-info text-white" @click="SendTestEmail()"> <i class="far fa-envelope" /> Send Test Email </b-btn>
   </div>
 </template>
 
