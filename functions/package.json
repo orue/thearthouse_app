@@ -27,6 +27,7 @@
     "nuxt-dropzone": "^1.0.4",
     "vue-advanced-cropper": "^0.16.8",
     "vue-gtag": "^1.10.0",
+    "vue-social-sharing": "^3.0.4",
     "vuejs-paginate": "^2.1.0",
     "vuelidate": "^0.7.5"
   },
