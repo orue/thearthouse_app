@@ -1,23 +1,29 @@
 <template>
-  <div class="row ml-3">
-    <CKEditor
-      v-model="editedValue.emailBody"
-      :body="editedValue.emailBody"
-      :image-folder="imageFolder"
-      class="col-8"
-      @input="onEditorInput"
-    />
-    <div class="col-4 pl-3">
-      <h6 class="text-primary">
-        Place any of these available options in
-        <span v-pre class="text-muted">
-          {{ double brackets }}
-        </span>
-        for dynamic content:
-      </h6>
-      <ul class="list-unstyled text-muted">
-        <li v-for="dynamicOption in dynamicOptions" :key="dynamicOption">{{ dynamicOption }}</li>
-      </ul>
+  <div>
+    Email Subject:
+    <b-form-input v-model="editedValue.subject" @keydown.enter.prevent="() => {}" @input="onSubjectInput" />
+
+    Email Body:
+    <div class="row ml-3">
+      <CKEditor
+        v-model="editedValue.emailBody"
+        :body="editedValue.emailBody"
+        :image-folder="imageFolder"
+        class="col-8"
+        @input="onEmailBodyInput"
+      />
+      <div class="col-4 pl-3">
+        <h6 class="text-primary">
+          Place any of these available options in
+          <span v-pre class="text-muted">
+            {{ double brackets }}
+          </span>
+          for dynamic content:
+        </h6>
+        <ul class="list-unstyled text-muted">
+          <li v-for="dynamicOption in dynamicOptions" :key="dynamicOption">{{ dynamicOption }}</li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
@@ -52,8 +58,11 @@ export default {
     },
   },
   methods: {
-    onEditorInput(newValue) {
+    onEmailBodyInput(newValue) {
       this.$emit("input", { ...this.editedValue, emailBody: newValue })
+    },
+    onSubjectInput(newValue) {
+      this.$emit("input", { ...this.editedValue, subject: newValue })
     },
   },
 }
