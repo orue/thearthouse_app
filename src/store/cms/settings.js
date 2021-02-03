@@ -149,7 +149,7 @@ export const actions = {
       }
 
       if (Object.keys(payload).length > 0) {
-        await this.$axios.patch("/cms/settings", payload)
+        await this.$axios.patch("/cms/settings/emailTemplates", payload)
       }
       return true
     } catch (error) {
