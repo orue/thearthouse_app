@@ -1,17 +1,23 @@
 <template>
   <div>
-    Email Subject:
-    <b-form-input v-model="editedValue.subject" @keydown.enter.prevent="() => {}" @input="onSubjectInput" />
-
+    <div class="row">
+      <b-input-group class="col-md-8 py-2">
+        <template>
+          <b-input-group-text>Email Subject</b-input-group-text>
+        </template>
+        <b-form-input v-model="editedValue.subject" @keydown.enter.prevent="() => {}" @input="onSubjectInput" />
+      </b-input-group>
+    </div>
     Email Body:
-    <div class="row ml-3">
-      <CKEditor
-        v-model="editedValue.emailBody"
-        :body="editedValue.emailBody"
-        :image-folder="imageFolder"
-        class="col-8"
-        @input="onEmailBodyInput"
-      />
+    <div class="row">
+      <div class="col-md-8 pb-4">
+        <CKEditor
+          v-model="editedValue.emailBody"
+          :body="editedValue.emailBody"
+          :image-folder="imageFolder"
+          @input="onEmailBodyInput"
+        />
+      </div>
       <div class="col-4 pl-3">
         <h6 class="text-primary">
           Place any of these available options in
@@ -25,7 +31,7 @@
         </ul>
       </div>
     </div>
-    <b-btn class="mr-2" @click="SendTestEmail()"> Send Test Email </b-btn>
+    <b-btn @click="SendTestEmail()"> Send Test Email </b-btn>
   </div>
 </template>
 
