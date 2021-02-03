@@ -29,7 +29,7 @@
           />
         </div>
       </b-form-group>
-      <b-button class="btn btn-ok" @click="saveImageOnWall"> Save </b-button>
+      <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save </b-button>
     </div>
     <!-- Wall image selector -->
     <!-- <div class="col-2 d-flex align-items-stretch">
