@@ -8,7 +8,7 @@
         <b-form-input v-model="editedValue.subject" @keydown.enter.prevent="() => {}" @input="onSubjectInput" />
       </b-input-group>
     </div>
-    Email Body:
+    <span>Email Body:</span>
     <div class="row">
       <div class="col-md-8 pb-4">
         <CKEditor
