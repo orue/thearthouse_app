@@ -156,6 +156,10 @@ export const actions = {
       return Promise.reject(error)
     }
   },
+
+  async sendTestEmail({ commit }, emailTemplate) {
+    await this.$axios.post("/cms/settings/sendTestEmail", { emailTemplate })
+  },
 }
 
 export const mutations = {

@@ -25,6 +25,7 @@
         </ul>
       </div>
     </div>
+    <b-btn class="mr-2" @click="SendTestEmail()"> Send Test Email </b-btn>
   </div>
 </template>
 
@@ -63,6 +64,14 @@ export default {
     },
     onSubjectInput(newValue) {
       this.$emit("input", { ...this.editedValue, subject: newValue })
+    },
+    async SendTestEmail() {
+      try {
+        await this.$store.dispatch("cms/settings/sendTestEmail", this.editedValue)
+        this.$snotify.success("Email Sent to the gallery contacts")
+      } catch (error) {
+        this.$snotify.error("an error occurred in send email")
+      }
     },
   },
 }
