@@ -8,7 +8,7 @@ module.exports = {
   vue: {
     config: {
       productionTip: true,
-      devtools: true,
+      devtools: env.vueDevTools,
     },
   },
   env: {
