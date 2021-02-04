@@ -5,7 +5,7 @@
     <b-modal
       id="modal-social-share"
       hide-backdrop
-      hide-footer="true"
+      hide-footer
       title="Share on Social Media"
       content-class="shadow"
       button-size="sm"
