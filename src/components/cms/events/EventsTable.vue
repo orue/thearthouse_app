@@ -25,10 +25,10 @@
               </b-link>
             </template>
             <template v-slot:cell(eventStartDate)="data">
-              {{ data.item.eventStartDate | formatDate }}
+              {{ data.item.eventStartDate | formatDateTime }}
             </template>
             <template v-slot:cell(eventEndDate)="data">
-              {{ data.item.eventEndDate | formatDate }}
+              {{ data.item.eventEndDate | formatDateTime }}
             </template>
             <template v-slot:cell(action)="data" class="col-sm-3">
               <CMSRowButtons
