@@ -27,6 +27,7 @@
 
 <script>
 import { mapGetters } from "vuex"
+import { required } from "vuelidate/lib/validators"
 import StripeCC from "@/components/frontEnd/orders/StripeCC"
 
 export default {
@@ -49,6 +50,9 @@ export default {
       newBid: this.bid,
     }
   },
+  validations: {
+    newBid: { required },
+  },
   computed: {
     ...mapGetters("resources", ["termsOfUse"]),
     minimumBid() {
@@ -57,13 +61,30 @@ export default {
     minimumBidPlaceholderText() {
       return `Enter $${this.minimumBid} or higher`
     },
+    isCardComplete() {
+      return this.card._complete
+    },
+  },
+  watch: {
+    bid() {
+      this.newBid = this.bid
+    },
   },
   methods: {
     showModal() {
       this.$bvModal.show("bid-modal")
     },
-    placeBid() {
-      this.$emit("placeBid", this.newBid)
+    placeBid(bvModalEvt) {
+      const cardErrors = document.getElementById("card-errors").textContent
+      if (this.$v.$invalid) {
+        this.$snotify.error("Please complete required bid information.")
+        bvModalEvt.preventDefault()
+      } else if (cardErrors !== "") {
+        this.$snotify.error("Please complete required payment information.")
+        bvModalEvt.preventDefault()
+      } else {
+        this.$emit("placeBid", { bid: this.newBid })
+      }
     },
   },
 }
