@@ -34,9 +34,9 @@
       </div>
     </div>
     <!-- Wall image selector -->
-    <div class="col-2 d-flex align-items-stretch">
+    <!-- <div class="col-2 d-flex align-items-stretch">
       <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
-    </div>
+    </div> -->
     <div class="col-1 d-flex align-items-stretch" />
     <a id="downloadImage" download hidden />
   </div>
