@@ -5,9 +5,12 @@ module.exports = {
   buildDir: "functions/.nuxt",
   telemetry: false,
   publicRuntimeConfig: {},
-  /*
-   ** Headers of the page
-   */
+  vue: {
+    config: {
+      productionTip: true,
+      devtools: true,
+    },
+  },
   env: {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
