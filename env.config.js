@@ -20,4 +20,5 @@ module.exports = {
     secretKey: env.parsed.STRIPE_SECRET_KEY,
     publicKey: env.parsed.STRIPE_PUBLIC_KEY,
   },
+  vueDevTools: env.parsed.VUE_DEVTOOLS === "TRUE",
 }
