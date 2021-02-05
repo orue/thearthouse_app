@@ -1,18 +1,7 @@
 - Viewing Room styling (CO)
 
-
 - masonry views need to be ordered horizontally (CO + MR)
   - possible solution: https://jbaysolutions.github.io/vue-grid-layout/
 
-
-- exhibitions/exhibition-slug/artworks/artwork-slug (MR)
-  - Buy Now --> Contact Artist
-  - add submission url ("visit the artist's website")
-
-
-- auction functionality - add new modal - require payment info in order to place a bid
-
-
 - finalize auction - QA all functionality, including scheduling
-
 
