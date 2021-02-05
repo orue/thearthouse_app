@@ -1,5 +1,4 @@
 - Viewing Room styling (CO)
-- Front end submission form styling (CO)
 
 
 - masonry views need to be ordered horizontally (CO + MR)

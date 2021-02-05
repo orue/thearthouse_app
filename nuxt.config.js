@@ -5,9 +5,12 @@ module.exports = {
   buildDir: "functions/.nuxt",
   telemetry: false,
   publicRuntimeConfig: {},
-  /*
-   ** Headers of the page
-   */
+  vue: {
+    config: {
+      productionTip: true,
+      devtools: env.vueDevTools,
+    },
+  },
   env: {
     fileBaseUrl: env.fileBaseUrl,
     firebaseConfig: env.firebaseConfig,
@@ -106,6 +109,7 @@ module.exports = {
     ],
     // Site Map for better SEO
     "@nuxtjs/sitemap",
+    "vue-social-sharing/nuxt",
   ],
 
   //Nuxt-Fire Module Options

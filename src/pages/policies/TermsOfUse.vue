@@ -31,7 +31,7 @@ export default {
     ...mapGetters("resources", ["termsOfUse"]),
   },
   head() {
-    return { title: "Privacy Policy - The Art House Gallery" }
+    return { title: "Terms of Use - The Art House Gallery" }
   },
 }
 </script>

@@ -13,7 +13,13 @@
           </div>
 
           <div class="buy-checkbox-btn col-md-6">
-            <BidModal ref="BidModal" :artwork="artwork" :bid="bid" :current-bid-amount="currentBidAmount" />
+            <BidModal
+              ref="BidModal"
+              :artwork="artwork"
+              :bid="Number(bid)"
+              :current-bid-amount="currentBidAmount"
+              @placeBid="placeBid"
+            />
           </div>
         </div>
         <div v-else class="row">
@@ -85,7 +91,6 @@ export default {
       return this.expired && this.highestBidder
     },
     allowBid() {
-      // todo: do we need to verify payment method here?
       return this.$store.state.auth.user && this.$store.state.auth.user.emailVerified === true
     },
   },
@@ -119,12 +124,12 @@ export default {
   //   stripeCCRef.MountCard()
   // },
   methods: {
-    async placeBid() {
+    async placeBid({ bid }) {
+      this.bid = bid
       try {
         if (!this.user.id) {
           this.$router.push("/login")
         } else {
-          this.bid = Number(this.bid)
           const bid = await this.$store.dispatch("frontEnd/artworks/placeBid", {
             auctionId: this.artwork.auction.id,
             bid: Number(this.bid),

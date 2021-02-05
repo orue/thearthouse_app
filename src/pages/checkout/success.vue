@@ -11,7 +11,13 @@
         <div class="section-title">
           <h2><span class="dot" />Your order has been received</h2>
         </div>
-        <CKViewer :html-content="order.emailBody || ''" />
+        <OrdersTable :orders="[order]" />
+        <OrderDetail :order="order" />
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <h4>Thank you</h4>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -20,11 +26,12 @@
 <script>
 import { mapGetters } from "vuex"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
-import CKViewer from "@/components/UI/CKEditor/CKViewer.vue"
+import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
+import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
 
 export default {
   name: "Receipt",
-  components: { BreadCrumbs, CKViewer },
+  components: { OrderDetail, OrdersTable, BreadCrumbs },
   computed: {
     ...mapGetters("orders", ["order"]),
   },
