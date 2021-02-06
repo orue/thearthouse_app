@@ -1,15 +1,6 @@
 <template>
   <div class="row">
     <!-- Artwork Image selector -->
-    <!-- <div class="col-1 d-flex align-items-stretch" />
-      <div class="col-2 d-flex align-items-stretch">
-        <ImageSelector
-          v-model="selectedArtworkImage"
-          :images="artworkImages"
-          :title="artworkImageSelectorTitle"
-          :show-remove-button="false"
-        />
-      </div> -->
     <div class="col-12">
       <div v-show="loadingImage" class="circle-loader" />
 
@@ -29,6 +20,9 @@
           />
         </div>
       </b-form-group>
+      <div class="p-2">
+        <ImageSelector v-model="selectedArtworkImage" :images="artworkImages" />
+      </div>
       <div class="py-3">
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>

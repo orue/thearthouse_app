@@ -1,40 +1,17 @@
 <template>
-  <b-form-group :label="title" label-align="center">
-    <span v-show="subTitle"> {{ subTitle }} </span>
+  <div class="row">
     <div id="SelectorContainer" class="col-12">
       <div v-for="img in extendedImages" :key="img.idx" class="img-wrap" @click="selectImage(img)">
-        <img ref="selectedImage" :src="img.imageUrl" :class="img.class" />
-        <span v-show="showRemoveButton" class="close" @click="removeImage(img)">&times;</span>
+        <img :src="img.imageUrl" :class="img.class" height="100px" width="100px" />
       </div>
     </div>
-  </b-form-group>
+  </div>
 </template>
 <script>
 export default {
   name: "ImageSelector",
   props: {
-    title: {
-      type: String,
-      required: false,
-      default() {
-        return ""
-      },
-    },
-    subTitle: {
-      type: String,
-      required: false,
-      default() {
-        return ""
-      },
-    },
     images: { type: Array, required: true },
-    showRemoveButton: {
-      type: Boolean,
-      required: false,
-      default() {
-        return true
-      },
-    },
     value: {
       type: Object,
       required: true,
@@ -81,40 +58,21 @@ export default {
 .SelectedImage {
   border: 2px solid black;
 }
+.SelectorImage {
+  width: 200px;
+  padding: 10px;
+  margin: auto;
+}
 .img-wrap {
   margin: 10px;
   position: relative;
   display: inline-block;
   font-size: 0;
 }
-.img-wrap .close {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  z-index: 100;
-  background-color: #fff;
-  padding: 5px 2px 2px;
-  color: #000;
-  font-weight: bold;
-  cursor: pointer;
-  opacity: 0.2;
-  text-align: center;
-  font-size: 22px;
-  line-height: 10px;
-  border-radius: 50%;
-}
-.img-wrap:hover .close {
-  opacity: 1;
-}
 
 #SelectorContainer {
-  height: 600px;
-  overflow-y: auto;
+  height: 100px;
+  overflow-x: auto;
   border: 2px solid #f5a623;
-}
-.SelectorImage {
-  width: 220px;
-  padding: 10px;
-  margin: auto;
 }
 </style>

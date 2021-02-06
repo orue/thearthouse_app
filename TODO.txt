@@ -1,7 +1,23 @@
 - Viewing Room styling (CO)
-
+  - view other artworks for this artist at the bottom
+  - modal to add a wall image (MR)
+  
 - masonry views need to be ordered horizontally (CO + MR)
   - possible solution: https://jbaysolutions.github.io/vue-grid-layout/
 
 - finalize auction - QA all functionality, including scheduling
+----------------------------------------------------------------------------------
+add NOTIFICATION DATE field to the submissions page below the submission deadline (in cms and on front end)
+  - MR: will add a new field to cms exhibitions for notification date (in the submissions section)
+  - MR: will add "notification date" to front end exhibitionId/submissions page, under submission deadline
+
+add line item to the dynamic content in emails {{NotificationDate}}
+  - MR: yes (see 2)
+
+- exhibition archive
+ - main
+ - detail
+
+- CMS Artist detail -- add isPublished switch
+  - front end artists won't show ones that are not published
 
