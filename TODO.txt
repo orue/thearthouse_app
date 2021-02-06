@@ -8,12 +8,13 @@
 add NOTIFICATION DATE field to the submissions page below the submission deadline (in cms and on front end)
   - MR: will add a new field to cms exhibitions for notification date (in the submissions section)
   - MR: will add "notification date" to front end exhibitionId/submissions page, under submission deadline
+
 add line item to the dynamic content in emails {{NotificationDate}}
   - MR: yes (see 2)
-https://thearthouse.us/exhibitions/black-grey-and-white-2021-03-01/submissions/welcome# change "SUBMIT YOUR ARTWORKS" (orange button) to "SUBMIT ARTWORK"
-  - OK
+
 - exhibition archive
  - main
  - detail
+
 - CMS Artist detail -- add isPublished switch
   - front end artists won't show ones that are not published
