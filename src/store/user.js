@@ -108,6 +108,19 @@ export const actions = {
     }
   },
 
+  async updateShippingMethod({ commit, state }, { orderId, artwork, shippingMethod }) {
+    try {
+      const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/shippingMethod`
+      const orderResponse = await this.$axios.post(url, { orderId, shippingMethod })
+      const order = orderResponse.data
+      commit("setOrder", order)
+      return order
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
+
   async completeOrder({ commit }, { stripeResult, order, shippingAddress, billingAddress, phone, email }) {
     try {
       order.shippingAddress = shippingAddress
