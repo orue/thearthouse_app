@@ -60,7 +60,7 @@
               <a href="#" class="btn btn-danger" @click="DeleteSubmission"> delete your submission </a>
             </div>
             <div v-show="!submission.id">
-              <nuxt-link to="../submissions" class="btn btn-primary"> Submit your artworks </nuxt-link>
+              <nuxt-link to="../submissions" class="btn btn-primary"> Submit artworks </nuxt-link>
             </div>
           </div>
         </div>
