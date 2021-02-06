@@ -11,7 +11,7 @@
             :disabled="disabled"
             class="custom-select d-block w-100"
             required=""
-            @input="emitInput"
+            @input="emitCountryInput"
             @blur="$v.form.selectedCountry.$touch()"
           >
             <option value="">Choose...</option>
@@ -191,6 +191,13 @@ export default {
     return !this.$v.$invalid
   },
   methods: {
+    emitCountryInput(event) {
+      const newCountry = event.target.value
+      if (newCountry != this.value.selectedCountry) {
+        this.$emit("countryChanged", newCountry)
+      }
+      this.emitInput()
+    },
     emitInput() {
       this.$emit("input", { ...this.form, isValid: !this.$v.$invalid })
     },
