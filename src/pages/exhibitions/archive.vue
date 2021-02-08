@@ -10,7 +10,7 @@
       <div class="container">
         <div class="row">
           <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-6 col-md-6">
-            <EventCard :item="item" />
+            <EventCard :event="item" />
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@ import EventCard from "~/components/frontEnd/event/EventCard"
 export default {
   components: { EventCard, BreadCrumbs },
 
-  async fetch({ store, query }) {
+  async middleware({ store, query }) {
     const filter = {}
     const { pageNum, pageSize } = query
 

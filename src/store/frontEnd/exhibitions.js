@@ -20,7 +20,6 @@ export const actions = {
       ...filter,
       published: 1,
     }
-
     let url = "/exhibitions"
     if (filter.archive) {
       url = "/exhibitions/archive"
