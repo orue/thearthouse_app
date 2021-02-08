@@ -33,6 +33,15 @@
         </div>
       </div>
     </section>
+    <section class="subscribe-area ptb-60">
+      <div class="container">
+        <div class="paginationContainer justify-content-center">
+          <h5>
+            <a href="/exhibitions/archive">VIEW ARCHIVE LIST</a>
+          </h5>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 

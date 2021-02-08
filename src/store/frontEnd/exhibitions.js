@@ -6,6 +6,12 @@ export const state = () => ({
   exhibitions: [],
   exhibitionCount: 0,
   submissionArtwork: {},
+  pagination: {
+    count: 0,
+    pageCount: 0,
+    pageSize: 6,
+    pageNum: 1,
+  },
 })
 
 export const actions = {
@@ -14,12 +20,18 @@ export const actions = {
       ...filter,
       published: 1,
     }
+    let url = "/exhibitions"
+    if (filter.archive) {
+      url = "/exhibitions/archive"
+      delete filter.archive
+    }
 
     await this.$axios
-      .get("/exhibitions", { params: params })
+      .get(url, { params: params })
       .then((res) => {
-        const exhibitions = res.data
+        const { count, pageCount, exhibitions } = res.data
         commit("setExhibitions", exhibitions)
+        commit("setPagination", { count, pageCount })
 
         return state.exhibitions
       })
@@ -43,8 +55,7 @@ export const actions = {
 
 export const mutations = {
   setExhibitions(state, exhibitions) {
-    state.exhibitionCount = exhibitions.count
-    state.exhibitions = exhibitions.exhibitions
+    state.exhibitions = exhibitions
     state.exhibitions.forEach((e) => {
       e.eventStartDate = new Date(e.eventStartDate)
       e.eventEndDate = new Date(e.eventEndDate)
@@ -56,6 +67,14 @@ export const mutations = {
   },
   setSubmissionArtwork(state, submissionArtwork) {
     state.submissionArtwork = submissionArtwork
+  },
+  setPage(state, currentPage) {
+    Vue.set(state.pagination, "pageNum", currentPage)
+  },
+
+  setPagination(state, { count, pageCount }) {
+    Vue.set(state.pagination, "count", count)
+    Vue.set(state.pagination, "pageCount", pageCount)
   },
 }
 

@@ -9,14 +9,16 @@
     />
     <!-- Start Artwork Details Area -->
     <div class="container">
-      <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
-        <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
-          <EventCard event-type="auction" :event="artwork.auction || {}" />
+      <client-only>
+        <div v-if="showExhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
+          <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
+            <EventCard event-type="auction" :event="artwork.auction || {}" />
+          </div>
+          <div v-if="showExhibition" class="col-md-6 product-info">
+            <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
+          </div>
         </div>
-        <div v-if="artwork.exhibition" class="col-md-6 product-info">
-          <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
-        </div>
-      </div>
+      </client-only>
     </div>
     <section class="products-details-area ptb-60">
       <div class="container">
@@ -321,6 +323,10 @@ export default {
     },
     showBuyNow() {
       return this.artwork.salesFlag === "For Sale" && this.artwork.buyNowFlag === "Buy Now" && this.artwork.price > 0
+    },
+    showExhibition() {
+      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return this.artwork.exhibition && this.artwork.exhibition.eventEndDate > currentTime
     },
   },
   // mounted() {
