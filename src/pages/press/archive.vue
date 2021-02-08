@@ -97,7 +97,7 @@ export default {
     },
   },
   head: {
-    title: "Press - The Art House Gallery",
+    title: "Press Archive - The Art House Gallery",
   },
 }
 </script>
