@@ -91,6 +91,17 @@
                           />
                         </client-only>
                       </b-form-group>
+                      <b-form-group horizontal label="Notification Date">
+                        <client-only>
+                          <date-picker
+                            v-model="editedEvent.notificationDate"
+                            value-type="format"
+                            placeholder="Select Date"
+                            class="from-control"
+                            type="datetime"
+                          />
+                        </client-only>
+                      </b-form-group>
                     </div>
                   </div>
                   <b-form-group horizontal label="Publish">
@@ -243,6 +254,8 @@ export default {
     if (this.event.eventEndDate) this.eventDates[1] = moments.ToDateTimeString(this.event.eventEndDate)
     if (this.event.submissionDeadline)
       this.editedEvent.submissionDeadline = moments.ToDateTimeString(this.event.submissionDeadline)
+    if (this.event.notificationDate)
+      this.editedEvent.notificationDate = moments.ToDateTimeString(this.event.notificationDate)
     this.editedEvent.artworks = this.editedEvent.artworks.map((a) => {
       return { ...a, label: `${a.title} by ${a.artistName}` }
     })
