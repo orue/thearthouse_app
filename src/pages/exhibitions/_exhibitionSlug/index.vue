@@ -37,7 +37,7 @@
                   </li>
                   <li class="pt-4">
                     <div class="text-overflow-bio overflow-auto">
-                      <CKViewer :html-content="exhibition.upcomingDescription" />
+                      <CKViewer :html-content="exhibition.upcomingDescription || ''" />
                     </div>
                   </li>
                   <li v-show="exhibition.submissionDeadline" class="pb-3">
@@ -49,10 +49,10 @@
                     </nuxt-link>
                   </li>
                 </div>
-                <div v-show="isLive">
+                <div v-show="isLive || isOver">
                   <li class="pt-4">
                     <div class="text-overflow-bio overflow-auto">
-                      <CKViewer :html-content="exhibition.body" />
+                      <CKViewer :html-content="exhibition.body || ''" />
                     </div>
                   </li>
                 </div>
@@ -60,7 +60,7 @@
             </div>
           </div>
 
-          <div v-show="isLive" class="container-fluid p-4">
+          <div v-show="isLive || isOver" class="container-fluid p-4">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="exhibition.artworks"
@@ -128,6 +128,9 @@ export default {
     },
     isLive() {
       return this.exhibition.eventStartDate <= this.currentTime && this.currentTime < this.exhibition.eventEndDate
+    },
+    isOver() {
+      return this.exhibition.eventEndDate < this.currentTime
     },
   },
   async middleware({ store, redirect, params }) {

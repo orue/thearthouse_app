@@ -10,7 +10,7 @@
       <div class="container">
         <div class="row">
           <div v-for="item in publishedExhibitions" :key="item.id" class="col-lg-6 col-md-6">
-            <EventCard :event="item" />
+            <EventCard :event="item" event-type="exhibition" />
           </div>
         </div>
       </div>
