@@ -41,7 +41,10 @@
                     </div>
                   </li>
                   <li v-show="exhibition.submissionDeadline" class="pb-3">
-                    Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
+                    Submission Deadline: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
+                  </li>
+                  <li v-show="exhibition.notificationDate" class="pb-3">
+                    Notification Date: <span class="text-primary">{{ exhibition.notificationDate | formatDate }}</span>
                   </li>
                   <li class="pb-3">
                     <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions/welcome`" class="text-primary">
@@ -115,9 +118,14 @@ export default {
         return moments.ToString(this.exhibition.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
       else return undefined
     },
+    notificationDate() {
+      if (this.exhibition.notificationDate) return moments.ToString(this.exhibition.notificationDate, "YYYY-MM-DD HH:mm:ss")
+      else return undefined
+    },
+
     isOpenForSubmissions() {
       return (
-        this.exhibition.submissionAllowedArtworks !== undefined &&
+        this.exhibition.submissionAllowedArtworks > 0 &&
         this.exhibition.submissionFee !== undefined &&
         this.exhibition.submissionDeadline !== undefined &&
         this.exhibition.submissionDeadline >= this.currentTime

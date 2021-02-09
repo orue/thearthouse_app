@@ -36,6 +36,7 @@
     "submission.artistInfo.email",
     "exhibition.title",
     "exhibition.submissionDeadline",
+    "exhibition.notificationDate",
     "exhibition.eventStartDate",
     "exhibition.eventEndDate"
   ],

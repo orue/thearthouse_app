@@ -55,6 +55,9 @@ export default {
     submissionDeadline() {
       return moments.ToString(this.event.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
     },
+    notificationDate() {
+      return moments.ToString(this.event.notificationDate, "YYYY-MM-DD HH:mm:ss")
+    },
     showAuctionTimer() {
       return (
         this.eventType === "auction" &&
