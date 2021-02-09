@@ -125,7 +125,7 @@ export default {
 
     isOpenForSubmissions() {
       return (
-        this.exhibition.submissionAllowedArtworks !== undefined &&
+        this.exhibition.submissionAllowedArtworks > 0 &&
         this.exhibition.submissionFee !== undefined &&
         this.exhibition.submissionDeadline !== undefined &&
         this.exhibition.submissionDeadline >= this.currentTime
