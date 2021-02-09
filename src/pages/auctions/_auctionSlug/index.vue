@@ -9,7 +9,7 @@
     <div class="container">
       <div class="row product-details-content-fluid">
         <div class="col-md-12 product-info text-center mt-3">
-          <h4 class="text-danger">
+          <h4 class="text-primary">
             <Timer v-show="showAuctionTimer" :deadline="auction.eventEndDate" label-prefix="Ends in " />
             <Timer v-show="isUpcoming" :deadline="auction.eventStartDate" label-prefix="Starts in " />
           </h4>
