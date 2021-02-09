@@ -260,8 +260,8 @@ export default {
     },
   },
   async middleware({ store, redirect, params, query }) {
-    if (query.id) {
-      await store.dispatch("user/fetchOrder", query.id)
+    if (query.orderId) {
+      await store.dispatch("user/fetchOrder", query.orderId)
     } else if (IsEmptyObject(store.state.user)) {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
