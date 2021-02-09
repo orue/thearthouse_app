@@ -94,6 +94,13 @@ export default {
       return this.$store.state.auth.user && this.$store.state.auth.user.emailVerified === true
     },
   },
+  watch: {
+    highestBidder(newValue) {
+      if (newValue === false) {
+        this.$snotify.error("You have been outbid!")
+      }
+    },
+  },
   async created() {
     const bidsUrl = this.bidInfoUrl + "/bids"
     this.$fireDb.ref(bidsUrl).on(
