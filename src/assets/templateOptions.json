@@ -34,6 +34,8 @@
     "submission.id",
     "submission.artistInfo.phone",
     "submission.artistInfo.email",
+    "submission.artistInfo.address.name",
+    "submission.artistInfo.artistUrl",
     "exhibition.title",
     "exhibition.submissionDeadline",
     "exhibition.notificationDate",
