@@ -46,13 +46,12 @@
     "auction.title",
     "auction.eventStartDate",
     "auction.eventEndDate",
-    "auction.slug",
-    "auction.body",
     "auction.id",
     "artwork.url",
     "artwork.title",
-    "artwork.artistName",
-    "artwork.artistSlug",
+    "artwork.artist.name",
+    "artwork.artist.slug",
+    "artwork.orderUrl",
     "order.id",
     "order.shippingMethod",
     "order.artworkPrice",
@@ -63,12 +62,10 @@
     "auction.title",
     "auction.eventStartDate",
     "auction.eventEndDate",
-    "auction.slug",
-    "auction.body",
     "auction.id",
     "artwork.url",
     "artwork.title",
-    "artwork.artistName",
-    "artwork.artistSlug"
+    "artwork.artist.name",
+    "artwork.artist.slug"
   ]
 }
