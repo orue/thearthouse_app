@@ -13,7 +13,11 @@
         <div class="section-title">
           <h2><span class="dot" /> Viewing Room</h2>
         </div>
-
+        <div class="p-3 text-center">
+          <h3>
+            <span>{{ artwork.title }}</span> by <span class="text-primary">{{ artist.name }}</span>
+          </h3>
+        </div>
         <ViewingRoom
           :artwork="artwork"
           :artworks="artworks"

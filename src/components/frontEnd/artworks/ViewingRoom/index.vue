@@ -20,9 +20,9 @@
           />
         </div>
       </b-form-group>
-      <div class="p-2">
+      <!-- <div class="p-2">
         <ImageSelector v-model="selectedArtworkImage" :images="artworkImages" />
-      </div>
+      </div> -->
       <div class="py-3">
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>

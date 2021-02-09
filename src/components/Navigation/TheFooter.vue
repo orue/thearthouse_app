@@ -41,7 +41,7 @@
               </a>
             </li>
             <li>
-              <a href="https://www.facebook.com/thearthousechicago" target="_blank">
+              <a href="https://www.facebook.com/thearthousegallery" target="_blank">
                 <i class="ti-facebook" />
                 <span>Facebook</span>
               </a>
