@@ -271,6 +271,8 @@ export default {
       try {
         this.editedEvent.eventStartDate = this.eventDates[0]
         this.editedEvent.eventEndDate = this.eventDates[1]
+        if (this.editedEvent.submissionFee === "") this.editedEvent.submissionFee = undefined
+        if (this.editedEvent.submissionAllowedArtworks === "") this.editedEvent.submissionAllowedArtworks = 0
         await this.$store.dispatch(this.editAction, this.editedEvent)
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
