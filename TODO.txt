@@ -8,9 +8,6 @@
 - finalize auction - QA all functionality, including scheduling
 ----------------------------------------------------------------------------------
 
-add line item to the dynamic content in emails {{NotificationDate}}
-  - MR: yes (see 2)
-
 - CMS Artist detail -- add isPublished switch
   - front end artists won't show ones that are not published
 
