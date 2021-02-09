@@ -11,7 +11,7 @@
         <div class="col-md-12 product-info text-center mt-3">
           <h4 class="text-danger">
             <Timer v-show="showAuctionTimer" :deadline="auction.eventEndDate" label-prefix="Ends in " />
-            <Timer v-show="showUpcomingAuction" :deadline="auction.eventStartDate" label-prefix="Starts in " />
+            <Timer v-show="isUpcoming" :deadline="auction.eventStartDate" label-prefix="Starts in " />
           </h4>
         </div>
       </div>
@@ -46,14 +46,17 @@
                   <span>{{ auction.eventStartDate | formatDate }} - {{ auction.eventEndDate | formatDate }}</span>
                 </li>
                 <li>
-                  <div class="text-overflow-bio overflow-auto">
+                  <div v-show="isLive || isOver" class="text-overflow-bio overflow-auto">
                     <CKViewer :html-content="auction.body || ''" />
+                  </div>
+                  <div v-show="isUpcoming" class="text-overflow-bio overflow-auto">
+                    <CKViewer :html-content="auction.upcomingDescription || ''" />
                   </div>
                 </li>
               </ul>
             </div>
           </div>
-          <div class="container-fluid p-4">
+          <div v-show="isLive || isOver" class="container-fluid p-4">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="auction.artworks"
@@ -113,8 +116,14 @@ export default {
     showAuctionTimer() {
       return this.auction.eventStartDate <= this.currentTime && this.auction.eventEndDate > this.currentTime
     },
-    showUpcomingAuction() {
+    isUpcoming() {
       return this.auction.eventStartDate > this.currentTime
+    },
+    isLive() {
+      return this.auction.eventStartDate <= this.currentTime && this.currentTime < this.auction.eventEndDate
+    },
+    isOver() {
+      return this.auction.eventEndDate < this.currentTime
     },
   },
   methods: {
