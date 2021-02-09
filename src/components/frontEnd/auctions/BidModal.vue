@@ -65,6 +65,9 @@ export default {
       if (this.$v.$invalid) {
         this.$snotify.error("Please complete required bid information.")
         bvModalEvt.preventDefault()
+      } else if (this.newBid < this.minimumBid) {
+        this.$snotify.error(`Please ${this.minimumBidPlaceholderText}.`)
+        bvModalEvt.preventDefault()
       } else {
         this.$emit("placeBid", { bid: this.newBid })
       }
