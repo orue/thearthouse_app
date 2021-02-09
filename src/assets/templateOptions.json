@@ -42,7 +42,7 @@
     "exhibition.eventStartDate",
     "exhibition.eventEndDate"
   ],
-  "auctionEmailOptions": [
+  "auctionWonEmailOptions": [
     "auction.title",
     "auction.eventStartDate",
     "auction.eventEndDate",
@@ -58,5 +58,17 @@
     "order.artworkPrice",
     "order.shippingPrice",
     "order.totalPrice"
+  ],
+  "auctionEndedEmailOptions": [
+    "auction.title",
+    "auction.eventStartDate",
+    "auction.eventEndDate",
+    "auction.slug",
+    "auction.body",
+    "auction.id",
+    "artwork.url",
+    "artwork.title",
+    "artwork.artistName",
+    "artwork.artistSlug"
   ]
 }

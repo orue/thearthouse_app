@@ -83,7 +83,7 @@
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Won</template>
                       <TemplateEditor
                         v-model="auctionWonTemplate"
-                        template-name="auctionEmailOptions"
+                        template-name="auctionWonEmailOptions"
                         :body="auctionWonTemplate"
                         :image-folder="resourceImageFolder"
                       />
@@ -92,7 +92,7 @@
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Ended</template>
                       <TemplateEditor
                         v-model="auctionEndedTemplate"
-                        template-name="auctionEmailOptions"
+                        template-name="auctionEndedEmailOptions"
                         :body="auctionEndedTemplate"
                         :image-folder="resourceImageFolder"
                       />

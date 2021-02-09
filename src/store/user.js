@@ -76,7 +76,8 @@ export const actions = {
     if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
 
     try {
-      const order = await this.$axios.get(`/orders/${orderId}`)
+      const url = `/orders/${orderId}`
+      const order = await this.$axios.get(url)
       commit("setOrder", order.data)
     } catch (error) {
       return Promise.reject(error)
