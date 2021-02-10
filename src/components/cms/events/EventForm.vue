@@ -40,7 +40,7 @@
                             value-type="format"
                             placeholder="Select Dates"
                             class="from-control"
-                            format="YYYY-MM-DD hh a"
+                            :format="dateFormat"
                             type="datetime"
                           />
                         </client-only>

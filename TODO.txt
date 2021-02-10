@@ -7,3 +7,9 @@
 
 - finalize auction - QA all functionality, including scheduling
 ----------------------------------------------------------------------------------
+
+finalize auction creates an order, but the order checkout process does not use the auction's final bid -- it uses the artwork price.
+- disable the remove from cart in these cases
+- these actually shouldn't be considered "added to cart" since they already agreed to buy
+
+switch the event start and end dates in cms EventForm to hourly granularity -- don't let them end on a minute
