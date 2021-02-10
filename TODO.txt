@@ -13,3 +13,5 @@ finalize auction creates an order, but the order checkout process does not use t
 - these actually shouldn't be considered "added to cart" since they already agreed to buy
 
 switch the event start and end dates in cms EventForm to hourly granularity -- don't let them end on a minute
+
+- cms orders - the green view button results in 404
