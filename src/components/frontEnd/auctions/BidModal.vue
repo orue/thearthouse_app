@@ -7,19 +7,11 @@
     </div>
 
     <b-modal id="bid-modal" ok-title="Place Bid" hide-backdrop content-class="shadow" title="Place a Bid" @ok="placeBid">
-      <span>Current bid: ${{ currentBidAmount }}</span>
-      <b-form-input v-model="newBid" :placeholder="minimumBidPlaceholderText" type="number" />
-
+      <span v-show="currentBidAmount">Current bid: ${{ currentBidAmount }}</span>
+      <b-form-input v-model="newBid" class="mt-3" :placeholder="minimumBidPlaceholderText" type="number" />
       <hr />
-      <div class="form-group col-md-12 order-md-1">
-        <label for="card">Credit or debit card</label>
-        <div id="card" ref="card" class="form-control credit-card text-center" />
-        <div id="card-errors" role="alert">&nbsp;</div>
-        <StripeCC ref="StripeCC" v-model="card" div-id="card" error-div-id="card-errors" />
-      </div>
-
       <a target="_blank" href="/policies/TermsOfUse" class="text-primary">
-        <span>By placing a bid you agree to the terms of use.</span>
+        <span>By placing a bid you are agreeing to the terms of use.</span>
       </a>
     </b-modal>
   </div>
@@ -28,11 +20,9 @@
 <script>
 import { mapGetters } from "vuex"
 import { required } from "vuelidate/lib/validators"
-import StripeCC from "@/components/frontEnd/orders/StripeCC"
 
 export default {
   name: "BidModal",
-  components: { StripeCC },
   props: {
     artwork: { type: Object, required: true },
     bid: {
@@ -61,9 +51,6 @@ export default {
     minimumBidPlaceholderText() {
       return `Enter $${this.minimumBid} or higher`
     },
-    isCardComplete() {
-      return this.card._complete
-    },
   },
   watch: {
     bid() {
@@ -75,12 +62,11 @@ export default {
       this.$bvModal.show("bid-modal")
     },
     placeBid(bvModalEvt) {
-      const cardErrors = document.getElementById("card-errors").textContent
       if (this.$v.$invalid) {
         this.$snotify.error("Please complete required bid information.")
         bvModalEvt.preventDefault()
-      } else if (cardErrors !== "") {
-        this.$snotify.error("Please complete required payment information.")
+      } else if (this.newBid < this.minimumBid) {
+        this.$snotify.error(`Please ${this.minimumBidPlaceholderText}.`)
         bvModalEvt.preventDefault()
       } else {
         this.$emit("placeBid", { bid: this.newBid })

@@ -1,18 +1,17 @@
 - Viewing Room styling (CO)
-
+  - view other artworks for this artist at the bottom
+  - modal to add a wall image (MR)
 
 - masonry views need to be ordered horizontally (CO + MR)
   - possible solution: https://jbaysolutions.github.io/vue-grid-layout/
 
-
-- exhibitions/exhibition-slug/artworks/artwork-slug (MR)
-  - Buy Now --> Contact Artist
-  - add submission url ("visit the artist's website")
-
-
-- auction functionality - add new modal - require payment info in order to place a bid
-
-
 - finalize auction - QA all functionality, including scheduling
+----------------------------------------------------------------------------------
 
+finalize auction creates an order, but the order checkout process does not use the auction's final bid -- it uses the artwork price.
+- disable the remove from cart in these cases
+- these actually shouldn't be considered "added to cart" since they already agreed to buy
 
+switch the event start and end dates in cms EventForm to hourly granularity -- don't let them end on a minute
+
+- cms orders - the green view button results in 404

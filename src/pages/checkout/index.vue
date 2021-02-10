@@ -80,7 +80,12 @@
             >
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
-                  <Address :key="shippingAddress.key" v-model="shippingAddress" title="Shipping Information" />
+                  <Address
+                    :key="shippingAddress.key"
+                    v-model="shippingAddress"
+                    title="Shipping Information"
+                    @countryChanged="countryChanged"
+                  />
                 </div>
               </tab-content>
               <tab-content title="Billing" icon="ti-credit-card" :before-change="checkBilling">
@@ -255,8 +260,8 @@ export default {
     },
   },
   async middleware({ store, redirect, params, query }) {
-    if (query.id) {
-      await store.dispatch("user/fetchOrder", query.id)
+    if (query.orderId) {
+      await store.dispatch("user/fetchOrder", query.orderId)
     } else if (IsEmptyObject(store.state.user)) {
       // order won't be populated on page refresh or direct link
       await store.dispatch("user/fetchCart")
@@ -277,6 +282,14 @@ export default {
     async emptyCart() {
       await this.$store.dispatch("user/emptyCart")
       this.$router.push("/")
+    },
+    async countryChanged(newCountry) {
+      const payload = {
+        orderId: this.order.id,
+        artwork: this.artwork,
+        shippingMethod: newCountry === "US" ? "domesticShipping" : "internationalShipping",
+      }
+      await this.$store.dispatch("user/updateShippingMethod", payload)
     },
     checkShippingAddress() {
       try {

@@ -34,26 +34,38 @@
     "submission.id",
     "submission.artistInfo.phone",
     "submission.artistInfo.email",
+    "submission.artistInfo.address.name",
+    "submission.artistInfo.artistUrl",
     "exhibition.title",
     "exhibition.submissionDeadline",
+    "exhibition.notificationDate",
     "exhibition.eventStartDate",
     "exhibition.eventEndDate"
   ],
-  "auctionEmailOptions": [
+  "auctionWonEmailOptions": [
     "auction.title",
     "auction.eventStartDate",
     "auction.eventEndDate",
-    "auction.slug",
-    "auction.body",
     "auction.id",
     "artwork.url",
     "artwork.title",
-    "artwork.artistName",
-    "artwork.artistSlug",
+    "artwork.artist.name",
+    "artwork.artist.slug",
+    "artwork.orderUrl",
     "order.id",
     "order.shippingMethod",
     "order.artworkPrice",
     "order.shippingPrice",
     "order.totalPrice"
+  ],
+  "auctionEndedEmailOptions": [
+    "auction.title",
+    "auction.eventStartDate",
+    "auction.eventEndDate",
+    "auction.id",
+    "artwork.url",
+    "artwork.title",
+    "artwork.artist.name",
+    "artwork.artist.slug"
   ]
 }

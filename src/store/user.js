@@ -76,7 +76,8 @@ export const actions = {
     if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
 
     try {
-      const order = await this.$axios.get(`/orders/${orderId}`)
+      const url = `/orders/${orderId}`
+      const order = await this.$axios.get(url)
       commit("setOrder", order.data)
     } catch (error) {
       return Promise.reject(error)
@@ -99,6 +100,19 @@ export const actions = {
       const url = `/artists/${artwork.artist.slug}/artworks/${artwork.id}/order`
       const payload = { shippingMethod: "domesticShipping" }
       const orderResponse = await this.$axios.post(url, payload)
+      const order = orderResponse.data
+      commit("setOrder", order)
+      return order
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
+
+  async updateShippingMethod({ commit, state }, { orderId, artwork, shippingMethod }) {
+    try {
+      const url = `/artists/${artwork.artistSlug}/artworks/${artwork.id}/shippingMethod`
+      const orderResponse = await this.$axios.post(url, { orderId, shippingMethod })
       const order = orderResponse.data
       commit("setOrder", order)
       return order

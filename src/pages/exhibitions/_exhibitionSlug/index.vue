@@ -37,11 +37,14 @@
                   </li>
                   <li class="pt-4">
                     <div class="text-overflow-bio overflow-auto">
-                      <CKViewer :html-content="exhibition.upcomingDescription" />
+                      <CKViewer :html-content="exhibition.upcomingDescription || ''" />
                     </div>
                   </li>
                   <li v-show="exhibition.submissionDeadline" class="pb-3">
-                    Submission Dead Line: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
+                    Submission Deadline: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
+                  </li>
+                  <li v-show="exhibition.notificationDate" class="pb-3">
+                    Notification Date: <span class="text-primary">{{ exhibition.notificationDate | formatDate }}</span>
                   </li>
                   <li class="pb-3">
                     <nuxt-link :to="`/exhibitions/${exhibition.slug}/submissions/welcome`" class="text-primary">
@@ -49,10 +52,10 @@
                     </nuxt-link>
                   </li>
                 </div>
-                <div v-show="isLive">
+                <div v-show="isLive || isOver">
                   <li class="pt-4">
                     <div class="text-overflow-bio overflow-auto">
-                      <CKViewer :html-content="exhibition.body" />
+                      <CKViewer :html-content="exhibition.body || ''" />
                     </div>
                   </li>
                 </div>
@@ -60,7 +63,7 @@
             </div>
           </div>
 
-          <div v-show="isLive" class="container-fluid p-4">
+          <div v-show="isLive || isOver" class="container-fluid p-4">
             <div class="row artwork-list">
               <ArtworkCardGroup
                 :artworks="exhibition.artworks"
@@ -115,9 +118,14 @@ export default {
         return moments.ToString(this.exhibition.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
       else return undefined
     },
+    notificationDate() {
+      if (this.exhibition.notificationDate) return moments.ToString(this.exhibition.notificationDate, "YYYY-MM-DD HH:mm:ss")
+      else return undefined
+    },
+
     isOpenForSubmissions() {
       return (
-        this.exhibition.submissionAllowedArtworks !== undefined &&
+        this.exhibition.submissionAllowedArtworks > 0 &&
         this.exhibition.submissionFee !== undefined &&
         this.exhibition.submissionDeadline !== undefined &&
         this.exhibition.submissionDeadline >= this.currentTime
@@ -128,6 +136,9 @@ export default {
     },
     isLive() {
       return this.exhibition.eventStartDate <= this.currentTime && this.currentTime < this.exhibition.eventEndDate
+    },
+    isOver() {
+      return this.exhibition.eventEndDate < this.currentTime
     },
   },
   async middleware({ store, redirect, params }) {
