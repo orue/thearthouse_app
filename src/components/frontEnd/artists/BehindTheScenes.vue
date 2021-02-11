@@ -56,7 +56,7 @@
               allowfullscreen
             />
           </div>
-          <div v-show="!artist.btsHasVideo" class="text-overflow-bio overflow-auto">
+          <div v-show="!artist.btsHasVideo" class="bts-media text-overflow-bio overflow-auto">
             <CKViewer :html-content="artist.btsRecentMediaContent" />
           </div>
         </client-only>
@@ -116,5 +116,10 @@ h5,
     -moz-column-count: 3;
     column-count: 4;
   }
+}
+
+.bts-media {
+  max-height: 611px;
+  height: 611px;
 }
 </style>
