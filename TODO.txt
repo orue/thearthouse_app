@@ -15,3 +15,10 @@ finalize auction creates an order, but the order checkout process does not use t
 switch the event start and end dates in cms EventForm to hourly granularity -- don't let them end on a minute
 
 - cms orders - the green view button results in 404
+
+- some events that don't have a timer still have the timer background showing a bit: 
+
+see adroit painters here: 
+
+https://thearthouse.us/exhibitions
+

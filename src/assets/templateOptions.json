@@ -26,11 +26,9 @@
     "order.billingAddress.email"
   ],
   "submissionEmailOptions": [
-    "artwork.artistUrl",
     "artwork.title",
     "artwork.id",
     "artwork.description",
-    "artwork.artistInfo",
     "submission.id",
     "submission.artistInfo.phone",
     "submission.artistInfo.email",
