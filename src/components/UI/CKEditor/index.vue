@@ -40,6 +40,11 @@ export default {
         return "Type the content here!"
       },
     },
+    allowResizeImage: {
+      type: Boolean,
+      required: false,
+      default: true,
+    },
   },
 
   data() {
@@ -47,6 +52,7 @@ export default {
       editor: Editor,
       editorConfig: {
         extraPlugins: [this.CustomUploadAdapter],
+        removePlugins: this.allowResizeImage ? [] : ["ImageResize"],
         extraValues: { imageFolder: this.ImageFolder },
         placeholder: this.placeholder,
         toolbar: {
