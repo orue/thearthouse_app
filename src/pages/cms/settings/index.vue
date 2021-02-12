@@ -80,6 +80,15 @@
                       />
                     </b-tab>
                     <b-tab>
+                      <template slot="title"> <i class="ti-shopping-cart" />Auction Outbid</template>
+                      <TemplateEditor
+                        v-model="auctionOutbidTemplate"
+                        template-name="auctionEndedEmailOptions"
+                        :body="auctionOutbidTemplate"
+                        :image-folder="resourceImageFolder"
+                      />
+                    </b-tab>
+                    <b-tab>
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Won</template>
                       <TemplateEditor
                         v-model="auctionWonTemplate"
@@ -272,6 +281,7 @@ export default {
       submissionEmailTemplate: "",
       submissionAcceptedTemplate: "",
       submissionRejectedTemplate: "",
+      auctionOutbidTemplate: "",
       auctionEndedTemplate: "",
       auctionWonTemplate: "",
       termsOfUse: "",
@@ -301,6 +311,7 @@ export default {
     this.submissionEmailTemplate = { ...this.emailTemplates.submissionEmailTemplate }
     this.submissionAcceptedTemplate = { ...this.emailTemplates.submissionAcceptedTemplate }
     this.submissionRejectedTemplate = { ...this.emailTemplates.submissionRejectedTemplate }
+    this.auctionOutbidTemplate = { ...this.emailTemplates.auctionOutbidTemplate }
     this.auctionEndedTemplate = { ...this.emailTemplates.auctionEndedTemplate }
     this.auctionWonTemplate = { ...this.emailTemplates.auctionWonTemplate }
 
@@ -329,6 +340,7 @@ export default {
           submissionAcceptedTemplate: this.submissionAcceptedTemplate,
           submissionRejectedTemplate: this.submissionRejectedTemplate,
           auctionWonTemplate: this.auctionWonTemplate,
+          auctionOutbidTemplate: this.auctionOutbidTemplate,
           auctionEndedTemplate: this.auctionEndedTemplate,
         })
         await this.patchLists("press", this.press)
