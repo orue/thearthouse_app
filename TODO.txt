@@ -5,12 +5,8 @@
   - modal to add a wall image (MR)
 
 
-- some events that don't have a timer still have the timer background showing a bit:
-   (e.g. see adroit painters here: https://thearthouse.us/exhibitions)
-
-
 - auction outbid:
-    - add send email functionality (function is there but is empty)
+    - add send email functionality (function is there but is empty) (auctionOutbideTemplate is already in cms settings)
     - add artwork.currentBid as a template option
 
 
@@ -32,3 +28,5 @@
 - DONE: cms orders - the green view button results in 404
 
 - DONE: cms exhibitions - hide artworks that are not published
+
+- DONE:  some events that don't have a timer still have the timer background showing a bit: (was an api issue)
