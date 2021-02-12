@@ -16,9 +16,12 @@ switch the event start and end dates in cms EventForm to hourly granularity -- d
 
 - cms orders - the green view button results in 404
 
-- some events that don't have a timer still have the timer background showing a bit: 
+- some events that don't have a timer still have the timer background showing a bit:
 
-see adroit painters here: 
+see adroit painters here:
 
 https://thearthouse.us/exhibitions
 
+- black gray and white - check exhibition submissions
+
+- behind the scenes media box - make the height as tall as contact form.
