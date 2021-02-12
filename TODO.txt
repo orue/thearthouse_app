@@ -21,8 +21,6 @@
         - ... but completeOrder might complain if the artwork status is not "For Sale"
 
 
-- cms exhibitions - hide artworks that are not published
-
 ----------------------------------------------------------------------------------
 
 - DONE: black gray and white - check exhibition submissions (required an api change to filter out submissions that are not complete)
@@ -32,3 +30,5 @@
 - DONE: add a note to submit application - changes cannot be made after submitting.
 
 - DONE: cms orders - the green view button results in 404
+
+- DONE: cms exhibitions - hide artworks that are not published
