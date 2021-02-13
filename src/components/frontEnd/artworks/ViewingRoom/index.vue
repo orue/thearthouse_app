@@ -23,9 +23,9 @@
       <!-- <div class="p-2">
         <ImageSelector v-model="selectedArtworkImage" :images="artworkImages" />
       </div> -->
-      <div class="py-3">
-        <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
+      <div class="row b-flex justify-content-around p-2">
         <ImageSelectorModal />
+        <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>
     </div>
     <!-- Wall image selector -->

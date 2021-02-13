@@ -1,9 +1,6 @@
 <template>
   <div>
-    <!-- <a href="#" class="card-link text-primary" @click="showModal"> -->
-      <b-button variant="primary" @click="showModal"> <i class="fas fa-download" /> View on your wall </b-button>
-      <!-- <h4>View on your wall</h4> -->
-    </a>
+    <b-button variant="primary" @click="showModal"> <i class="fas fa-eye" /> View on your wall </b-button>
 
     <b-modal
       id="walls-modal"
