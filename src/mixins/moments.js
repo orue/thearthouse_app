@@ -11,7 +11,7 @@ export default {
     }
   },
   ToString(date, dateFormat = _dateFormat) {
-    return moment(date).format(dateFormat)
+    return date === undefined ? undefined : moment(date).format(dateFormat)
   },
   ToDateTimeString(date, dateTimeFormat = _dateTimeFormat) {
     return moment(date).format(dateTimeFormat)

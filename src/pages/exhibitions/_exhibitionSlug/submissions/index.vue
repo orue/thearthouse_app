@@ -200,6 +200,7 @@
                     </div>
                     <ExhibitionCard :exhibition="exhibition" />
                   </div>
+                  <p class="text-center pb-4">Note: You can not make changes after submiting your application.</p>
                 </div>
               </tab-content>
             </form-wizard>

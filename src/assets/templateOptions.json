@@ -26,11 +26,9 @@
     "order.billingAddress.email"
   ],
   "submissionEmailOptions": [
-    "artwork.artistUrl",
     "artwork.title",
     "artwork.id",
     "artwork.description",
-    "artwork.artistInfo",
     "submission.id",
     "submission.artistInfo.phone",
     "submission.artistInfo.email",
@@ -57,6 +55,17 @@
     "order.artworkPrice",
     "order.shippingPrice",
     "order.totalPrice"
+  ],
+  "auctionOutbidEmailOptions": [
+    "auction.title",
+    "auction.eventStartDate",
+    "auction.eventEndDate",
+    "auction.id",
+    "artwork.url",
+    "artwork.title",
+    "artwork.artist.name",
+    "artwork.artist.slug",
+    "currentBid"
   ],
   "auctionEndedEmailOptions": [
     "auction.title",
