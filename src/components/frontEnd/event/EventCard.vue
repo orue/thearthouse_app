@@ -4,14 +4,14 @@
       <nuxt-link :to="event.url">
         <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
-      <div v-show="showAuctionTimer" class="time-card">
-        <Timer v-show="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
+      <div v-if="showAuctionTimer" class="time-card">
+        <Timer v-if="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
       </div>
-      <div v-show="showSubmissionTimer" class="time-card">
-        <Timer v-show="showSubmissionTimer" :deadline="submissionDeadline" label-prefix="Submission Deadline: " />
+      <div v-if="showSubmissionTimer" class="time-card">
+        <Timer v-if="showSubmissionTimer" :deadline="submissionDeadline" label-prefix="Submission Deadline: " />
       </div>
-      <div v-show="showUpcomingAuction" class="time-card">
-        <Timer v-show="showUpcomingAuction" :deadline="eventStartDate" label-prefix="Starts in " />
+      <div v-if="showUpcomingAuction" class="time-card">
+        <Timer v-if="showUpcomingAuction" :deadline="eventStartDate" label-prefix="Starts in " />
       </div>
     </div>
 

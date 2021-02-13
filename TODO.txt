@@ -1,24 +1,32 @@
 - Viewing Room styling (CO)
   - view other artworks for this artist at the bottom
+    - text above view other artworks, per RBRCR:
+        "Select another artwork by (artist name) to see it in the Viewing Room"
   - modal to add a wall image (MR)
 
-- masonry views need to be ordered horizontally (CO + MR)
-  - possible solution: https://jbaysolutions.github.io/vue-grid-layout/
 
-- finalize auction - QA all functionality, including scheduling
+- auction outbid:
+    - add send email functionality (function is there but is empty) (auctionOutbideTemplate is already in cms settings)
+    - add artwork.currentBid as a template option
+
+
+- finalize auction creates an order, but the order checkout process does not use the auction's final bid -- it uses the artwork price.
+    - disable the remove from cart in these cases
+    - these actually shouldn't be considered "added to cart" since they already agreed to buy
+    - artwork status should be switch from "For Sale" to something like "Sale Pending" ...
+        - ... but completeOrder might complain if the artwork status is not "For Sale"
+
+
 ----------------------------------------------------------------------------------
 
-finalize auction creates an order, but the order checkout process does not use the auction's final bid -- it uses the artwork price.
-- disable the remove from cart in these cases
-- these actually shouldn't be considered "added to cart" since they already agreed to buy
+- DONE: black gray and white - check exhibition submissions (required an api change to filter out submissions that are not complete)
 
-switch the event start and end dates in cms EventForm to hourly granularity -- don't let them end on a minute
+- DONE: behind the scenes media box - make the height as tall as contact form.
 
-- cms orders - the green view button results in 404
+- DONE: add a note to submit application - changes cannot be made after submitting.
 
-- some events that don't have a timer still have the timer background showing a bit: 
+- DONE: cms orders - the green view button results in 404
 
-see adroit painters here: 
+- DONE: cms exhibitions - hide artworks that are not published
 
-https://thearthouse.us/exhibitions
-
+- DONE:  some events that don't have a timer still have the timer background showing a bit: (was an api issue)

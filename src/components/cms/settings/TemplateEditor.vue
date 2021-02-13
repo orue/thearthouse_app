@@ -15,6 +15,7 @@
           v-model="editedValue.emailBody"
           :body="editedValue.emailBody"
           :image-folder="imageFolder"
+          :allow-resize-image="false"
           @input="onEmailBodyInput"
         />
       </div>

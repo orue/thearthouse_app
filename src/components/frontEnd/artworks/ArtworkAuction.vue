@@ -96,7 +96,7 @@ export default {
   },
   watch: {
     highestBidder(newValue) {
-      if (newValue === false) {
+      if (this.highestBidder === true && newValue === false) {
         this.$snotify.error("You have been outbid!")
       }
     },

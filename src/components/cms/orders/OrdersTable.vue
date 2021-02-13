@@ -39,8 +39,10 @@
                 </nuxt-link>
               </template>
               <template v-slot:cell(action)="data">
-                <button class="btn btn btn-success btn-icon btn-secondary" @click="$router.push(data.item.stripeUrl)">
-                  <i class="fas fa-eye" />
+                <button class="btn btn btn-success btn-icon btn-secondary">
+                  <a target="_blank" :href="data.item.stripeUrl">
+                    <i class="fas fa-eye" />
+                  </a>
                 </button>
               </template>
             </b-table>
@@ -113,5 +115,8 @@ a:visited {
   height: 80px;
   width: 80px;
   border-radius: 100%;
+}
+i {
+  color: #fff;
 }
 </style>
