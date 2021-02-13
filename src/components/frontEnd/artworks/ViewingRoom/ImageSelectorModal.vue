@@ -8,7 +8,7 @@
       scrollable
       hide-backdrop
       content-class="shadow"
-      title="Terms of Use"
+      title="Walls"
       @ok="selectWall"
     >
       <p>Image Selector Here</p>
