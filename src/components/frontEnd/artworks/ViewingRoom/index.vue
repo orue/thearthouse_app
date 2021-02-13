@@ -1,8 +1,10 @@
 <template>
   <div class="row">
-    <!-- Artwork Image selector -->
+    <!-- Viewing room wall-->
     <div class="col-12">
-      <div v-show="loadingImage" class="circle-loader" />
+      <div v-show="loadingImage" class="circle-loader-container">
+        <div class="circle-loader" />
+      </div>
 
       <b-form-group v-show="!loadingImage">
         <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
@@ -20,18 +22,19 @@
           />
         </div>
       </b-form-group>
-      <!-- <div class="p-2">
-        <ImageSelector v-model="selectedArtworkImage" :images="artworkImages" />
-      </div> -->
+
+      <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
         <ImageSelectorModal />
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>
     </div>
+
     <!-- Wall image selector -->
     <!-- <div class="col-2 d-flex align-items-stretch">
       <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
     </div> -->
+
     <div class="col-1 d-flex align-items-stretch" />
     <a id="downloadImage" download hidden />
   </div>
@@ -40,12 +43,11 @@
 <script>
 import { mapState } from "vuex"
 import DraggableImage from "./DraggableImage"
-import ImageSelector from "./ImageSelector"
 import ImageSelectorModal from "./ImageSelectorModal"
 
 export default {
   name: "ViewingRoom",
-  components: { ImageSelector, DraggableImage, ImageSelectorModal },
+  components: { DraggableImage, ImageSelectorModal },
   props: {
     artwork: {
       type: Object,
@@ -245,16 +247,20 @@ export default {
   border: 2px solid #f5a623;
 }
 
+.circle-loader-container {
+  height: 600px;
+  width: 900px;
+  border: 2px solid #f5a623;
+  background-position: center;
+  margin: 0 auto;
+}
+
 .circle-loader {
   background-repeat: no-repeat;
-  background-position: center;
-  background-size: 900px 600px;
   height: 150px;
   width: 150px;
   // border-radius: 100%;
   position: relative;
-  margin: 0 auto;
-  border: 2px solid #f5a623;
 }
 
 @keyframes spin {
