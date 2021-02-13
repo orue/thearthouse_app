@@ -29,6 +29,7 @@
         <h4>
           Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
         </h4>
+        <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="imageUrl" />
       </div>
     </section>
   </div>
@@ -37,12 +38,13 @@
 <script>
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 
+import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup.vue"
 import { mapState } from "vuex"
 import ViewingRoom from "@/components/frontEnd/artworks/ViewingRoom"
 
 export default {
   name: "ArtworkPreview",
-  components: { ViewingRoom, BreadCrumbs },
+  components: { ViewingRoom, ArtworkCardGroup, BreadCrumbs },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
@@ -54,7 +56,10 @@ export default {
         return state.frontEnd.artworks.artwork
       },
       artworks: (state) => {
-        return state.frontEnd.artworks.artworkPreviewData || []
+        const artworks = state.frontEnd.artworks.artworkPreviewData || []
+        return artworks.map((a) => {
+          return { ...a, url: `${a.url}/preview` }
+        })
       },
       artist: (state) => {
         return state.frontEnd.artworks.artist
