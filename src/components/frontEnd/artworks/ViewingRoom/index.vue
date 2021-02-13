@@ -25,6 +25,7 @@
       </div> -->
       <div class="py-3">
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
+        <ImageSelectorModal />
       </div>
     </div>
     <!-- Wall image selector -->
@@ -40,10 +41,11 @@
 import { mapState } from "vuex"
 import DraggableImage from "./DraggableImage"
 import ImageSelector from "./ImageSelector"
+import ImageSelectorModal from "./ImageSelectorModal"
 
 export default {
   name: "ViewingRoom",
-  components: { ImageSelector, DraggableImage },
+  components: { ImageSelector, DraggableImage, ImageSelectorModal },
   props: {
     artwork: {
       type: Object,
