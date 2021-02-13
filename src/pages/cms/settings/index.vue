@@ -83,7 +83,7 @@
                       <template slot="title"> <i class="ti-shopping-cart" />Auction Outbid</template>
                       <TemplateEditor
                         v-model="auctionOutbidTemplate"
-                        template-name="auctionEndedEmailOptions"
+                        template-name="auctionOutbidEmailOptions"
                         :body="auctionOutbidTemplate"
                         :image-folder="resourceImageFolder"
                       />
