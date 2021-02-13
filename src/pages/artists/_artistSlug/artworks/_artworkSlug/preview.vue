@@ -25,6 +25,10 @@
           @artworkChanged="artworkChanged"
           @wallChanged="wallChanged"
         />
+        <hr />
+        <h4>
+          View on your wall others artworks by: <span class="text-primary">{{ artist.name }}</span>
+        </h4>
       </div>
     </section>
   </div>
