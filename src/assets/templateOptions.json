@@ -56,6 +56,17 @@
     "order.shippingPrice",
     "order.totalPrice"
   ],
+  "auctionOutbidEmailOptions": [
+    "auction.title",
+    "auction.eventStartDate",
+    "auction.eventEndDate",
+    "auction.id",
+    "artwork.url",
+    "artwork.title",
+    "artwork.artist.name",
+    "artwork.artist.slug",
+    "currentBid"
+  ],
   "auctionEndedEmailOptions": [
     "auction.title",
     "auction.eventStartDate",
