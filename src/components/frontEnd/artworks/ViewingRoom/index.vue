@@ -259,8 +259,8 @@ export default {
   background-repeat: no-repeat;
   height: 150px;
   width: 150px;
-  // border-radius: 100%;
   position: relative;
+  top: 112px; // exact center = 225; image by default is half way up from the center, so 112
 }
 
 @keyframes spin {
