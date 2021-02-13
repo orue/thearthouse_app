@@ -27,7 +27,7 @@
         />
         <hr />
         <h4>
-          View on your wall others artworks by: <span class="text-primary">{{ artist.name }}</span>
+          Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
         </h4>
       </div>
     </section>
