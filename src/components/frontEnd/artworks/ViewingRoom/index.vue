@@ -98,7 +98,7 @@ export default {
     },
     artworkImages() {
       return this.artworks.map((a) => {
-        return { imageUrl: a.thumbUrl, id: a.id }
+        return { imageUrl: a.thumbUrl, id: a.id, url: `${a.url}/preview` }
       })
     },
     artworkImageSelectorTitle() {
