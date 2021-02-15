@@ -11,8 +11,6 @@
       title="Upload a picture of your wall"
       hide-footer
     >
-      <SizeForm v-model="size" title="Wall Dimensions" :show-depth="false" />
-
       <ImageCropper
         :title="'Cover Image'"
         :original-server-image-url="imageUrl"
@@ -28,12 +26,11 @@
 </template>
 
 <script>
-import SizeForm from "@/components/cms/artworks/SizeForm.vue"
 import ImageCropper from "./ImageCropper"
 
 export default {
   name: "ImageSelectorModal",
-  components: { SizeForm, ImageCropper },
+  components: { ImageCropper },
   data() {
     return {
       size: { height: 0, width: 0 },
@@ -48,11 +45,7 @@ export default {
       this.$emit("selectWall")
     },
     async updateWallImage(imageUrl) {
-      await this.$store.dispatch("frontEnd/artworks/addWall", {
-        imageUrl,
-        height: this.size.height,
-        width: this.size.width,
-      })
+      console.log("fileUploaded --> updateWallImage")
     },
   },
 }

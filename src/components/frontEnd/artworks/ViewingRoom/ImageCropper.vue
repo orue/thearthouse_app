@@ -1,5 +1,7 @@
 <template>
   <div>
+    <SizeForm v-model="size" title="Wall Dimensions" :show-depth="false" />
+
     <div v-show="!uploading">
       <client-only>
         <Cropper
@@ -41,9 +43,10 @@
 <script>
 const moments = require("@/mixins/moments").default
 import { Cropper, CircleStencil } from "vue-advanced-cropper"
+import SizeForm from "@/components/cms/artworks/SizeForm.vue"
 
 export default {
-  components: { Cropper },
+  components: { SizeForm, Cropper },
   props: {
     targetFolder: {
       type: String,
@@ -94,6 +97,7 @@ export default {
   },
   data() {
     return {
+      size: { height: 0, width: 0 },
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
@@ -191,13 +195,32 @@ export default {
               const relativeImageUrl = result.metadata.ref.fullPath
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
+              self.$store
+                .dispatch("frontEnd/artworks/addWall", {
+                  fileName: self.fileName,
+                  imageUrl: fullImageUrl,
+                  height: self.size.height,
+                  width: self.size.width,
+                })
+                .then((image) => {
+                  if (self.serverImageUrl !== fullImageUrl) {
+                    self.serverImageUrl = fullImageUrl
+                    self.localFileUrl = ""
+                  }
+                  self.uploading = false
+                  self.$snotify.success("Image saved!", {
+                    timeout: 2000,
+                    showProgressBar: false,
+                    closeOnClick: false,
+                    pauseOnHover: true,
+                  })
+                  self.$emit("fileUploaded", image)
+                })
+                .catch((err) => {
+                  console.error(err.message)
+                })
+
               self.uploading = false
-              self.$snotify.success("Image saved!", {
-                timeout: 2000,
-                showProgressBar: false,
-                closeOnClick: false,
-                pauseOnHover: true,
-              })
               self.$emit("fileUploaded", fullImageUrl)
             } else {
               console.error(result)
