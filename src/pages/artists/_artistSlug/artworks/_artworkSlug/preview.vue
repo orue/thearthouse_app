@@ -29,7 +29,11 @@
         <h4>
           Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
         </h4>
-        <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="imageUrl" />
+        <div class="container-fluid">
+          <div class="row b-flex">
+            <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="imageUrl" />
+          </div>
+        </div>
       </div>
     </section>
   </div>

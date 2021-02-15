@@ -257,8 +257,8 @@ export default {
 
 .circle-loader {
   background-repeat: no-repeat;
-  height: 150px;
-  width: 150px;
+  height: 100px;
+  width: 100px;
   position: relative;
   top: 112px; // exact center = 225; image by default is half way up from the center, so 112
 }
