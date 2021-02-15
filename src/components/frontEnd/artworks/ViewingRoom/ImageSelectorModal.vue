@@ -4,7 +4,6 @@
 
     <b-modal
       id="walls-modal"
-      ok-title="Select Wall"
       scrollable
       hide-backdrop
       content-class="shadow"
@@ -74,6 +73,7 @@ export default {
     },
     async updateWallImage(imageUrl) {
       this.$emit("wallChanged", imageUrl)
+      this.$bvModal.hide("walls-modal")
     },
   },
 }
