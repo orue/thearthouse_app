@@ -22,10 +22,34 @@
           />
         </div>
       </b-form-group>
+      <b-container fluid class="p-4 bg-dark">
+        <b-row>
+          <b-col>
+            <b-img
+              thumbnail
+              :src="defaultWall.imageUrl"
+              :class="defaultWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+              width="160px"
+              height="120px"
+              @click="SelectWall(defaultWall)"
+            />
+          </b-col>
+          <b-col>
+            <b-img
+              thumbnail
+              :src="userWall.imageUrl"
+              :class="userWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+              width="160px"
+              height="120px"
+              @click="SelectWall(userWall)"
+            />
+          </b-col>
+        </b-row>
+      </b-container>
 
       <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
-        <b-img
+        <!-- <b-img
           thumbnail
           :src="defaultWall.imageUrl"
           :class="defaultWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
@@ -40,8 +64,10 @@
           width="160px"
           height="120px"
           @click="SelectWall(userWall)"
-        />
+        /> -->
         <ImageSelectorModal :key="userWall.name" :wall="userWall" @wallChanged="WallChanged" />
+      </div>
+      <div class="row b-flex justify-content-around p-2">
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>
     </div>
