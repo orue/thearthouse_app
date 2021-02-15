@@ -26,11 +26,14 @@
           @wallChanged="wallChanged"
         />
         <hr />
-        <h4>
-          Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
-        </h4>
         <div class="container-fluid">
           <div class="row b-flex">
+            <div class="card-title py-4 pl-4">
+              <h4>
+                Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
+              </h4>
+            </div>
+            <!-- TODO: change imageUrl for thumbUrl_265x -->
             <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="imageUrl" />
           </div>
         </div>
