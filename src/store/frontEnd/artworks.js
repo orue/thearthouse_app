@@ -63,7 +63,9 @@ export const actions = {
   async addWall({ commit, state }, { imageUrl, height, width }) {
     try {
       const response = await this.$axios.post("/resources/walls", { imageUrl, height, width })
-      commit("setWall", response.data)
+      const wall = response.data
+      commit("setWall", wall)
+      return wall
     } catch (error) {
       console.error(error)
     }

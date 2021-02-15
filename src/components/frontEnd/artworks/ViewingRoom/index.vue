@@ -25,6 +25,22 @@
 
       <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
+        <b-img
+          thumbnail
+          :src="defaultWall.imageUrl"
+          :class="defaultWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+          width="160px"
+          height="120px"
+          @click="SelectWall(defaultWall)"
+        />
+        <b-img
+          thumbnail
+          :src="userWall.imageUrl"
+          :class="userWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+          width="160px"
+          height="120px"
+          @click="SelectWall(userWall)"
+        />
         <ImageSelectorModal />
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>
@@ -91,7 +107,16 @@ export default {
       userId: (state) => {
         return state.user.user.id || ""
       },
+      user: (state) => {
+        return state.user.user || {}
+      },
     }),
+    defaultWall() {
+      return this.walls[0] || {}
+    },
+    userWall() {
+      return this.user.wall || {}
+    },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
     },
@@ -124,7 +149,24 @@ export default {
         })
       })
     },
-    selectedWallImage() {
+  },
+  mounted() {
+    this.selectedWallImage = this.defaultWall
+
+    if (this.artwork.images) {
+      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
+      this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+    } else {
+      console.error(`artwork image not found for ${this.artwork.title}`)
+    }
+    this.refreshRelativeDimensions(true)
+  },
+  methods: {
+    SelectWall(image) {
+      this.selectedWallImage = image
+      this.RefreshWall()
+    },
+    RefreshWall() {
       this.loadingImage = true
       this.$nextTick().then(() => {
         this.$emit("wallChanged", this.selectedWallImage)
@@ -139,19 +181,6 @@ export default {
         })
       })
     },
-  },
-  mounted() {
-    this.selectedWallImage = this.walls[0]
-
-    if (this.artwork.images) {
-      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
-      this.selectedArtworkImage = { coverImage, id: this.artwork.id }
-    } else {
-      console.error(`artwork image not found for ${this.artwork.title}`)
-    }
-    this.refreshRelativeDimensions(true)
-  },
-  methods: {
     refreshRelativeDimensions(reCenterImage) {
       const wallImageHeight = this.wall.imageDimensions.height
       const wallImageWidth = this.wall.imageDimensions.width
@@ -270,5 +299,9 @@ export default {
   100% {
     transform: rotate(360deg);
   }
+}
+
+.SelectedImage {
+  border: 2px solid black;
 }
 </style>

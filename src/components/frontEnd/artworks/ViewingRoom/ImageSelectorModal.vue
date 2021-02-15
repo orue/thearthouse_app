@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-button variant="primary" @click="showModal"> <i class="fas fa-eye" /> View on your wall </b-button>
+    <b-button variant="primary" @click="showModal"> <i class="fas fa-eye" /> Upload your wall </b-button>
 
     <b-modal
       id="walls-modal"
@@ -41,11 +41,9 @@ export default {
     showModal() {
       this.$bvModal.show("walls-modal")
     },
-    selectWall() {
-      this.$emit("selectWall")
-    },
     async updateWallImage(imageUrl) {
       console.log("fileUploaded --> updateWallImage")
+      this.$emit("wallChanged", imageUrl)
     },
   },
 }
