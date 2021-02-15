@@ -20,7 +20,6 @@
         :show-choose-image-button="true"
         submit-button-text="Upload"
         :aspect-ratio="4 / 3"
-        cover-image-action="frontEnd/artworks/addWall"
         :cropped-file-suffix="'_cropped'"
         @fileUploaded="updateWallImage"
       />
@@ -30,7 +29,7 @@
 
 <script>
 import SizeForm from "@/components/cms/artworks/SizeForm.vue"
-import ImageCropper from "@/components/UI/ImageCropper"
+import ImageCropper from "./ImageCropper"
 
 export default {
   name: "ImageSelectorModal",
@@ -48,9 +47,12 @@ export default {
     selectWall() {
       this.$emit("selectWall")
     },
-    updateWallImage(image) {
-      console.log("updateWallImage")
-      console.log({ image, imageUrl: this.imageUrl, size: this.size })
+    async updateWallImage(imageUrl) {
+      await this.$store.dispatch("frontEnd/artworks/addWall", {
+        imageUrl,
+        height: this.size.height,
+        width: this.size.width,
+      })
     },
   },
 }
