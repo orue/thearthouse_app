@@ -34,7 +34,7 @@
               </h4>
             </div>
             <!-- TODO: change imageUrl for thumbUrl_265x -->
-            <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="imageUrl" />
+            <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="thumbUrl" />
           </div>
         </div>
       </div>
