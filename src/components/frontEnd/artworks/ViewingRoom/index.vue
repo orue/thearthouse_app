@@ -90,7 +90,6 @@ export default {
       y: 0,
       wallImageDivHeight: 600,
       wallImageDivWidth: 900,
-      selectedArtworkImage: {},
       selectedWallImage: {},
       currentPosition: {},
       loadingImage: false,
@@ -133,29 +132,13 @@ export default {
       return `Artwork${artistName}`
     },
   },
-  watch: {
-    selectedArtworkImage() {
-      this.loadingImage = true
-      this.$nextTick().then(() => {
-        this.$emit("artworkChanged", this.selectedArtworkImage)
-        this.$nextTick().then(() => {
-          this.refreshRelativeDimensions(true)
-          setTimeout(
-            function () {
-              this.loadingImage = false
-            }.bind(this),
-            1000
-          )
-        })
-      })
-    },
-  },
   mounted() {
     this.selectedWallImage = this.defaultWall
 
     if (this.artwork.images) {
       const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
-      this.selectedArtworkImage = { coverImage, id: this.artwork.id }
+      const selectedArtworkImage = { coverImage, id: this.artwork.id }
+      this.$emit("artworkChanged", selectedArtworkImage)
     } else {
       console.error(`artwork image not found for ${this.artwork.title}`)
     }
