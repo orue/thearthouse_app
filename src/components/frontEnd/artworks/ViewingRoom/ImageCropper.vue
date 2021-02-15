@@ -1,6 +1,6 @@
 <template>
   <div>
-    <SizeForm v-model="size" title="Wall Dimensions" :show-depth="false" />
+    <SizeForm :key="editedSize.height" v-model="editedSize" title="Wall Dimensions" :show-depth="false" />
 
     <div v-show="!uploading">
       <client-only>
@@ -87,6 +87,10 @@ export default {
         return "rectangle-stencil"
       },
     },
+    size: {
+      type: Object,
+      required: true,
+    },
     submitButtonText: {
       type: String,
       required: false,
@@ -97,7 +101,7 @@ export default {
   },
   data() {
     return {
-      size: { height: 0, width: 0 },
+      editedSize: { height: 0, width: 0 },
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
@@ -145,19 +149,27 @@ export default {
   },
   watch: {
     originalServerImageUrl() {
-      this.serverImageUrl = this.originalServerImageUrl
-      this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
+      this.refreshData()
+    },
+    size() {
+      this.refreshData()
     },
   },
   mounted() {
-    if (this.originalServerImageUrl) {
-      this.serverImageUrl = this.originalServerImageUrl
-      this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
-    }
+    this.refreshData()
   },
+
   methods: {
+    refreshData() {
+      if (this.originalServerImageUrl) {
+        this.serverImageUrl = this.originalServerImageUrl
+        this.fileName = this.serverImageUrl.split("/").pop()
+        this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
+      }
+      if (this.size) {
+        this.editedSize = { ...this.size }
+      }
+    },
     chooseImage(event) {
       const input = event.target
       // Ensure that you have a file before attempting to read it
@@ -199,8 +211,8 @@ export default {
                 .dispatch("frontEnd/artworks/addWall", {
                   fileName: self.fileName,
                   imageUrl: fullImageUrl,
-                  height: self.size.height,
-                  width: self.size.width,
+                  height: self.editedSize.height,
+                  width: self.editedSize.width,
                 })
                 .then((image) => {
                   if (self.serverImageUrl !== fullImageUrl) {
