@@ -3,7 +3,7 @@
     <b-form-group>
       <b-input-group>
         <b-input-group-text slot="prepend" class="bg-secondary text-white">
-          <span>Height - Width{{ showDepth ? " - Depth" : "" }}</span>
+          <span>Height - Width{{ showDepth ? " - Depth" : "" }} (inches)</span>
         </b-input-group-text>
         <b-form-input v-model="size.height" placeholder="Height" @input="emitInput" />
         <b-form-input v-model="size.width" placeholder="Width" @input="emitInput" />
