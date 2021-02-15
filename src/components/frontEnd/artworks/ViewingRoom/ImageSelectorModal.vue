@@ -73,7 +73,6 @@ export default {
       this.$bvModal.show("walls-modal")
     },
     async updateWallImage(imageUrl) {
-      console.log("fileUploaded --> updateWallImage")
       this.$emit("wallChanged", imageUrl)
     },
   },

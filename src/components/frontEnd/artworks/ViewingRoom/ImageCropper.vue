@@ -1,6 +1,6 @@
 <template>
   <div>
-    <SizeForm :key="editedSize.height" v-model="editedSize" title="Wall Dimensions" :show-depth="false" />
+    <SizeForm :key="editedSize.key" v-model="editedSize" title="Wall Dimensions" :show-depth="false" />
 
     <div v-show="!uploading">
       <client-only>
@@ -167,7 +167,7 @@ export default {
         this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
       }
       if (this.size) {
-        this.editedSize = { ...this.size }
+        this.editedSize = { ...this.size, key: this.height * this.width }
       }
     },
     chooseImage(event) {

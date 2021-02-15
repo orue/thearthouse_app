@@ -41,7 +41,7 @@
           height="120px"
           @click="SelectWall(userWall)"
         />
-        <ImageSelectorModal :key="userWall.name" :wall="userWall" />
+        <ImageSelectorModal :key="userWall.name" :wall="userWall" @wallChanged="WallChanged" />
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>
     </div>
@@ -235,6 +235,9 @@ export default {
     },
     imageMoved(position) {
       this.currentPosition = position
+    },
+    async WallChanged() {
+      await this.refreshRelativeDimensions(true)
     },
   },
 }
