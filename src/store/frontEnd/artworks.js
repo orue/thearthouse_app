@@ -60,6 +60,17 @@ export const actions = {
       })
   },
 
+  async addWall({ commit, state }, { imageUrl, height, width }) {
+    try {
+      const response = await this.$axios.post("/resources/walls", { imageUrl, height, width })
+      const wall = response.data
+      commit("setWall", wall)
+      return wall
+    } catch (error) {
+      console.error(error)
+    }
+  },
+
   async placeBid({ commit, state }, { auctionId, bid }) {
     try {
       const payload = { auctionId, bid }

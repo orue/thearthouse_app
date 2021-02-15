@@ -28,7 +28,7 @@
           <b-input-group-append>
             <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
               <i class="fa fa-upload btn-icon-prepend" aria-hidden="true" />
-              <span>Update</span>
+              <span>{{ submitButtonText }}</span>
             </b-button>
           </b-input-group-append>
         </b-input-group>
@@ -86,6 +86,13 @@ export default {
       required: false,
       default() {
         return "rectangle-stencil"
+      },
+    },
+    submitButtonText: {
+      type: String,
+      required: false,
+      default() {
+        return "Update"
       },
     },
   },

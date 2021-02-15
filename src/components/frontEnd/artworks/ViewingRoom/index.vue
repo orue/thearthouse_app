@@ -1,8 +1,10 @@
 <template>
   <div class="row">
-    <!-- Artwork Image selector -->
+    <!-- Viewing room wall-->
     <div class="col-12">
-      <div v-show="loadingImage" class="circle-loader" />
+      <div v-show="loadingImage" class="circle-loader-container">
+        <div class="circle-loader" />
+      </div>
 
       <b-form-group v-show="!loadingImage">
         <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
@@ -20,17 +22,35 @@
           />
         </div>
       </b-form-group>
-      <!-- <div class="p-2">
-        <ImageSelector v-model="selectedArtworkImage" :images="artworkImages" />
-      </div> -->
-      <div class="py-3">
+
+      <!-- button row -->
+      <div class="row b-flex justify-content-around p-2">
+        <b-img
+          thumbnail
+          :src="defaultWall.imageUrl"
+          :class="defaultWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+          width="160px"
+          height="120px"
+          @click="SelectWall(defaultWall)"
+        />
+        <b-img
+          thumbnail
+          :src="userWall.imageUrl"
+          :class="userWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+          width="160px"
+          height="120px"
+          @click="SelectWall(userWall)"
+        />
+        <ImageSelectorModal />
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>
     </div>
+
     <!-- Wall image selector -->
     <!-- <div class="col-2 d-flex align-items-stretch">
       <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
     </div> -->
+
     <div class="col-1 d-flex align-items-stretch" />
     <a id="downloadImage" download hidden />
   </div>
@@ -39,11 +59,11 @@
 <script>
 import { mapState } from "vuex"
 import DraggableImage from "./DraggableImage"
-import ImageSelector from "./ImageSelector"
+import ImageSelectorModal from "./ImageSelectorModal"
 
 export default {
   name: "ViewingRoom",
-  components: { ImageSelector, DraggableImage },
+  components: { DraggableImage, ImageSelectorModal },
   props: {
     artwork: {
       type: Object,
@@ -70,7 +90,6 @@ export default {
       y: 0,
       wallImageDivHeight: 600,
       wallImageDivWidth: 900,
-      selectedArtworkImage: {},
       selectedWallImage: {},
       currentPosition: {},
       loadingImage: false,
@@ -87,7 +106,16 @@ export default {
       userId: (state) => {
         return state.user.user.id || ""
       },
+      user: (state) => {
+        return state.user.user || {}
+      },
     }),
+    defaultWall() {
+      return this.walls[0] || {}
+    },
+    userWall() {
+      return this.user.wall || {}
+    },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
     },
@@ -96,7 +124,7 @@ export default {
     },
     artworkImages() {
       return this.artworks.map((a) => {
-        return { imageUrl: a.thumbUrl, id: a.id }
+        return { imageUrl: a.thumbUrl, id: a.id, url: `${a.url}/preview` }
       })
     },
     artworkImageSelectorTitle() {
@@ -104,23 +132,24 @@ export default {
       return `Artwork${artistName}`
     },
   },
-  watch: {
-    selectedArtworkImage() {
-      this.loadingImage = true
-      this.$nextTick().then(() => {
-        this.$emit("artworkChanged", this.selectedArtworkImage)
-        this.$nextTick().then(() => {
-          this.refreshRelativeDimensions(true)
-          setTimeout(
-            function () {
-              this.loadingImage = false
-            }.bind(this),
-            1000
-          )
-        })
-      })
+  mounted() {
+    this.selectedWallImage = this.defaultWall
+
+    if (this.artwork.images) {
+      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
+      const selectedArtworkImage = { coverImage, id: this.artwork.id }
+      this.$emit("artworkChanged", selectedArtworkImage)
+    } else {
+      console.error(`artwork image not found for ${this.artwork.title}`)
+    }
+    this.refreshRelativeDimensions(true)
+  },
+  methods: {
+    SelectWall(image) {
+      this.selectedWallImage = image
+      this.RefreshWall()
     },
-    selectedWallImage() {
+    RefreshWall() {
       this.loadingImage = true
       this.$nextTick().then(() => {
         this.$emit("wallChanged", this.selectedWallImage)
@@ -135,19 +164,6 @@ export default {
         })
       })
     },
-  },
-  mounted() {
-    this.selectedWallImage = this.walls[0]
-
-    if (this.artwork.images) {
-      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
-      this.selectedArtworkImage = { coverImage, id: this.artwork.id }
-    } else {
-      console.error(`artwork image not found for ${this.artwork.title}`)
-    }
-    this.refreshRelativeDimensions(true)
-  },
-  methods: {
     refreshRelativeDimensions(reCenterImage) {
       const wallImageHeight = this.wall.imageDimensions.height
       const wallImageWidth = this.wall.imageDimensions.width
@@ -243,16 +259,20 @@ export default {
   border: 2px solid #f5a623;
 }
 
+.circle-loader-container {
+  height: 600px;
+  width: 900px;
+  border: 2px solid #f5a623;
+  background-position: center;
+  margin: 0 auto;
+}
+
 .circle-loader {
   background-repeat: no-repeat;
-  background-position: center;
-  background-size: 900px 600px;
-  height: 150px;
-  width: 150px;
-  // border-radius: 100%;
+  height: 100px;
+  width: 100px;
   position: relative;
-  margin: 0 auto;
-  border: 2px solid #f5a623;
+  top: 112px; // exact center = 225; image by default is half way up from the center, so 112
 }
 
 @keyframes spin {
@@ -262,5 +282,9 @@ export default {
   100% {
     transform: rotate(360deg);
   }
+}
+
+.SelectedImage {
+  border: 2px solid black;
 }
 </style>
