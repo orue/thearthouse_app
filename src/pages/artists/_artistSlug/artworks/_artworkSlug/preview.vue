@@ -108,4 +108,11 @@ export default {
   // background: #222222;
   background: #df8023;
 }
+@media (min-width: 34em) {
+  .card-columns {
+    -webkit-column-count: 3;
+    -moz-column-count: 3;
+    column-count: 4;
+  }
+}
 </style>
