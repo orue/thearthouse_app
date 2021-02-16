@@ -33,7 +33,6 @@
                 Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
               </h4>
             </div>
-            <!-- TODO: change imageUrl for thumbUrl_265x -->
             <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="thumbUrl" />
           </div>
         </div>
@@ -108,5 +107,12 @@ export default {
 .section-title h2 .dot::before {
   // background: #222222;
   background: #df8023;
+}
+@media (min-width: 34em) {
+  .card-columns {
+    -webkit-column-count: 3;
+    -moz-column-count: 3;
+    column-count: 4;
+  }
 }
 </style>

@@ -22,11 +22,13 @@
           />
         </div>
       </b-form-group>
-      <b-container fluid class="p-4 bg-dark">
+      <!-- Walls -->
+      <div v-show="userWall" class="fluid p-4 bg-light">
         <b-row>
           <b-col>
             <b-img
               thumbnail
+              center
               :src="defaultWall.imageUrl"
               :class="defaultWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
               width="160px"
@@ -37,6 +39,7 @@
           <b-col>
             <b-img
               thumbnail
+              center
               :src="userWall.imageUrl"
               :class="userWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
               width="160px"
@@ -45,26 +48,10 @@
             />
           </b-col>
         </b-row>
-      </b-container>
+      </div>
 
       <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
-        <!-- <b-img
-          thumbnail
-          :src="defaultWall.imageUrl"
-          :class="defaultWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
-          width="160px"
-          height="120px"
-          @click="SelectWall(defaultWall)"
-        />
-        <b-img
-          thumbnail
-          :src="userWall.imageUrl"
-          :class="userWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
-          width="160px"
-          height="120px"
-          @click="SelectWall(userWall)"
-        /> -->
         <ImageSelectorModal />
       </div>
       <div class="row b-flex justify-content-around p-2">
