@@ -257,7 +257,7 @@ export default {
     },
     WallChanged({ imageUrl, size }) {
       console.log("viewingRoom index WallChanged", { imageUrl, size })
-      this.$emit("wallChanged", this.selectedWallImage)
+      this.SelectWall(this.userWall)
     },
     async DeleteUserWall() {
       try {
