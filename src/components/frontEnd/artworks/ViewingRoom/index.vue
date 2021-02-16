@@ -23,7 +23,7 @@
         </div>
       </b-form-group>
       <!-- Walls -->
-      <div v-show="userWall" class="fluid p-4 bg-light">
+      <div v-show="hasUserWall" class="fluid p-4 bg-light">
         <b-row>
           <b-col>
             <b-img
@@ -56,6 +56,9 @@
       </div>
       <div class="row b-flex justify-content-around p-2">
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
+      </div>
+      <div v-show="hasUserWall" class="row b-flex justify-content-around p-2">
+        <b-button variant="primary" @click="DeleteUserWall"> <i class="fas fa-download" /> Clear Wall </b-button>
       </div>
     </div>
     <div class="col-1 d-flex align-items-stretch" />
@@ -122,6 +125,9 @@ export default {
     },
     userWall() {
       return this.user.wall || {}
+    },
+    hasUserWall() {
+      return this.userWall && this.userWall.imageUrl
     },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
@@ -251,7 +257,17 @@ export default {
     },
     WallChanged({ imageUrl, size }) {
       console.log("viewingRoom index WallChanged", { imageUrl, size })
-      this.$emit("wallChanged", this.selectedWallImage)
+      this.SelectWall(this.userWall)
+    },
+    async DeleteUserWall() {
+      try {
+        await this.$store.dispatch("user/deleteUserWall")
+        this.SelectWall(this.defaultWall)
+        this.$snotify.success("Successfully deleted your wall data")
+      } catch (error) {
+        console.error(error)
+        this.$snotify.error("An error occurred when deleting your wall data")
+      }
     },
   },
 }
