@@ -201,7 +201,7 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
               self.$store
-                .dispatch("frontEnd/artworks/setWall", {
+                .dispatch("user/setWall", {
                   fileName: self.fileName,
                   imageUrl: fullImageUrl,
                   height: self.editedSize.height,
