@@ -1,6 +1,6 @@
 <template>
   <div>
-    <SizeForm v-model="size" title="Wall Dimensions" :show-depth="false" />
+    <SizeForm :key="editedSize.key" v-model="editedSize" title="Wall Dimensions" :show-depth="false" />
 
     <div v-show="!uploading">
       <client-only>
@@ -36,7 +36,9 @@
         </b-input-group>
       </div>
     </div>
-    <div v-show="uploading" class="circle-loader" />
+    <div class="circle-loader-container">
+      <div v-show="uploading" class="circle-loader" />
+    </div>
   </div>
 </template>
 
@@ -73,19 +75,16 @@ export default {
         return true
       },
     },
-    croppedFileSuffix: {
-      type: String,
-      required: false,
-      default() {
-        return ""
-      },
-    },
     stencilType: {
       type: String,
       required: false,
       default() {
         return "rectangle-stencil"
       },
+    },
+    size: {
+      type: Object,
+      required: true,
     },
     submitButtonText: {
       type: String,
@@ -97,7 +96,7 @@ export default {
   },
   data() {
     return {
-      size: { height: 0, width: 0 },
+      editedSize: { height: 0, width: 0 },
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
@@ -145,19 +144,27 @@ export default {
   },
   watch: {
     originalServerImageUrl() {
-      this.serverImageUrl = this.originalServerImageUrl
-      this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
+      this.refreshData()
+    },
+    size() {
+      this.refreshData()
     },
   },
   mounted() {
-    if (this.originalServerImageUrl) {
-      this.serverImageUrl = this.originalServerImageUrl
-      this.fileName = this.serverImageUrl.split("/").pop()
-      this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
-    }
+    this.refreshData()
   },
+
   methods: {
+    refreshData() {
+      if (this.originalServerImageUrl) {
+        this.serverImageUrl = this.originalServerImageUrl
+        this.fileName = this.serverImageUrl.split("/").pop()
+        this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
+      }
+      if (this.size) {
+        this.editedSize = { ...this.size, key: (this.size.key || 0) + 1 }
+      }
+    },
     chooseImage(event) {
       const input = event.target
       // Ensure that you have a file before attempting to read it
@@ -174,9 +181,7 @@ export default {
     },
     uploadImage() {
       const rootUrl = "https://storage.googleapis.com"
-      const ts = moments.TimeStamp(Date.now())
-
-      const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}_${ts}.${this.fileExtension}`
+      const targetPath = `${this.targetFolder}/${this.baseFileName}.${this.fileExtension}`
 
       const fireStorage = require("firebase/app").storage()
       const bucketName = fireStorage.ref().bucket
@@ -196,11 +201,11 @@ export default {
               const fullImageUrl = `${rootUrl}/${bucketName}/${relativeImageUrl}`
 
               self.$store
-                .dispatch("frontEnd/artworks/addWall", {
+                .dispatch("frontEnd/artworks/setWall", {
                   fileName: self.fileName,
                   imageUrl: fullImageUrl,
-                  height: self.size.height,
-                  width: self.size.width,
+                  height: self.editedSize.height,
+                  width: self.editedSize.width,
                 })
                 .then((image) => {
                   if (self.serverImageUrl !== fullImageUrl) {
@@ -214,14 +219,12 @@ export default {
                     closeOnClick: false,
                     pauseOnHover: true,
                   })
-                  self.$emit("fileUploaded", image)
+                  self.$emit("fileUploaded", { imageUrl: fullImageUrl, size: self.editedSize })
                 })
                 .catch((err) => {
                   console.error(err.message)
                 })
-
               self.uploading = false
-              self.$emit("fileUploaded", fullImageUrl)
             } else {
               console.error(result)
               return Promise.reject(result)
@@ -245,6 +248,10 @@ export default {
   min-width: 300px;
   width: 100%;
   height: 300px;
+}
+.circle-loader-container {
+  height: 300px;
+  width: 100%;
 }
 .circle-loader {
   width: 120px;

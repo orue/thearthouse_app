@@ -52,18 +52,12 @@
 
       <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
-        <ImageSelectorModal />
+        <ImageSelectorModal :key="userWall.name" :wall="userWall" @wallChanged="WallChanged" />
       </div>
       <div class="row b-flex justify-content-around p-2">
         <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
       </div>
     </div>
-
-    <!-- Wall image selector -->
-    <!-- <div class="col-2 d-flex align-items-stretch">
-      <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
-    </div> -->
-
     <div class="col-1 d-flex align-items-stretch" />
     <a id="downloadImage" download hidden />
   </div>
@@ -254,6 +248,10 @@ export default {
     },
     imageMoved(position) {
       this.currentPosition = position
+    },
+    WallChanged({ imageUrl, size }) {
+      console.log("viewingRoom index WallChanged", { imageUrl, size })
+      this.$emit("wallChanged", this.selectedWallImage)
     },
   },
 }
