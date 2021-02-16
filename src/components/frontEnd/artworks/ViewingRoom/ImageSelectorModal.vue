@@ -18,9 +18,8 @@
         :show-choose-image-button="true"
         submit-button-text="Upload"
         :aspect-ratio="4 / 3"
-        :cropped-file-suffix="'_cropped'"
         :size="size"
-        @fileUploaded="updateWallImage"
+        @fileUploaded="UpdateWall"
       />
     </b-modal>
   </div>
@@ -71,8 +70,8 @@ export default {
     showModal() {
       this.$bvModal.show("walls-modal")
     },
-    async updateWallImage(imageUrl) {
-      this.$emit("wallChanged", imageUrl)
+    async UpdateWall({ imageUrl, size }) {
+      this.$emit("wallChanged", { imageUrl, size })
       this.$bvModal.hide("walls-modal")
     },
   },

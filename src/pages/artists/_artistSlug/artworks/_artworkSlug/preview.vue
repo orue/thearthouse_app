@@ -33,7 +33,6 @@
                 Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
               </h4>
             </div>
-            <!-- TODO: change imageUrl for thumbUrl_265x -->
             <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="thumbUrl" />
           </div>
         </div>

@@ -262,8 +262,9 @@ export default {
     imageMoved(position) {
       this.currentPosition = position
     },
-    async WallChanged() {
-      await this.refreshRelativeDimensions(true)
+    WallChanged({ imageUrl, size }) {
+      console.log("viewingRoom index WallChanged", { imageUrl, size })
+      this.$emit("wallChanged", this.selectedWallImage)
     },
   },
 }
