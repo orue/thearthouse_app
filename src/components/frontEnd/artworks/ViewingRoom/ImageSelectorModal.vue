@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-button variant="primary" @click="showModal"> <i class="fas fa-eye" /> Upload your wall </b-button>
+    <a href="#" class="btn text-primary" @click="showModal"> <i class="fas fa-upload" /> Upload your room </a>
 
     <b-modal
       id="walls-modal"
