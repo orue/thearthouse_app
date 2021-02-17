@@ -24,6 +24,7 @@
       </b-form-group>
       <!-- Walls -->
       <div v-show="hasUserWall" class="fluid p-4 bg-light">
+        <h5 class="text-uppercase text-center">Select room</h5>
         <b-row>
           <b-col>
             <b-img
@@ -53,12 +54,8 @@
       <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
         <ImageSelectorModal :key="userWall.name" :wall="userWall" @wallChanged="WallChanged" />
-      </div>
-      <div class="row b-flex justify-content-around p-2">
-        <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
-      </div>
-      <div v-show="hasUserWall" class="row b-flex justify-content-around p-2">
-        <b-button variant="primary" @click="DeleteUserWall"> <i class="fas fa-download" /> Clear Wall </b-button>
+        <a href="#" class="btn text-primary" @click="DeleteUserWall"> <i class="fas fa-trash-alt" /> Remove your room </a>
+        <a href="#" class="btn text-primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </a>
       </div>
     </div>
     <div class="col-1 d-flex align-items-stretch" />
