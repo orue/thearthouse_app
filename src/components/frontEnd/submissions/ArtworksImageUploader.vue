@@ -133,7 +133,6 @@ export default {
           this.$emit("fileUploadError", fileName)
           const errorMessage = `${fileName}: ${error.message}`
           this.$snotify.error(errorMessage, "", { timeout: 0, closeOnClick: true })
-          console.error(error)
           messages.LogError(this.$axios, "submission artwork image upload error", error, { file })
         }
         this.$refs.dropzone.removeFile(file)
