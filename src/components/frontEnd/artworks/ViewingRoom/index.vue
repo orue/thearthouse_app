@@ -59,7 +59,9 @@
           :modal-button-text="hasUserWall ? 'Edit your room' : 'Upload your room'"
           @wallChanged="WallChanged"
         />
-        <a href="#" class="btn text-primary" @click="DeleteUserWall"> <i class="fas fa-trash-alt" /> Remove your room </a>
+        <a v-show="hasUserWall" href="#" class="btn text-primary" @click="DeleteUserWall">
+          <i class="fas fa-trash-alt" /> Remove your room
+        </a>
         <a href="#" class="btn text-primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </a>
       </div>
     </div>
@@ -151,6 +153,9 @@ export default {
       return `Artwork${artistName}`
     },
   },
+  created() {
+    this.loadingImage = true
+  },
   mounted() {
     this.refreshRelativeDimensions(true)
   },
@@ -174,6 +179,7 @@ export default {
       })
     },
     refreshRelativeDimensions(reCenterImage) {
+      this.loadingImage = true
       const wallImageHeight = this.selectedWallImage.imageDimensions.height
       const wallImageWidth = this.selectedWallImage.imageDimensions.width
       const wallAspectRatio = wallImageWidth / wallImageHeight
@@ -198,8 +204,10 @@ export default {
         this.currentPosition.top = this.y
         this.currentPosition.clip = { left: 0, top: 0, right: this.artworkWidthOnScreen, bottom: this.artworkHeightOnScreen }
       }
+      this.loadingImage = false
     },
     async saveImageOnWall() {
+      this.loadingImage = true
       let wallImage, artworkImageOnScreen, wallImageExtension, targetImageName, targetImageUrl
       try {
         wallImage = {
@@ -236,6 +244,7 @@ export default {
         })
         this.$snotify.error(error.message)
       }
+      this.loadingImage = false
     },
     async downloadImage(targetImageUrl, targetImageName) {
       const fireStorage = require("firebase/app").storage()
