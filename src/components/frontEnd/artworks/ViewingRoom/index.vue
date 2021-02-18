@@ -53,7 +53,12 @@
 
       <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
-        <ImageSelectorModal :key="userWall.name" :wall="userWall" @wallChanged="WallChanged" />
+        <ImageSelectorModal
+          :key="userWall.name"
+          :wall="userWall"
+          :modal-button-text="hasUserWall ? 'Edit your room' : 'Upload your room'"
+          @wallChanged="WallChanged"
+        />
         <a href="#" class="btn text-primary" @click="DeleteUserWall"> <i class="fas fa-trash-alt" /> Remove your room </a>
         <a href="#" class="btn text-primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </a>
       </div>
