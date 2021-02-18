@@ -22,6 +22,7 @@
 import Dropzone from "nuxt-dropzone"
 import "nuxt-dropzone/dropzone.css"
 import ArtworksImageSelector from "./ArtworksImageSelector.vue"
+import messages from "@/mixins/Messages"
 
 export default {
   name: "ImageUploader",
@@ -130,8 +131,9 @@ export default {
           this.$emit("fileUploadFinished", newImage)
         } catch (error) {
           this.$emit("fileUploadError", fileName)
-          this.$snotify.error(error.message)
-          console.error(error)
+          const errorMessage = `${fileName}: ${error.message}`
+          this.$snotify.error(errorMessage, "", { timeout: 0, closeOnClick: true })
+          messages.LogError(this.$axios, "submission artwork image upload error", error, { file })
         }
         this.$refs.dropzone.removeFile(file)
       }

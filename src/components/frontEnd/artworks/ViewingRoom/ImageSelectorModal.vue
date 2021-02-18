@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a href="#" class="btn text-primary" @click="showModal"> <i class="fas fa-upload" /> Upload your room </a>
+    <a href="#" class="btn text-primary" @click="showModal"> <i class="fas fa-upload" /> {{ modalButtonText }} </a>
 
     <b-modal
       id="walls-modal"
@@ -33,6 +33,13 @@ export default {
   components: { ImageCropper },
   props: {
     wall: { type: Object, required: true },
+    modalButtonText: {
+      type: String,
+      required: false,
+      default() {
+        return "Upload your room"
+      },
+    },
   },
   data() {
     return {
