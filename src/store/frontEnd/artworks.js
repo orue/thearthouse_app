@@ -20,7 +20,6 @@ export const actions = {
 
   async fetchViewingRoomData({ commit, state }, artistSlug) {
     const url = `/artists/${artistSlug}/artworks/viewingRoom`
-    console.log({ url })
     await this.$axios
       .get(url)
       .then((res) => {
@@ -36,7 +35,6 @@ export const actions = {
 
   async fetchArtworkBySlug({ commit }, { artistSlug, artworkSlug }) {
     const url = `/artists/${artistSlug}/artworks/${artworkSlug}`
-    console.log({ url })
     await this.$axios
       .get(url)
       .then((res) => {
