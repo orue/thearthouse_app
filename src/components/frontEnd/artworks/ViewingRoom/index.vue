@@ -158,8 +158,10 @@ export default {
   },
   methods: {
     async SelectWall(image) {
+      this.loadingImage = true
       await this.$store.dispatch("frontEnd/viewingRoom/selectWall", image)
-      this.RefreshWall()
+      await this.RefreshWall()
+      this.loadingImage = false
     },
     RefreshWall() {
       this.loadingImage = true
