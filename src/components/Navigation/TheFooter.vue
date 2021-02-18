@@ -125,9 +125,8 @@ export default {
         .post("/subscribe", { email: this.email })
         .then((result) => {
           this.$snotify.success("Success!", {
-            timeout: 2000,
-            showProgressBar: false,
-            closeOnClick: false,
+            timeout: 10000,
+            closeOnClick: true,
             pauseOnHover: true,
           })
         })
@@ -138,9 +137,8 @@ export default {
 
           console.error(response)
           this.$snotify.error(message, {
-            timeout: 2000,
-            showProgressBar: false,
-            closeOnClick: false,
+            timeout: 10000,
+            closeOnClick: true,
             pauseOnHover: true,
           })
         })
