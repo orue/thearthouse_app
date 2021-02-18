@@ -67,6 +67,7 @@
 import { mapState } from "vuex"
 import DraggableImage from "./DraggableImage"
 import ImageSelectorModal from "./ImageSelectorModal"
+import messages from "@/mixins/Messages"
 
 export default {
   name: "ViewingRoom",
@@ -194,31 +195,42 @@ export default {
       }
     },
     async saveImageOnWall() {
-      const wallImage = {
-        imageUrl: this.selectedWallImage.imageUrl,
-        widthOnScreen: this.wallImageDivWidth,
-        heightOnScreen: this.wallImageDivHeight,
-        absoluteWidth: this.selectedWallImage.imageDimensions.width,
-        absoluteHeight: this.selectedWallImage.imageDimensions.height,
+      let wallImage, artworkImageOnScreen, wallImageExtension, targetImageName, targetImageUrl
+      try {
+        wallImage = {
+          imageUrl: this.selectedWallImage.imageUrl,
+          widthOnScreen: this.wallImageDivWidth,
+          heightOnScreen: this.wallImageDivHeight,
+          absoluteWidth: this.selectedWallImage.imageDimensions.width,
+          absoluteHeight: this.selectedWallImage.imageDimensions.height,
+        }
+        artworkImageOnScreen = {
+          imageUrl: this.selectedArtworkImage.imageUrl,
+          width: this.artworkWidthOnScreen,
+          height: this.artworkHeightOnScreen,
+          x: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
+          y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
+          clip: this.currentPosition.clip,
+        }
+        wallImageExtension = this.selectedWallImage.imageUrl.split(".").pop()
+        targetImageName = `${this.artistName}-${this.artwork.slug}-${this.selectedWallImage.name}.${wallImageExtension}`
+        targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
+        await this.$store.dispatch("frontEnd/viewingRoom/saveImageOnWall", {
+          artworkImageOnScreen,
+          wallImage,
+          targetImageUrl,
+        })
+        await this.downloadImage(targetImageUrl, targetImageName)
+      } catch (error) {
+        messages.LogError(this.$axios, "viewingRoom saveImageOnWall error", error, {
+          wallImage,
+          artworkImageOnScreen,
+          wallImageExtension,
+          targetImageName,
+          targetImageUrl,
+        })
+        this.$snotify.error(error.message)
       }
-      const artworkImageOnScreen = {
-        imageUrl: this.selectedArtworkImage.imageUrl,
-        width: this.artworkWidthOnScreen,
-        height: this.artworkHeightOnScreen,
-        x: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
-        y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
-        clip: this.currentPosition.clip,
-      }
-      const wallImageExtension = this.selectedWallImage.imageUrl.split(".").pop()
-      const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.selectedWallImage.name}.${wallImageExtension}`
-      const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
-      debugger
-      await this.$store.dispatch("frontEnd/viewingRoom/saveImageOnWall", {
-        artworkImageOnScreen,
-        wallImage,
-        targetImageUrl,
-      })
-      await this.downloadImage(targetImageUrl, targetImageName)
     },
     async downloadImage(targetImageUrl, targetImageName) {
       const fireStorage = require("firebase/app").storage()
@@ -240,7 +252,8 @@ export default {
           link.click()
         })
         .catch(function (error) {
-          console.error(error)
+          messages.LogError(this.$axios, "viewingRoom downloadImage error", error, { targetImageName, targetImageUrl })
+          this.$snotify.error(error.message)
         })
     },
     imageMoved(position) {
