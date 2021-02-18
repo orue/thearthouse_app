@@ -1,6 +1,7 @@
 export const state = () => ({
   walls: [],
   wall: {},
+  artwork: {},
 })
 
 export const actions = {
@@ -10,8 +11,12 @@ export const actions = {
       .then((res) => {
         const walls = res.data
         commit("setWalls", walls)
-        const defaultWall = walls.find((w) => w.name === "default")
-        if (state.walls.length === 0) commit("setWall", defaultWall)
+
+        if (state.wall.name == undefined) {
+          const defaultWall = walls.find((w) => w.name === "default")
+          commit("setWall", defaultWall)
+        }
+
         return state.walls
       })
       .catch((error) => {
