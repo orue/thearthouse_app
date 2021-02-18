@@ -4,14 +4,14 @@ export const state = () => ({
 })
 
 export const actions = {
-  async fetchWalls({ commit }) {
+  async fetchWalls({ commit, state }) {
     await this.$axios
       .get("/resources/artworks/walls")
       .then((res) => {
         const walls = res.data
         commit("setWalls", walls)
         const defaultWall = walls.find((w) => w.name === "default")
-        commit("setWall", defaultWall)
+        if (state.walls.length === 0) commit("setWall", defaultWall)
         return state.walls
       })
       .catch((error) => {

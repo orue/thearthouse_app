@@ -106,7 +106,7 @@ export default {
       wallImageDivHeight: 600,
       wallImageDivWidth: 900,
       currentPosition: {},
-      loadingImage: false,
+      loadingImage: true,
     }
   },
   computed: {
@@ -152,9 +152,6 @@ export default {
       const artistName = this.artistName ? ` by ${this.artistName}` : ""
       return `Artwork${artistName}`
     },
-  },
-  created() {
-    this.loadingImage = true
   },
   mounted() {
     this.refreshRelativeDimensions(true)
@@ -278,14 +275,16 @@ export default {
       this.SelectWall(this.userWall)
     },
     async DeleteUserWall() {
+      this.loadingImage = true
       try {
         await this.$store.dispatch("user/deleteUserWall")
         this.SelectWall(this.defaultWall)
         this.$snotify.success("Successfully deleted your wall data")
       } catch (error) {
-        console.error(error)
+        messages.LogError(this.$axios, "viewingRoom saveImageOnWall error", error, {})
         this.$snotify.error("An error occurred when deleting your wall data")
       }
+      this.loadingImage = false
     },
   },
 }
