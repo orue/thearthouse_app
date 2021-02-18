@@ -45,10 +45,10 @@ import ViewingRoom from "@/components/frontEnd/artworks/ViewingRoom"
 export default {
   name: "ArtworkPreview",
   components: { ViewingRoom, ArtworkCardGroup, BreadCrumbs },
-  async fetch({ store, params }) {
+  async middleware({ store, params }) {
+    await store.dispatch("frontEnd/viewingRoom/fetchWalls")
     await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
-    await store.dispatch("frontEnd/viewingRoom/fetchWalls")
   },
   computed: {
     ...mapState({
