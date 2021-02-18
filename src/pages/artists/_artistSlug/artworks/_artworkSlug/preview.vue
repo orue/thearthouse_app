@@ -18,13 +18,7 @@
             <span>{{ artwork.title }}</span> by <span class="text-primary">{{ artist.name }}</span>
           </h3>
         </div>
-        <ViewingRoom
-          :artwork="artwork"
-          :artworks="artworks"
-          :artist-name="artistName"
-          @artworkChanged="artworkChanged"
-          @wallChanged="wallChanged"
-        />
+        <ViewingRoom :artwork="artwork" :artworks="artworks" :artist-name="artistName" />
         <hr />
         <div class="container-fluid">
           <div class="row b-flex">
@@ -54,7 +48,7 @@ export default {
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
-    await store.dispatch("frontEnd/artworks/fetchWalls")
+    await store.dispatch("frontEnd/viewingRoom/fetchWalls")
   },
   computed: {
     ...mapState({
@@ -70,12 +64,6 @@ export default {
       artist: (state) => {
         return state.frontEnd.artworks.artist
       },
-      wall: (state) => {
-        return state.frontEnd.artworks.wall
-      },
-      walls: (state) => {
-        return state.frontEnd.artworks.walls || []
-      },
     }),
     artworkUrl() {
       return `${this.artist.url}/artworks/${this.artwork.slug}`
@@ -88,9 +76,6 @@ export default {
     artworkChanged({ id }) {
       const newArtwork = this.artworks.find((a) => a.id === id)
       this.$store.commit("frontEnd/artworks/setArtwork", newArtwork)
-    },
-    wallChanged(newWall) {
-      this.$store.commit("frontEnd/artworks/setWall", newWall)
     },
   },
   head() {

@@ -7,10 +7,10 @@
       </div>
 
       <b-form-group v-show="!loadingImage">
-        <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
+        <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + selectedWallImage.imageUrl + ')' }">
           <DraggableImage
             :key="artwork.slug"
-            :src="artwork.imageUrl || ''"
+            :src="selectedArtworkImage.imageUrl || ''"
             :alt="artwork.title"
             :height="artworkHeightOnScreen"
             :width="artworkWidthOnScreen"
@@ -97,7 +97,6 @@ export default {
       y: 0,
       wallImageDivHeight: 600,
       wallImageDivWidth: 900,
-      selectedWallImage: {},
       currentPosition: {},
       loadingImage: false,
     }
@@ -105,16 +104,16 @@ export default {
   computed: {
     ...mapState({
       walls: (state) => {
-        return state.frontEnd.artworks.walls || []
-      },
-      wall: (state) => {
-        return state.frontEnd.artworks.wall
+        return state.frontEnd.viewingRoom.walls || []
       },
       userId: (state) => {
         return state.user.user.id || ""
       },
       user: (state) => {
         return state.user.user || {}
+      },
+      selectedWallImage: (state) => {
+        return state.frontEnd.viewingRoom.wall
       },
     }),
     defaultWall() {
@@ -126,11 +125,15 @@ export default {
     hasUserWall() {
       return this.userWall && this.userWall.imageUrl
     },
+    selectedArtworkImage() {
+      const primaryImage = this.artwork.images[0]
+      return primaryImage
+    },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
     },
     pixelsPerInch() {
-      return this.wallImageDivWidth / this.wall.wallDimensions.width
+      return this.wallImageDivWidth / this.selectedWallImage.wallDimensions.width
     },
     artworkImages() {
       return this.artworks.map((a) => {
@@ -143,26 +146,16 @@ export default {
     },
   },
   mounted() {
-    this.selectedWallImage = this.defaultWall
-
-    if (this.artwork.images) {
-      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
-      const selectedArtworkImage = { coverImage, id: this.artwork.id }
-      this.$emit("artworkChanged", selectedArtworkImage)
-    } else {
-      console.error(`artwork image not found for ${this.artwork.title}`)
-    }
     this.refreshRelativeDimensions(true)
   },
   methods: {
-    SelectWall(image) {
-      this.selectedWallImage = image
+    async SelectWall(image) {
+      await this.$store.dispatch("frontEnd/viewingRoom/selectWall", image)
       this.RefreshWall()
     },
     RefreshWall() {
       this.loadingImage = true
       this.$nextTick().then(() => {
-        this.$emit("wallChanged", this.selectedWallImage)
         this.$nextTick().then(() => {
           this.refreshRelativeDimensions(false)
           setTimeout(
@@ -175,8 +168,8 @@ export default {
       })
     },
     refreshRelativeDimensions(reCenterImage) {
-      const wallImageHeight = this.wall.imageDimensions.height
-      const wallImageWidth = this.wall.imageDimensions.width
+      const wallImageHeight = this.selectedWallImage.imageDimensions.height
+      const wallImageWidth = this.selectedWallImage.imageDimensions.width
       const wallAspectRatio = wallImageWidth / wallImageHeight
 
       if (this.$refs.WallImageDiv) {
@@ -201,25 +194,26 @@ export default {
       }
     },
     async saveImageOnWall() {
-      const artworkImageUrl = this.artwork.imageUrl
       const wallImage = {
-        imageUrl: this.wall.imageUrl,
+        imageUrl: this.selectedWallImage.imageUrl,
         widthOnScreen: this.wallImageDivWidth,
         heightOnScreen: this.wallImageDivHeight,
-        absoluteWidth: this.wall.imageDimensions.width,
-        absoluteHeight: this.wall.imageDimensions.height,
+        absoluteWidth: this.selectedWallImage.imageDimensions.width,
+        absoluteHeight: this.selectedWallImage.imageDimensions.height,
       }
       const artworkImageOnScreen = {
-        imageUrl: this.artwork.imageUrl,
+        imageUrl: this.selectedArtworkImage.imageUrl,
         width: this.artworkWidthOnScreen,
         height: this.artworkHeightOnScreen,
         x: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
         y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
         clip: this.currentPosition.clip,
       }
-      const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.wall.name}.jpg`
+      const wallImageExtension = this.selectedWallImage.imageUrl.split(".").pop()
+      const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.selectedWallImage.name}.${wallImageExtension}`
       const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
-      await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
+      debugger
+      await this.$store.dispatch("frontEnd/viewingRoom/saveImageOnWall", {
         artworkImageOnScreen,
         wallImage,
         targetImageUrl,
