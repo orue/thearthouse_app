@@ -1,6 +1,6 @@
 <template>
   <div>
-    <SizeForm :key="editedSize.key" v-model="editedSize" title="Wall Dimensions" :show-depth="false" />
+    <SizeForm :key="editedSize.key" v-model="editedSize" class="pt-3" title="Wall Dimensions" :show-depth="false" />
 
     <div v-show="!uploading">
       <client-only>
@@ -16,7 +16,7 @@
           @change="onChange"
         />
       </client-only>
-      <div class="d-flex justify-content-center">
+      <div class="d-flex justify-content-center p-2">
         <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
           <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
           <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
@@ -25,7 +25,7 @@
       </div>
 
       <div v-show="fileSelected">
-        <b-input-group class="mt-3">
+        <b-input-group class="mt-3 pb-3">
           <b-form-input v-model="baseFileName" @keydown.enter.prevent="() => {}" />
           <b-input-group-append>
             <b-button variant="danger" class="btn-sm btn-icon-text" @click="uploadImage">
@@ -36,8 +36,8 @@
         </b-input-group>
       </div>
     </div>
-    <div class="circle-loader-container">
-      <div v-show="uploading" class="circle-loader" />
+    <div v-show="uploading" class="circle-loader-container">
+      <div class="circle-loader" />
     </div>
   </div>
 </template>
@@ -180,6 +180,10 @@ export default {
       this.canvas = canvas
     },
     uploadImage() {
+      if (!(this.editedSize.height > 0 && this.editedSize.width > 0)) {
+        this.$snotify.error("Please enter the height and width of your room's wall.")
+        return
+      }
       const rootUrl = "https://storage.googleapis.com"
       const targetPath = `${this.targetFolder}/${this.baseFileName}.${this.fileExtension}`
 
@@ -241,7 +245,6 @@ export default {
 
 <style lang="scss" scoped>
 .upload-cropper {
-  // border: solid 1px #eee;
   padding: 5px;
   margin-top: 10px;
   margin-bottom: 10px;
