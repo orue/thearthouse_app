@@ -43,8 +43,7 @@
 </template>
 
 <script>
-const moments = require("@/mixins/moments").default
-import { Cropper, CircleStencil } from "vue-advanced-cropper"
+import { Cropper } from "vue-advanced-cropper"
 import SizeForm from "@/components/cms/artworks/SizeForm.vue"
 
 export default {
