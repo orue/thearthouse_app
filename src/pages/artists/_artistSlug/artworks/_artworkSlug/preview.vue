@@ -8,7 +8,7 @@
         { text: 'Preview', url: '' },
       ]"
     />
-    <section class="ptb-60">
+    <section class="ptb-60 d-none d-sm-none d-md-block">
       <div class="container" oncontextmenu="return false">
         <div class="section-title">
           <h2><span class="dot" /> Viewing Room</h2>
