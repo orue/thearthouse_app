@@ -157,9 +157,11 @@ export default {
     },
   },
   watch: {
-    userWall(newWall) {
-      console.log("viewingRoom: new userWall", { newWall })
-      this.$store.dispatch("frontEnd/viewingRoom/selectWall", newWall)
+    async userWall(newWall) {
+      if (newWall.name) {
+        console.log("viewingRoom: new userWall", { newWall })
+        await this.SelectWall(newWall)
+      }
     },
   },
   mounted() {
