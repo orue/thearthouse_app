@@ -62,6 +62,14 @@ export default {
       return `${this.imageUrl}_${this.size.height}_${this.size.width}`
     },
   },
+  watch: {
+    wall(newWall) {
+      if (newWall.name === "") {
+        this.size = { height: 0, width: 0 }
+        this.imageUrl = ""
+      }
+    },
+  },
   created() {
     this.refreshWallData()
   },
