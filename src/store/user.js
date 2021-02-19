@@ -1,6 +1,7 @@
 export const state = () => ({
   user: {},
   order: {},
+  userWall: {},
 })
 
 export const actions = {
@@ -8,6 +9,7 @@ export const actions = {
     try {
       const userResponse = await this.$axios.get(`/users/${userId}`)
       commit("setUser", userResponse.data)
+      commit("setUserWall", userResponse.data.wall)
       await dispatch("fetchCart", userId)
     } catch (error) {
       Promise.reject(error)
@@ -141,6 +143,37 @@ export const actions = {
     }
   },
 
+  async setWall({ commit, state }, { imageUrl, height, width }) {
+    try {
+      const response = await this.$axios.post("/resources/walls", { imageUrl, height, width })
+      const wall = response.data
+      commit("setUserWall", wall)
+      return wall
+    } catch (error) {
+      console.error(error)
+    }
+  },
+
+  async selectWall({ commit, state }, wall) {
+    try {
+      commit("setUserWall", wall)
+      return wall
+    } catch (error) {
+      console.error(error)
+    }
+  },
+
+  async deleteUserWall({ commit, state }) {
+    try {
+      await this.$axios.delete("/resources/walls")
+      commit("deleteUserWall")
+      return {}
+    } catch (error) {
+      console.error(error)
+      return Promise.reject(error)
+    }
+  },
+
   async fetchCompletedOrder({ commit, state }) {
     try {
       const order = require("./testCompletedOrder.json")
@@ -199,6 +232,14 @@ export const mutations = {
   setOrder(state, order) {
     state.order = order
   },
+  deleteUserWall(state) {
+    state.user.wall = {}
+    state.userWall = {}
+  },
+  setUserWall(state, wall) {
+    state.user.wall = wall
+    state.userWall = wall
+  },
 }
 
 export const getters = {
@@ -219,5 +260,8 @@ export const getters = {
   },
   order(state) {
     return state.order
+  },
+  userWall(state) {
+    return state.userWall || {}
   },
 }

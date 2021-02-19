@@ -1,14 +1,16 @@
 <template>
   <div class="row">
-    <!-- Artwork Image selector -->
+    <!-- Viewing room wall-->
     <div class="col-12">
-      <div v-show="loadingImage" class="circle-loader" />
+      <div v-show="loadingImage" class="circle-loader-container">
+        <div class="circle-loader" />
+      </div>
 
       <b-form-group v-show="!loadingImage">
-        <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + wall.imageUrl + ')' }">
+        <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + selectedWallImage.imageUrl + ')' }">
           <DraggableImage
-            :key="artwork.slug"
-            :src="artwork.imageUrl || ''"
+            :key="draggableImageKey"
+            :src="selectedArtworkImage.imageUrl || ''"
             :alt="artwork.title"
             :height="artworkHeightOnScreen"
             :width="artworkWidthOnScreen"
@@ -20,30 +22,63 @@
           />
         </div>
       </b-form-group>
-      <!-- <div class="p-2">
-        <ImageSelector v-model="selectedArtworkImage" :images="artworkImages" />
-      </div> -->
-      <div class="py-3">
-        <b-button variant="primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </b-button>
+      <!-- Walls -->
+      <div v-show="hasUserWall" class="fluid p-4 bg-light">
+        <h5 class="text-uppercase text-center">Select room</h5>
+        <b-row>
+          <b-col>
+            <b-img
+              thumbnail
+              center
+              :src="defaultWall.imageUrl"
+              :class="defaultWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+              width="160px"
+              height="120px"
+              @click="SelectWall(defaultWall)"
+            />
+          </b-col>
+          <b-col>
+            <b-img
+              thumbnail
+              center
+              :src="userWall.imageUrl"
+              :class="userWall.imageUrl === selectedWallImage.imageUrl ? 'SelectedImage' : ''"
+              width="160px"
+              height="120px"
+              @click="SelectWall(userWall)"
+            />
+          </b-col>
+        </b-row>
+      </div>
+
+      <!-- button row -->
+      <div class="row b-flex justify-content-around p-2">
+        <ImageSelectorModal
+          :key="userWall.name"
+          :wall="userWall"
+          :modal-button-text="hasUserWall ? 'Edit your room' : 'Upload your room'"
+          @wallChanged="WallChanged"
+        />
+        <a v-show="hasUserWall" href="#" class="btn text-primary" @click="DeleteUserWall">
+          <i class="fas fa-trash-alt" /> Remove your room
+        </a>
+        <a href="#" class="btn text-primary" @click="saveImageOnWall"> <i class="fas fa-download" /> Save & Download </a>
       </div>
     </div>
-    <!-- Wall image selector -->
-    <!-- <div class="col-2 d-flex align-items-stretch">
-      <ImageSelector v-model="selectedWallImage" :images="walls" :title="'Room Images'" :show-remove-button="false" />
-    </div> -->
     <div class="col-1 d-flex align-items-stretch" />
     <a id="downloadImage" download hidden />
   </div>
 </template>
 
 <script>
-import { mapState } from "vuex"
+import { mapState, mapGetters } from "vuex"
 import DraggableImage from "./DraggableImage"
-import ImageSelector from "./ImageSelector"
+import ImageSelectorModal from "./ImageSelectorModal"
+import messages from "@/mixins/Messages"
 
 export default {
   name: "ViewingRoom",
-  components: { ImageSelector, DraggableImage },
+  components: { DraggableImage, ImageSelectorModal },
   props: {
     artwork: {
       type: Object,
@@ -70,45 +105,78 @@ export default {
       y: 0,
       wallImageDivHeight: 600,
       wallImageDivWidth: 900,
-      selectedArtworkImage: {},
-      selectedWallImage: {},
       currentPosition: {},
-      loadingImage: false,
+      loadingImage: true,
     }
   },
   computed: {
     ...mapState({
       walls: (state) => {
-        return state.frontEnd.artworks.walls || []
-      },
-      wall: (state) => {
-        return state.frontEnd.artworks.wall
+        return state.frontEnd.viewingRoom.walls || []
       },
       userId: (state) => {
         return state.user.user.id || ""
       },
+      user: (state) => {
+        return state.user.user || {}
+      },
+      selectedWallImage: (state) => {
+        return state.frontEnd.viewingRoom.wall
+      },
     }),
+    ...mapGetters({ userWall: "user/userWall" }),
+    defaultWall() {
+      return this.walls[0] || {}
+    },
+    hasUserWall() {
+      return Boolean(this.userWall && this.userWall.imageUrl)
+    },
+    selectedArtworkImage() {
+      const primaryImage = this.artwork.images[0]
+      return primaryImage
+    },
     artworkAspectRatio() {
       return this.artwork.width / this.artwork.height
     },
     pixelsPerInch() {
-      return this.wallImageDivWidth / this.wall.wallDimensions.width
+      return this.wallImageDivWidth / this.selectedWallImage.wallDimensions.width
     },
     artworkImages() {
       return this.artworks.map((a) => {
-        return { imageUrl: a.thumbUrl, id: a.id }
+        return { imageUrl: a.thumbUrl, id: a.id, url: `${a.url}/preview` }
       })
     },
     artworkImageSelectorTitle() {
       const artistName = this.artistName ? ` by ${this.artistName}` : ""
       return `Artwork${artistName}`
     },
+    draggableImageKey() {
+      if (this.userWall.wallDimensions)
+        return `${this.artwork.slug}_${this.userWall.wallDimensions.height}_${this.userWall.wallDimensions.width}`
+      else return this.artwork.slug
+    },
   },
   watch: {
-    selectedArtworkImage() {
+    async userWall(newWall) {
+      if (newWall.name) {
+        console.log("viewingRoom: new userWall", { newWall })
+        await this.SelectWall(newWall)
+      }
+    },
+  },
+  mounted() {
+    this.refreshRelativeDimensions(true)
+  },
+  methods: {
+    async SelectWall(image) {
+      this.loadingImage = true
+      await this.$store.dispatch("frontEnd/viewingRoom/selectWall", image)
+      await this.RefreshWall()
+      this.loadingImage = false
+    },
+    RefreshWall() {
       this.loadingImage = true
       this.$nextTick().then(() => {
-        this.$emit("artworkChanged", this.selectedArtworkImage)
         this.$nextTick().then(() => {
           this.refreshRelativeDimensions(true)
           setTimeout(
@@ -120,37 +188,10 @@ export default {
         })
       })
     },
-    selectedWallImage() {
-      this.loadingImage = true
-      this.$nextTick().then(() => {
-        this.$emit("wallChanged", this.selectedWallImage)
-        this.$nextTick().then(() => {
-          this.refreshRelativeDimensions(false)
-          setTimeout(
-            function () {
-              this.loadingImage = false
-            }.bind(this),
-            1000
-          )
-        })
-      })
-    },
-  },
-  mounted() {
-    this.selectedWallImage = this.walls[0]
-
-    if (this.artwork.images) {
-      const coverImage = this.artwork.images.find((i) => i.fileName === this.artwork.coverImage)
-      this.selectedArtworkImage = { coverImage, id: this.artwork.id }
-    } else {
-      console.error(`artwork image not found for ${this.artwork.title}`)
-    }
-    this.refreshRelativeDimensions(true)
-  },
-  methods: {
     refreshRelativeDimensions(reCenterImage) {
-      const wallImageHeight = this.wall.imageDimensions.height
-      const wallImageWidth = this.wall.imageDimensions.width
+      this.loadingImage = true
+      const wallImageHeight = this.selectedWallImage.imageDimensions.height
+      const wallImageWidth = this.selectedWallImage.imageDimensions.width
       const wallAspectRatio = wallImageWidth / wallImageHeight
 
       if (this.$refs.WallImageDiv) {
@@ -173,32 +214,47 @@ export default {
         this.currentPosition.top = this.y
         this.currentPosition.clip = { left: 0, top: 0, right: this.artworkWidthOnScreen, bottom: this.artworkHeightOnScreen }
       }
+      this.loadingImage = false
     },
     async saveImageOnWall() {
-      const artworkImageUrl = this.artwork.imageUrl
-      const wallImage = {
-        imageUrl: this.wall.imageUrl,
-        widthOnScreen: this.wallImageDivWidth,
-        heightOnScreen: this.wallImageDivHeight,
-        absoluteWidth: this.wall.imageDimensions.width,
-        absoluteHeight: this.wall.imageDimensions.height,
+      this.loadingImage = true
+      let wallImage, artworkImageOnScreen, wallImageExtension, targetImageName, targetImageUrl
+      try {
+        wallImage = {
+          imageUrl: this.selectedWallImage.imageUrl,
+          widthOnScreen: this.wallImageDivWidth,
+          heightOnScreen: this.wallImageDivHeight,
+          absoluteWidth: this.selectedWallImage.imageDimensions.width,
+          absoluteHeight: this.selectedWallImage.imageDimensions.height,
+        }
+        artworkImageOnScreen = {
+          imageUrl: this.selectedArtworkImage.imageUrl,
+          width: this.artworkWidthOnScreen,
+          height: this.artworkHeightOnScreen,
+          x: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
+          y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
+          clip: this.currentPosition.clip,
+        }
+        wallImageExtension = this.selectedWallImage.imageUrl.split(".").pop()
+        targetImageName = `${this.artistName}-${this.artwork.slug}-${this.selectedWallImage.name}.${wallImageExtension}`
+        targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
+        await this.$store.dispatch("frontEnd/viewingRoom/saveImageOnWall", {
+          artworkImageOnScreen,
+          wallImage,
+          targetImageUrl,
+        })
+        await this.downloadImage(targetImageUrl, targetImageName)
+      } catch (error) {
+        messages.LogError(this.$axios, "viewingRoom saveImageOnWall error", error, {
+          wallImage,
+          artworkImageOnScreen,
+          wallImageExtension,
+          targetImageName,
+          targetImageUrl,
+        })
+        this.$snotify.error(error.message)
       }
-      const artworkImageOnScreen = {
-        imageUrl: this.artwork.imageUrl,
-        width: this.artworkWidthOnScreen,
-        height: this.artworkHeightOnScreen,
-        x: this.currentPosition.left < 0 ? 0 : this.currentPosition.left,
-        y: this.currentPosition.top < 0 ? 0 : this.currentPosition.top,
-        clip: this.currentPosition.clip,
-      }
-      const targetImageName = `${this.artistName}-${this.artwork.slug}-${this.wall.name}.jpg`
-      const targetImageUrl = this.userId ? `viewingRoom/${this.userId}/${targetImageName}` : `viewingRoom/${targetImageName}`
-      await this.$store.dispatch("frontEnd/artworks/saveImageOnWall", {
-        artworkImageOnScreen,
-        wallImage,
-        targetImageUrl,
-      })
-      await this.downloadImage(targetImageUrl, targetImageName)
+      this.loadingImage = false
     },
     async downloadImage(targetImageUrl, targetImageName) {
       const fireStorage = require("firebase/app").storage()
@@ -220,11 +276,30 @@ export default {
           link.click()
         })
         .catch(function (error) {
-          console.error(error)
+          messages.LogError(this.$axios, "viewingRoom downloadImage error", error, { targetImageName, targetImageUrl })
+          this.$snotify.error(error.message)
         })
     },
     imageMoved(position) {
       this.currentPosition = position
+    },
+    async WallChanged(image) {
+      console.log("viewingRoom index WallChanged", image)
+      await this.$store.dispatch("user/selectWall", image)
+      await this.SelectWall(image)
+      this.$bvModal.hide("walls-modal")
+    },
+    async DeleteUserWall() {
+      this.loadingImage = true
+      try {
+        await this.$store.dispatch("user/deleteUserWall")
+        this.SelectWall(this.defaultWall)
+        this.$snotify.success("Successfully deleted your wall data")
+      } catch (error) {
+        messages.LogError(this.$axios, "viewingRoom saveImageOnWall error", error, {})
+        this.$snotify.error("An error occurred when deleting your wall data")
+      }
+      this.loadingImage = false
     },
   },
 }
@@ -243,16 +318,20 @@ export default {
   border: 2px solid #f5a623;
 }
 
+.circle-loader-container {
+  height: 600px;
+  width: 900px;
+  border: 2px solid #f5a623;
+  background-position: center;
+  margin: 0 auto;
+}
+
 .circle-loader {
   background-repeat: no-repeat;
-  background-position: center;
-  background-size: 900px 600px;
-  height: 150px;
-  width: 150px;
-  // border-radius: 100%;
+  height: 100px;
+  width: 100px;
   position: relative;
-  margin: 0 auto;
-  border: 2px solid #f5a623;
+  top: 112px; // exact center = 225; image by default is half way up from the center, so 112
 }
 
 @keyframes spin {
@@ -262,5 +341,9 @@ export default {
   100% {
     transform: rotate(360deg);
   }
+}
+
+.SelectedImage {
+  border: 2px solid black;
 }
 </style>
