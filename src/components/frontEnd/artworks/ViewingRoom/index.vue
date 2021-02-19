@@ -287,6 +287,7 @@ export default {
       console.log("viewingRoom index WallChanged", image)
       await this.$store.dispatch("user/selectWall", image)
       await this.SelectWall(image)
+      this.$bvModal.hide("walls-modal")
     },
     async DeleteUserWall() {
       this.loadingImage = true
