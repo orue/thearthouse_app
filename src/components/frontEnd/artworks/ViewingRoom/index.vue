@@ -178,7 +178,7 @@ export default {
       this.loadingImage = true
       this.$nextTick().then(() => {
         this.$nextTick().then(() => {
-          this.refreshRelativeDimensions(false)
+          this.refreshRelativeDimensions(true)
           setTimeout(
             function () {
               this.loadingImage = false
@@ -287,6 +287,7 @@ export default {
       console.log("viewingRoom index WallChanged", image)
       await this.$store.dispatch("user/selectWall", image)
       await this.SelectWall(image)
+      this.$bvModal.hide("walls-modal")
     },
     async DeleteUserWall() {
       this.loadingImage = true

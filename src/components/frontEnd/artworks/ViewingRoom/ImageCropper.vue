@@ -215,7 +215,6 @@ export default {
                     self.serverImageUrl = fullImageUrl
                     self.localFileUrl = ""
                   }
-                  self.uploading = false
                   self.$snotify.success("Image saved!", {
                     timeout: 2000,
                     showProgressBar: false,
@@ -223,11 +222,11 @@ export default {
                     pauseOnHover: true,
                   })
                   self.$emit("fileUploaded", image)
+                  self.uploading = false
                 })
                 .catch((err) => {
                   console.error(err.message)
                 })
-              self.uploading = false
               self.key = self.key + 1
             } else {
               console.error(result)
