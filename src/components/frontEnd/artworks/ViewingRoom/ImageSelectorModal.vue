@@ -11,12 +11,11 @@
       hide-footer
     >
       <ImageCropper
-        :key="imageUrl"
+        :key="key"
         :title="'Cover Image'"
         :original-server-image-url="imageUrl"
         :target-folder="targetFolder"
         :show-choose-image-button="true"
-        submit-button-text="Upload"
         :aspect-ratio="4 / 3"
         :size="size"
         @fileUploaded="UpdateWall"
@@ -58,6 +57,9 @@ export default {
     },
     targetFolder() {
       return `viewingRoom/${this.userId}/`
+    },
+    key() {
+      return `${this.imageUrl}_${this.size.height}_${this.size.width}`
     },
   },
   created() {

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <SizeForm :key="editedSize.key" v-model="editedSize" class="pt-3" title="Wall Dimensions" :show-depth="false" />
+    <SizeForm :key="key" v-model="editedSize" class="pt-3" title="Wall Dimensions" :show-depth="false" />
 
     <div v-show="!uploading">
       <client-only>
@@ -20,7 +20,7 @@
         <b-button v-show="showChooseImageButton" variant="primary" class="float-center btn-sm" @click="$refs.file.click()">
           <input ref="file" type="file" accept="image/*" style="display: none;" @change="chooseImage($event)" />
           <i class="fa fa-folder-open btn-icon-prepend" aria-hidden="true" />
-          <span>Choose Image</span>
+          <span>{{ chooseImageButtonText }}</span>
         </b-button>
       </div>
 
@@ -86,17 +86,11 @@ export default {
       type: Object,
       required: true,
     },
-    submitButtonText: {
-      type: String,
-      required: false,
-      default() {
-        return "Update"
-      },
-    },
   },
   data() {
     return {
       editedSize: { height: 0, width: 0 },
+      key: 0,
       localFileUrl: "",
       serverImageUrl: "",
       fileName: "",
@@ -141,6 +135,12 @@ export default {
     stencilProps() {
       return { aspectRatio: this.aspectRatio }
     },
+    chooseImageButtonText() {
+      return this.imageUrl ? "Choose New Image" : "Choose Image"
+    },
+    submitButtonText() {
+      return this.serverImageUrl ? "Update" : "Upload"
+    },
   },
   watch: {
     originalServerImageUrl() {
@@ -151,9 +151,9 @@ export default {
     },
   },
   mounted() {
+    this.key = this.key + 1
     this.refreshData()
   },
-
   methods: {
     refreshData() {
       if (this.originalServerImageUrl) {
@@ -162,7 +162,7 @@ export default {
         this.baseFileName = this.fileName.split(".").slice(0, -1).join(".").replace(/_\d+$/, "")
       }
       if (this.size) {
-        this.editedSize = { ...this.size, key: (this.size.key || 0) + 1 }
+        this.editedSize = { ...this.size, key: this.size.key || 0 }
       }
     },
     chooseImage(event) {
@@ -229,6 +229,7 @@ export default {
                   console.error(err.message)
                 })
               self.uploading = false
+              self.key = self.key + 1
             } else {
               console.error(result)
               return Promise.reject(result)
