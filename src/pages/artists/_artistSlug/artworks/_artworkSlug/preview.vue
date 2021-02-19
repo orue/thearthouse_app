@@ -8,6 +8,16 @@
         { text: 'Preview', url: '' },
       ]"
     />
+    <section class="ptb-60 d-none d-sm-block d-md-none">
+      <div class="container" oncontextmenu="return false">
+        <div class="section-title">
+          <h2><span class="dot" /> Viewing Room</h2>
+        </div>
+        <div class="p-3 text-center">
+          <h4>The viewing room feature is not supported on small screens</h4>
+        </div>
+      </div>
+    </section>
     <section class="ptb-60 d-none d-sm-none d-md-block">
       <div class="container" oncontextmenu="return false">
         <div class="section-title">
