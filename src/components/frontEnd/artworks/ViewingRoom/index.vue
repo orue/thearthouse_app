@@ -153,7 +153,9 @@ export default {
       return `Artwork${artistName}`
     },
     draggableImageKey() {
-      return `${this.artwork.slug}_${this.userWall.wallDimensions.height}_${this.userWall.wallDimensions.width}`
+      if (this.userWall.wallDimensions)
+        return `${this.artwork.slug}_${this.userWall.wallDimensions.height}_${this.userWall.wallDimensions.width}`
+      else return this.artwork.slug
     },
   },
   mounted() {
