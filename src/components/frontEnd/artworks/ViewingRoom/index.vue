@@ -9,7 +9,7 @@
       <b-form-group v-show="!loadingImage">
         <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + selectedWallImage.imageUrl + ')' }">
           <DraggableImage
-            :key="artwork.slug"
+            :key="draggableImageKey"
             :src="selectedArtworkImage.imageUrl || ''"
             :alt="artwork.title"
             :height="artworkHeightOnScreen"
@@ -71,7 +71,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex"
+import { mapState, mapGetters } from "vuex"
 import DraggableImage from "./DraggableImage"
 import ImageSelectorModal from "./ImageSelectorModal"
 import messages from "@/mixins/Messages"
@@ -124,14 +124,12 @@ export default {
         return state.frontEnd.viewingRoom.wall
       },
     }),
+    ...mapGetters({ userWall: "user/userWall" }),
     defaultWall() {
       return this.walls[0] || {}
     },
-    userWall() {
-      return this.user.wall || {}
-    },
     hasUserWall() {
-      return this.userWall && this.userWall.imageUrl
+      return Boolean(this.userWall && this.userWall.imageUrl)
     },
     selectedArtworkImage() {
       const primaryImage = this.artwork.images[0]
@@ -151,6 +149,19 @@ export default {
     artworkImageSelectorTitle() {
       const artistName = this.artistName ? ` by ${this.artistName}` : ""
       return `Artwork${artistName}`
+    },
+    draggableImageKey() {
+      if (this.userWall.wallDimensions)
+        return `${this.artwork.slug}_${this.userWall.wallDimensions.height}_${this.userWall.wallDimensions.width}`
+      else return this.artwork.slug
+    },
+  },
+  watch: {
+    async userWall(newWall) {
+      if (newWall.name) {
+        console.log("viewingRoom: new userWall", { newWall })
+        await this.SelectWall(newWall)
+      }
     },
   },
   mounted() {
@@ -272,9 +283,10 @@ export default {
     imageMoved(position) {
       this.currentPosition = position
     },
-    WallChanged({ imageUrl, size }) {
-      console.log("viewingRoom index WallChanged", { imageUrl, size })
-      this.SelectWall(this.userWall)
+    async WallChanged(image) {
+      console.log("viewingRoom index WallChanged", image)
+      await this.$store.dispatch("user/selectWall", image)
+      await this.SelectWall(image)
     },
     async DeleteUserWall() {
       this.loadingImage = true

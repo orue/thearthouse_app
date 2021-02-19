@@ -1,14 +1,4 @@
-- Viewing Room styling (CO)
-  - view other artworks for this artist at the bottom
-    - text above view other artworks, per RBRCR:
-        "Select another artwork by (artist name) to see it in the Viewing Room"
-  - modal to add a wall image (MR)
-
-
-- auction outbid:
-    - add send email functionality (function is there but is empty) (auctionOutbideTemplate is already in cms settings)
-    - add artwork.currentBid as a template option
-
+- Viewing Room Bug (MR)
 
 - finalize auction creates an order, but the order checkout process does not use the auction's final bid -- it uses the artwork price.
     - disable the remove from cart in these cases
@@ -30,3 +20,13 @@
 - DONE: cms exhibitions - hide artworks that are not published
 
 - DONE:  some events that don't have a timer still have the timer background showing a bit: (was an api issue)
+
+- DONE auction outbid:
+    - add send email functionality (function is there but is empty) (auctionOutbideTemplate is already in cms settings)
+    - add artwork.currentBid as a template option
+
+- DONE: Viewing Room styling (CO)
+   vie other artworks for this artist at the bottom
+    - text above view other artworks, per RBRCR:
+        "Select another artwork by (artist name) to see it in the Viewing Room"
+  - modal to add a wall image (MR)
