@@ -9,7 +9,7 @@
       <b-form-group v-show="!loadingImage">
         <div ref="WallImageDiv" class="WallImageDiv" :style="{ backgroundImage: 'url(' + selectedWallImage.imageUrl + ')' }">
           <DraggableImage
-            :key="artwork.slug"
+            :key="draggableImageKey"
             :src="selectedArtworkImage.imageUrl || ''"
             :alt="artwork.title"
             :height="artworkHeightOnScreen"
@@ -151,6 +151,9 @@ export default {
     artworkImageSelectorTitle() {
       const artistName = this.artistName ? ` by ${this.artistName}` : ""
       return `Artwork${artistName}`
+    },
+    draggableImageKey() {
+      return `${this.artwork.slug}_${this.userWall.wallDimensions.height}_${this.userWall.wallDimensions.width}`
     },
   },
   mounted() {
