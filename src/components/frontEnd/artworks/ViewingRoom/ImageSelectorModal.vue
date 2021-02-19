@@ -40,12 +40,6 @@ export default {
       },
     },
   },
-  data() {
-    return {
-      size: { height: 0, width: 0 },
-      imageUrl: "",
-    }
-  },
   computed: {
     ...mapState({
       user: (state) => {
@@ -54,6 +48,15 @@ export default {
     }),
     userId() {
       return this.user.id || "undefined"
+    },
+    size() {
+      return {
+        height: this.wall.wallDimensions ? this.wall.wallDimensions.height : 0,
+        width: this.wall.wallDimensions ? this.wall.wallDimensions.width : 0,
+      }
+    },
+    imageUrl() {
+      return this.wall.imageUrl || ""
     },
     targetFolder() {
       return `viewingRoom/${this.userId}/`
@@ -70,26 +73,13 @@ export default {
       }
     },
   },
-  created() {
-    this.refreshWallData()
-  },
   methods: {
-    refreshWallData() {
-      if (this.wall) {
-        this.imageUrl = this.wall.imageUrl
-
-        if (this.wall.wallDimensions) {
-          this.size.height = this.wall.wallDimensions.height
-          this.size.width = this.wall.wallDimensions.width
-        }
-      }
-    },
     showModal() {
       this.$bvModal.show("walls-modal")
     },
     async UpdateWall(image) {
-      this.$emit("wallChanged", image)
       this.$bvModal.hide("walls-modal")
+      this.$emit("wallChanged", image)
     },
   },
 }
