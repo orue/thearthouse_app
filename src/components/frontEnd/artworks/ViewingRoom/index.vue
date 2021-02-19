@@ -178,7 +178,7 @@ export default {
       this.loadingImage = true
       this.$nextTick().then(() => {
         this.$nextTick().then(() => {
-          this.refreshRelativeDimensions(false)
+          this.refreshRelativeDimensions(true)
           setTimeout(
             function () {
               this.loadingImage = false
