@@ -159,6 +159,7 @@ export default {
   watch: {
     userWall(newWall) {
       console.log("viewingRoom: new userWall", { newWall })
+      this.$store.dispatch("frontEnd/viewingRoom/selectWall", newWall)
     },
   },
   mounted() {
