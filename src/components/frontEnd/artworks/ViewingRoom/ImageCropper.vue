@@ -223,7 +223,7 @@ export default {
                     closeOnClick: false,
                     pauseOnHover: true,
                   })
-                  self.$emit("fileUploaded", { imageUrl: fullImageUrl, size: self.editedSize })
+                  self.$emit("fileUploaded", image)
                 })
                 .catch((err) => {
                   console.error(err.message)

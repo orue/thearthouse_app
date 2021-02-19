@@ -87,8 +87,8 @@ export default {
     showModal() {
       this.$bvModal.show("walls-modal")
     },
-    async UpdateWall({ imageUrl, size }) {
-      this.$emit("wallChanged", { imageUrl, size })
+    async UpdateWall(image) {
+      this.$emit("wallChanged", image)
       this.$bvModal.hide("walls-modal")
     },
   },

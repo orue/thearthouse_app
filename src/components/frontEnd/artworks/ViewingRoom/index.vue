@@ -277,9 +277,9 @@ export default {
     imageMoved(position) {
       this.currentPosition = position
     },
-    WallChanged({ imageUrl, size }) {
-      console.log("viewingRoom index WallChanged", { imageUrl, size })
-      this.SelectWall(this.userWall)
+    WallChanged(image) {
+      console.log("viewingRoom index WallChanged", image)
+      this.SelectWall(image)
     },
     async DeleteUserWall() {
       this.loadingImage = true
