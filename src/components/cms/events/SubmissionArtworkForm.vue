@@ -20,7 +20,7 @@
                 <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-artwork" />
               </div>
               <div class="pl-1">
-                <h6 class="mt-3 mt-lg-0">{{ artistName }}</h6>
+                <h6 class="mt-3 mt-lg-0">{{ editedArtistAddress.name }}</h6>
                 <div class="d-flex align-items-center">
                   <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pt-2">{{ editedArtwork.title }}</h3>
                 </div>
@@ -41,7 +41,6 @@
                     </div>
                     <div class="col-sm-4">
                       <InputControl v-model="editedArtwork.title" :title="'Title'" />
-                      <InputControl v-model="artistName" :title="'Artist Name'" />
                       <YearPicker v-model="editedArtwork.publishYear" :title="'Year Published'" />
                       <InputControl v-model="editedArtwork.materials" :title="'Materials'" />
                       <DropDown v-model="editedArtwork.classification" :options="classification" title="Classification" />
@@ -60,7 +59,42 @@
                     </div>
                   </div>
                 </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-eye" />Artist Info</template>
+                  <div class="form-group row">
+                    <div class="col-sm-3">
+                      <h6>Artist Info</h6>
+                    </div>
+                    <div class="col-sm-6">
+                      <Address v-model="editedArtistAddress" title="Artist Address" :text-primary-title="false" />
+                      <hr />
 
+                      <div class="col-md-12 mb-3">
+                        <InputControl v-model="editedArtistInfo.email" :title="'Email'" :prepend="'@'" />
+                        <InputControl v-model="editedArtistInfo.artistUrl" :title="'Artist Url'" />
+                      </div>
+                      <hr />
+
+                      <div class="col-md-12 mb-3">
+                        CV / Resume:
+                        <a v-show="editedArtwork.cvResume" target="_blank" :href="editedArtwork.cvResume">
+                          {{ editedArtwork.cvResume }}
+                        </a>
+                        <span v-show="!editedArtwork.cvResume"> None uploaded </span>
+                      </div>
+
+                      <div class="col-md-12 mb-3">
+                        Artist Statement:
+                        <span v-show="editedArtwork.artistStatement">
+                          <a target="_blank" :href="editedArtwork.artistStatement">
+                            {{ editedArtwork.artistStatement.split("/").pop() }}
+                          </a>
+                        </span>
+                        <span v-show="!editedArtwork.artistStatement"> None uploaded </span>
+                      </div>
+                    </div>
+                  </div>
+                </b-tab>
                 <b-tab>
                   <template slot="title"> <i class="ti-pencil-alt" />About the artwork</template>
                   <CKEditor
@@ -169,6 +203,7 @@ import YearPicker from "@/components/UI/YearPicker"
 import CKEditor from "@/components/UI/CKEditor"
 import DropDown from "@/components/UI/DropDown"
 import DraggableList from "@/components/UI/DraggableList"
+import Address from "@/components/UI/Address"
 
 import { mapGetters } from "vuex"
 import moments from "@/mixins/moments"
@@ -186,6 +221,7 @@ export default {
     ArtworksImageUploader,
     DraggableList,
     SizeForm,
+    Address,
   },
 
   props: {
@@ -215,9 +251,9 @@ export default {
   },
   data() {
     return {
-      editedArtwork: { ...this.artwork },
-      artistName: "",
-      artistSlug: "",
+      editedArtwork: {},
+      editedArtistInfo: {},
+      editedArtistAddress: {},
       coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
@@ -229,9 +265,6 @@ export default {
     ...mapGetters({ artists: "cms/artists/getAllArtists" }),
     ...mapGetters("resources", ["classification"]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
-    artistUrl() {
-      return `artists/${this.artistSlug}`
-    },
     imageFolder() {
       return `artworks/${this.artwork.id}`
     },
@@ -239,18 +272,16 @@ export default {
       if (this.editedArtwork.images.length > 0) return this.editedArtwork.images[0].cmsFormThumbUrl
       else return ""
     },
-    artistInfo() {
-      return this.editedArtwork.artistInfo || {}
-    },
-    artistAddress() {
-      return this.artistInfo.address || {}
-    },
   },
   created() {
     this.refreshContent()
   },
   methods: {
     refreshContent() {
+      this.editedArtwork = { ...this.artwork }
+      this.editedArtistInfo = { ...this.editedArtwork.artistInfo }
+      this.editedArtistAddress = { ...this.editedArtistInfo.address }
+
       if (this.editedArtwork.publishDate) this.editedArtwork.publishDate = moments.ToString(this.editedArtwork.publishDate)
       this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
         return this.editedArtwork.images[imageName].imageUrl
@@ -258,8 +289,6 @@ export default {
 
       const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
       if (coverImageUrl) this.coverImageUrl = coverImageUrl
-
-      this.artistName = this.artistAddress.name || ""
     },
     getCoverImage(coverImageUrl) {
       const coverImage = this.editedArtwork.images.find((i) => {
@@ -274,13 +303,17 @@ export default {
       this.editedArtwork.depth = this.size.depth
 
       this.saving = true
-      this.editedArtwork.artistInfo.address.name = this.artistName
+
+      const artworkPayload = {
+        ...this.editedArtwork,
+        artistInfo: { ...this.editedArtistInfo, address: { ...this.editedArtistAddress } },
+      }
 
       this.$store
         .dispatch("cms/exhibitions/editSubmissionArtwork", {
           exhibitionSlug: this.exhibitionSlug,
           submissionId: this.$route.params.submissionId,
-          artwork: { ...this.editedArtwork, artistName: this.artistName },
+          artwork: artworkPayload,
         })
         .then((newEditedArtwork) => {
           this.editedArtwork = { ...newEditedArtwork }
