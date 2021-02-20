@@ -1,5 +1,7 @@
 - Viewing Room Bug (MR)
 
+- Viewing Room - user should be logged in to upload wall
+
 - finalize auction creates an order, but the order checkout process does not use the auction's final bid -- it uses the artwork price.
     - disable the remove from cart in these cases
     - these actually shouldn't be considered "added to cart" since they already agreed to buy
