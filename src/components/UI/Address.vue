@@ -1,6 +1,6 @@
 <template>
   <div class="col-md-12 order-md-1">
-    <h4 v-show="title" class="mb-3 text-primary">{{ title }}</h4>
+    <h4 v-show="title" :class="titleClass">{{ title }}</h4>
     <form class="needs-validation" novalidate="" @submit.prevent="cancelCheckout">
       <div class="row">
         <div class="col-md-12 mb-3">
@@ -162,6 +162,13 @@ export default {
         return false
       },
     },
+    textPrimaryTitle: {
+      type: Boolean,
+      required: false,
+      default() {
+        return true
+      },
+    },
   },
   data() {
     return {
@@ -176,6 +183,11 @@ export default {
       },
       countries: countryData,
     }
+  },
+  computed: {
+    titleClass() {
+      return this.textPrimaryTitle ? "mb-3 text-primary" : "mb-3"
+    },
   },
   validations: {
     form: {

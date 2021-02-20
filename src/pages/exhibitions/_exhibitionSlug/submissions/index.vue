@@ -100,7 +100,7 @@
                         placeholder="Upload your artist statement (pdf only)..."
                         :file-name="artistStatement"
                         :exhibition-slug="$route.params.exhibitionSlug"
-                        :submission-id="$route.params.submissionId || ''"
+                        :submission-id="submissionId"
                         @fileUploadTask="
                           (task) => {
                             fileUploadTasks.push(task)
@@ -117,7 +117,7 @@
                         placeholder="Upload your CV or resume (pdf only)..."
                         :file-name="cvResume"
                         :exhibition-slug="$route.params.exhibitionSlug"
-                        :submission-id="$route.params.submissionId || ''"
+                        :submission-id="submissionId"
                         @fileUploadTask="
                           (task) => {
                             fileUploadTasks.push(task)
@@ -296,6 +296,9 @@ export default {
         artistInfo: this.artistInfo,
         artworks: this.artworks,
       }
+    },
+    submissionId() {
+      return this.submission.id || this.$route.params.submissionId || "undefined"
     },
     paymentIntentSecret() {
       return this.submission.paymentIntentSecret || ""
