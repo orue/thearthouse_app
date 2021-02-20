@@ -8,6 +8,7 @@
     - artwork status should be switch from "For Sale" to something like "Sale Pending" ...
         - ... but completeOrder might complain if the artwork status is not "For Sale"
 
+- Viewing Room Artwork Card - add price
 
 ----------------------------------------------------------------------------------
 
