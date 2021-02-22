@@ -122,20 +122,6 @@
                             @fileUploadError="showUploadErrorMessage"
                           />
                         </div>
-                        <div class="col-sm-4">
-                          <b-form-group label="Cropper">
-                            <ImageCropper
-                              title="Cover Image"
-                              :original-server-image-url="selectedImageUrl"
-                              :target-folder="imageFolder"
-                              :show-choose-image-button="false"
-                              :aspect-ratio="1"
-                              :cover-image-action="'cms/artworks/createCoverImageThumbnail'"
-                              :cropped-file-suffix="'_cropped'"
-                              @fileUploaded="updateCoverImage"
-                            />
-                          </b-form-group>
-                        </div>
                       </div>
                     </b-tab>
                     <b-tab lazy>
@@ -196,7 +182,6 @@
 <script>
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
 import SizeForm from "@/components/cms/artworks/SizeForm"
-import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
 import SwitchControl from "@/components/UI/SwitchControl"
 import YearPicker from "@/components/UI/YearPicker"
@@ -213,7 +198,6 @@ export default {
   name: "SubmissionArtworkForm",
   components: {
     InputControl,
-    ImageCropper,
     SwitchControl,
     YearPicker,
     CKEditor,
@@ -248,6 +232,7 @@ export default {
       },
     },
     exhibitionSlug: { type: String, required: true },
+    submissionId: { type: String, required: true },
   },
   data() {
     return {
@@ -266,7 +251,7 @@ export default {
     ...mapGetters("resources", ["classification"]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     imageFolder() {
-      return `artworks/${this.artwork.id}`
+      return `exhibitions/${this.exhibitionSlug}/submissions/${this.submissionId}/artworks/${this.artwork.id}`
     },
     cmsFormThumbUrl() {
       if (this.editedArtwork.images.length > 0) return this.editedArtwork.images[0].cmsFormThumbUrl

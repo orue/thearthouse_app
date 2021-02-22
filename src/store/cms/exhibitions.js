@@ -31,7 +31,7 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchExhibitionById({ commit, state }, slug) {
+  async fetchExhibitionBySlug({ commit, state }, slug) {
     await this.$axios
       .get(`/exhibitions/${slug}`)
       .then((res) => {
@@ -94,9 +94,8 @@ export const actions = {
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
 
-      // const addImageUrl = `/artists/${state.artistSlug}/artworks/${state.artwork.id}/addImage`
-      // this.$axios.patch(addImageUrl, newImage)
-
+      const artworkUrl = `/exhibitions/${state.exhibition.slug}/submissions/${state.submission.id}/artworks/${state.submissionArtwork.id}`
+      await this.$axios.patch(artworkUrl, newImage)
       commit("addSubmissionImage", newImage)
 
       return newImage
@@ -142,7 +141,7 @@ export const actions = {
       })
   },
 
-  async fetchSubmissionArtworkById({ commit, state }, { exhibitionSlug, submissionId, artworkId }) {
+  async fetchSubmissionArtworkById({ dispatch, commit, state }, { exhibitionSlug, submissionId, artworkId }) {
     await this.$axios
       .get(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}`)
       .then((res) => {
