@@ -8,8 +8,6 @@
     - artwork status should be switch from "For Sale" to something like "Sale Pending" ...
         - ... but completeOrder might complain if the artwork status is not "For Sale"
 
-- Viewing Room Artwork Card - add price
-
 ----------------------------------------------------------------------------------
 
 - DONE: black gray and white - check exhibition submissions (required an api change to filter out submissions that are not complete)
@@ -33,3 +31,5 @@
     - text above view other artworks, per RBRCR:
         "Select another artwork by (artist name) to see it in the Viewing Room"
   - modal to add a wall image (MR)
+
+- DONE: Viewing Room Artwork Card - add price
