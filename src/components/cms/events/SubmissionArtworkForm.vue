@@ -17,7 +17,7 @@
             </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-artwork" />
+                <b-img thumbnail rounded="0" :src="cmsFormThumbUrl" class="cms-img-artwork" />
               </div>
               <div class="pl-1">
                 <h6 class="mt-3 mt-lg-0">{{ editedArtistAddress.name }}</h6>
