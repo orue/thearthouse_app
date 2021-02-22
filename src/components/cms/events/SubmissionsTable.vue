@@ -30,7 +30,7 @@
               </b-link>
             </template>
             <template v-slot:cell(artistName)="data" class="col-sm-3">
-              {{ data.item.artistInfo.address.name }}
+              {{ ((data.item.artistInfo || {}).address || {}).name }}
             </template>
             <template v-slot:cell(reviewStatus)="data" class="col-sm-3">
               {{ data.item.reviewStatus || "Pending" }}

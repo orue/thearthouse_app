@@ -128,7 +128,7 @@
                       <template slot="title"> <i class="ti-gallery" />Image Order</template>
                       <DraggableList
                         v-model="editedArtwork.images"
-                        image-field-name="thumbUrl_x180"
+                        image-field-name="cmsTableThumbUrl"
                         label-field-name="fileName"
                         title="Choose the order in which the images will appear on the front end."
                         :show-add-more-button="true"
@@ -264,8 +264,8 @@ export default {
   methods: {
     refreshContent() {
       this.editedArtwork = { ...this.artwork }
-      this.editedArtistInfo = { ...this.editedArtwork.artistInfo }
-      this.editedArtistAddress = { ...this.editedArtistInfo.address }
+      this.editedArtistInfo = { ...(this.editedArtwork.artistInfo || {}) }
+      this.editedArtistAddress = { ...(this.editedArtistInfo.address || {}) }
 
       if (this.editedArtwork.publishDate) this.editedArtwork.publishDate = moments.ToString(this.editedArtwork.publishDate)
       this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
