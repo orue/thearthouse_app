@@ -104,19 +104,16 @@ export const actions = {
       promises.push(ResizeImage(imageUrl, 80, 80, this.$axios, true, true, "cmsTableThumbUrl"))
       promises.push(ResizeImage(imageUrl, 130, 130, this.$axios, true, true, "cmsFormThumbUrl"))
       const results = await Promise.all(promises)
-      const newImage = Object.assign({}, results[0], results[1], results[2], results[3])
-      console.log({ newImage })
-
-      newImage.imageUrl = imageUrl
-      newImage.fileName = fileName
-      newImage.orderId = state.submissionArtwork.images.length + 1
-      console.log({ newImage })
+      const image = Object.assign({}, results[0], results[1], results[2], results[3])
+      image.imageUrl = imageUrl
+      image.fileName = fileName
+      image.orderId = state.submissionArtwork.images.length + 1
 
       const artworkUrl = `/exhibitions/${state.exhibition.slug}/submissions/${state.submission.id}/artworks/${state.submissionArtwork.id}`
-      await this.$axios.patch(artworkUrl, { image: newImage })
-      commit("addSubmissionImage", newImage)
+      await this.$axios.patch(artworkUrl, { image })
+      commit("addSubmissionImage", image)
 
-      return newImage
+      return image
     } catch (error) {
       console.error(error)
       return Promise.reject(error)
