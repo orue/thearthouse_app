@@ -17,6 +17,13 @@ export const state = () => ({
   submissionReceiptHtml: "",
 })
 
+async function ResizeImage(imageUrl, height, width, axios, overwrite, maintainAspectRatio, imageName) {
+  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite, maintainAspectRatio })
+  const result = {}
+  result[imageName] = response.data.imageUrl
+  return result
+}
+
 export const actions = {
   async fetchExhibitions({ commit, state }, filter) {
     await this.$axios
@@ -90,16 +97,28 @@ export const actions = {
   async addSubmissionImage({ commit, state }, imageUrl) {
     try {
       const fileName = imageUrl.split("/").pop()
-      const newImage = {}
+
+      const promises = []
+      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, true, "thumbUrl_x180"))
+      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, true, "thumbUrl_265x"))
+      promises.push(ResizeImage(imageUrl, 80, 80, this.$axios, true, true, "cmsTableThumbUrl"))
+      promises.push(ResizeImage(imageUrl, 130, 130, this.$axios, true, true, "cmsFormThumbUrl"))
+      const results = await Promise.all(promises)
+      const newImage = Object.assign({}, results[0], results[1], results[2], results[3])
+      console.log({ newImage })
+
       newImage.imageUrl = imageUrl
       newImage.fileName = fileName
+      newImage.orderId = state.submissionArtwork.images.length + 1
+      console.log({ newImage })
 
       const artworkUrl = `/exhibitions/${state.exhibition.slug}/submissions/${state.submission.id}/artworks/${state.submissionArtwork.id}`
-      await this.$axios.patch(artworkUrl, newImage)
+      await this.$axios.patch(artworkUrl, { image: newImage })
       commit("addSubmissionImage", newImage)
 
       return newImage
     } catch (error) {
+      console.error(error)
       return Promise.reject(error)
     }
   },
@@ -329,9 +348,9 @@ export const mutations = {
   },
 
   addSubmissionImage(state, image) {
-    if (!state.submission) state.submission = {}
-    if (!state.submission.images) state.submission.images = []
-    state.submission.images.push(image)
+    if (!state.submissionArtwork) state.submissionArtwork = {}
+    if (!state.submissionArtwork.images) state.submissionArtwork.images = []
+    state.submissionArtwork.images.push(image)
   },
 
   setSubmission(state, submission) {
