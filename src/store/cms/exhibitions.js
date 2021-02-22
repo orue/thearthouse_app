@@ -1,4 +1,5 @@
 import Vue from "vue"
+import CreateThumbnails from "@/mixins/thumbnails"
 
 export const state = () => ({
   exhibition: {},
@@ -96,17 +97,7 @@ export const actions = {
 
   async addSubmissionImage({ commit, state }, imageUrl) {
     try {
-      const fileName = imageUrl.split("/").pop()
-
-      const promises = []
-      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, true, "thumbUrl_x180"))
-      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, true, "thumbUrl_265x"))
-      promises.push(ResizeImage(imageUrl, 80, 80, this.$axios, true, true, "cmsTableThumbUrl"))
-      promises.push(ResizeImage(imageUrl, 130, 130, this.$axios, true, true, "cmsFormThumbUrl"))
-      const results = await Promise.all(promises)
-      const image = Object.assign({}, results[0], results[1], results[2], results[3])
-      image.imageUrl = imageUrl
-      image.fileName = fileName
+      const image = await CreateThumbnails(imageUrl, this.$axios)
       image.orderId = state.submissionArtwork.images.length + 1
 
       const artworkUrl = `/exhibitions/${state.exhibition.slug}/submissions/${state.submission.id}/artworks/${state.submissionArtwork.id}`
