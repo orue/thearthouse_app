@@ -100,7 +100,7 @@
                         placeholder="Upload your artist statement (pdf only)..."
                         :file-name="artistStatement"
                         :exhibition-slug="$route.params.exhibitionSlug"
-                        :submission-id="$route.params.submissionId || ''"
+                        :submission-id="submissionId"
                         @fileUploadTask="
                           (task) => {
                             fileUploadTasks.push(task)
@@ -117,7 +117,7 @@
                         placeholder="Upload your CV or resume (pdf only)..."
                         :file-name="cvResume"
                         :exhibition-slug="$route.params.exhibitionSlug"
-                        :submission-id="$route.params.submissionId || ''"
+                        :submission-id="submissionId"
                         @fileUploadTask="
                           (task) => {
                             fileUploadTasks.push(task)
@@ -297,6 +297,9 @@ export default {
         artworks: this.artworks,
       }
     },
+    submissionId() {
+      return this.submission.id || this.$route.params.submissionId || "undefined"
+    },
     paymentIntentSecret() {
       return this.submission.paymentIntentSecret || ""
     },
@@ -405,7 +408,7 @@ export default {
             formWizard.activateTabAndCheckStep(i)
           }
         } else {
-          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
+          this.$router.push(`/exhibitions/${this.exhibition.slug}/submissions/${this.submission.id}/success`)
         }
       }
       if (this.submission.artistStatement) this.artistStatement = this.submission.artistStatement
@@ -540,7 +543,7 @@ export default {
                       submissionId: self.submission.id,
                     })
                     .then((_) => {
-                      self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                      self.$router.push(`/exhibitions/${self.exhibition.slug}/submissions/${self.submission.id}/success`)
                     })
                 })
                 .catch((error) => {

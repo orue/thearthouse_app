@@ -16,6 +16,8 @@
 </template>
 
 <script>
+import messages from "@/mixins/Messages"
+
 export default {
   name: "ArtistFileUploader",
   props: {
@@ -63,6 +65,19 @@ export default {
       const exhibitionFilePath = `exhibitions/${this.$route.params.exhibitionSlug}/`
       const submissionFilePath = `${exhibitionFilePath}submissions/${this.submissionId}`
       const targetFilePath = `${submissionFilePath}/${file.name}`
+
+      messages.LogMessage(
+        this.$axios,
+        "Submission PDF UploadFile",
+        {
+          fileName: file.name,
+          submissionId: this.submissionId,
+          exhibitionFilePath,
+          submissionFilePath,
+          targetFilePath,
+        },
+        false
+      )
       const fireStorage = require("firebase/app").storage()
       const uploadTask = fireStorage.ref().child(targetFilePath).put(file, metadata)
 
