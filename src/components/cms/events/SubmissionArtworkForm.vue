@@ -239,7 +239,6 @@ export default {
       editedArtwork: {},
       editedArtistInfo: {},
       editedArtistAddress: {},
-      coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
       uploadingFile: false,
@@ -271,24 +270,16 @@ export default {
       this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
         return this.editedArtwork.images[imageName].imageUrl
       })
-
-      const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
-      if (coverImageUrl) this.coverImageUrl = coverImageUrl
-    },
-    getCoverImage(coverImageUrl) {
-      const coverImage = this.editedArtwork.images.find((i) => {
-        return i.fileName === this.editedArtwork.coverImage
-      })
-      if (coverImage) return coverImage
-      else return { fileName: "", coverImageUrl: "" }
     },
     onSave() {
       this.editedArtwork.height = this.size.height
       this.editedArtwork.width = this.size.width
       this.editedArtwork.depth = this.size.depth
 
-      this.saving = true
+      if (this.editedArtwork.images.length > 0) this.editedArtwork.coverImageUrl = this.editedArtwork.images[0].imageUrl
+      else this.editedArtwork.coverImageUrl = ""
 
+      this.saving = true
       const artworkPayload = {
         ...this.editedArtwork,
         artistInfo: { ...this.editedArtistInfo, address: { ...this.editedArtistAddress } },
@@ -317,11 +308,6 @@ export default {
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
-    },
-    updateCoverImage: function (image) {
-      this.coverImageUrl = image.coverImageUrl
-      this.editedArtwork.coverImage = image.fileName
-      this.editedArtwork.images = this.artworkImages
     },
     fileUploadStarted() {
       this.uploadingFile = true
