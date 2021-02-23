@@ -30,7 +30,11 @@ export default {
     }
   },
   async middleware({ store, redirect, params, query }) {
-    // todo: await store.dispatch("frontEnd/exhibitions/fetchSubmissionById", {exhibitionSlug, submissionId})
+    await store.dispatch("frontEnd/exhibitions/fetchSubmissionById", {
+      exhibitionSlug: params.exhibitionSlug,
+      submissionId: params.submissionId,
+      artworkId: 1,
+    })
   },
   async mounted() {
     this.submissionId = this.$route.query.submissionId
