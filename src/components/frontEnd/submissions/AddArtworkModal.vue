@@ -55,7 +55,7 @@
             v-model="editedArtwork.images"
             :title="'Upload Images (Up to 3 .jpg or .png files, up to 30 MB each)'"
             :target-folder="imageFolder"
-            :dispatch-action="'cms/exhibitions/addSubmissionImage'"
+            :dispatch-action="'cms/exhibitions/addSubmissionArtworkImage'"
             :max-files="3"
             @fileUploadStarted="fileUploadStarted"
             @fileUploadFinished="fileUploadFinished"

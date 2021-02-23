@@ -408,7 +408,7 @@ export default {
             formWizard.activateTabAndCheckStep(i)
           }
         } else {
-          this.$router.push(`/submissions/success?submissionId=${this.submission.id}`)
+          this.$router.push(`/exhibitions/${this.exhibition.slug}/submissions/${this.submission.id}/success`)
         }
       }
       if (this.submission.artistStatement) this.artistStatement = this.submission.artistStatement
@@ -543,7 +543,7 @@ export default {
                       submissionId: self.submission.id,
                     })
                     .then((_) => {
-                      self.$router.push(`/submissions/success?submissionId=${self.submission.id}`)
+                      self.$router.push(`/exhibitions/${self.exhibition.slug}/submissions/${self.submission.id}/success`)
                     })
                 })
                 .catch((error) => {

@@ -115,7 +115,7 @@
                             v-model="editedArtwork.images"
                             :title="'Upload Additional Images'"
                             :target-folder="imageFolder"
-                            :dispatch-action="'cms/exhibitions/addSubmissionImage'"
+                            :dispatch-action="'cms/exhibitions/addSubmissionArtworkImage'"
                             @selectedImage="updateSelectedImage"
                             @fileUploadStarted="fileUploadStarted"
                             @fileUploadFinished="fileUploadFinished"
