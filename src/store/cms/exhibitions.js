@@ -95,14 +95,11 @@ export const actions = {
     }
   },
 
-  async addSubmissionImage({ commit, state }, imageUrl) {
+  async addSubmissionArtworkImage({ commit, state }, imageUrl) {
     try {
       const image = await CreateThumbnails(imageUrl, this.$axios)
-      image.orderId = state.submissionArtwork.images.length + 1
-
-      const artworkUrl = `/exhibitions/${state.exhibition.slug}/submissions/${state.submission.id}/artworks/${state.submissionArtwork.id}`
-      await this.$axios.patch(artworkUrl, { image })
-      commit("addSubmissionImage", image)
+      image.orderId = state.submissionArtwork.images ? state.submissionArtwork.images.length + 1 : 1
+      commit("addSubmissionArtworkImage", image)
 
       return image
     } catch (error) {
@@ -335,7 +332,7 @@ export const mutations = {
     Vue.set(state.pagination, "pageCount", pageCount)
   },
 
-  addSubmissionImage(state, image) {
+  addSubmissionArtworkImage(state, image) {
     if (!state.submissionArtwork) state.submissionArtwork = {}
     if (!state.submissionArtwork.images) state.submissionArtwork.images = []
     state.submissionArtwork.images.push(image)
