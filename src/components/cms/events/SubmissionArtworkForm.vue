@@ -17,7 +17,7 @@
             </b-row>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img thumbnail rounded="0" :src="editedArtwork.coverImageUrl" class="cms-img-artwork" />
+                <b-img thumbnail rounded="0" :src="cmsFormThumbUrl" class="cms-img-artwork" />
               </div>
               <div class="pl-1">
                 <h6 class="mt-3 mt-lg-0">{{ editedArtistAddress.name }}</h6>
@@ -122,27 +122,13 @@
                             @fileUploadError="showUploadErrorMessage"
                           />
                         </div>
-                        <div class="col-sm-4">
-                          <b-form-group label="Cropper">
-                            <ImageCropper
-                              title="Cover Image"
-                              :original-server-image-url="selectedImageUrl"
-                              :target-folder="imageFolder"
-                              :show-choose-image-button="false"
-                              :aspect-ratio="1"
-                              :cover-image-action="'cms/artworks/createCoverImageThumbnail'"
-                              :cropped-file-suffix="'_cropped'"
-                              @fileUploaded="updateCoverImage"
-                            />
-                          </b-form-group>
-                        </div>
                       </div>
                     </b-tab>
                     <b-tab lazy>
                       <template slot="title"> <i class="ti-gallery" />Image Order</template>
                       <DraggableList
                         v-model="editedArtwork.images"
-                        image-field-name="thumbUrl_x180"
+                        image-field-name="cmsTableThumbUrl"
                         label-field-name="fileName"
                         title="Choose the order in which the images will appear on the front end."
                         :show-add-more-button="true"
@@ -196,7 +182,6 @@
 <script>
 import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
 import SizeForm from "@/components/cms/artworks/SizeForm"
-import ImageCropper from "@/components/UI/ImageCropper"
 import InputControl from "@/components/UI/InputControl"
 import SwitchControl from "@/components/UI/SwitchControl"
 import YearPicker from "@/components/UI/YearPicker"
@@ -213,7 +198,6 @@ export default {
   name: "SubmissionArtworkForm",
   components: {
     InputControl,
-    ImageCropper,
     SwitchControl,
     YearPicker,
     CKEditor,
@@ -248,13 +232,13 @@ export default {
       },
     },
     exhibitionSlug: { type: String, required: true },
+    submissionId: { type: String, required: true },
   },
   data() {
     return {
       editedArtwork: {},
       editedArtistInfo: {},
       editedArtistAddress: {},
-      coverImageUrl: "",
       selectedImageUrl: "",
       saving: false,
       uploadingFile: false,
@@ -266,7 +250,7 @@ export default {
     ...mapGetters("resources", ["classification"]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     imageFolder() {
-      return `artworks/${this.artwork.id}`
+      return `exhibitions/${this.exhibitionSlug}/submissions/${this.submissionId}/artworks/${this.artwork.id}`
     },
     cmsFormThumbUrl() {
       if (this.editedArtwork.images.length > 0) return this.editedArtwork.images[0].cmsFormThumbUrl
@@ -279,31 +263,23 @@ export default {
   methods: {
     refreshContent() {
       this.editedArtwork = { ...this.artwork }
-      this.editedArtistInfo = { ...this.editedArtwork.artistInfo }
-      this.editedArtistAddress = { ...this.editedArtistInfo.address }
+      this.editedArtistInfo = { ...(this.editedArtwork.artistInfo || {}) }
+      this.editedArtistAddress = { ...(this.editedArtistInfo.address || {}) }
 
       if (this.editedArtwork.publishDate) this.editedArtwork.publishDate = moments.ToString(this.editedArtwork.publishDate)
       this.editedArtwork.imageUrls = Object.keys(this.editedArtwork.images).map((imageName) => {
         return this.editedArtwork.images[imageName].imageUrl
       })
-
-      const coverImageUrl = this.getCoverImage(this.editedArtwork.coverImageUrl).coverImageUrl
-      if (coverImageUrl) this.coverImageUrl = coverImageUrl
-    },
-    getCoverImage(coverImageUrl) {
-      const coverImage = this.editedArtwork.images.find((i) => {
-        return i.fileName === this.editedArtwork.coverImage
-      })
-      if (coverImage) return coverImage
-      else return { fileName: "", coverImageUrl: "" }
     },
     onSave() {
       this.editedArtwork.height = this.size.height
       this.editedArtwork.width = this.size.width
       this.editedArtwork.depth = this.size.depth
 
-      this.saving = true
+      if (this.editedArtwork.images.length > 0) this.editedArtwork.coverImageUrl = this.editedArtwork.images[0].imageUrl
+      else this.editedArtwork.coverImageUrl = ""
 
+      this.saving = true
       const artworkPayload = {
         ...this.editedArtwork,
         artistInfo: { ...this.editedArtistInfo, address: { ...this.editedArtistAddress } },
@@ -332,11 +308,6 @@ export default {
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url
-    },
-    updateCoverImage: function (image) {
-      this.coverImageUrl = image.coverImageUrl
-      this.editedArtwork.coverImage = image.fileName
-      this.editedArtwork.images = this.artworkImages
     },
     fileUploadStarted() {
       this.uploadingFile = true

@@ -1,3 +1,5 @@
+import CreateThumbnails from "@/mixins/thumbnails"
+
 export const state = () => ({
   artworks: [],
   artwork: {},
@@ -73,25 +75,17 @@ export const actions = {
 
   async addImage({ commit, state }, imageUrl) {
     try {
-      const fileName = imageUrl.split("/").pop()
-      const promises = []
+      const image = await CreateThumbnails(imageUrl, this.$axios)
+      image.orderId = state.artwork.images.length + 1
 
-      promises.push(ResizeImage(imageUrl, 0, 180, this.$axios, true, true, "thumbUrl_x180"))
-      promises.push(ResizeImage(imageUrl, 265, 0, this.$axios, true, true, "thumbUrl_265x"))
-      promises.push(ResizeImage(imageUrl, 80, 80, this.$axios, true, true, "cmsTableThumbUrl"))
-      promises.push(ResizeImage(imageUrl, 130, 130, this.$axios, true, true, "cmsFormThumbUrl"))
-      const results = await Promise.all(promises)
-      const newImage = Object.assign({}, results[0], results[1], results[2], results[3])
-      newImage.imageUrl = imageUrl
-      newImage.fileName = fileName
-      newImage.orderId = state.artwork.images.length + 1
+      const artistSlug = state.artwork.artist.slug || "no-artist"
+      const addImageUrl = `/artists/${artistSlug}/artworks/${state.artwork.id}/addImage`
 
-      const addImageUrl = `/artists/${state.artistSlug}/artworks/${state.artwork.id}/addImage`
-      this.$axios.patch(addImageUrl, newImage)
+      debugger
+      this.$axios.patch(addImageUrl, image)
+      commit("addImage", image)
 
-      commit("addImage", newImage)
-
-      return newImage
+      return image
     } catch (error) {
       return Promise.reject(error)
     }

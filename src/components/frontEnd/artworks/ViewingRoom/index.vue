@@ -54,11 +54,13 @@
       <!-- button row -->
       <div class="row b-flex justify-content-around p-2">
         <ImageSelectorModal
+          v-show="loggedIn"
           :key="userWall.name"
           :wall="userWall"
           :modal-button-text="hasUserWall ? 'Edit your room' : 'Upload your room'"
           @wallChanged="WallChanged"
         />
+        <nuxt-link v-show="!logggedIn" to="/login" class="text-primary">Upload your room</nuxt-link>
         <a v-show="hasUserWall" href="#" class="btn text-primary" @click="DeleteUserWall">
           <i class="fas fa-trash-alt" /> Remove your room
         </a>
@@ -125,6 +127,9 @@ export default {
       },
     }),
     ...mapGetters({ userWall: "user/userWall" }),
+    loggedIn() {
+      return this.user.id && this.user.anonymous !== true
+    },
     defaultWall() {
       return this.walls[0] || {}
     },

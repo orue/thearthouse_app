@@ -23,14 +23,14 @@
             </template>
             <template v-slot:cell(coverImageUrl)="data">
               <b-link @click="$router.push(`submissions/${data.item.submissionId}/artworks/${data.item.id}`)">
-                <b-img thumbnail float rounded="0" :src="data.item.coverImageUrl" />
+                <b-img thumbnail float rounded="0" :src="data.item.cmsTableThumbUrl || data.item.coverImageUrl" />
                 <span class="title">
                   {{ data.item.title }}
                 </span>
               </b-link>
             </template>
             <template v-slot:cell(artistName)="data" class="col-sm-3">
-              {{ data.item.artistInfo.address.name }}
+              {{ ((data.item.artistInfo || {}).address || {}).name }}
             </template>
             <template v-slot:cell(reviewStatus)="data" class="col-sm-3">
               {{ data.item.reviewStatus || "Pending" }}

@@ -5,6 +5,7 @@
     :title="'Review Artwork'"
     :artwork="artwork"
     :exhibition-slug="$route.params.slug"
+    :submission-id="$route.params.submissionId"
     :referrer="referrer"
     @cancelEdit="onCanceled"
   />
@@ -24,6 +25,11 @@ export default {
       submissionId: params.submissionId,
       artworkId: params.artworkId,
     })
+    await store.dispatch("cms/exhibitions/fetchSubmissionById", {
+      exhibitionSlug: params.slug,
+      submissionId: params.submissionId,
+    })
+    await store.dispatch("cms/exhibitions/fetchExhibitionBySlug", params.slug)
   },
   computed: {
     ...mapGetters({ submissionArtwork: "cms/exhibitions/submissionArtwork" }),

@@ -120,7 +120,7 @@ export default {
           const imageRef = storageRef.child(imagePath)
 
           await imageRef.put(file)
-          await this.checkImageDimensions(file)
+          // await this.checkImageDimensions(file)
 
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)

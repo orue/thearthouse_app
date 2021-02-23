@@ -1,4 +1,5 @@
 import Vue from "vue"
+import CreateThumbnails from "@/mixins/thumbnails"
 
 export const state = () => ({
   exhibition: {},
@@ -17,6 +18,13 @@ export const state = () => ({
   submissionReceiptHtml: "",
 })
 
+async function ResizeImage(imageUrl, height, width, axios, overwrite, maintainAspectRatio, imageName) {
+  const response = await axios.post("/images/resize", { imageUrl, height, width, overwrite, maintainAspectRatio })
+  const result = {}
+  result[imageName] = response.data.imageUrl
+  return result
+}
+
 export const actions = {
   async fetchExhibitions({ commit, state }, filter) {
     await this.$axios
@@ -31,7 +39,7 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchExhibitionById({ commit, state }, slug) {
+  async fetchExhibitionBySlug({ commit, state }, slug) {
     await this.$axios
       .get(`/exhibitions/${slug}`)
       .then((res) => {
@@ -89,18 +97,16 @@ export const actions = {
 
   async addSubmissionImage({ commit, state }, imageUrl) {
     try {
-      const fileName = imageUrl.split("/").pop()
-      const newImage = {}
-      newImage.imageUrl = imageUrl
-      newImage.fileName = fileName
+      const image = await CreateThumbnails(imageUrl, this.$axios)
+      image.orderId = state.submissionArtwork.images.length + 1
 
-      // const addImageUrl = `/artists/${state.artistSlug}/artworks/${state.artwork.id}/addImage`
-      // this.$axios.patch(addImageUrl, newImage)
+      const artworkUrl = `/exhibitions/${state.exhibition.slug}/submissions/${state.submission.id}/artworks/${state.submissionArtwork.id}`
+      await this.$axios.patch(artworkUrl, { image })
+      commit("addSubmissionImage", image)
 
-      commit("addSubmissionImage", newImage)
-
-      return newImage
+      return image
     } catch (error) {
+      console.error(error)
       return Promise.reject(error)
     }
   },
@@ -142,7 +148,7 @@ export const actions = {
       })
   },
 
-  async fetchSubmissionArtworkById({ commit, state }, { exhibitionSlug, submissionId, artworkId }) {
+  async fetchSubmissionArtworkById({ dispatch, commit, state }, { exhibitionSlug, submissionId, artworkId }) {
     await this.$axios
       .get(`/exhibitions/${exhibitionSlug}/submissions/${submissionId}/artworks/${artworkId}`)
       .then((res) => {
@@ -330,9 +336,9 @@ export const mutations = {
   },
 
   addSubmissionImage(state, image) {
-    if (!state.submission) state.submission = {}
-    if (!state.submission.images) state.submission.images = []
-    state.submission.images.push(image)
+    if (!state.submissionArtwork) state.submissionArtwork = {}
+    if (!state.submissionArtwork.images) state.submissionArtwork.images = []
+    state.submissionArtwork.images.push(image)
   },
 
   setSubmission(state, submission) {
