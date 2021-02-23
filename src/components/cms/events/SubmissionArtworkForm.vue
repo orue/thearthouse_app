@@ -254,7 +254,7 @@ export default {
     },
     cmsFormThumbUrl() {
       if (this.editedArtwork.images.length > 0)
-        return this.editedArtwork.images[0].cmsFormThumbUrl || this.editedArtwork.imageUrl
+        return this.editedArtwork.images[0].cmsFormThumbUrl || this.editedArtwork.images[0].imageUrl
       else return ""
     },
     artistStatementName() {
