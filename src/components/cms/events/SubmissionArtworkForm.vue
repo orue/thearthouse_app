@@ -78,7 +78,7 @@
                       <div class="col-md-12 mb-3">
                         CV / Resume:
                         <a v-show="editedArtwork.cvResume" target="_blank" :href="editedArtwork.cvResume">
-                          {{ editedArtwork.cvResume }}
+                          {{ cvResumeName }}
                         </a>
                         <span v-show="!editedArtwork.cvResume"> None uploaded </span>
                       </div>
@@ -87,7 +87,7 @@
                         Artist Statement:
                         <span v-show="editedArtwork.artistStatement">
                           <a target="_blank" :href="editedArtwork.artistStatement">
-                            {{ editedArtwork.artistStatement.split("/").pop() }}
+                            {{ artistStatementName }}
                           </a>
                         </span>
                         <span v-show="!editedArtwork.artistStatement"> None uploaded </span>
@@ -253,8 +253,15 @@ export default {
       return `exhibitions/${this.exhibitionSlug}/submissions/${this.submissionId}/artworks/${this.artwork.id}`
     },
     cmsFormThumbUrl() {
-      if (this.editedArtwork.images.length > 0) return this.editedArtwork.images[0].cmsFormThumbUrl
+      if (this.editedArtwork.images.length > 0)
+        return this.editedArtwork.images[0].cmsFormThumbUrl || this.editedArtwork.imageUrl
       else return ""
+    },
+    artistStatementName() {
+      return this.editedArtwork.artistStatement ? this.editedArtwork.artistStatement.split("/").pop() : ""
+    },
+    cvResumeName() {
+      return this.editedArtwork.cvResume ? this.editedArtwork.cvResume.split("/").pop() : ""
     },
   },
   created() {
