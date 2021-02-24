@@ -60,7 +60,9 @@
           :modal-button-text="hasUserWall ? 'Edit your room' : 'Upload your room'"
           @wallChanged="WallChanged"
         />
-        <nuxt-link v-show="!logggedIn" to="/login" class="text-primary">Upload your room</nuxt-link>
+        <nuxt-link v-show="!loggedIn" to="/login" class="btn text-primary">
+          <i class="fas fa-upload" />Upload your room
+        </nuxt-link>
         <a v-show="hasUserWall" href="#" class="btn text-primary" @click="DeleteUserWall">
           <i class="fas fa-trash-alt" /> Remove your room
         </a>
@@ -193,7 +195,7 @@ export default {
         })
       })
     },
-    refreshRelativeDimensions(reCenterImage) {
+    async refreshRelativeDimensions(reCenterImage) {
       this.loadingImage = true
       const wallImageHeight = this.selectedWallImage.imageDimensions.height
       const wallImageWidth = this.selectedWallImage.imageDimensions.width
