@@ -9,19 +9,27 @@
         { text: 'Viewing Room', url: '' },
       ]"
     />
-    <section class="ptb-60">
+    <section class="ptb-60 d-none d-sm-block d-md-none">
       <div class="container" oncontextmenu="return false">
         <div class="section-title">
           <h2><span class="dot" /> Viewing Room</h2>
         </div>
-
-        <ViewingRoom
-          :artwork="artwork"
-          :artworks="artworks"
-          :artist-name="artistName"
-          @artworkChanged="artworkChanged"
-          @wallChanged="wallChanged"
-        />
+        <div class="p-3 text-center">
+          <h4>The viewing room feature is not supported on small screens</h4>
+        </div>
+      </div>
+    </section>
+    <section class="ptb-60 d-none d-sm-none d-md-block">
+      <div class="container" oncontextmenu="return false">
+        <div class="section-title">
+          <h2><span class="dot" /> Viewing Room</h2>
+        </div>
+        <div class="p-3 text-center">
+          <h3>
+            <span>{{ artwork.title }}</span> by <span class="text-primary">{{ artist.name }}</span>
+          </h3>
+        </div>
+        <ViewingRoom :artwork="artwork" :artworks="artworks" :artist-name="artistName" />
       </div>
     </section>
   </div>
@@ -36,13 +44,14 @@ import ViewingRoom from "@/components/frontEnd/artworks/ViewingRoom"
 export default {
   name: "ArtworkPreview",
   components: { ViewingRoom, BreadCrumbs },
-  async fetch({ store, params }) {
+  async middleware({ store, params }) {
+    console.log("middleware", { params })
+    await store.dispatch("frontEnd/viewingRoom/fetchWalls")
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
       artworkSlug: params.artworkSlug,
     })
     await store.dispatch("frontEnd/exhibitions/fetchExhibitionBySlug", params.exhibitionSlug)
-    await store.dispatch("frontEnd/artworks/fetchWalls")
   },
   computed: {
     ...mapState({
@@ -60,7 +69,7 @@ export default {
         return state.frontEnd.artworks.artworkPreviewData || []
       },
       artist: (state) => {
-        return { name: this.artistName, slug: "" }
+        return { name: "artist name", slug: "" }
       },
       wall: (state) => {
         return state.frontEnd.artworks.wall
@@ -70,7 +79,7 @@ export default {
       },
     }),
     artistName() {
-      return this.artwork.artistInfo.address.name || ""
+      return "artist name goes here"
     },
   },
   methods: {
