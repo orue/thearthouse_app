@@ -31,15 +31,17 @@
               </div>
 
               <ul class="product-info">
-                <div v-show="isOpenForSubmissions">
-                  <li class="pb-1">
-                    <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
-                  </li>
+                <li class="pb-1">
+                  <span>{{ exhibition.eventStartDate | formatDate }} - {{ exhibition.eventEndDate | formatDate }}</span>
+                </li>
+                <div v-show="isUpcoming">
                   <li class="pt-4">
                     <div class="text-overflow-bio overflow-auto">
                       <CKViewer :html-content="exhibition.upcomingDescription || ''" />
                     </div>
                   </li>
+                </div>
+                <div v-show="isOpenForSubmissions">
                   <li v-show="exhibition.submissionDeadline" class="pb-3">
                     Submission Deadline: <span class="text-primary">{{ exhibition.submissionDeadline | formatDate }}</span>
                   </li>
