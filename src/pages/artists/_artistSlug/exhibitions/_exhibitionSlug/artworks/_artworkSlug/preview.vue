@@ -60,6 +60,7 @@ export default {
         artwork.imageUrl = artwork.coverImageUrl
         artwork.height = artwork.size.height
         artwork.width = artwork.size.width
+        artwork.artistName = artwork?.artistInfo?.address?.name || ""
         return artwork
       },
       exhibition: (state) => {
@@ -68,9 +69,6 @@ export default {
       artworks: (state) => {
         return state.frontEnd.artworks.artworkPreviewData || []
       },
-      artist: (state) => {
-        return { name: "artist name", slug: "" }
-      },
       wall: (state) => {
         return state.frontEnd.artworks.wall
       },
@@ -78,8 +76,11 @@ export default {
         return state.frontEnd.artworks.walls || []
       },
     }),
+    artist() {
+      return { name: this.artwork.artistName, slug: "" }
+    },
     artistName() {
-      return "artist name goes here"
+      return this.artist.name
     },
   },
   methods: {
