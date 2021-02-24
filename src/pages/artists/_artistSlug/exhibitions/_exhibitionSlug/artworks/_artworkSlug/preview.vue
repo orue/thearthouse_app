@@ -45,7 +45,6 @@ export default {
   name: "ArtworkPreview",
   components: { ViewingRoom, BreadCrumbs },
   async middleware({ store, params }) {
-    console.log("middleware", { params })
     await store.dispatch("frontEnd/viewingRoom/fetchWalls")
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
