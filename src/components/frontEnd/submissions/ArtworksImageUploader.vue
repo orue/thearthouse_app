@@ -6,6 +6,7 @@
       :disabled="maxFiles !== undefined && editedImages.length > maxFiles"
       :options="dropzoneOptions"
       :destroy-dropzone="true"
+      @vdropzone-file-added="fileAdded"
       @vdropzone-complete="afterComplete"
     />
     <hr />
@@ -108,12 +109,14 @@ export default {
     })
   },
   methods: {
+    async fileAdded(file) {
+      this.$emit("fileUploadStarted", file)
+    },
     async afterComplete(file) {
       if (file.accepted === true) {
         const fileName = file.name
         try {
           this.uploading = true
-          this.$emit("fileUploadStarted", newImage)
           const imagePath = `${this.targetFolder}/${file.name}`
           const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
@@ -125,7 +128,7 @@ export default {
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
 
-          const newImage = { fileName, imageUrl: absoluteImagePath, ...thumbUrls, dropzoneFileRef: file }
+          const newImage = { fileName, imageUrl: absoluteImagePath, ...thumbUrls } // , dropzoneFileRef: file
           this.editedImages.push(newImage)
           this.uploading = false
           this.$emit("fileUploadFinished", newImage)
@@ -139,9 +142,6 @@ export default {
       }
     },
     removeImage(urlToRemove) {
-      const imageToRemove = this.editedImages.find((i) => i.imageUrl === urlToRemove)
-      this.$refs.dropzone.removeFile(imageToRemove.dropzoneFileRef)
-
       this.editedImages = this.editedImages.filter((image) => {
         return image.imageUrl !== urlToRemove
       })

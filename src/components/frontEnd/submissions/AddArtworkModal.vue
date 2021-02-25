@@ -12,6 +12,7 @@
       class="modal-lg"
       content-class="shadow"
       title="Add an Artwork"
+      :ok-disabled="loadingFile"
       @ok="saveChanges"
     >
       <div class="container">
@@ -115,12 +116,16 @@ export default {
         classification: "",
         isEditioned: false,
       },
+      loadingFiles: 0,
     }
   },
   computed: {
     ...mapGetters({ classifications: "resources/classification" }),
     imageFolder() {
       return `exhibitions/${this.exhibitionId}/submissions/${this.submissionId}`
+    },
+    loadingFile() {
+      return this.loadingFiles > 0
     },
   },
   watch: {
@@ -163,9 +168,11 @@ export default {
       this.initData()
     },
     fileUploadStarted() {
+      this.loadingFiles += 1
       // console.log("fileUploadStarted")
     },
     fileUploadFinished() {
+      this.loadingFiles -= 1
       // console.log("fileUploadFinished")
     },
     showUploadErrorMessage() {
