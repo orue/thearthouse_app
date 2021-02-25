@@ -116,13 +116,16 @@ export default {
         classification: "",
         isEditioned: false,
       },
-      loadingFile: false,
+      loadingFiles: 0,
     }
   },
   computed: {
     ...mapGetters({ classifications: "resources/classification" }),
     imageFolder() {
       return `exhibitions/${this.exhibitionId}/submissions/${this.submissionId}`
+    },
+    loadingFile() {
+      return this.loadingFiles > 0
     },
   },
   watch: {
@@ -165,11 +168,11 @@ export default {
       this.initData()
     },
     fileUploadStarted() {
-      this.loadingFile = true
+      this.loadingFiles += 1
       // console.log("fileUploadStarted")
     },
     fileUploadFinished() {
-      this.loadingFile = false
+      this.loadingFiles -= 1
       // console.log("fileUploadFinished")
     },
     showUploadErrorMessage() {
