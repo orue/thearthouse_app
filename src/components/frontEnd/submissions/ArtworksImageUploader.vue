@@ -6,6 +6,7 @@
       :disabled="maxFiles !== undefined && editedImages.length > maxFiles"
       :options="dropzoneOptions"
       :destroy-dropzone="true"
+      @vdropzone-file-added="fileAdded"
       @vdropzone-complete="afterComplete"
     />
     <hr />
@@ -108,6 +109,9 @@ export default {
     })
   },
   methods: {
+    async fileAdded(file) {
+      this.$emit("fileUploadStarted", file)
+    },
     async afterComplete(file) {
       if (file.accepted === true) {
         const fileName = file.name
@@ -125,7 +129,7 @@ export default {
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
 
-          const newImage = { fileName, imageUrl: absoluteImagePath, ...thumbUrls, dropzoneFileRef: file }
+          const newImage = { fileName, imageUrl: absoluteImagePath, ...thumbUrls } // , dropzoneFileRef: file
           this.editedImages.push(newImage)
           this.uploading = false
           this.$emit("fileUploadFinished", newImage)

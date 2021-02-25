@@ -12,6 +12,7 @@
       class="modal-lg"
       content-class="shadow"
       title="Add an Artwork"
+      :ok-disabled="loadingFile"
       @ok="saveChanges"
     >
       <div class="container">
@@ -115,6 +116,7 @@ export default {
         classification: "",
         isEditioned: false,
       },
+      loadingFile: false,
     }
   },
   computed: {
@@ -163,9 +165,11 @@ export default {
       this.initData()
     },
     fileUploadStarted() {
+      this.loadingFile = true
       // console.log("fileUploadStarted")
     },
     fileUploadFinished() {
+      this.loadingFile = false
       // console.log("fileUploadFinished")
     },
     showUploadErrorMessage() {
