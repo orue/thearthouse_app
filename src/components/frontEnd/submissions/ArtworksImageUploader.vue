@@ -117,7 +117,6 @@ export default {
         const fileName = file.name
         try {
           this.uploading = true
-          this.$emit("fileUploadStarted", newImage)
           const imagePath = `${this.targetFolder}/${file.name}`
           const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
@@ -143,9 +142,6 @@ export default {
       }
     },
     removeImage(urlToRemove) {
-      const imageToRemove = this.editedImages.find((i) => i.imageUrl === urlToRemove)
-      this.$refs.dropzone.removeFile(imageToRemove.dropzoneFileRef)
-
       this.editedImages = this.editedImages.filter((image) => {
         return image.imageUrl !== urlToRemove
       })
