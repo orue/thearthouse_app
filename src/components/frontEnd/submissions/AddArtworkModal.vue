@@ -60,7 +60,7 @@
             :max-files="3"
             @fileUploadStarted="fileUploadStarted"
             @fileUploadFinished="fileUploadFinished"
-            @fileUploadError="showUploadErrorMessage"
+            @fileUploadError="fileUploadError"
           />
         </div>
       </div>
@@ -175,8 +175,10 @@ export default {
       this.loadingFiles -= 1
       // console.log("fileUploadFinished")
     },
-    showUploadErrorMessage() {
-      // console.log("showUploadErrorMessage")
+    fileUploadError({ file, error }) {
+      this.$snotify.error(error)
+      this.loadingFiles -= 1
+      // console.log("fileUploadError")
     },
   },
 }
