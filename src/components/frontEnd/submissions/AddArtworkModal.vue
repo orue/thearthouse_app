@@ -7,12 +7,13 @@
       id="add-artwork"
       button-size="sm"
       size="xl"
-      ok-title="Save Changes"
+      :ok-title="loadingFile ? 'Uploading Files...' : 'Save Changes'"
       hide-backdrop
       class="modal-lg"
       content-class="shadow"
       title="Add an Artwork"
       :ok-disabled="loadingFile"
+      :cancel-disabled="loadingFile"
       @ok="saveChanges"
     >
       <div class="container">
