@@ -8,6 +8,7 @@
       :destroy-dropzone="true"
       @vdropzone-file-added="fileAdded"
       @vdropzone-complete="afterComplete"
+      @vdropzone-error="fileUploadError"
     />
     <hr />
     <ArtworksImageSelector
@@ -111,6 +112,10 @@ export default {
   methods: {
     async fileAdded(file) {
       this.$emit("fileUploadStarted", file)
+    },
+    async fileUploadError(file, error) {
+      this.$emit("fileUploadError", { file, error })
+      this.$refs.dropzone.removeFile(file)
     },
     async afterComplete(file) {
       if (file.accepted === true) {
