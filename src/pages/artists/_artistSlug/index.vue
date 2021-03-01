@@ -131,6 +131,14 @@ export default {
       return redirect("/artists")
     }
   },
+  data() {
+    return {
+      artistsSEOKeywords:
+        this.$store.getters["resources/seoKeywords"].find((kw) => {
+          return kw.hid === "artists"
+        }) || {},
+    }
+  },
   computed: {
     ...mapState({
       artist: (state) => {
@@ -140,6 +148,9 @@ export default {
         return state.user.user
       },
     }),
+    artistSEOKeyword() {
+      return this.artistsSEOKeywords[this.$route.params.artistSlug] || ""
+    },
     breadCrumbItems() {
       return [
         { text: "Artists", url: "/artists" },
