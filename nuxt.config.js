@@ -110,13 +110,7 @@ module.exports = {
     // Site Map for better SEO
     "@nuxtjs/sitemap",
     "vue-social-sharing/nuxt",
-    "@nuxtjs/google-analytics",
   ],
-
-  // Google Analytics
-  googleAnalytics: {
-    id: process.env.measurementId,
-  },
 
   //Nuxt-Fire Module Options
   firebase: {
@@ -132,7 +126,9 @@ module.exports = {
       firestore: true,
       realtimeDb: true,
       storage: true,
-      analytics: true,
+      analytics: {
+        collectionEnabled: true,
+      },
     },
   },
 
