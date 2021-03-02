@@ -5,9 +5,6 @@ module.exports = {
   buildDir: "functions/.nuxt",
   telemetry: false,
   publicRuntimeConfig: {},
-  googleAnalytics: {
-    id: process.env.measurementId,
-  },
   vue: {
     config: {
       productionTip: true,
@@ -113,7 +110,13 @@ module.exports = {
     // Site Map for better SEO
     "@nuxtjs/sitemap",
     "vue-social-sharing/nuxt",
+    "@nuxtjs/google-analytics",
   ],
+
+  // Google Analytics
+  googleAnalytics: {
+    id: process.env.measurementId,
+  },
 
   //Nuxt-Fire Module Options
   firebase: {
