@@ -5,6 +5,9 @@ module.exports = {
   buildDir: "functions/.nuxt",
   telemetry: false,
   publicRuntimeConfig: {},
+  googleAnalytics: {
+    id: process.env.measurementId,
+  },
   vue: {
     config: {
       productionTip: true,
