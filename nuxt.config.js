@@ -126,7 +126,7 @@ module.exports = {
       firestore: true,
       realtimeDb: true,
       storage: true,
-      performance: true,
+      // performance: true,
       analytics: true,
     },
     analytics: {
