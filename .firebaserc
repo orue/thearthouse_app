@@ -2,6 +2,7 @@
   "projects": {
     "default": "thearthouse-webapp",
     "dev": "thearthouse-webapp",
+    "test": "thearthouse-test",
     "prod": "thearthouse-us"
   }
 }

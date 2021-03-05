@@ -19,7 +19,12 @@
                 <div class="mt-2 pl-2">
                   <h5 class="my-2 text-left text-primary">{{ artwork.title }}</h5>
                   <h6 class="text-muted text-left">{{ artwork.artistName }}</h6>
-                  <button size="sm" class="btn text-primary text-capitalize bottom p-3" @click="emptyCart">
+                  <button
+                    v-if="allowEmptyCart"
+                    size="sm"
+                    class="btn text-primary text-capitalize bottom p-3"
+                    @click="emptyCart"
+                  >
                     <i class="ti-trash" />Remove
                   </button>
                 </div>
@@ -91,7 +96,6 @@
               <tab-content title="Billing" icon="ti-credit-card" :before-change="checkBilling">
                 <div class="tabs-style">
                   <h4 class="mb-3">Payment Information</h4>
-                  <!-- <div ref="card" class="d-block my-3 form-control" /> -->
 
                   <div class="form-group col-md-12 order-md-1">
                     <label for="card">Credit or debit card</label>
@@ -229,6 +233,9 @@ export default {
     },
     artwork() {
       return this.order.artwork || {}
+    },
+    allowEmptyCart() {
+      return this.order.auctionId === undefined
     },
     loggedIn() {
       return this.user.anonymous !== true
