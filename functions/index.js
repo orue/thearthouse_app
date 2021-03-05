@@ -32,4 +32,4 @@ app.get("*", handleRequest)
 app.use(handleRequest)
 
 const runWithOptions = { timeoutSeconds: 90, memory: "1GB" }
-exports.nuxtssr = functions.runWith(runWithOptions).functions.https.onRequest(app)
+exports.nuxtssr = functions.runWith(runWithOptions).https.onRequest(app)
