@@ -225,6 +225,7 @@
 <script>
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
+import Messages from "@/mixins/Messages"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
@@ -304,13 +305,21 @@ export default {
     },
     showCurrentAuction() {
       const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
-      return (
+      const currentAuction =
         this.artwork.auction &&
         this.artwork.startingBid > 0 &&
         this.artwork.salesFlag !== "Sold" &&
         this.artwork.auction.eventStartDate <= currentTime &&
         this.artwork.auction.eventEndDate >= currentTime
-      )
+      Messages.LogMessage(this.$axios, "showCurrentAuction", {
+        currentTime,
+        startingBid: this.artwork.startingBid,
+        salesFlag: this.artwork.salesFlag,
+        eventStartDate: this.artwork.auction.eventStartDate,
+        eventEndDate: this.artwork.auction.eventEndDate,
+        currentAuction,
+      })
+      return currentAuction
     },
     showUpcomingAuction() {
       const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")

@@ -1,9 +1,8 @@
-import { getUserFromCookie, getUserFromSession } from "@/helpers"
+import { getUserFromCookie } from "@/helpers"
 
 export const actions = {
   async nuxtServerInit({ dispatch }, { req }) {
     await dispatch("resources/fetchAll")
-
     // user initialization
     const results = getUserFromCookie(req)
     if (results) {
