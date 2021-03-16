@@ -124,55 +124,63 @@
                   <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
                 </li>
               </ul>
-              <div v-if="showCurrentAuction" class="pt-2">
-                <ArtworkAuction ref="ArtworkAuction" :artwork="artwork" :user="user" :show-bid-history="false" />
-                <hr />
-              </div>
-              <div v-if="showCurrentAuction" class="row my-5 py-1">
-                <div class="col-md-6 pt-3">
-                  <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
+              <client-only>
+                <div v-if="showCurrentAuction" class="pt-2">
+                  <ArtworkAuction ref="ArtworkAuction" :artwork="artwork" :user="user" :show-bid-history="false" />
+                  <hr />
                 </div>
-                <div class="col-md-6 item pt-1">
-                  <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
-                      <span>Buy now</span>
-                    </b-button>
+              </client-only>
+
+              <client-only>
+                <div v-if="showCurrentAuction" class="row my-5 py-1">
+                  <div class="col-md-6 pt-3">
+                    <span v-show="artwork.price" class="new-price">Price: ${{ artwork.price }}</span>
                   </div>
-                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="$router.push('/contact')">
-                      <span>Contact Gallery</span>
-                    </b-button>
-                  </div>
-                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
-                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
-                      <span>{{ artwork.salesFlag }}</span>
-                    </b-button>
-                  </div>
-                </div>
-              </div>
-              <div v-if="!showCurrentAuction" class="my-5 pt-1">
-                <div class="pt-3">
-                  <span v-show="artwork.price > 0" class="new-price">Price: ${{ artwork.price }}</span>
-                </div>
-                <div class="item pt-2">
-                  <div v-if="showBuyNow">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
-                      <span>Buy now</span>
-                    </b-button>
-                    <!-- <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button> -->
-                  </div>
-                  <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
-                    <b-button block class="btn btn-warning rounded-0 text-white" @click="$router.push('/contact')">
-                      <span>Contact Gallery</span>
-                    </b-button>
-                  </div>
-                  <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
-                    <b-button block disabled class="btn btn-warning rounded-0 text-white">
-                      <span>{{ artwork.salesFlag }}</span>
-                    </b-button>
+                  <div class="col-md-6 item pt-1">
+                    <div v-if="showBuyNow">
+                      <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                        <span>Buy now</span>
+                      </b-button>
+                    </div>
+                    <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                      <b-button block class="btn btn-warning rounded-0 text-white" @click="$router.push('/contact')">
+                        <span>Contact Gallery</span>
+                      </b-button>
+                    </div>
+                    <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                      <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                        <span>{{ artwork.salesFlag }}</span>
+                      </b-button>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </client-only>
+
+              <client-only>
+                <div v-if="!showCurrentAuction" class="my-5 pt-1">
+                  <div class="pt-3">
+                    <span v-show="artwork.price > 0" class="new-price">Price: ${{ artwork.price }}</span>
+                  </div>
+                  <div class="item pt-2">
+                    <div v-if="showBuyNow">
+                      <b-button block class="btn btn-warning rounded-0 text-white" @click="buyNow">
+                        <span>Buy now</span>
+                      </b-button>
+                      <!-- <b-button block class="btn btn-warning rounded-0 text-white"><span>Contact Gallery</span></b-button> -->
+                    </div>
+                    <div v-else-if="artwork.salesFlag === 'For Sale' && artwork.buyNowFlag === 'Contact Gallery'">
+                      <b-button block class="btn btn-warning rounded-0 text-white" @click="$router.push('/contact')">
+                        <span>Contact Gallery</span>
+                      </b-button>
+                    </div>
+                    <div v-else-if="artwork.salesFlag === 'Not for Sale' || artwork.salesFlag === 'Sold'">
+                      <b-button block disabled class="btn btn-warning rounded-0 text-white">
+                        <span>{{ artwork.salesFlag }}</span>
+                      </b-button>
+                    </div>
+                  </div>
+                </div>
+              </client-only>
             </div>
           </div>
           <div class="col-lg-12 col-md-12 mt-3 pt-4">
