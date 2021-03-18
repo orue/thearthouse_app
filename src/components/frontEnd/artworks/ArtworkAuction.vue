@@ -7,6 +7,9 @@
           <span>Current bid: ${{ currentBidAmount }}</span>
           <span v-show="highestBidder" class="text-primary">(you are the highest bidder)</span>
         </div>
+        <div v-show="!currentBid" class="pt-2 new-price">
+          <span>Starting bid: ${{ minimumBid }}</span>
+        </div>
         <div v-if="allowBid" class="row">
           <div class="col-md-6 pt-4">
             <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
