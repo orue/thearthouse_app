@@ -122,7 +122,7 @@ export default {
   },
   methods: {
     subscribe() {
-      MailChimp.subscribe(this.$axios)
+      MailChimp.subscribe(this.$axios, this.email)
         .then((result) => {
           console.log(result)
           this.$snotify.success("Success!", {
