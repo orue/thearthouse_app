@@ -76,7 +76,7 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 col-md-6">
-            <p>Copyright &copy; 2012 - {{ currentYear }} The Art House Gallery. All Rights Reserved</p>
+            <p>Copyright &copy; 2011 - {{ currentYear }} The Art House Gallery. All Rights Reserved</p>
           </div>
         </div>
       </div>
