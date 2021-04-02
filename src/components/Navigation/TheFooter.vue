@@ -98,6 +98,7 @@
 
 <script>
 import { mapGetters } from "vuex"
+import MailChimp from "@/mixins/MailChimp"
 
 export default {
   data() {
@@ -121,9 +122,9 @@ export default {
   },
   methods: {
     subscribe() {
-      this.$axios
-        .post("/subscribe", { email: this.email })
+      MailChimp.subscribe(this.$axios)
         .then((result) => {
+          console.log(result)
           this.$snotify.success("Success!", {
             timeout: 10000,
             closeOnClick: true,
@@ -131,12 +132,7 @@ export default {
           })
         })
         .catch((error) => {
-          const response = error.response
-          const status = response.status
-          const message = response.data
-
-          console.error(response)
-          this.$snotify.error(message, {
+          this.$snotify.error(error, {
             timeout: 10000,
             closeOnClick: true,
             pauseOnHover: true,
