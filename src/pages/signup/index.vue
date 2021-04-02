@@ -45,6 +45,12 @@
               />
             </div>
             <div class="row">
+              <div class="custom-check col-md-auto pl-4 my-1 mx-0">
+                <input id="mailchimp" type="checkbox" class="custom-check-input" />
+                <label for="mailchimp" class="custom-checl-label text-right pl-1">Join our mailing list</label>
+              </div>
+            </div>
+            <div class="row">
               <div class="custom-check col-md-auto pl-4 my-3 mx-0">
                 <input id="agreement" v-model="agreeToTerms" type="checkbox" class="custom-check-input" />
                 <label for="agreement" class="custom-checl-label text-right pl-1">I agree to The Art House Gallery's</label>
