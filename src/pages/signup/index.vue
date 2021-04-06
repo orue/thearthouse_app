@@ -73,6 +73,7 @@
 <script>
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import MailChimp from "@/mixins/MailChimp"
+import Messages from "@/mixins/Messages"
 
 export default {
   name: "SignUp",
@@ -108,21 +109,9 @@ export default {
     },
     subscribe() {
       if (this.mailingList && this.agreeToTerms) {
-        MailChimp.subscribe(this.$axios, this.form.email)
-          .then((result) => {
-            this.$snotify.success("Success!", {
-              timeout: 10000,
-              closeOnClick: true,
-              pauseOnHover: true,
-            })
-          })
-          .catch((error) => {
-            this.$snotify.error(error, {
-              timeout: 10000,
-              closeOnClick: true,
-              pauseOnHover: true,
-            })
-          })
+        MailChimp.subscribe(this.$axios, this.form.email).catch((error) => {
+          Messages.LogError(this.$axios, "mailchimp subscribe error", error, { form: this.form })
+        })
       }
     },
   },
