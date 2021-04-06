@@ -23,7 +23,9 @@
     "order.billingAddress.stateProvinceRegion",
     "order.billingAddress.postalCode",
     "order.billingAddress.phone",
-    "order.billingAddress.email"
+    "order.billingAddress.email",
+    "user.email",
+    "user.name"
   ],
   "submissionEmailOptions": [
     "artwork.title",
@@ -54,7 +56,9 @@
     "order.shippingMethod",
     "order.artworkPrice",
     "order.shippingPrice",
-    "order.totalPrice"
+    "order.totalPrice",
+    "user.email",
+    "user.name"
   ],
   "auctionOutbidEmailOptions": [
     "auction.title",
@@ -65,7 +69,9 @@
     "artwork.title",
     "artwork.artist.name",
     "artwork.artist.slug",
-    "currentBid"
+    "currentBid",
+    "user.email",
+    "user.name"
   ],
   "auctionEndedEmailOptions": [
     "auction.title",
@@ -75,6 +81,8 @@
     "artwork.url",
     "artwork.title",
     "artwork.artist.name",
-    "artwork.artist.slug"
+    "artwork.artist.slug",
+    "user.email",
+    "user.name"
   ]
 }
