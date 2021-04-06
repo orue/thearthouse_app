@@ -42,7 +42,14 @@
                 class="form-control"
                 placeholder="Enter your password"
                 name="password"
+                autocomplete="on"
               />
+            </div>
+            <div class="row">
+              <div class="custom-check col-md-auto pl-4 my-1 mx-0">
+                <input id="mailchimp" v-model="mailingList" type="checkbox" class="custom-check-input" />
+                <label for="mailchimp" class="custom-checl-label text-right pl-1">Join our mailing list</label>
+              </div>
             </div>
             <div class="row">
               <div class="custom-check col-md-auto pl-4 my-3 mx-0">
@@ -65,6 +72,8 @@
 
 <script>
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import MailChimp from "@/mixins/MailChimp"
+import Messages from "@/mixins/Messages"
 
 export default {
   name: "SignUp",
@@ -77,12 +86,14 @@ export default {
         password: null,
       },
       agreeToTerms: false,
+      mailingList: false,
     }
   },
   methods: {
     async signUp() {
       try {
         this.checkReview()
+        this.subscribe()
         await this.$store.dispatch("auth/createUser", this.form)
         this.$snotify.success("Please check your email for a link to verify your account.", {
           duration: 3000,
@@ -94,6 +105,13 @@ export default {
     checkReview() {
       if (!this.agreeToTerms) {
         throw new Error("Please agree to the Privacy Policy before continuing.")
+      }
+    },
+    subscribe() {
+      if (this.mailingList && this.agreeToTerms) {
+        MailChimp.subscribe(this.$axios, this.form.email).catch((error) => {
+          Messages.LogError(this.$axios, "mailchimp subscribe error", error, { form: this.form })
+        })
       }
     },
   },
