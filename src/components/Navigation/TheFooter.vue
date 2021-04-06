@@ -124,7 +124,6 @@ export default {
     subscribe() {
       MailChimp.subscribe(this.$axios, this.email)
         .then((result) => {
-          console.log(result)
           this.$snotify.success("Success!", {
             timeout: 10000,
             closeOnClick: true,
