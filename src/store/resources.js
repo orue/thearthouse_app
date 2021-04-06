@@ -7,6 +7,7 @@ export const state = () => ({
   searchString: "",
   pagination: { pageNum: 1 },
   selectedTile: {},
+  redirects: {},
 })
 
 export const actions = {

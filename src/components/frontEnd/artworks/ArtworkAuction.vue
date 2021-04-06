@@ -7,6 +7,9 @@
           <span>Current bid: ${{ currentBidAmount }}</span>
           <span v-show="highestBidder" class="text-primary">(you are the highest bidder)</span>
         </div>
+        <div v-show="!currentBid" class="pt-2 new-price">
+          <span>Starting bid: ${{ minimumBid }}</span>
+        </div>
         <div v-if="allowBid" class="row">
           <div class="col-md-6 pt-4">
             <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
@@ -44,7 +47,7 @@
 </template>
 
 <script>
-import moments from "@/mixins/moments"
+import Messages from "@/mixins/Messages"
 import Timer from "@/components/shared/Timer"
 import BidModal from "@/components/frontEnd/auctions/BidModal.vue"
 
@@ -109,7 +112,7 @@ export default {
         this.bids[snapshot.key] = snapshot.val()
       },
       (error) => {
-        console.error(error)
+        Messages.LogError(this.$axios, "error getting bids", error, { bidsUrl })
       }
     )
 
@@ -120,16 +123,10 @@ export default {
         this.currentBidId = snapshot.val()
       },
       (error) => {
-        console.error(error)
+        Messages.LogError(this.$axios, "error getting current bid", error, { bidsUrl, currentBidIdUrl })
       }
     )
   },
-  // mounted() {
-  //   const refs = this.$refs
-  //   const bidModalRef = refs.BidModal
-  //   const stripeCCRef = bidModalRef.$refs.$StripeCC
-  //   stripeCCRef.MountCard()
-  // },
   methods: {
     async placeBid({ bid }) {
       this.bid = bid
@@ -146,10 +143,12 @@ export default {
           this.bid = undefined
         }
       } catch (error) {
+        Messages.LogError(this.$axios, "error placing bid", error, { bid })
         this.$snotify.error(error)
       }
     },
     AuctionExpired(expired) {
+      Messages.LogMessage(this.$axios, "AuctionExpired", { expired }, false)
       this.expired = expired
     },
   },

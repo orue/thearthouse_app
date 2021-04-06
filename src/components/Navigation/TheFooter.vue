@@ -76,7 +76,7 @@
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-6 col-md-6">
-            <p>Copyright &copy; 2012 - {{ currentYear }} The Art House Gallery. All Rights Reserved</p>
+            <p>Copyright &copy; 2011 - {{ currentYear }} The Art House Gallery. All Rights Reserved</p>
           </div>
         </div>
       </div>
@@ -98,6 +98,7 @@
 
 <script>
 import { mapGetters } from "vuex"
+import MailChimp from "@/mixins/MailChimp"
 
 export default {
   data() {
@@ -121,8 +122,7 @@ export default {
   },
   methods: {
     subscribe() {
-      this.$axios
-        .post("/subscribe", { email: this.email })
+      MailChimp.subscribe(this.$axios, this.email)
         .then((result) => {
           this.$snotify.success("Success!", {
             timeout: 10000,
@@ -131,12 +131,7 @@ export default {
           })
         })
         .catch((error) => {
-          const response = error.response
-          const status = response.status
-          const message = response.data
-
-          console.error(response)
-          this.$snotify.error(message, {
+          this.$snotify.error(error, {
             timeout: 10000,
             closeOnClick: true,
             pauseOnHover: true,

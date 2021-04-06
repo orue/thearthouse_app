@@ -8,13 +8,16 @@
         { text: 'Preview', url: '' },
       ]"
     />
-    <section class="ptb-60 d-none d-sm-block d-md-none">
+    <section class="ptb-60 d-block d-sm-block d-md-none">
       <div class="container" oncontextmenu="return false">
         <div class="section-title">
           <h2><span class="dot" /> Viewing Room</h2>
         </div>
         <div class="p-3 text-center">
-          <h4>The viewing room feature is not supported on small screens</h4>
+          <p>
+            This feature is not yet available for mobile devices. Please use a desktop computer to experience the viewing
+            room
+          </p>
         </div>
       </div>
     </section>
