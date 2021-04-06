@@ -81,7 +81,6 @@ export default {
         this.$snotify.error(`Please ${this.minimumBidPlaceholderText}.`)
         bvModalEvt.preventDefault()
       } else {
-        debugger
         this.$emit("placeBid", { bid: this.newBid })
       }
     },
