@@ -248,6 +248,12 @@ export default {
         return []
       }
     },
+    utcStartTime() {
+      return moments.LocalToUTCTime(this.eventDates[0])
+    },
+    utcEndTime() {
+      return moments.LocalToUTCTime(this.eventDates[1])
+    },
   },
   created() {
     if (this.event.eventStartDate) this.eventDates[0] = moments.ToDateTimeString(this.event.eventStartDate)
@@ -273,7 +279,11 @@ export default {
         this.editedEvent.eventEndDate = this.eventDates[1]
         if (this.editedEvent.submissionFee === "") this.editedEvent.submissionFee = undefined
         if (this.editedEvent.submissionAllowedArtworks === "") this.editedEvent.submissionAllowedArtworks = 0
-        await this.$store.dispatch(this.editAction, this.editedEvent)
+        await this.$store.dispatch(this.editAction, {
+          ...this.editedEvent,
+          utcStartTime: this.utcStartTime,
+          utcEndTime: this.utcEndTime,
+        })
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {

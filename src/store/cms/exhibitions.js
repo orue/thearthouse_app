@@ -1,5 +1,5 @@
-import Vue from "vue"
 import CreateThumbnails from "@/mixins/thumbnails"
+import Vue from "vue"
 
 export const state = () => ({
   exhibition: {},
@@ -80,7 +80,12 @@ export const actions = {
 
   async editExhibition({ commit }, editedExhibition) {
     try {
-      await this.$axios.patch(`/exhibitions/${editedExhibition.id}`, editedExhibition)
+      const obj = {
+        ...editedExhibition,
+        eventStartDate: editedExhibition.utcStartTime,
+        eventEndDate: editedExhibition.utcEndTime,
+      }
+      await this.$axios.patch(`/exhibitions/${editedExhibition.id}`, obj)
       commit("setExhibition", { ...editedExhibition })
     } catch (error) {
       return Promise.reject(error)
