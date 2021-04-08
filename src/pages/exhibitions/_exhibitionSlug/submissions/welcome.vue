@@ -59,7 +59,7 @@
               <nuxt-link to="../submissions" class="btn btn-primary"> continue your submission </nuxt-link>
               <a href="#" class="btn btn-danger" @click="DeleteSubmission"> delete your submission </a>
             </div>
-            <div v-show="!submission.id">
+            <div v-show="loggedIn && !submission.id">
               <nuxt-link to="../submissions" class="btn btn-primary"> Submit artworks </nuxt-link>
             </div>
           </div>
