@@ -67,7 +67,14 @@ export const actions = {
 
   async editAuction({ commit }, editedAuction) {
     try {
-      await this.$axios.patch(`/auctions/${editedAuction.id}`, editedAuction)
+      const obj = {
+        ...editedAuction,
+        eventStartDate: editedAuction.utcStartTime,
+        eventEndDate: editedAuction.utcEndTime,
+        submissionDeadline: editedAuction.utcSubmissionDeadline,
+        notificationDate: editedAuction.utcNotificationDate,
+      }
+      await this.$axios.patch(`/auctions/${editedAuction.id}`, obj)
       commit("setAuction", { ...editedAuction })
     } catch (error) {
       return Promise.reject(error)
