@@ -84,6 +84,8 @@ export const actions = {
         ...editedExhibition,
         eventStartDate: editedExhibition.utcStartTime,
         eventEndDate: editedExhibition.utcEndTime,
+        submissionDeadline: editedExhibition.utcSubmissionDeadline,
+        notificationDate: editedExhibition.utcNotificationDate,
       }
       await this.$axios.patch(`/exhibitions/${editedExhibition.id}`, obj)
       commit("setExhibition", { ...editedExhibition })
