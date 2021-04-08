@@ -7,6 +7,7 @@
           <h3>
             Account
           </h3>
+          <div>{{ $moment_timezone(currentTime).tz(user.timezone) }}</div>
         </div>
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
@@ -156,6 +157,9 @@ export default {
         return { ...state.user.user, emailVerified: state.auth.user && state.auth.user.emailVerified }
       },
     }),
+    currentTime() {
+      return new Date()
+    },
     orders() {
       return this.user.orders || []
     },

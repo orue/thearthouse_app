@@ -84,6 +84,7 @@ module.exports = {
     { src: "~/plugins/vue-phone-number-input.js", ssr: false },
     { src: "~/plugins/vue-cookie-law.js", ssr: false },
     { src: "~/plugins/vue-gtag" },
+    { src: "~/plugins/moment-timezone-inject" },
   ],
   router: {
     middleware: ["fire-auth"],

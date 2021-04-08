@@ -4,6 +4,7 @@
       <nuxt-link :to="event.url">
         <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
+
       <div v-if="showAuctionTimer" class="time-card">
         <Timer v-if="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
       </div>
