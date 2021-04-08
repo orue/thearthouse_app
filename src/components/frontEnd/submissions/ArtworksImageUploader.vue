@@ -114,6 +114,7 @@ export default {
       this.$emit("fileUploadStarted", file)
     },
     async fileUploadError(file, error) {
+      messages.LogError(this.$axios, "ArtworksImageUploader error", error, { file, error })
       this.$emit("fileUploadError", { file, error })
       this.$refs.dropzone.removeFile(file)
     },
@@ -141,7 +142,7 @@ export default {
           this.$emit("fileUploadError", fileName)
           const errorMessage = `${fileName}: ${error.message}`
           this.$snotify.error(errorMessage, "", { timeout: 0, closeOnClick: true })
-          messages.LogError(this.$axios, "submission artwork image upload error", error, { file })
+          messages.LogError(this.$axios, "ArtworksImageUploader - afterComplete error", error, { file })
         }
         this.$refs.dropzone.removeFile(file)
       }

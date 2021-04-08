@@ -216,6 +216,7 @@
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 import StripeHelper from "@/mixins/StripeHelper"
+import messages from "@/mixins/Messages"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import Email from "@/components/UI/Email.vue"
@@ -378,6 +379,13 @@ export default {
     }
   },
   async mounted() {
+    messages.LogMessage(
+      this.$axios,
+      "Create Submission - Test Message",
+      { user: this.user, exhibition: this.exhibition },
+      true
+    )
+
     this.refreshSubmissionData()
     this.$store.dispatch("cms/settings/fetchAll")
 
