@@ -7,7 +7,8 @@
           <h3>
             Account
           </h3>
-          <div>{{ $moment_timezone(currentTime).tz(user.timezone) }}</div>
+          <div>no moment timezone: {{ currentTime }}</div>
+          <div>moment timezone:{{ $moment_timezone(currentTime).tz(user.timezone) }}</div>
         </div>
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>

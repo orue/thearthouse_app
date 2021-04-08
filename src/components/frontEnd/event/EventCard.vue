@@ -28,11 +28,14 @@
       <div>
         <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
       </div>
+      <div>{{ $moment_timezone(eventStartDate).tz(user.timezone) }}</div>
+      <div>{{ $moment_timezone(eventEndDate).tz(user.timezone) }}</div>
     </div>
   </div>
 </template>
 
 <script>
+import { mapState } from "vuex"
 import Timer from "@/components/shared/Timer"
 import moments from "@/mixins/moments"
 
@@ -44,6 +47,11 @@ export default {
     eventType: { required: true, type: String },
   },
   computed: {
+    ...mapState({
+      user: (state) => {
+        return { ...state.user.user }
+      },
+    }),
     currentTime() {
       return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
     },

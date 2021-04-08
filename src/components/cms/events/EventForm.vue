@@ -228,7 +228,7 @@ export default {
             thumbUrl: "",
           },
       aspectRatio: 8 / 6,
-      eventDates: [null, null],
+      events: [null, null],
       saving: false,
       currentCancelButton: this.cancelButton,
       loadingSubmissions: true,
