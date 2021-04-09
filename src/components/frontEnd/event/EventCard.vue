@@ -28,9 +28,6 @@
       <div>
         <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
       </div>
-      <!-- <div>{{ $moment_timezone(eventStartDate).tz(user.timezone) }}</div> -->
-      <div>{{ eventStartDate }}</div>
-      <!-- <div>{{ $moment_timezone(eventEndDate).tz(user.timezone) }}</div> -->
     </div>
   </div>
 </template>
