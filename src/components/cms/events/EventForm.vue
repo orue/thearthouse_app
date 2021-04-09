@@ -273,7 +273,13 @@ export default {
         this.editedEvent.eventEndDate = this.eventDates[1]
         if (this.editedEvent.submissionFee === "") this.editedEvent.submissionFee = undefined
         if (this.editedEvent.submissionAllowedArtworks === "") this.editedEvent.submissionAllowedArtworks = 0
-        await this.$store.dispatch(this.editAction, this.editedEvent)
+        await this.$store.dispatch(this.editAction, {
+          ...this.editedEvent,
+          utcStartTime: moments.LocalToUTCTime(this.eventDates[0]),
+          utcEndTime: moments.LocalToUTCTime(this.eventDates[1]),
+          utcSubmissionDeadline: moments.LocalToUTCTime(this.editedEvent.submissionDeadline),
+          utcNotificationDate: moments.LocalToUTCTime(this.editedEvent.notificationDate),
+        })
         this.currentCancelButton = "cancelEdit"
         this.$snotify.success("Succesfully updated!")
       } catch (error) {

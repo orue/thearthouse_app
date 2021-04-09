@@ -30,7 +30,7 @@ export default {
     }
   },
   async middleware({ store, redirect, params, query }) {
-    await store.dispatch("frontEnd/exhibitions/fetchSubmissionById", {
+    await store.dispatch("cms/exhibitions/fetchSubmissionById", {
       exhibitionSlug: params.exhibitionSlug,
       submissionId: params.submissionId,
       artworkId: 1,

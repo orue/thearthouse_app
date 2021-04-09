@@ -4,6 +4,7 @@
       <nuxt-link :to="event.url">
         <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
+
       <div v-if="showAuctionTimer" class="time-card">
         <Timer v-if="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
       </div>
@@ -32,6 +33,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex"
 import Timer from "@/components/shared/Timer"
 import moments from "@/mixins/moments"
 
@@ -43,6 +45,11 @@ export default {
     eventType: { required: true, type: String },
   },
   computed: {
+    ...mapState({
+      user: (state) => {
+        return { ...state.user.user }
+      },
+    }),
     currentTime() {
       return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
     },
@@ -61,17 +68,17 @@ export default {
     showAuctionTimer() {
       return (
         this.eventType === "auction" &&
-        this.event.eventStartDate <= this.currentTime &&
-        this.event.eventEndDate > this.currentTime
+        this.event.eventStartDate <= moments.UTCTime() &&
+        this.event.eventEndDate > moments.UTCTime()
       )
     },
     showSubmissionTimer() {
       return (
-        this.eventType === "exhibition" && this.event.submissionDeadline && this.event.submissionDeadline > this.currentTime
+        this.eventType === "exhibition" && this.event.submissionDeadline && this.event.submissionDeadline > moments.UTCTime()
       )
     },
     showUpcomingAuction() {
-      return this.eventType === "auction" && this.event.eventStartDate > this.currentTime
+      return this.eventType === "auction" && this.event.eventStartDate > moments.UTCTime()
     },
   },
 }
