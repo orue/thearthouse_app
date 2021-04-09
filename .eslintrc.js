@@ -13,6 +13,7 @@ module.exports = {
     // consider switching to `plugin:vue/strongly-recommended` or `plugin:vue/recommended` for stricter rules.
     "plugin:vue/recommended",
     "plugin:prettier/recommended",
+    "plugin:cypress/recommended",
   ],
   // required to lint *.vue files
   plugins: ["vue"],
