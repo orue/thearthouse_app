@@ -1,4 +1,3 @@
-import Vue from "vue"
 import moments from "@/mixins/moments"
 
 export const state = () => ({
@@ -52,10 +51,6 @@ export const mutations = {
   },
 }
 
-function getCurrentTime() {
-  return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
-}
-
 export const getters = {
   allAuctions(state) {
     return state.auctions.map((e) => {
@@ -67,15 +62,15 @@ export const getters = {
     })
   },
   pastAuctions(state, getters) {
-    const currentTime = getCurrentTime()
+    const currentTime = moments.UTCTime()
     return getters.allAuctions.filter((e) => currentTime > e.eventEndDate)
   },
   currentAuctions(state, getters) {
-    const currentTime = getCurrentTime()
+    const currentTime = moments.UTCTime()
     return getters.allAuctions.filter((e) => e.eventStartDate <= currentTime && currentTime <= e.eventEndDate)
   },
   upcomingAuctions(state, getters) {
-    const currentTime = getCurrentTime()
+    const currentTime = moments.UTCTime()
     return getters.allAuctions.filter((e) => e.eventStartDate > currentTime)
   },
 }

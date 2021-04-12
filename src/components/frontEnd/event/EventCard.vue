@@ -28,8 +28,6 @@
       <div>
         <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
       </div>
-      <div>{{ $moment_timezone(eventStartDate).tz(user.timezone) }}</div>
-      <div>{{ $moment_timezone(eventEndDate).tz(user.timezone) }}</div>
     </div>
   </div>
 </template>
@@ -70,17 +68,17 @@ export default {
     showAuctionTimer() {
       return (
         this.eventType === "auction" &&
-        this.event.eventStartDate <= this.currentTime &&
-        this.event.eventEndDate > this.currentTime
+        this.event.eventStartDate <= moments.UTCTime() &&
+        this.event.eventEndDate > moments.UTCTime()
       )
     },
     showSubmissionTimer() {
       return (
-        this.eventType === "exhibition" && this.event.submissionDeadline && this.event.submissionDeadline > this.currentTime
+        this.eventType === "exhibition" && this.event.submissionDeadline && this.event.submissionDeadline > moments.UTCTime()
       )
     },
     showUpcomingAuction() {
-      return this.eventType === "auction" && this.event.eventStartDate > this.currentTime
+      return this.eventType === "auction" && this.event.eventStartDate > moments.UTCTime()
     },
   },
 }
