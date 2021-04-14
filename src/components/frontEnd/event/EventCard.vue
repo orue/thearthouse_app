@@ -26,7 +26,7 @@
         </nuxt-link>
       </h3>
       <div>
-        <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
+        <span class="date"><i class="fas fa-calendar" /> {{ eventDates }}</span>
       </div>
     </div>
   </div>
@@ -52,6 +52,9 @@ export default {
         return { ...state.user.user }
       },
     }),
+    eventDates() {
+      return `${moments.formatDate(new Date(this.eventStartDate))} - ${moments.formatDate(new Date(this.eventEndDate))}`
+    },
     currentTime() {
       return moments.UTCTime()
     },
