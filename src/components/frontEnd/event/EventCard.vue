@@ -34,7 +34,9 @@
 
 <script>
 import { mapState } from "vuex"
+import moment from "moment"
 import Timer from "@/components/shared/Timer"
+
 import moments from "@/mixins/moments"
 
 export default {
@@ -51,34 +53,28 @@ export default {
       },
     }),
     currentTime() {
-      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return moments.UTCTime()
     },
     eventStartDate() {
-      return moments.ToString(this.event.eventStartDate, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.eventStartDate).toISOString()
     },
     eventEndDate() {
-      return moments.ToString(this.event.eventEndDate, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.eventEndDate).toISOString()
     },
     submissionDeadline() {
-      return moments.ToString(this.event.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.submissionDeadline).toISOString()
     },
     notificationDate() {
-      return moments.ToString(this.event.notificationDate, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.notificationDate).toISOString()
     },
     showAuctionTimer() {
-      return (
-        this.eventType === "auction" &&
-        this.event.eventStartDate <= moments.UTCTime() &&
-        this.event.eventEndDate > moments.UTCTime()
-      )
+      return this.eventType === "auction" && this.eventStartDate <= this.currentTime && this.eventEndDate > this.currentTime
     },
     showSubmissionTimer() {
-      return (
-        this.eventType === "exhibition" && this.event.submissionDeadline && this.event.submissionDeadline > moments.UTCTime()
-      )
+      return this.eventType === "exhibition" && this.submissionDeadline && this.submissionDeadline > this.currentTime
     },
     showUpcomingAuction() {
-      return this.eventType === "auction" && this.event.eventStartDate > moments.UTCTime()
+      return this.eventStartDate > this.currentTime
     },
   },
 }
