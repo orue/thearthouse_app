@@ -157,7 +157,8 @@ export default {
       filteredArtworks() {
         let artworks = this.artworks
         if (this.artistSlug) artworks = artworks.filter((a) => a.artist.slug == this.artistSlug)
-        if (this.artworkTitle) artworks = artworks.filter((a) => a.title.toLowerCase().includes(this.artworkTitle))
+        if (this.artworkTitle)
+          artworks = artworks.filter((a) => a.title.toLowerCase().includes(this.artworkTitle.toLowerCase()))
         if (this.completed !== undefined) artworks = artworks.filter((a) => a.isCompleted === this.completed)
         if (this.published !== undefined) artworks = artworks.filter((a) => a.isPublished === this.published)
 

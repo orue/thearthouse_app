@@ -22,7 +22,7 @@
       <form ref="form" @submit.stop.prevent="handleNext">
         <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
         <hr />
-        <InputControl v-model="artworkFilter" title="Artwork" />
+        <InputControl v-model="artworkFilter" title="Artwork Title" />
         <b-form-group label="Completed Artworks">
           <b-form-checkbox-group
             v-model="completedArtworksSelections"
