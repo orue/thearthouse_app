@@ -78,7 +78,7 @@ export const actions = {
     if (state.user === {} || state.user === undefined) return Promise.reject("no state.user")
 
     try {
-      const url = `/orders/${orderId}`
+      const url = `/orders/${orderId}?userId=${state.user.id}`
       const order = await this.$axios.get(url)
       commit("setOrder", order.data)
     } catch (error) {
@@ -201,8 +201,6 @@ function getEventListName(eventType) {
 
 export const mutations = {
   setUser(state, user) {
-    const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
-    user.timezone = userTimezone
     state.user = user
   },
   followArtist(state, artistSlug) {
@@ -258,7 +256,7 @@ export const getters = {
     return state.user.savedArtworkUrls
   },
   itemsInCart(state) {
-    return state.order.artwork && state.order.artwork.id ? 1 : 0
+    return state.order.artwork && state.order.artwork.id && state.order.auctionId === undefined ? 1 : 0
   },
   order(state) {
     return state.order
