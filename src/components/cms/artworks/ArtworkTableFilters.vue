@@ -22,6 +22,7 @@
       <form ref="form" @submit.stop.prevent="handleNext">
         <DropDown v-model="artistFilter" title="Artist" :options="artistNames" />
         <hr />
+        <InputControl v-model="artworkFilter" title="Artwork Title" />
         <b-form-group label="Completed Artworks">
           <b-form-checkbox-group
             v-model="completedArtworksSelections"
@@ -45,11 +46,12 @@
 
 <script>
 import DropDown from "@/components/UI/DropDown"
+import InputControl from "@/components/UI/InputControl"
 import { mapGetters } from "vuex"
 
 export default {
   name: "ArtworkFilters",
-  components: { DropDown },
+  components: { DropDown, InputControl },
   props: {
     initialArtistSlug: { type: String, required: false, default: "" },
     initialCompleted: { type: Boolean, required: false, default: undefined },
@@ -59,6 +61,7 @@ export default {
     return {
       artistName: this.initialArtistName,
       artistFilter: "",
+      artworkFilter: "",
       completedArtworksOptions: ["show completed", "show incompleted"],
       completedArtworksSelections: [],
       publishedArtworksOptions: ["show published", "show unpublished"],
@@ -90,6 +93,9 @@ export default {
     artistFilter() {
       this.changeFilter()
     },
+    artworkFilter() {
+      this.changeFilter()
+    },
     completedArtworksSelections() {
       this.changeFilter()
     },
@@ -104,12 +110,14 @@ export default {
     changeFilter() {
       this.$emit("changeFilter", {
         artistSlug: this.artistNameSlugs[this.artistFilter],
+        artworkTitle: this.artworkFilter,
         completed: this.completedArtworksFilter,
         published: this.publishedArtworksFilter,
       })
     },
     removeFilters() {
       this.artistFilter = ""
+      this.artworkFilter = ""
       this.completedArtworksSelections = []
       this.publishedArtworksSelections = []
     },

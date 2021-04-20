@@ -112,9 +112,6 @@ export default {
         return "Save"
       }
     },
-    currentTime() {
-      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
-    },
     submissionDeadline() {
       if (this.exhibition.submissionDeadline)
         return moments.ToString(this.exhibition.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
@@ -130,17 +127,17 @@ export default {
         this.exhibition.submissionAllowedArtworks > 0 &&
         this.exhibition.submissionFee !== undefined &&
         this.exhibition.submissionDeadline !== undefined &&
-        this.exhibition.submissionDeadline >= this.currentTime
+        this.exhibition.submissionDeadline >= moments.UTCTime()
       )
     },
     isUpcoming() {
-      return this.exhibition.eventStartDate > this.currentTime
+      return this.exhibition.eventStartDate > moments.UTCTime()
     },
     isLive() {
-      return this.exhibition.eventStartDate <= this.currentTime && this.currentTime < this.exhibition.eventEndDate
+      return this.exhibition.eventStartDate <= moments.UTCTime() && moments.UTCTime() < this.exhibition.eventEndDate
     },
     isOver() {
-      return this.exhibition.eventEndDate < this.currentTime
+      return this.exhibition.eventEndDate < moments.UTCTime()
     },
   },
   async middleware({ store, redirect, params }) {

@@ -13,6 +13,7 @@
 <script>
 import { mapGetters, mapState } from "vuex"
 import moments from "@/mixins/moments"
+import moment from "moment"
 
 export default {
   props: {
@@ -30,9 +31,9 @@ export default {
   computed: {
     timerEndTime() {
       if (this.deadline) {
-        return moments.ToDateTimeMoment(this.deadline)
+        return moment(this.deadline)
       } else {
-        return moments.ToDateTimeMoment(new Date()).add(this.secondsToComplete, "seconds")
+        return moment(new Date()).add(this.secondsToComplete, "seconds")
       }
     },
     displayDays() {

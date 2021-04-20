@@ -1,22 +1,22 @@
-import Vue from "vue"
-import moment from "moment"
 import moments from "@/mixins/moments"
+import moment from "moment"
+import Vue from "vue"
 const dateTimeFormat = moments.data().dateTimeFormat
 
 Vue.filter("formatDate", (date) => {
   if (date === "Invalid date") return ""
-  else if (date) return moment(date, dateTimeFormat).format("LL")
+  else if (date) return moment(date).format("LL")
   else return ""
 })
 
 Vue.filter("formatDateTime", (date) => {
   if (date === "Invalid date") return ""
-  else if (date) return moment(date, dateTimeFormat).format(dateTimeFormat)
+  else if (date) return moment(date).format(dateTimeFormat)
   else return ""
 })
 
 Vue.filter("formatYear", (date) => {
-  if (date) return moment(date, dateTimeFormat).format("YYYY")
+  if (date) return moment(date).format("YYYY")
   else return ""
 })
 

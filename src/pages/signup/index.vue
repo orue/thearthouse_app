@@ -96,10 +96,10 @@ export default {
         this.subscribe()
         await this.$store.dispatch("auth/createUser", this.form)
         this.$snotify.success("Please check your email for a link to verify your account.", {
-          duration: 3000,
+          duration: 5000,
         })
       } catch (error) {
-        this.$snotify.error(error.message, { duration: 3000 })
+        this.$snotify.error(error.message, { duration: 5000 })
       }
     },
     checkReview() {
@@ -110,7 +110,10 @@ export default {
     subscribe() {
       if (this.mailingList && this.agreeToTerms) {
         MailChimp.subscribe(this.$axios, this.form.email).catch((error) => {
-          Messages.LogError(this.$axios, "mailchimp subscribe error", error, { form: this.form })
+          Messages.LogError(this.$axios, "mailchimp subscribe error", error, {
+            email: this.form.email,
+            name: this.form.name,
+          })
         })
       }
     },

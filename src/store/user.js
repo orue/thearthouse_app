@@ -201,6 +201,8 @@ function getEventListName(eventType) {
 
 export const mutations = {
   setUser(state, user) {
+    const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    user.timezone = userTimezone
     state.user = user
   },
   followArtist(state, artistSlug) {

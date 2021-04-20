@@ -4,6 +4,7 @@
       <nuxt-link :to="event.url">
         <img :src="event.featureImageUrl" :alt="event.title" />
       </nuxt-link>
+
       <div v-if="showAuctionTimer" class="time-card">
         <Timer v-if="showAuctionTimer" :deadline="eventEndDate" label-prefix="Ends in " />
       </div>
@@ -25,14 +26,17 @@
         </nuxt-link>
       </h3>
       <div>
-        <span class="date"><i class="fas fa-calendar" /> {{ event.eventDates }}</span>
+        <span class="date"><i class="fas fa-calendar" /> {{ eventDates }}</span>
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import { mapState } from "vuex"
+import moment from "moment"
 import Timer from "@/components/shared/Timer"
+
 import moments from "@/mixins/moments"
 
 export default {
@@ -43,35 +47,37 @@ export default {
     eventType: { required: true, type: String },
   },
   computed: {
+    ...mapState({
+      user: (state) => {
+        return { ...state.user.user }
+      },
+    }),
+    eventDates() {
+      return `${moments.formatDate(new Date(this.eventStartDate))} - ${moments.formatDate(new Date(this.eventEndDate))}`
+    },
     currentTime() {
-      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return moments.UTCTime()
     },
     eventStartDate() {
-      return moments.ToString(this.event.eventStartDate, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.eventStartDate).toISOString()
     },
     eventEndDate() {
-      return moments.ToString(this.event.eventEndDate, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.eventEndDate).toISOString()
     },
     submissionDeadline() {
-      return moments.ToString(this.event.submissionDeadline, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.submissionDeadline).toISOString()
     },
     notificationDate() {
-      return moments.ToString(this.event.notificationDate, "YYYY-MM-DD HH:mm:ss")
+      return moment(this.event.notificationDate).toISOString()
     },
     showAuctionTimer() {
-      return (
-        this.eventType === "auction" &&
-        this.event.eventStartDate <= this.currentTime &&
-        this.event.eventEndDate > this.currentTime
-      )
+      return this.eventType === "auction" && this.eventStartDate <= this.currentTime && this.eventEndDate > this.currentTime
     },
     showSubmissionTimer() {
-      return (
-        this.eventType === "exhibition" && this.event.submissionDeadline && this.event.submissionDeadline > this.currentTime
-      )
+      return this.eventType === "exhibition" && this.submissionDeadline && this.submissionDeadline > this.currentTime
     },
     showUpcomingAuction() {
-      return this.eventType === "auction" && this.event.eventStartDate > this.currentTime
+      return this.eventStartDate > this.currentTime
     },
   },
 }

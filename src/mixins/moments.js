@@ -22,6 +22,13 @@ export default {
   ToDateTimeMoment(date, dateTimeFormat = _dateTimeFormat) {
     return moment(date, dateTimeFormat)
   },
+  LocalToUTCTime(localTime) {
+    const utcTime = moment(localTime).utc().toISOString()
+    return utcTime
+  },
+  UTCTime() {
+    return moment.utc(moment.now()).toISOString()
+  },
   TimeStamp(date) {
     return moment(date).format("YYYYMMDDHHmmSS")
   },

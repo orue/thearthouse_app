@@ -16,7 +16,7 @@ import Timer from "@/components/shared/Timer.vue"
 import moments from "@/mixins/moments"
 
 export default {
-  name: "EventCard",
+  name: "ArtworkEventCard",
   components: { Timer },
   props: {
     eventType: { type: String, required: true },
