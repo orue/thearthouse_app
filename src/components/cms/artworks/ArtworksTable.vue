@@ -105,6 +105,13 @@ export default {
         return ""
       },
     },
+    filterByArtworkTitle: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
     referrer: {
       type: String,
       required: false,
@@ -137,6 +144,9 @@ export default {
     artistSlug() {
       return this.filterByArtistSlug || ""
     },
+    artworkTitle() {
+      return this.filterByArtworkTitle || ""
+    },
     ...mapState({
       artworks: (state) => {
         return state.cms.artworks.artworks
@@ -147,8 +157,11 @@ export default {
       filteredArtworks() {
         let artworks = this.artworks
         if (this.artistSlug) artworks = artworks.filter((a) => a.artist.slug == this.artistSlug)
+        if (this.artworkTitle)
+          artworks = artworks.filter((a) => a.title.toLowerCase().includes(this.artworkTitle.toLowerCase()))
         if (this.completed !== undefined) artworks = artworks.filter((a) => a.isCompleted === this.completed)
         if (this.published !== undefined) artworks = artworks.filter((a) => a.isPublished === this.published)
+
         return artworks
       },
     }),

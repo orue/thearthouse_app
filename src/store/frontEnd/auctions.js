@@ -56,7 +56,6 @@ export const getters = {
     return state.auctions.map((e) => {
       return {
         ...e,
-        eventDates: `${moments.formatDate(e.eventStartDate)} - ${moments.formatDate(e.eventEndDate)}`,
         url: `/auctions/${e.slug}`,
       }
     })

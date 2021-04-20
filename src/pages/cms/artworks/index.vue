@@ -11,7 +11,12 @@
       :initial-published="published"
       @changeFilter="changeFilter"
     />
-    <ArtworksTable :filter-by-artist-slug="artistSlug" :completed="completed" :published="published" />
+    <ArtworksTable
+      :filter-by-artist-slug="artistSlug"
+      :completed="completed"
+      :published="published"
+      :filter-by-artwork-title="artworkTitle"
+    />
     <div />
   </section>
 </template>
@@ -37,6 +42,7 @@ export default {
       artistSlug: this.$route.query ? this.$route.query.artist || "" : "",
       completed: this.$route.query && this.$route.query.completed ? this.$route.query.completed === "true" : undefined,
       published: this.$route.query && this.$route.query.published ? this.$route.query.published === "true" : undefined,
+      artworkTitle: this.$route.query ? this.$route.query.artworkTitle || "" : "",
     }
   },
   computed: {
@@ -56,8 +62,9 @@ export default {
     },
   },
   methods: {
-    changeFilter({ artistSlug, completed, published }) {
+    changeFilter({ artistSlug, artworkTitle, completed, published }) {
       this.artistSlug = artistSlug
+      this.artworkTitle = artworkTitle
       this.completed = completed
       this.published = published
     },

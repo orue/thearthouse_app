@@ -11,10 +11,10 @@
     <div class="container">
       <div v-if="artwork.exhibition || showCurrentAuction || showUpcomingAuction" class="row product-details-content-fluid">
         <div v-if="showCurrentAuction || showUpcomingAuction" class="col-md-6 product-info">
-          <EventCard event-type="auction" :event="artwork.auction || {}" />
+          <ArtworkEventCard event-type="auction" :event="artwork.auction || {}" />
         </div>
         <div v-if="artwork.exhibition" class="col-md-6 product-info">
-          <EventCard event-type="exhibition" :event="artwork.exhibition || {}" />
+          <ArtworkEventCard event-type="exhibition" :event="artwork.exhibition || {}" />
         </div>
       </div>
     </div>
@@ -207,14 +207,14 @@ import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
-import EventCard from "@/components/frontEnd/artworks/EventCard.vue"
+import ArtworkEventCard from "@/components/frontEnd/artworks/ArtworkEventCard.vue"
 import ArtworkAuction from "@/components/frontEnd/artworks/ArtworkAuction.vue"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 import SocialModal from "@/components/frontEnd/SocialModal.vue"
 
 export default {
   name: "Artwork",
-  components: { BreadCrumbs, EventCard, ArtworkAuction, CKViewer, SocialModal },
+  components: { BreadCrumbs, ArtworkEventCard, ArtworkAuction, CKViewer, SocialModal },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/exhibitions/fetchSubmissionArtwork", {
       exhibitionSlug: params.exhibitionSlug,
