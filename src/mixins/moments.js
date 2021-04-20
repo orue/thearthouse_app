@@ -22,8 +22,8 @@ export default {
   ToDateTimeMoment(date, dateTimeFormat = _dateTimeFormat) {
     return moment(date, dateTimeFormat)
   },
-  LocalToUTCTime(localTime) {
-    const utcTime = moment(localTime).utc().toISOString()
+  LocalToUTCTime(localTime, dateTimeFormat = _dateTimeFormat) {
+    const utcTime = moment(localTime, dateTimeFormat).utc().toISOString()
     return utcTime
   },
   UTCTime() {
