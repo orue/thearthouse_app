@@ -235,10 +235,10 @@ export default {
     },
     forgotPassword() {
       if (this.user.email) {
-        console.log(this.user)
         this.$store
           .dispatch("auth/sendPasswordReset", this.user)
           .then((result) => {
+            document.cookie = "__session=; path=/;"
             this.$snotify.success("Email sent!  Please check your email for a link to reset your password.", {
               duration: 3000,
             })
