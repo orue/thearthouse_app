@@ -178,14 +178,14 @@
 </template>
 
 <script>
-import { mapGetters, mapState } from "vuex"
+import { mapState } from "vuex"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
-import moments from "@/mixins/moments"
 import IsEmptyObject from "@/mixins/IsEmptyObject"
 import Address from "@/components/UI/Address"
 import Email from "@/components/UI/Email"
 import TextModal from "@/components/UI/TextModal"
 import StripeCC from "@/components/frontEnd/orders/StripeCC"
+import Messages from "@/mixins/Messages"
 
 export default {
   name: "Checkout",
@@ -275,9 +275,20 @@ export default {
     }
     const itemsInCart = store.getters["user/itemsInCart"]
     if (itemsInCart === 0) {
-      return redirect("/")
+      const order = store.getters["user/order"]
+      if (order === undefined) {
+        return redirect("/")
+      }
     }
     await store.dispatch("cms/settings/fetchAll")
+  },
+  watch: {
+    user() {
+      this.checkOrderUser()
+    },
+    order() {
+      this.checkOrderUser()
+    },
   },
   async mounted() {
     this.order = this.$store.state.user.order
@@ -286,6 +297,21 @@ export default {
       this.shippingAddress = { ...this.user.address, key: this.user.address.address1 || "" }
   },
   methods: {
+    checkOrderUser() {
+      if (this.order && this.user) {
+        const orderUserId = this.order.userId
+        const loggedInUserId = this.user.id
+        if (orderUserId !== loggedInUserId) {
+          Messages.LogMessage(
+            this.$axios,
+            "Unexpected UserId in checkout",
+            { orderUserId, loggedInUserId, order: this.order, user: this.user, route: this.$route },
+            true
+          )
+          // this.$router.push("/")
+        }
+      }
+    },
     async emptyCart() {
       await this.$store.dispatch("user/emptyCart")
       this.$router.push("/")
