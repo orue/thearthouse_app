@@ -7,8 +7,6 @@
           <h3>
             Account
           </h3>
-          <div>no moment timezone: {{ currentTime }}</div>
-          <div>moment timezone:{{ $moment_timezone(currentTime).tz(user.timezone) }}</div>
         </div>
 
         <b-tabs content-class="mt-4" class="tab-minimal tab-minimal-success" justified>
@@ -25,8 +23,11 @@
                   <a v-b-modal.modal-prevent-closing Class="text-primary pl-2">Edit</a>
                 </div>
                 <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
-                <a Class="text-primary">Reset Password</a>
-                <span class="text-muted pl-3">********</span>
+                <div class="my-1 py-2">
+                  <b-link class="text-primary" @click="forgotPassword">
+                    Reset Password
+                  </b-link>
+                </div>
               </div>
               <div class="col-md-6">
                 <h5 class="pb-2">Shipping Address</h5>
@@ -232,7 +233,25 @@ export default {
         this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
       }
     },
+    forgotPassword() {
+      if (this.user.email) {
+        console.log(this.user)
+        this.$store
+          .dispatch("auth/sendPasswordReset", this.user)
+          .then((result) => {
+            this.$snotify.success("Email sent!  Please check your email for a link to reset your password.", {
+              duration: 3000,
+            })
+          })
+          .catch((err) => {
+            this.$snotify.error("Something went wrong there. Try again.", { duration: 3000 })
+          })
+      } else {
+        this.$snotify.error("Please enter a valid email")
+      }
+    },
   },
+
   head() {
     return {
       title: "Profile - The Art House Gallery",
