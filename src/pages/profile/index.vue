@@ -23,9 +23,11 @@
                   <a v-b-modal.modal-prevent-closing Class="text-primary pl-2">Edit</a>
                 </div>
                 <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
-                <b-link class="pt-4 text-primary" @click="forgotPassword">
-                  Reset Password
-                </b-link>
+                <div class="my-1 py-2">
+                  <b-link class="text-primary" @click="forgotPassword">
+                    Reset Password
+                  </b-link>
+                </div>
               </div>
               <div class="col-md-6">
                 <h5 class="pb-2">Shipping Address</h5>
