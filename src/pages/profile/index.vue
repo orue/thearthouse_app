@@ -235,7 +235,6 @@ export default {
     },
     forgotPassword() {
       if (this.user.email) {
-        console.log(this.user)
         this.$store
           .dispatch("auth/sendPasswordReset", this.user)
           .then((result) => {
