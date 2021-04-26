@@ -77,7 +77,7 @@ export default {
       return this.eventType === "exhibition" && this.submissionDeadline && this.submissionDeadline > this.currentTime
     },
     showUpcomingAuction() {
-      return this.eventStartDate > this.currentTime
+      return this.showSubmissionTimer == false && this.eventStartDate > this.currentTime
     },
   },
 }
