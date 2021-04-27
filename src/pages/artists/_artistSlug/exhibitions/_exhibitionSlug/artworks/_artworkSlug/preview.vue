@@ -93,7 +93,7 @@ export default {
   },
   head() {
     return {
-      title: `${this.artwork.title} - The Art House Gallery`,
+      title: `Viewing Room: ${this.artwork.title} - The Art House Gallery`,
     }
   },
 }
