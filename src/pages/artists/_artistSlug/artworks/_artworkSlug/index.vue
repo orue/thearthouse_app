@@ -7,7 +7,7 @@
         { text: artwork.title, url: '' },
       ]"
     />
-    <ArtworkDetail :artwork="artwork" :artist="artist" />
+    <ArtworkDetail :artwork="artwork" :artist="artist" :preview-url="previewUrl" />
     <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
   </div>
 </template>
