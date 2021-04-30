@@ -95,14 +95,18 @@
                 </li>
                 <li>
                   <span>
-                    <strong>H:</strong> {{ artwork.height }} in. x <strong>W:</strong> {{ artwork.width }} in.
-                    <span v-show="artwork.depth"> x <strong>D:</strong> {{ artwork.depth }} in.</span>
+                    <strong>H:</strong> {{ artwork.height | formatNumber }} in. x <strong>W:</strong>
+                    {{ artwork.width | formatNumber }} in.
+                    <span v-show="artwork.depth"> x <strong>D:</strong> {{ artwork.depth | formatNumber }} in.</span>
                   </span>
                 </li>
                 <li>
                   <span>
-                    <strong>H:</strong> {{ artwork.height * 2.54 }} cm. x <strong>W:</strong> {{ artwork.width * 2.54 }} cm.
-                    <span v-show="artwork.depth"> x <strong>D:</strong> {{ artwork.depth * 2.54 }} cm.</span>
+                    <strong>H:</strong> {{ (artwork.height * 2.54) | formatNumber }} cm. x <strong>W:</strong>
+                    {{ (artwork.width * 2.54) | formatNumber }} cm.
+                    <span v-show="artwork.depth">
+                      x <strong>D:</strong> {{ (artwork.depth * 2.54) | formatNumber }} cm.</span
+                    >
                   </span>
                 </li>
                 <li>
@@ -299,17 +303,21 @@ export default {
     hasDimensions() {
       return this.artwork.height > 0 && this.artwork.width > 0
     },
+    formatNumber(num) {
+      if (num) return Number(num).toFixed(2)
+      else return ""
+    },
     dimensionsIn() {
-      let dimensions = `H: ${this.artwork.width} in. x W: ${this.artwork.height} in.`
-      if (this.artwork.depth) dimensions = `${dimensions} x D: ${this.artwork.depth} in.`
+      let dimensions = `H: ${this.formatNumber(this.artwork.width)} in. x W: ${this.formatNumber(this.artwork.height)} in.`
+      if (this.artwork.depth) dimensions = `${dimensions} x D: ${this.formatNumber(this.artwork.depth)} in.`
       return dimensions
     },
     dimensionsCm() {
-      const width = this.artwork.width * 2.54
-      const height = this.artwork.height * 2.54
+      const width = this.formatNumber(this.artwork.width * 2.54)
+      const height = this.formatNumber(this.artwork.height * 2.54)
       let dimensions = `H: ${height} cm. x W: ${width} cm. `
       if (this.artwork.depth) {
-        const depth = this.artwork.depth * 2.54
+        const depth = this.formatNumber(this.artwork.depth * 2.54)
         dimensions = `${dimensions} x D: ${depth} cm.`
       }
       return dimensions
