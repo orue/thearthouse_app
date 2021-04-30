@@ -30,6 +30,9 @@ Vue.filter("formatCurrency", (num) => {
 })
 
 Vue.filter("formatNumber", (num) => {
-  if (num) return Number(num).toFixed(2)
-  else return ""
+  if (num) {
+    const formatted = Number(num).toFixed(2)
+    if (!isNaN(formatted)) return formatted
+  }
+  return ""
 })

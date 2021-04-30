@@ -56,7 +56,7 @@
                 </div>
               </div>
               <div class="row b-flex justify-content-around p-2">
-                <nuxt-link class="btn text-primary p-2" :to="previewUrl">
+                <nuxt-link v-show="hasDimensions" class="btn text-primary p-2" :to="previewUrl">
                   <i class="ti-eye" /> Enter the Viewing Room
                 </nuxt-link>
                 <a href="#" class="btn text-primary p-2" @click="favoriteArtwork"
@@ -93,18 +93,18 @@
                 <li>
                   <span>{{ artwork.materials }}</span>
                 </li>
-                <li>
+                <li v-show="hasDimensions">
                   <span>
                     <strong>H:</strong> {{ artwork.height | formatNumber }} in. x <strong>W:</strong>
                     {{ artwork.width | formatNumber }} in.
-                    <span v-show="artwork.depth"> x <strong>D:</strong> {{ artwork.depth | formatNumber }} in.</span>
+                    <span v-show="!isNaN(artwork.depth)"> x <strong>D:</strong> {{ artwork.depth | formatNumber }} in.</span>
                   </span>
                 </li>
-                <li>
+                <li v-show="hasDimensions">
                   <span>
                     <strong>H:</strong> {{ (artwork.height * 2.54) | formatNumber }} cm. x <strong>W:</strong>
                     {{ (artwork.width * 2.54) | formatNumber }} cm.
-                    <span v-show="artwork.depth">
+                    <span v-show="!isNaN(artwork.depth)">
                       x <strong>D:</strong> {{ (artwork.depth * 2.54) | formatNumber }} cm.</span
                     >
                   </span>
@@ -302,10 +302,6 @@ export default {
     },
     hasDimensions() {
       return this.artwork.height > 0 && this.artwork.width > 0
-    },
-    formatNumber(num) {
-      if (num) return Number(num).toFixed(2)
-      else return ""
     },
     dimensionsIn() {
       let dimensions = `H: ${this.formatNumber(this.artwork.width)} in. x W: ${this.formatNumber(this.artwork.height)} in.`
