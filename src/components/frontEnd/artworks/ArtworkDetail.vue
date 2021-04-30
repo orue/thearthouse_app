@@ -62,7 +62,6 @@
                 <a href="#" class="btn text-primary p-2" @click="favoriteArtwork"
                   ><i class="ti-heart" /> {{ favoriteArtworkMessage }}
                 </a>
-                <!-- <a href="#" class="p-2"><i class="ti-share" /> Share</a> -->
                 <social-modal :title="artwork.title" />
               </div>
             </div>
@@ -70,11 +69,20 @@
 
           <div class="col-lg-6 col-md-6">
             <div class="product-details-content mx-4 pl-2">
-              <nuxt-link :to="artist.url">
+              <!-- represented artists' names will direct to their url, submitted artists don't have a dedicated artist page. -->
+              <div v-if="artist.url">
+                <nuxt-link :to="artist.url">
+                  <h2>
+                    {{ artist.name }}
+                  </h2>
+                </nuxt-link>
+              </div>
+              <div v-else>
                 <h2>
                   {{ artist.name }}
                 </h2>
-              </nuxt-link>
+              </div>
+
               <br />
               <div class="artwork-title">
                 <h3>{{ artwork.title }}, {{ artwork.publishYear }}</h3>
@@ -105,6 +113,17 @@
                 </li>
               </ul>
               <hr />
+
+              <div v-show="artist.email && artwork.artistUrl">
+                <a :href="'mailto:' + artist.email" class="pt-1">
+                  <i class="ti-email text-primary" />
+                  <span class="menu-title">Contact the Artist</span>
+                </a>
+                <a :href="artwork.artistUrl" target="_blank" class="pt-3">
+                  <i class="ti-world text-primary" />
+                  <span class="menu-title">Visit the Artist's Website</span>
+                </a>
+              </div>
 
               <ul class="product-info">
                 <li v-show="artwork.price && !showCurrentAuction">
@@ -203,15 +222,18 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <div class="container-fluid">
-              <div class="row b-flex">
-                <div class="card-title py-4 pl-4">
-                  <h3 class="d-flex justify-content-between">
-                    Other Artworks by
-                    <nuxt-link :to="artist.url" class="pl-2">
-                      {{ artist.name }}
-                    </nuxt-link>
-                  </h3>
+
+            <div v-if="artist.url">
+              <div class="container-fluid">
+                <div class="row b-flex">
+                  <div class="card-title py-4 pl-4">
+                    <h3 class="d-flex justify-content-between">
+                      Other Artworks by
+                      <nuxt-link :to="artist.url" class="pl-2">
+                        {{ artist.name }}
+                      </nuxt-link>
+                    </h3>
+                  </div>
                 </div>
               </div>
             </div>
@@ -238,6 +260,7 @@ export default {
   props: {
     artwork: { type: Object, required: true },
     artist: { type: Object, required: true },
+    previewUrl: { type: String, required: true },
   },
   data: function () {
     return {
@@ -265,9 +288,6 @@ export default {
     },
     artworkUrl() {
       return `/artists/${this.artist.slug}/artworks/${this.artwork.slug}`
-    },
-    previewUrl() {
-      return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
     },
     imageUrls() {
       if (this.artwork.images) {
