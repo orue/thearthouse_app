@@ -38,6 +38,11 @@ export default {
     ...mapState({
       artwork: (state) => {
         const artwork = state.frontEnd.exhibitions.submissionArtwork || {}
+        if (artwork.size) {
+          artwork.height = artwork.size.height
+          artwork.width = artwork.size.width
+          artwork.depth = artwork.size.depth
+        }
         return artwork
       },
       exhibition: (state) => {
