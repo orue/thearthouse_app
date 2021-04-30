@@ -1,14 +1,16 @@
 <template>
-  <b-card-group columns>
-    <div v-for="artwork in artworks" :key="artwork.id">
-      <ArtworkCard
-        :artwork="artwork"
-        :artist-name="artwork.artistName || artistName"
-        :show-price="showPrice"
-        :image-field-name="imageFieldName"
-      />
-    </div>
-  </b-card-group>
+  <div class="container">
+    <b-card-group columns>
+      <div v-for="artwork in artworks" :key="artwork.id">
+        <ArtworkCard
+          :artwork="artwork"
+          :artist-name="artwork.artistName || artistName"
+          :show-price="showPrice"
+          :image-field-name="imageFieldName"
+        />
+      </div>
+    </b-card-group>
+  </div>
 </template>
 
 <script>
@@ -55,5 +57,13 @@ export default {
 p {
   line-height: 0.58rem;
   color: var(--primary);
+}
+
+@media (min-width: 34em) {
+  .card-columns {
+    -webkit-column-count: 3;
+    -moz-column-count: 3;
+    column-count: 4;
+  }
 }
 </style>
