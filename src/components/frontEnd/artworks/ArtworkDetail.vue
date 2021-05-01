@@ -319,7 +319,7 @@ export default {
       return dimensions
     },
     showCurrentAuction() {
-      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      const currentTime = moments.UTCTime()
       const auction = this.artwork.auction || {}
       const currentAuction =
         this.artwork.auction &&
