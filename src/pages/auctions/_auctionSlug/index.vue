@@ -111,7 +111,7 @@ export default {
       }
     },
     currentTime() {
-      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return moments.UTCTime()
     },
     showAuctionTimer() {
       return this.auction.eventStartDate <= this.currentTime && this.auction.eventEndDate > this.currentTime
