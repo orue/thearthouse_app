@@ -6,12 +6,9 @@
         <div class="section-title">
           <h2><span class="dot" /> About Us</h2>
         </div>
-
         <div class="row">
-          <div class="col-md-12">
-            <div class="contact-info">
-              <CKViewer :html-content="about" class="px-5 mx-5" />
-            </div>
+          <div class="col-12">
+            <CKViewer :html-content="about" class="about-viewer px-2 mx-1 pb-10" />
           </div>
         </div>
       </div>
