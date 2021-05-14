@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "dev": "yarn clean && cp dev.env .env && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
+    "local": "yarn clean && cp local.env .env && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
     "build": "nuxt build",
     "start": "cross-env NODE_ENV=production node src/server/index.js",
     "generate": "nuxt generate",
