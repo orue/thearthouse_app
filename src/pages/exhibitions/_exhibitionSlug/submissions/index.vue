@@ -69,13 +69,13 @@
                 <div class="tabs-style">
                   <h4 class="text-primary mb-3">Artist Information</h4>
                   <hr />
-                  <Address :key="address.address1" v-model="address" size="small" title="Address:" />
+                  <Address v-model="address" size="small" title="Address:" @AddressValid="AddressValid" />
                   <hr />
                   <Email v-model="email" title="Email:" />
                   <hr />
                   <div class="form-group col-md-12 order-md-1">
                     <h4 class="text-primary">Phone number:</h4>
-                    <vue-phone-number-input :key="phone" v-model="phone" />
+                    <vue-phone-number-input v-model="phone" />
                   </div>
                   <hr />
                   <InputControl
@@ -243,6 +243,7 @@ export default {
   data() {
     return {
       address: {},
+      addressValid: false,
       email: "",
       phone: "",
       artistUrl: "",
@@ -391,6 +392,10 @@ export default {
     this.card.mount(this.$refs.card)
   },
   methods: {
+    AddressValid(newValue) {
+      console.log("addressValid", { newValue })
+      this.addressValid = newValue
+    },
     refreshSubmissionData() {
       if (this.submission.artistInfo) {
         this.address = { ...this.submission.artistInfo.address }
@@ -449,7 +454,7 @@ export default {
     },
     async checkArtistInfo() {
       try {
-        if (!this.address.isValid) throw new Error("Please provide a valid address")
+        if (!this.addressValid) throw new Error("Please provide a valid address")
         if (!this.email) throw new Error("Please provide a valid email address")
         if (!this.phone) throw new Error("Please provide a valid phone number")
         if (!this.artistStatement && !this.cvResume && this.fileUploadTasks.length == 0)

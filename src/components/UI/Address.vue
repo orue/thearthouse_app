@@ -188,6 +188,9 @@ export default {
     titleClass() {
       return this.textPrimaryTitle ? "mb-3 text-primary" : "mb-3"
     },
+    isFormValid() {
+      return !this.$v.$invalid
+    },
   },
   validations: {
     form: {
@@ -199,8 +202,13 @@ export default {
       postalCode: { required, integer },
     },
   },
-  isFormValid() {
-    return !this.$v.$invalid
+  formValidation() {
+    return this.$v
+  },
+  watch: {
+    isFormValid(newValue) {
+      this.$emit("AddressValid", newValue)
+    },
   },
   methods: {
     emitCountryInput(event) {
@@ -211,7 +219,7 @@ export default {
       this.emitInput()
     },
     emitInput() {
-      this.$emit("input", { ...this.form, isValid: !this.$v.$invalid })
+      this.$emit("input", { ...this.form, isFormValid: this.isFormValid })
     },
   },
 }
