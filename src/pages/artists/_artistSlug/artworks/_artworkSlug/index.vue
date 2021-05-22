@@ -99,14 +99,14 @@ export default {
         this.artwork.salesFlag !== "Sold" &&
         auction.eventStartDate <= currentTime &&
         auction.eventEndDate >= currentTime
-      Messages.LogMessage(this.$axios, "showCurrentAuction", {
-        currentTime,
-        startingBid: this.artwork.startingBid,
-        salesFlag: this.artwork.salesFlag,
-        eventStartDate: auction.eventStartDate,
-        eventEndDate: auction.eventEndDate,
-        currentAuction,
-      })
+      // Messages.LogMessage(this.$axios, "showCurrentAuction", {
+      //   currentTime,
+      //   startingBid: this.artwork.startingBid,
+      //   salesFlag: this.artwork.salesFlag,
+      //   eventStartDate: auction.eventStartDate,
+      //   eventEndDate: auction.eventEndDate,
+      //   currentAuction,
+      // })
       return currentAuction
     },
     showUpcomingAuction() {
