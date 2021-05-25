@@ -6,8 +6,8 @@
 </template>
 
 <script>
-import Banner from "../components/Landing/Banner"
-import HomePageTiles from "../components/Landing/HomePageTiles"
+import Banner from "../components/landing/Banner"
+import HomePageTiles from "../components/landing/HomePageTiles"
 
 import { mapGetters } from "vuex"
 export default {
