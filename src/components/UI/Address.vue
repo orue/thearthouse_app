@@ -215,8 +215,8 @@ export default {
       const newCountry = event.target.value
       if (newCountry != this.value.selectedCountry) {
         this.$emit("countryChanged", newCountry)
+        this.$emit("input", { ...this.form, selectedCountry: newCountry, isFormValid: this.isFormValid })
       }
-      this.emitInput()
     },
     emitInput() {
       this.$emit("input", { ...this.form, isFormValid: this.isFormValid })
