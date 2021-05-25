@@ -114,7 +114,14 @@ export default {
       this.$emit("fileUploadStarted", file)
     },
     async fileUploadError(file, error) {
-      messages.LogError(this.$axios, "ArtworksImageUploader error", error, { file, error })
+      messages.LogError(this.$axios, "ArtworksImageUploader error", error, {
+        file,
+        error,
+        title: this.title,
+        targetFolder: this.targetFolder,
+        rootStorageUrl: this.rootStorageUrl,
+        errorMessage: "ArtworksImageUploader error",
+      })
       this.$emit("fileUploadError", { file, error })
       this.$refs.dropzone.removeFile(file)
     },
