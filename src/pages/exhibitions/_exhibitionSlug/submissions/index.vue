@@ -69,13 +69,20 @@
                 <div class="tabs-style">
                   <h4 class="text-primary mb-3">Artist Information</h4>
                   <hr />
-                  <Address v-model="address" size="small" title="Address:" @AddressValid="AddressValid" />
+                  <Address
+                    ref="addressComponent"
+                    v-model="address"
+                    size="small"
+                    title="Address:"
+                    @AddressValid="AddressValid"
+                  />
                   <hr />
-                  <Email v-model="email" title="Email:" />
+                  <Email ref="emailComponent" v-model="email" title="Email:" />
                   <hr />
                   <div class="form-group col-md-12 order-md-1">
                     <h4 class="text-primary">Phone number:</h4>
-                    <vue-phone-number-input v-model="phone" />
+                    <vue-phone-number-input ref="phoneComponent" v-model="phone" :required="true" />
+                    <div v-if="phoneNumberError" class="hasError">Valid phone number is required.</div>
                   </div>
                   <hr />
                   <InputControl
@@ -246,6 +253,7 @@ export default {
       addressValid: false,
       email: "",
       phone: "",
+      phoneNumberError: false,
       artistUrl: "",
       agreeToTerms: false,
       artworks: [],
@@ -454,9 +462,27 @@ export default {
     },
     async checkArtistInfo() {
       try {
-        if (!this.addressValid) throw new Error("Please provide a valid address")
-        if (!this.email) throw new Error("Please provide a valid email address")
-        if (!this.phone) throw new Error("Please provide a valid phone number")
+        let hasError = false
+        if (!this.addressValid) {
+          this.$refs.addressComponent.$v.$touch()
+          this.$snotify.error("Please provide a valid address")
+          hasError = true
+        }
+        if (!this.email) {
+          this.$refs.emailComponent.$v.$touch()
+          this.$snotify.error("Please provide a valid email address")
+          hasError = true
+        }
+        if (!this.phone) {
+          const test = this.$refs.phoneComponent
+          this.$snotify.error("Please provide a valid phone number")
+          this.phoneNumberError = true
+          hasError = true
+        }
+        if (hasError) {
+          return false
+        }
+
         if (!this.artistStatement && !this.cvResume && this.fileUploadTasks.length == 0)
           throw new Error("Please provide an artist statement or a CV")
 

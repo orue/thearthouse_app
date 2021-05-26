@@ -4,7 +4,7 @@ import Snotify, { SnotifyPosition } from "vue-snotify"
 const options = {
   toast: {
     position: SnotifyPosition.rightTop,
-    timeout: 2000,
+    timeout: 10000,
     showProgress: false,
     closeOnClick: false,
     pauseOnHover: true,
