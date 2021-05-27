@@ -206,7 +206,7 @@ export default {
       selectedCountry: { required },
       stateProvinceRegion: { required },
       city: { required },
-      postalCode: { required, integer },
+      postalCode: { required },
     },
   },
   watch: {
