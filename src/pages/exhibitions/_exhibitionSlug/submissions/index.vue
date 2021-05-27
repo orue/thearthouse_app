@@ -69,7 +69,13 @@
                 <div class="tabs-style">
                   <h4 class="text-primary mb-3">Artist Information</h4>
                   <hr />
-                  <Address v-model="address" size="small" title="Address:" @AddressValid="AddressValid" />
+                  <Address
+                    v-model="address"
+                    :initial-value="address"
+                    size="small"
+                    title="Address:"
+                    @AddressValid="AddressValid"
+                  />
                   <hr />
                   <Email v-model="email" title="Email:" />
                   <hr />
@@ -257,6 +263,12 @@ export default {
   },
   computed: {
     ...mapState({
+      disableSubmissionArtistChecks: (state) => {
+        const adminResource = state.resources.admin
+        return adminResource && adminResource.disableSubmissionArtistChecks
+          ? adminResource.disableSubmissionArtistChecks
+          : false
+      },
       exhibition: (state) => {
         return state.frontEnd.exhibitions.exhibition
       },
@@ -454,11 +466,13 @@ export default {
     },
     async checkArtistInfo() {
       try {
-        if (!this.addressValid) throw new Error("Please provide a valid address")
-        if (!this.email) throw new Error("Please provide a valid email address")
-        if (!this.phone) throw new Error("Please provide a valid phone number")
-        if (!this.artistStatement && !this.cvResume && this.fileUploadTasks.length == 0)
-          throw new Error("Please provide an artist statement or a CV")
+        if (!this.disableSubmissionArtistChecks) {
+          if (!this.addressValid) throw new Error("Please provide a valid address")
+          if (!this.email) throw new Error("Please provide a valid email address")
+          if (!this.phone) throw new Error("Please provide a valid phone number")
+          if (!this.artistStatement && !this.cvResume && this.fileUploadTasks.length == 0)
+            throw new Error("Please provide an artist statement or a CV")
+        }
 
         await this.$store.dispatch("cms/exhibitions/editSubmission", {
           exhibitionSlug: this.exhibition.slug,
