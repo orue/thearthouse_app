@@ -148,6 +148,13 @@ export default {
         return ""
       },
     },
+    initialValue: {
+      type: Object,
+      required: false,
+      default() {
+        return {}
+      },
+    },
     value: {
       type: Object,
       required: false,
@@ -202,13 +209,24 @@ export default {
       postalCode: { required, integer },
     },
   },
-  formValidation() {
-    return this.$v
-  },
   watch: {
     isFormValid(newValue) {
       this.$emit("AddressValid", newValue)
     },
+    initialValue(newValue) {
+      if (this.initialValue) {
+        this.form.name = this.form.name || this.initialValue.name
+        this.form.address1 = this.form.address1 || this.initialValue.address1
+        this.form.address2 = this.form.address2 || this.initialValue.address2
+        this.form.city = this.form.city || this.initialValue.city
+        this.form.selectedCountry = this.form.selectedCountry || this.initialValue.selectedCountry
+        this.form.stateProvinceRegion = this.form.stateProvinceRegion || this.initialValue.stateProvinceRegion
+        this.form.postalCode = this.form.postalCode || this.initialValue.postalCode
+      }
+    },
+  },
+  formValidation() {
+    return this.$v
   },
   methods: {
     emitCountryInput(event) {
