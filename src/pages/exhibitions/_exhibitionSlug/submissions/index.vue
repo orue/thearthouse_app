@@ -258,7 +258,10 @@ export default {
   computed: {
     ...mapState({
       disableSubmissionArtistChecks: (state) => {
-        return state.resources.admin.disableSubmissionArtistChecks
+        const adminResource = state.resources.admin
+        return adminResource && adminResource.disableSubmissionArtistChecks
+          ? adminResource.disableSubmissionArtistChecks
+          : false
       },
       exhibition: (state) => {
         return state.frontEnd.exhibitions.exhibition
