@@ -8,6 +8,7 @@ export const state = () => ({
   pagination: { pageNum: 1 },
   selectedTile: {},
   redirects: {},
+  admin: {},
 })
 
 export const actions = {
@@ -73,6 +74,7 @@ export const actions = {
 
 export const mutations = {
   setAll(state, resources) {
+    state.admin = resources.admin
     state.press = resources.press
     state.artworks = resources.artworks
     state.artists = resources.artists
@@ -169,5 +171,8 @@ export const getters = {
     return Object.keys(state.settings.seoData).map((id) => {
       return { hid: id, name: "keywords", content: state.settings.seoData[id] }
     })
+  },
+  disableSubmissionArtistChecks(state) {
+    return state.admin.disableSubmissionArtistChecks
   },
 }
