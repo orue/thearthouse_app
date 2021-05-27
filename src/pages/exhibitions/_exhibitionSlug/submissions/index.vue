@@ -69,7 +69,13 @@
                 <div class="tabs-style">
                   <h4 class="text-primary mb-3">Artist Information</h4>
                   <hr />
-                  <Address v-model="address" size="small" title="Address:" @AddressValid="AddressValid" />
+                  <Address
+                    v-model="address"
+                    :initial-value="address"
+                    size="small"
+                    title="Address:"
+                    @AddressValid="AddressValid"
+                  />
                   <hr />
                   <Email v-model="email" title="Email:" />
                   <hr />
