@@ -18,7 +18,7 @@
 const moments = require("@/mixins/moments").default
 
 export default {
-  name: "DatePicker",
+  name: "DatePickerControl",
   props: {
     value: {
       type: String,
