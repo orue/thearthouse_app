@@ -201,13 +201,14 @@
           </div>
           <div class="col-lg-12 col-md-12 mt-3 pt-4">
             <b-tabs
+              v-show="showTabs"
               content-class="mt-1"
               class="tab-minimal tab-minimal-success pb-3"
               nav-wrapper-class="w-10"
               justified
               small
             >
-              <b-tab active>
+              <b-tab v-show="showAboutTheWork">
                 <template slot="title">
                   <span class="text-primary"><i class="ti-brush" />About the Work</span>
                 </template>
@@ -215,7 +216,7 @@
                   <CKViewer class="text-justify px-2 .scroll-text" :html-content="artwork.description || ''" />
                 </div>
               </b-tab>
-              <b-tab>
+              <b-tab v-show="showAdditionalInformation">
                 <template slot="title">
                   <span class="text-primary"><i class="ti-palette" />Additional Information</span>
                 </template>
@@ -277,6 +278,15 @@ export default {
         return state.user.user
       },
     }),
+    showAboutTheWork() {
+        return Boolean(this.artwork.description)
+    },
+    showAdditionalInformation() {
+        return Boolean(this.artwork.signature || this.artwork.series || this.artwork.framed)
+    },
+    showTabs() {
+        return this.showAboutTheWork || this.showAdditionalInformation
+    },
     otherArtworks() {
       return this.artist.artworks.filter((a) => a.id !== this.artwork.id).slice(0, 10)
     },
