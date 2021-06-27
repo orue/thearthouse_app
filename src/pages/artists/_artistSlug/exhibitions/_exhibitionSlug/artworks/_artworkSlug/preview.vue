@@ -59,7 +59,7 @@ export default {
         artwork.imageUrl = artwork.coverImageUrl
         artwork.height = artwork.size.height
         artwork.width = artwork.size.width
-        artwork.artistName = artwork?.artistInfo?.address?.name || ""
+        artwork.artistName = (((artwork || {}).artistInfo || {}).address || {}).name || ""
         return artwork
       },
       exhibition: (state) => {
