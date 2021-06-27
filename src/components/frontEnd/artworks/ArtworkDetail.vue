@@ -208,7 +208,7 @@
               justified
               small
             >
-              <b-tab v-show="showAboutTheWork">
+              <b-tab v-if="showAboutTheWork">
                 <template slot="title">
                   <span class="text-primary"><i class="ti-brush" />About the Work</span>
                 </template>
@@ -216,7 +216,7 @@
                   <CKViewer class="text-justify px-2 .scroll-text" :html-content="artwork.description || ''" />
                 </div>
               </b-tab>
-              <b-tab v-show="showAdditionalInformation">
+              <b-tab v-if="showAdditionalInformation">
                 <template slot="title">
                   <span class="text-primary"><i class="ti-palette" />Additional Information</span>
                 </template>
@@ -279,13 +279,13 @@ export default {
       },
     }),
     showAboutTheWork() {
-        return Boolean(this.artwork.description)
+      return Boolean(this.artwork.description)
     },
     showAdditionalInformation() {
-        return Boolean(this.artwork.signature || this.artwork.series || this.artwork.framed)
+      return Boolean(this.artwork.signature || this.artwork.series || this.artwork.framed)
     },
     showTabs() {
-        return this.showAboutTheWork || this.showAdditionalInformation
+      return this.showAboutTheWork || this.showAdditionalInformation
     },
     otherArtworks() {
       return this.artist.artworks.filter((a) => a.id !== this.artwork.id).slice(0, 10)
