@@ -89,7 +89,7 @@
                     v-model="shippingAddress"
                     :initial-value="shippingAddress"
                     title="Shipping Information"
-                    @AddressValid="ShippingAddressValid"
+                    @AddressValid="SetShippingAddressValid"
                   />
                 </div>
               </tab-content>
@@ -122,10 +122,11 @@
                   </div>
                   <Address
                     v-show="!sameAddress"
-                    :key="billingAddress.address1"
                     v-model="billingAddress"
+                    :initial-value="billingAddress"
                     :disabled="sameAddress"
                     title="Billing Address"
+                    @AddressValid="SetBillingAddressValid"
                   />
                 </div>
               </tab-content>
@@ -326,12 +327,15 @@ export default {
       }
       await this.$store.dispatch("user/updateShippingMethod", payload)
     },
-    ShippingAddressValid(newValue) {
+    SetShippingAddressValid(newValue) {
       this.shippingAddressValid = newValue
+    },
+    SetBillingAddressValid(newValue) {
+      this.billingAddressValid = newValue
     },
     checkShippingAddress() {
       try {
-        if (!this.ShippingAddressValid) {
+        if (!this.shippingAddressValid) {
           this.$snotify.error("Please complete required address fields.")
           return false
         }
@@ -348,7 +352,7 @@ export default {
           this.$snotify.error("Please complete required payment information.")
           return false
         }
-        if (!this.billingAddress.isValid) {
+        if (!this.billingAddressValid) {
           this.$snotify.error("Please complete billing address fields.")
           return false
         }
