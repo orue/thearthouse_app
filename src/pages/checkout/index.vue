@@ -89,7 +89,7 @@
                     v-model="shippingAddress"
                     :initial-value="shippingAddress"
                     title="Shipping Information"
-                    @AddressValid="AddressValid"
+                    @AddressValid="ShippingAddressValid"
                   />
                 </div>
               </tab-content>
@@ -199,7 +199,9 @@ export default {
       order: {},
       email: "",
       shippingAddress: {},
+      shippingAddressValid: false,
       billingAddress: {},
+      billingAddressValid: false,
       sameAddress: true,
       agreeToTerms: false,
       phoneNumber: {},
@@ -324,13 +326,12 @@ export default {
       }
       await this.$store.dispatch("user/updateShippingMethod", payload)
     },
-    AddressValid(newValue) {
-      console.log("addressValid", { newValue })
-      this.addressValid = newValue
+    ShippingAddressValid(newValue) {
+      this.shippingAddressValid = newValue
     },
     checkShippingAddress() {
       try {
-        if (!this.addressValid) {
+        if (!this.ShippingAddressValid) {
           this.$snotify.error("Please complete required address fields.")
           return false
         }
