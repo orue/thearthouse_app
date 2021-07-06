@@ -86,10 +86,10 @@
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
                   <Address
-                    :key="shippingAddress.key"
                     v-model="shippingAddress"
+                    :initial-value="shippingAddress"
                     title="Shipping Information"
-                    @countryChanged="countryChanged"
+                    @AddressValid="AddressValid"
                   />
                 </div>
               </tab-content>
@@ -324,9 +324,13 @@ export default {
       }
       await this.$store.dispatch("user/updateShippingMethod", payload)
     },
+    AddressValid(newValue) {
+      console.log("addressValid", { newValue })
+      this.addressValid = newValue
+    },
     checkShippingAddress() {
       try {
-        if (!this.shippingAddress.isValid) {
+        if (!this.addressValid) {
           this.$snotify.error("Please complete required address fields.")
           return false
         }
