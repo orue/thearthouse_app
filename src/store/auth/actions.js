@@ -75,12 +75,10 @@ export default {
   async signInAnonymously({ commit }) {
     try {
       const anonymousUser = (await this.$fireAuth.signInAnonymously()).user
-      console.log({ anonymousUser })
       commit("setAnonymousUser", anonymousUser)
       await this.$axios.post(`/users/${anonymousUser.uid}`, { anonymousUser: true })
 
       await this.dispatch("user/fetchUser", anonymousUser.uid)
-      console.log("user/fetchUser complete")
     } catch (error) {
       console.error({ error })
       return Promise.reject(error.message)
