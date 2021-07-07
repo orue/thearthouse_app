@@ -86,10 +86,10 @@
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
                   <Address
-                    :key="shippingAddress.key"
                     v-model="shippingAddress"
+                    :initial-value="shippingAddress"
                     title="Shipping Information"
-                    @countryChanged="countryChanged"
+                    @AddressValid="SetShippingAddressValid"
                   />
                 </div>
               </tab-content>
@@ -122,10 +122,11 @@
                   </div>
                   <Address
                     v-show="!sameAddress"
-                    :key="billingAddress.address1"
                     v-model="billingAddress"
+                    :initial-value="billingAddress"
                     :disabled="sameAddress"
                     title="Billing Address"
+                    @AddressValid="SetBillingAddressValid"
                   />
                 </div>
               </tab-content>
@@ -199,7 +200,9 @@ export default {
       order: {},
       email: "",
       shippingAddress: {},
+      shippingAddressValid: false,
       billingAddress: {},
+      billingAddressValid: false,
       sameAddress: true,
       agreeToTerms: false,
       phoneNumber: {},
@@ -324,9 +327,15 @@ export default {
       }
       await this.$store.dispatch("user/updateShippingMethod", payload)
     },
+    SetShippingAddressValid(newValue) {
+      this.shippingAddressValid = newValue
+    },
+    SetBillingAddressValid(newValue) {
+      this.billingAddressValid = newValue
+    },
     checkShippingAddress() {
       try {
-        if (!this.shippingAddress.isValid) {
+        if (!this.shippingAddressValid) {
           this.$snotify.error("Please complete required address fields.")
           return false
         }
@@ -343,7 +352,7 @@ export default {
           this.$snotify.error("Please complete required payment information.")
           return false
         }
-        if (!this.billingAddress.isValid) {
+        if (!this.billingAddressValid) {
           this.$snotify.error("Please complete billing address fields.")
           return false
         }
