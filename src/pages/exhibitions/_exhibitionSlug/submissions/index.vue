@@ -222,6 +222,7 @@
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 import StripeHelper from "@/mixins/StripeHelper"
+import Messages from "@/mixins/Messages"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import Email from "@/components/UI/Email.vue"
@@ -361,7 +362,18 @@ export default {
         return redirect(`/submissions/success?submissionId=${submission.id}`)
       }
     } else {
-      await store.dispatch("cms/exhibitions/addSubmission", { exhibitionSlug: params.exhibitionSlug })
+      try {
+        await store.dispatch("cms/exhibitions/addSubmission", { exhibitionSlug: params.exhibitionSlug })
+      } catch (error) {
+        Messages.LogError(this.$axios, "addSubmission error", error, {
+          user: this.user,
+          disableSubmissionArtistChecks: this.disableSubmissionArtistChecks,
+          exhibition: this.exhibition,
+          loggedIn: this.loggedIn,
+          submission: this.submission,
+        })
+        return redirect(`/exhibitions/${params.exhibitionSlug}`)
+      }
     }
   },
   async beforeRouteLeave(to, from, next) {
