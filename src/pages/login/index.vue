@@ -129,7 +129,12 @@ export default {
         if (!document.cookie.toString().includes("__session")) {
           self.redirectAfterLogin()
         } else {
-          self.$router.push(self.referrer)
+          if (self.referrer === "/") {
+            // console.log("bypassing redirectAfterLogin")
+          } else {
+            // console.log(`pushing to ${self.referrer}`)
+            self.$router.push(self.referrer)
+          }
         }
       }, 1000)
 
