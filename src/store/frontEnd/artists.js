@@ -1,5 +1,3 @@
-import Vue from "vue"
-
 export const state = () => ({
   artist: {},
   artists: [],
@@ -53,6 +51,12 @@ export const getters = {
   notForSaleArtworks(state) {
     return state.artist.artworks.filter((a) => {
       return a.salesFlag !== "For Sale"
+    })
+  },
+  artistUrls(state) {
+    console.log("artistUrls", state.artists)
+    return state.artists.map((a) => {
+      return { name: a.name, url: `/artists/${a.slug}` }
     })
   },
 }
