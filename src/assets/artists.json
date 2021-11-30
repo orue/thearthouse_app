@@ -1,11 +1,11 @@
 [
   { "name": "All Artists", "slug": "all", "url": "/artists" },
+  { "name": "Sarah J. Berman", "slug": "sarah-j-berman", "url": "/artists/sarah-j-berman" },
   { "name": "Stasi Bobo-Ligon", "slug": "stasi-bobo-ligon", "url": "/artists/stasi-bobo-ligon" },
   { "name": "Melanie P. Brown", "slug": "melanie-p-brown", "url": "/artists/melanie-p-brown" },
   { "name": "Rebecca George", "slug": "rebecca-george", "url": "/artists/rebecca-george" },
   { "name": "Ken Hogrefe", "slug": "ken-hogrefe", "url": "/artists/ken-hogrefe" },
-  { "name": "Sarah J. Berman", "slug": "sarah-j-berman", "url": "/artists/sarah-j-berman" },
-  { "name": "Daniel Martin Sullivan", "slug": "daniel-martin-sullivan", "url": "/artists/daniel-martin-sullivan" },
   { "name": "Hannah Seki", "slug": "hannah-seki", "url": "/artists/hannah-seki" },
+  { "name": "Daniel Martin Sullivan", "slug": "daniel-martin-sullivan", "url": "/artists/daniel-martin-sullivan" },
   { "name": "Steven Tritt", "slug": "steven-tritt", "url": "/artists/steven-tritt" }
 ]
