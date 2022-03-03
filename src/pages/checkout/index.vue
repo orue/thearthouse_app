@@ -86,6 +86,7 @@
               <tab-content title="Shipping" icon="ti-truck" :before-change="checkShippingAddress">
                 <div class="tabs-style">
                   <Address
+                    :key="shippingAddress.key"
                     v-model="shippingAddress"
                     :initial-value="shippingAddress"
                     title="Shipping Information"
@@ -122,6 +123,7 @@
                   </div>
                   <Address
                     v-show="!sameAddress"
+                    :key="billingAddress.key"
                     v-model="billingAddress"
                     :initial-value="billingAddress"
                     :disabled="sameAddress"
@@ -199,9 +201,27 @@ export default {
       card: {},
       order: {},
       email: "",
-      shippingAddress: {},
+      shippingAddress: {
+        key: 1,
+        name: "",
+        address1: "",
+        address2: "",
+        city: "",
+        selectedCountry: "",
+        stateProvinceRegion: "",
+        postalCode: "",
+      },
       shippingAddressValid: false,
-      billingAddress: {},
+      billingAddress: {
+        key: 1,
+        name: "",
+        address1: "",
+        address2: "",
+        city: "",
+        selectedCountry: "",
+        stateProvinceRegion: "",
+        postalCode: "",
+      },
       billingAddressValid: false,
       sameAddress: true,
       agreeToTerms: false,
@@ -296,8 +316,8 @@ export default {
   async mounted() {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
-    if (this.user && this.user.address)
-      this.shippingAddress = { ...this.user.address, key: this.user.address.address1 || "" }
+    debugger
+    if (this.user && this.user.address) this.shippingAddress = { ...this.user.address, key: this.user.address.address1 || 1 }
   },
   methods: {
     checkOrderUser() {
@@ -380,11 +400,31 @@ export default {
     },
 
     toggleSameAddress() {
+      //   console.log("before", {
+      //     sameAddress: this.sameAddress,
+      //     billingAddress: this.billingAddress,
+      //     shippingAddress: this.shippingAddress,
+      //   })
+      //   debugger
       if (this.sameAddress) {
         this.billingAddress = { ...this.shippingAddress }
       } else {
-        this.billingAddress = {}
+        this.billingAddress = {
+          key: this.billingAddress.key ? this.billingAddress.key + 1 : 1,
+          name: "",
+          address1: "",
+          address2: "",
+          city: "",
+          selectedCountry: "",
+          stateProvinceRegion: "",
+          postalCode: "",
+        }
       }
+      //   console.log("after", {
+      //     sameAddress: this.sameAddress,
+      //     billingAddress: this.billingAddress,
+      //     shippingAddress: this.shippingAddress,
+      //   })
     },
     cancelCheckout() {
       this.$router.push(this.referrer)
