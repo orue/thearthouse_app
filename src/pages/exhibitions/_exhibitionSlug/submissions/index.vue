@@ -84,7 +84,7 @@
                     <vue-phone-number-input v-model="phone" />
                   </div>
                   <hr />
-                  <InputControl
+                  <UrlInputControl
                     v-model="artistUrl"
                     class="col-md-12 mb-3 text-primary"
                     title="Artist Url:"
@@ -230,7 +230,7 @@ import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
-import InputControl from "@/components/UI/InputControl"
+import UrlInputControl from "@/components/UI/UrlInputControl"
 import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
 import ArtistFileUploader from "@/components/frontEnd/submissions/ArtistFileUploader"
 
@@ -242,7 +242,7 @@ export default {
     AddArtworkModal,
     ArtworkCard,
     ExhibitionCard,
-    InputControl,
+    UrlInputControl,
     BreadCrumbs,
     TermsModal,
     ArtistFileUploader,
