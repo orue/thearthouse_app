@@ -35,15 +35,15 @@
           </div>
           <ul class="quick-links">
             <li>
-              <a href="https://www.instagram.com/thearthousegallery" target="_blank">
-                <i class="ti-instagram" />
-                <span>Instagram</span>
+              <a href="https://pin.it/1JbNKT5" target="_blank">
+                <i class="ti-pinterest" />
+                <span>Pinterest</span>
               </a>
             </li>
             <li>
-              <a href="https://www.facebook.com/thearthousegallery" target="_blank">
-                <i class="ti-facebook" />
-                <span>Facebook</span>
+              <a href="https://www.youtube.com/channel/UC_Pt2PhD74qoMFZgSL_ueyg/featured" target="_blank">
+                <i class="ti-youtube" />
+                <span>YouTube</span>
               </a>
             </li>
           </ul>

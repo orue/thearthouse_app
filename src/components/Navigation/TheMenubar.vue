@@ -24,14 +24,10 @@
                 </li>
 
                 <li class="nav-item">
-                  <nuxt-link to="/exhibitions" class="nav-link">
-                    Exhibitions
-                  </nuxt-link>
+                  <nuxt-link to="/exhibitions" class="nav-link"> Exhibitions </nuxt-link>
                 </li>
                 <li class="nav-item">
-                  <nuxt-link to="/auctions" class="nav-link">
-                    Auctions
-                  </nuxt-link>
+                  <nuxt-link to="/auctions" class="nav-link"> Auctions </nuxt-link>
                 </li>
                 <li class="nav-item p-relative">
                   <nuxt-link to="/press" class="nav-link">Press <i class="fas fa-chevron-down" /></nuxt-link>
@@ -45,14 +41,10 @@
                   </ul>
                 </li>
                 <li class="nav-item">
-                  <nuxt-link to="/submissions" class="nav-link">
-                    Submissions
-                  </nuxt-link>
+                  <nuxt-link to="/submissions" class="nav-link"> Open Calls </nuxt-link>
                 </li>
                 <li class="nav-item">
-                  <nuxt-link to="/about" class="nav-link">
-                    About
-                  </nuxt-link>
+                  <nuxt-link to="/about" class="nav-link"> About </nuxt-link>
                 </li>
               </ul>
 
