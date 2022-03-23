@@ -81,7 +81,6 @@ export const actions = {
       const artistSlug = state.artwork.artist.slug || "no-artist"
       const addImageUrl = `/artists/${artistSlug}/artworks/${state.artwork.id}/addImage`
 
-      debugger
       this.$axios.patch(addImageUrl, image)
       commit("addImage", image)
 

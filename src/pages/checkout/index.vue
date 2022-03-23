@@ -316,7 +316,6 @@ export default {
   async mounted() {
     this.order = this.$store.state.user.order
     this.email = this.userEmail
-    debugger
     if (this.user && this.user.address) this.shippingAddress = { ...this.user.address, key: this.user.address.address1 || 1 }
   },
   methods: {
