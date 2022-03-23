@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # root folder uses yarn
+  - package-ecosystem: "yarn"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    # ignore devdependencies
+    ignore:
+      - dependency-name: "babel-eslint"
+      - dependency-name: "compass-mixins"
+      - dependency-name: "eslint"
+      - dependency-name: "eslint-config-prettier"
+      - dependency-name: "eslint-loader"
+      - dependency-name: "eslint-plugin-prettier"
+      - dependency-name: "eslint-plugin-vue"
+      - dependency-name: "node-sass"
+      - dependency-name: "nodemon"
+      - dependency-name: "prettier"
+      - dependency-name: "sass-loader"
+      - dependency-name: "vue-template-compiler"
+      - dependency-name: "vuetable-2"
+  # functions folder uses npm
+  - package-ecosystem: "npm"
+    directory: "/functions"
+    schedule:
+      interval: "daily"
+    ignore:
+      - dependency-name: "firebase-functions-test"

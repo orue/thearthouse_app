@@ -84,7 +84,7 @@
                     <vue-phone-number-input v-model="phone" />
                   </div>
                   <hr />
-                  <InputControl
+                  <UrlInputControl
                     v-model="artistUrl"
                     class="col-md-12 mb-3 text-primary"
                     title="Artist Url:"
@@ -222,6 +222,7 @@
 import { mapState } from "vuex"
 import moments from "@/mixins/moments"
 import StripeHelper from "@/mixins/StripeHelper"
+import Messages from "@/mixins/Messages"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import Email from "@/components/UI/Email.vue"
@@ -229,7 +230,7 @@ import Address from "@/components/UI/Address.vue"
 import AddArtworkModal from "@/components/frontEnd/submissions/AddArtworkModal.vue"
 import ExhibitionCard from "@/components/frontEnd/submissions/ExhibitionCard.vue"
 import ArtworkCard from "@/components/frontEnd/submissions/ArtworkCard.vue"
-import InputControl from "@/components/UI/InputControl"
+import UrlInputControl from "@/components/UI/UrlInputControl"
 import TermsModal from "@/components/frontEnd/submissions/TermsModal.vue"
 import ArtistFileUploader from "@/components/frontEnd/submissions/ArtistFileUploader"
 
@@ -241,7 +242,7 @@ export default {
     AddArtworkModal,
     ArtworkCard,
     ExhibitionCard,
-    InputControl,
+    UrlInputControl,
     BreadCrumbs,
     TermsModal,
     ArtistFileUploader,
@@ -361,7 +362,18 @@ export default {
         return redirect(`/submissions/success?submissionId=${submission.id}`)
       }
     } else {
-      await store.dispatch("cms/exhibitions/addSubmission", { exhibitionSlug: params.exhibitionSlug })
+      try {
+        await store.dispatch("cms/exhibitions/addSubmission", { exhibitionSlug: params.exhibitionSlug })
+      } catch (error) {
+        Messages.LogError(this.$axios, "addSubmission error", error, {
+          user: this.user,
+          disableSubmissionArtistChecks: this.disableSubmissionArtistChecks,
+          exhibition: this.exhibition,
+          loggedIn: this.loggedIn,
+          submission: this.submission,
+        })
+        return redirect(`/exhibitions/${params.exhibitionSlug}`)
+      }
     }
   },
   async beforeRouteLeave(to, from, next) {

@@ -10,6 +10,7 @@
         <div v-show="!currentBid" class="pt-2 new-price">
           <span>Starting bid: ${{ minimumBid }}</span>
         </div>
+
         <div v-if="allowBid" class="row">
           <div class="col-md-6 pt-4">
             <b-form-input v-model="bid" :placeholder="minimumBidPlaceholderText" type="number" />
@@ -25,12 +26,20 @@
             />
           </div>
         </div>
+
+        <!-- allowBid = false - user is either not logged in or has an unverified email address -->
         <div v-else class="row">
-          <div class="col-md-12 pt-4">
-            <p><nuxt-link to="/login"> Please sign in to place a bid </nuxt-link></p>
+          <div class="row">
+            <div v-if="loggedIn" class="col-md-12 pt-4">
+              <p><nuxt-link to="/profile"> Please verify your email to place a bid </nuxt-link></p>
+            </div>
+            <div v-else class="col-md-12 pt-4">
+              <p><nuxt-link to="/login"> Please sign in to place a bid </nuxt-link></p>
+            </div>
           </div>
         </div>
       </div>
+
       <div v-show="expired">
         <div v-show="currentBid" class="new-price">Final bid: ${{ currentBidAmount }}</div>
 
@@ -92,6 +101,9 @@ export default {
     },
     wonAuction() {
       return this.expired && this.highestBidder
+    },
+    loggedIn() {
+      return this.$store.state.auth.user && !this.$store.state.auth.user.anonymous
     },
     allowBid() {
       return this.$store.state.auth.user && this.$store.state.auth.user.emailVerified === true
