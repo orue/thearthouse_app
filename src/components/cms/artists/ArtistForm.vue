@@ -53,6 +53,7 @@
                       <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
                       <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
+                      <SwitchControl v-model="editedArtist.isPublished" :title="'Published'" />
                     </div>
                   </div>
                 </b-tab>
