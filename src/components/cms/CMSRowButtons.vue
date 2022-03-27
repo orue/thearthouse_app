@@ -23,6 +23,13 @@ export default {
         return ""
       },
     },
+    successMessage: {
+      type: String,
+      required: false,
+      default() {
+        return "Successfully deleted!"
+      },
+    },
     editMethod: { type: String, required: true },
     deleteMethod: { type: String, required: true },
     fetchMethod: { type: String, required: true },
@@ -38,7 +45,7 @@ export default {
     async destroy() {
       try {
         const value = await this.$bvModal.msgBoxConfirm(
-          `Are you sure you want to remove ${this.recordType} "${this.recordIdentifier}"? \n ${this.customMessage}`,
+          `Are you sure you want to remove ${this.recordType} "${this.recordIdentifier}"?  ${this.customMessage}`,
           {
             title: "Delete Confirmation",
             size: "md",
@@ -56,7 +63,7 @@ export default {
 
         if (value) {
           await this.$store.dispatch(this.deleteMethod, this.record)
-          this.$snotify.success("Succesfully deleted!", {
+          this.$snotify.success(this.successMessage, {
             timeout: 2000,
             showProgressBar: false,
             closeOnClick: false,
