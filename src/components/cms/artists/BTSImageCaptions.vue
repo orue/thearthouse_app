@@ -3,7 +3,7 @@
     <DropZoneLoader
       v-model="dropzoneUrl"
       :target-folder="targetFolder"
-      :dispatch-action="dispatchAction"
+      dispatch-action="cms/artists/addBTSImage"
       @fileUploadStarted="fileUploadStarted"
       @fileUploadFinished="fileUploadFinished"
       @fileUploadError="fileUploadError"

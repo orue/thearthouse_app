@@ -76,6 +76,8 @@ export default {
     },
     fileUploadFinished(newImage) {
       this.uploading = false
+      newImage.orderId = this.editedImages.length + 1
+      newImage.caption = ""
       this.editedImages.push(newImage)
       this.$emit("fileUploadFinished", newImage)
     },
