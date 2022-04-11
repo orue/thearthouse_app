@@ -448,6 +448,7 @@ export default {
     fileUploadStarted() {
       console.log("fileUploadStarted")
       this.uploadingFile = true
+      // todo: set a timeout to re-enable save button after a couple minutes, in case any errors occur
     },
     fileUploadFinished() {
       console.log("fileUploadFinished")
