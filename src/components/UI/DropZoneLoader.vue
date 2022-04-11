@@ -69,11 +69,17 @@ export default {
         try {
           this.uploading = true
           this.$emit("fileUploadStarted")
+
+          var metadata = {
+            contentType: file.type,
+          }
+
           const imagePath = `${this.targetFolder}/${file.name}`
           const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
-          await imageRef.put(file)
+
+          await imageRef.put(file, metadata)
 
           // note: rbr requested file validation be disabled,
           // if it needs to be re-enabled, be sure to also pass validation requirements as new props to this component
