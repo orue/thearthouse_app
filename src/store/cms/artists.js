@@ -61,7 +61,7 @@ export const actions = {
       const frontEndThumbUrl = feThumbResizeResponse.data.imageUrl
       commit("addBTSImage", { imageUrl, fileName, frontEndThumbUrl })
 
-      return frontEndThumbUrl
+      return { frontEndThumbUrl }
     } catch (err) {
       console.error(err)
     }
