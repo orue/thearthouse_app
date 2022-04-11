@@ -55,6 +55,11 @@ export default {
     this.dropZone = this.$refs.dropzone.dropzone
   },
   methods: {
+    async checkImageDimensions(image) {
+      if (Number(image.width) < 1000 || Number(image.height) < 1000) {
+        throw new Error(`Image dimensions are too small: width=${image.width}; height=${image.height}`)
+      }
+    },
     removeFile(file) {
       this.$refs.dropzone.removeFile(file)
     },
@@ -69,6 +74,11 @@ export default {
           const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
           await imageRef.put(file)
+
+          // note: rbr requested file validation be disabled,
+          // if it needs to be re-enabled, be sure to also pass validation requirements as new props to this component
+          // // await this.checkImageDimensions(file)
+
           const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
           const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
 
