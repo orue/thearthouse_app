@@ -88,12 +88,14 @@ export default {
   async createUser({ dispatch }, form) {
     try {
       const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
+
       const user = userCredential.user
       const displayName = `${form.name}`
 
       await user.updateProfile({ displayName })
       await dispatch("verifyEmail")
 
+      this.$fireAuth.signOut()
       return true
     } catch (error) {
       return Promise.reject(error)
@@ -101,7 +103,7 @@ export default {
   },
 
   async verifyEmail() {
-    const url = `${process.env.rootUrl}/profile?emailVerified=true`
+    const url = `${process.env.rootUrl}/login`
     var actionCodeSettings = {
       url,
       handleCodeInApp: false,
