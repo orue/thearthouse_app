@@ -88,15 +88,12 @@ export default {
   async createUser({ dispatch }, form) {
     try {
       const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
-
       const user = userCredential.user
       const displayName = `${form.name}`
 
       await user.updateProfile({ displayName })
       await dispatch("verifyEmail")
-
-      this.$fireAuth.signOut()
-      return true
+      return { email: user.email, emailVerified: user.emailVerified }
     } catch (error) {
       return Promise.reject(error)
     }
