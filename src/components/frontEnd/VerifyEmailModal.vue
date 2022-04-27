@@ -14,6 +14,9 @@
       header-text-variant="light"
       button-size="sm"
       hide-footer
+      hide-header
+      no-close-on-esc
+      no-close-on-backdrop
       class="modal-xl"
       content-class="shadow"
       title="Verify Your Email Address"
@@ -24,8 +27,9 @@
       <hr />
       <b-form-group>
         <b-link class="text-primary" @click="resendVerificationEmail">
-          Click here to resend a verification email (NOTE: any older emails will no longer be valid)
+          Click here to resend a verification email
         </b-link>
+        <br />(NOTE: any older emails will no longer be valid)
       </b-form-group>
     </b-modal>
   </div>
