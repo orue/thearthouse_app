@@ -93,15 +93,14 @@ export default {
 
       await user.updateProfile({ displayName })
       await dispatch("verifyEmail")
-
-      return true
+      return { email: user.email, emailVerified: user.emailVerified }
     } catch (error) {
       return Promise.reject(error)
     }
   },
 
   async verifyEmail() {
-    const url = `${process.env.rootUrl}/profile?emailVerified=true`
+    const url = `${process.env.rootUrl}/login`
     var actionCodeSettings = {
       url,
       handleCodeInApp: false,
