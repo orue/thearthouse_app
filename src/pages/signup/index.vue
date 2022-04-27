@@ -63,6 +63,7 @@
             <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp"> Signup </b-btn>
 
             <nuxt-link to="/" class="return-store"> Return to Our Gallery </nuxt-link>
+            <verify-email-modal :show-modal="showVerifyEmailModal" />
           </form>
         </div>
       </div>
@@ -72,12 +73,13 @@
 
 <script>
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import VerifyEmailModal from "@/components/frontEnd/VerifyEmailModal"
 import MailChimp from "@/mixins/MailChimp"
 import Messages from "@/mixins/Messages"
 
 export default {
   name: "SignUp",
-  components: { BreadCrumbs },
+  components: { BreadCrumbs, VerifyEmailModal },
   data() {
     return {
       form: {
@@ -87,19 +89,34 @@ export default {
       },
       agreeToTerms: false,
       mailingList: false,
+      emailAddress: undefined,
+      emailVerified: undefined,
     }
+  },
+  computed: {
+    showVerifyEmailModal() {
+      return this.emailVerified == false
+    },
   },
   methods: {
     async signUp() {
       try {
         this.checkReview()
         this.subscribe()
-        await this.$store.dispatch("auth/createUser", this.form)
-        this.$snotify.success("Please check your email for a link to verify your account.", {
-          duration: 5000,
+
+        const user = await this.$store.dispatch("auth/createUser", this.form)
+
+        this.emailAddress = user.email
+        this.emailVerified = user.emailVerified
+        console.log("signup complete", {
+          emailAddress: this.emailAddress,
+          emailVerified: this.emailVerified,
+          showVerifyEmailModal: this.showVerifyEmailModal,
         })
       } catch (error) {
         this.$snotify.error(error.message, { duration: 5000 })
+
+        // todo: if the email is already in use, show a more specific error with a link to login
       }
     },
     checkReview() {
