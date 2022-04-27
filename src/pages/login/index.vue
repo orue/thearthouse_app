@@ -74,16 +74,18 @@
           </b-form>
         </div>
       </div>
+      <verify-email-modal :show-modal="showVerifyEmailModal" />
     </section>
   </div>
 </template>
 <script>
 import { required, email } from "vuelidate/lib/validators"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import VerifyEmailModal from "@/components/frontEnd/VerifyEmailModal"
 
 export default {
   name: "Login",
-  components: { BreadCrumbs },
+  components: { BreadCrumbs, VerifyEmailModal },
   data() {
     return {
       form: {
@@ -91,6 +93,7 @@ export default {
         password: null,
       },
       redirectUrl: "",
+      emailVerified: undefined,
     }
   },
   validations: {
@@ -117,12 +120,27 @@ export default {
         return "/"
       }
     },
+    showVerifyEmailModal() {
+      return this.emailVerified == false
+    },
   },
   mounted() {
     this.$fireAuth.signOut()
     document.cookie = "__session=; path=/;"
   },
   methods: {
+    waitForVerified() {
+      const self = this
+      setTimeout(function () {
+        const user = self.$fireAuth.currentUser
+        user.reload()
+        if (user.emailVerified) {
+          self.redirectAfterLogin()
+        } else {
+          self.waitForVerified()
+        }
+      }, 2000)
+    },
     redirectAfterLogin() {
       const self = this
       setTimeout(function () {
@@ -146,7 +164,14 @@ export default {
       if (this.isFormValid) {
         this.$store
           .dispatch("auth/loginWithEmail", this.form)
-          .then(() => this.redirectAfterLogin())
+          .then((firebaseUser) => {
+            this.emailVerified = firebaseUser.emailVerified
+            if (this.emailVerified == false) {
+              this.waitForVerified()
+            } else {
+              this.redirectAfterLogin()
+            }
+          })
           .catch((error) => {
             this.$snotify.error("Wrong email or password", { duration: 3000 })
           })

@@ -118,8 +118,7 @@ export default {
 
   async loginWithEmail({ dispatch }, form) {
     const fireUser = await this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
-    const userId = fireUser.uid
-    return fireUser
+    return fireUser.user
   },
 
   async loginWithCredentials({ commit }, provider) {
