@@ -113,6 +113,7 @@ export default {
           emailVerified: this.emailVerified,
           showVerifyEmailModal: this.showVerifyEmailModal,
         })
+        this.waitForVerified()
       } catch (error) {
         this.$snotify.error(error.message, { duration: 5000 })
 
@@ -133,6 +134,19 @@ export default {
           })
         })
       }
+    },
+    waitForVerified() {
+      const self = this
+      setTimeout(function () {
+        const user = self.$fireAuth.currentUser
+        user.reload()
+        if (user.emailVerified) {
+          console.log("email verified")
+          self.$router.push("/")
+        } else {
+          self.waitForVerified()
+        }
+      }, 2000)
     },
   },
 }
