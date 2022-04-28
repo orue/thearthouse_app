@@ -65,7 +65,6 @@
 <script>
 import TextControl from "@/components/UI/TextControl"
 import { mapGetters } from "vuex"
-const artists = require("@/assets/artists.json")
 
 export default {
   name: "CmsSettings",
@@ -76,7 +75,6 @@ export default {
       editedSeoData: {},
       editedArtistsData: {},
       saving: false,
-      artists: artists,
     }
   },
   async middleware({ store, redirect, params }) {
@@ -84,6 +82,7 @@ export default {
   },
   computed: {
     ...mapGetters("cms/settings", ["seoData"]),
+    ...mapGetters("resources", { artists: "artistOrder" }),
   },
   mounted() {
     console.log(this.seoData)

@@ -73,16 +73,18 @@
 
 <script>
 import { mapGetters } from "vuex"
-const artists = require("@/assets/artists.json")
 
 export default {
   data() {
     return {
       isSticky: false,
-      artists: artists,
     }
   },
-  computed: { ...mapGetters("user", ["itemsInCart"]), ...mapGetters("auth", ["isLoggedIn"]) },
+  computed: {
+    ...mapGetters("user", ["itemsInCart"]),
+    ...mapGetters("auth", ["isLoggedIn"]),
+    ...mapGetters("resources", { artists: "artistOrder" }),
+  },
   mounted() {
     const that = this
     window.addEventListener("scroll", () => {

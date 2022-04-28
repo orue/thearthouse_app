@@ -109,7 +109,9 @@ export const getters = {
   artists(state) {
     return state.artists
   },
-
+  artistOrder(state) {
+    return state.artists.artistOrder
+  },
   pressCategories(state) {
     return state.press.categories.map((c) => c.text) || []
   },
