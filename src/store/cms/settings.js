@@ -21,11 +21,11 @@ export const state = () => ({
 })
 
 export const actions = {
-  async fetchAll({ commit }) {
+  async fetchAll({ commit, rootState }) {
     return this.$axios
       .get("/cms/settings")
       .then((res) => {
-        commit("setAll", res.data)
+        commit("setAll", { data: res.data, artists: rootState.resources.artists.artistOrder })
       })
       .catch((error) => Promise.reject(error))
   },
@@ -170,22 +170,24 @@ export const actions = {
 
 export const mutations = {
   setAll(state, payload) {
-    state.homePage = payload.homePage
-    state.galleryContactInfo = payload.galleryContactInfo
-    state.about = payload.about
-    state.submissionsText = payload.submissionsText
-    state.cookiePolicy = payload.cookiePolicy
-    state.privacyPolicy = payload.privacyPolicy
-    state.termsOfUse = payload.termsOfUse
-    state.returnPolicy = payload.returnPolicy
-    state.checkoutEmailTemplate = payload.checkoutEmailTemplate
-    state.submissionEmailTemplate = payload.submissionEmailTemplate
-    state.submissionAcceptedTemplate = payload.submissionAcceptedTemplate
-    state.submissionRejectedTemplate = payload.submissionRejectedTemplate
-    state.auctionOutbidTemplate = payload.auctionOutbidTemplate
-    state.auctionEndedTemplate = payload.auctionEndedTemplate
-    state.auctionWonTemplate = payload.auctionWonTemplate
-    state.seoData = payload.seoData
+    const { data, artists } = payload
+
+    state.homePage = data.homePage
+    state.galleryContactInfo = data.galleryContactInfo
+    state.about = data.about
+    state.submissionsText = data.submissionsText
+    state.cookiePolicy = data.cookiePolicy
+    state.privacyPolicy = data.privacyPolicy
+    state.termsOfUse = data.termsOfUse
+    state.returnPolicy = data.returnPolicy
+    state.checkoutEmailTemplate = data.checkoutEmailTemplate
+    state.submissionEmailTemplate = data.submissionEmailTemplate
+    state.submissionAcceptedTemplate = data.submissionAcceptedTemplate
+    state.submissionRejectedTemplate = data.submissionRejectedTemplate
+    state.auctionOutbidTemplate = data.auctionOutbidTemplate
+    state.auctionEndedTemplate = data.auctionEndedTemplate
+    state.auctionWonTemplate = data.auctionWonTemplate
+    state.seoData = data.seoData
 
     artists.forEach((artist) => {
       if (state.seoData.artists[artist.slug] == undefined) state.seoData.artists[artist.slug] = ""

@@ -85,7 +85,6 @@ export default {
     ...mapGetters("resources", { artists: "artistOrder" }),
   },
   mounted() {
-    console.log(this.seoData)
     this.editedSeoData = { ...this.seoData }
     this.editedArtistsData = { ...this.seoData.artists }
   },
