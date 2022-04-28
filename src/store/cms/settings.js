@@ -1,5 +1,3 @@
-const artists = require("@/assets/artists.json")
-
 export const state = () => ({
   homePage: {},
   galleryContactInfo: {},
