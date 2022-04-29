@@ -1,5 +1,6 @@
 export const state = () => ({
   artists: {},
+  artistOrder: [],
   artworks: {},
   press: {},
   settings: {},

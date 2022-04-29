@@ -171,7 +171,19 @@
                     </b-tab>
                   </b-tabs>
                 </b-tab>
-
+                <b-tab>
+                  <template slot="title"><i class="ti-gallery" />Artist Order</template>
+                  Controls the order the artists appear on the front end.
+                  <DraggableList
+                    v-model="artistOrder"
+                    title="Artist Order"
+                    label-field-name="name"
+                    image-field-name=""
+                    order-field-name="sortOrder"
+                    :show-add-more-button="false"
+                    :allow-edit-label="false"
+                  />
+                </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-check-box" />Lists</template>
                   <b-tabs lazy>
@@ -270,6 +282,7 @@ export default {
       press: {},
       artworks: {},
       artists: {},
+      artistOrder: [],
       editedContactInfo: {},
       aboutContent: "",
       submissionsText: "",
@@ -318,6 +331,7 @@ export default {
     this.press = this.cloneLists(this.$store.getters["resources/press"])
     this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
     this.artists = this.cloneLists(this.$store.getters["resources/artists"])
+    this.artistOrder = [...this.$store.getters["resources/artistOrder"]]
   },
   methods: {
     async onSave() {
