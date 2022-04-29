@@ -360,6 +360,7 @@ export default {
         await this.patchLists("press", this.press)
         await this.patchLists("artworks", this.artworks)
         await this.patchLists("artists", this.artists)
+        await this.patchList("artists", "artistOrder", this.artistOrder)
 
         this.$snotify.success("Succesfully updated!", {
           timeout: 2000,
