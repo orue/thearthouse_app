@@ -17,7 +17,7 @@
                 <li class="nav-item p-relative">
                   <nuxt-link to="/artists" class="nav-link">Artists <i class="fas fa-chevron-down" /></nuxt-link>
                   <ul class="dropdown-menu">
-                    <li v-for="artist in artists" :key="artist.name" class="nav-item">
+                    <li v-for="artist in artistMenu" :key="artist.name" class="nav-item">
                       <nuxt-link :to="artist.url" class="nav-link">{{ artist.name }}</nuxt-link>
                     </li>
                   </ul>
@@ -84,6 +84,9 @@ export default {
     ...mapGetters("user", ["itemsInCart"]),
     ...mapGetters("auth", ["isLoggedIn"]),
     ...mapGetters("resources", { artists: "artistOrder" }),
+    artistMenu() {
+      return [{ name: "All Artists", url: "/artists" }, ...this.artists]
+    },
   },
   mounted() {
     const that = this
