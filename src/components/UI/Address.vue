@@ -225,6 +225,9 @@ export default {
       }
     },
   },
+  mounted() {
+    this.$emit("AddressValid", this.isFormValid)
+  },
   formValidation() {
     return this.$v
   },
