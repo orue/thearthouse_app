@@ -13,7 +13,7 @@
       >
         <DraggableCard
           v-for="(object, idx) in editedObjectArray"
-          :key="object.orderId"
+          :key="object[orderFieldName]"
           :object="object"
           :idx="idx"
           class="list-group-item"
@@ -59,6 +59,13 @@ export default {
     },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
+    orderFieldName: {
+      type: String,
+      required: false,
+      default() {
+        return "orderId"
+      },
+    },
     title: { type: String, required: false, default: "" },
     showAddMoreButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: false, default: false },
@@ -77,7 +84,7 @@ export default {
   watch: {
     editedObjectArray() {
       this.editedObjectArray.forEach((a, idx) => {
-        a.orderId = idx + 1
+        a[this.orderFieldName] = idx + 1
       })
       this.$emit("input", this.editedObjectArray)
     },
@@ -85,12 +92,12 @@ export default {
 
   mounted() {
     this.editedObjectArray = this.value.map((o) => ({ ...o }))
-    this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
+    this.editedObjectArray.sort((a, b) => a[this.orderFieldName] - b[this.orderFieldName])
   },
 
   methods: {
     ShowEditModal(object) {
-      this.selectedCard = { ...object, key: object.orderId }
+      this.selectedCard = { ...object, key: object[this.orderFieldName] }
       this.$store.dispatch("resources/selectHomePageTile", this.selectedCard)
       this.$bvModal.show("edit-tile")
     },
@@ -107,16 +114,16 @@ export default {
       })
     },
     UpdateOrder(object) {
-      this.earlierObjects = this.editedObjectArray.filter((o) => o.orderId < object.orderId)
-      this.laterObjects = this.editedObjectArray.filter((o) => o.orderId >= object.orderId && o.url !== object.url)
+      this.earlierObjects = this.editedObjectArray.filter((o) => o[this.orderFieldName] < object[this.orderFieldName])
+      this.laterObjects = this.editedObjectArray.filter((o) => o[this.orderFieldName] >= object[this.orderFieldName] && o.url !== object.url)
       this.laterObjects.forEach((o) => {
-        o.orderId = o.orderId + 1
+        o[this.orderFieldName] = o[this.orderFieldName] + 1
       })
       this.editedObjectArray = [].concat(this.earlierObjects, object, this.laterObjects)
-      this.editedObjectArray.sort((a, b) => a.orderId - b.orderId)
+      this.editedObjectArray.sort((a, b) => a[this.orderFieldName] - b[this.orderFieldName])
     },
     UpdateSelectedCard(card) {
-      let cardRef = this.editedObjectArray.find((o) => o.orderId === card.orderId)
+      let cardRef = this.editedObjectArray.find((o) => o[this.orderFieldName] === card[this.orderFieldName])
       cardRef.url = card.url
       cardRef.title = card.title
     },
