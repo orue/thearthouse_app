@@ -31,7 +31,7 @@ export const actions = {
 
   async fetchArtistOrder({ commit }) {
     return this.$axios
-      .get("/artists/sortOrder")
+      .get("/cms/artists/sortOrder")
       .then((res) => {
         commit("setArtistOrder", res.data)
       })
@@ -57,6 +57,7 @@ export const actions = {
       termsOfUse,
       returnPolicy,
       seoData,
+      artistOrder,
     }
   ) {
     try {
@@ -114,7 +115,20 @@ export const actions = {
       if (Object.keys(payload).length > 0) {
         await this.$axios.patch("/cms/settings", payload)
       }
+
       return true
+    } catch (error) {
+      return Promise.reject(error)
+    }
+  },
+
+  async updateArtistOrder({ commit, state }, { artistOrder }) {
+    try {
+      if (artistOrder !== state.artistOrder) {
+        await this.$axios.patch("/cms/artists/sortOrder", artistOrder)
+        commit("setArtistOrder", artistOrder)
+        return true
+      }
     } catch (error) {
       return Promise.reject(error)
     }

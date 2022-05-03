@@ -361,6 +361,7 @@ export default {
           auctionOutbidTemplate: this.auctionOutbidTemplate,
           auctionEndedTemplate: this.auctionEndedTemplate,
         })
+        await this.$store.dispatch("cms/settings/updateArtistOrder", { artistOrder: this.artistOrder })
         await this.patchLists("press", this.press)
         await this.patchLists("artworks", this.artworks)
         await this.patchLists("artists", this.artists)
