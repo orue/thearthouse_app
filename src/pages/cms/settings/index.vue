@@ -173,14 +173,14 @@
                 </b-tab>
                 <b-tab>
                   <template slot="title"><i class="ti-gallery" />Artist Order</template>
-                  Controls the order the artists appear on the front end.
                   <DraggableList
                     v-model="artistOrder"
-                    title="Artist Order"
+                    title="Control the order the artists appear on the front end"
                     label-field-name="name"
                     image-field-name=""
                     order-field-name="sortOrder"
                     :show-add-more-button="false"
+                    :show-remove-button="false"
                     :allow-edit-label="false"
                   />
                 </b-tab>
@@ -305,8 +305,11 @@ export default {
     }
   },
   async created() {
-    await this.$store.dispatch("cms/settings/fetchAll")
-    await this.$store.dispatch("cms/settings/fetchEmailTemplates")
+    await Promise.all([
+      this.$store.dispatch("cms/settings/fetchAll"),
+      this.$store.dispatch("cms/settings/fetchArtistOrder"),
+      this.$store.dispatch("cms/settings/fetchEmailTemplates")
+    ])
 
     // home page banner and tiles
     this.bannerImages = this.$store.getters["cms/settings/bannerImages"]
@@ -331,7 +334,8 @@ export default {
     this.press = this.cloneLists(this.$store.getters["resources/press"])
     this.artworks = this.cloneLists(this.$store.getters["resources/artworks"])
     this.artists = this.cloneLists(this.$store.getters["resources/artists"])
-    this.artistOrder = [...this.$store.getters["resources/artistOrder"]]
+
+    this.artistOrder = [...this.$store.getters["cms/settings/artistOrder"]]
   },
   methods: {
     async onSave() {

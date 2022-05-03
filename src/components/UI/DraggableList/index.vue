@@ -22,6 +22,7 @@
           :label-field-name="labelFieldName"
           :allow-edit-label="allowEditLabel"
           :show-edit-modal-button="showEditModalButton"
+          :show-remove-button="showRemoveButton"
           @removeAt="RemoveObject(object)"
           @updateOrder="UpdateOrder(object)"
           @showEditModal="ShowEditModal(object)"
@@ -71,6 +72,7 @@ export default {
     showAddMoreButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: false, default: false },
     showEditModalButton: { type: Boolean, required: false, default: false },
+    showRemoveButton: { type: Boolean, required: false, default: true },
   },
 
   data() {
@@ -105,7 +107,6 @@ export default {
     AddObjects(artworks) {
       this.editedObjectArray = this.editedObjectArray.concat(artworks)
     },
-
     RemoveObject(objectToRemove) {
       // todo: use this vue-specific way of deleting an item from an array
       // this.$delete(this.editedObjectArray, objectToRemove)
