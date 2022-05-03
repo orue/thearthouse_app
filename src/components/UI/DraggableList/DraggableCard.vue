@@ -10,7 +10,7 @@
       <b-col class="col-2">
         <b-form-input
           ref="orderInput"
-          v-model="object.orderId"
+          v-model="object[orderFieldName]"
           size="sm"
           type="number"
           @focus="selectOrderInput"
@@ -19,7 +19,7 @@
         />
       </b-col>
       <b-col class="col-5">
-        <!-- <b-badge v-show="showOrderNumber" pill variant="warning">{{ object.orderId }}</b-badge> -->
+        <!-- <b-badge v-show="showOrderNumber" pill variant="warning">{{ object[orderFieldName] }}</b-badge> -->
         <span class="title">
           <label v-show="editing === false" @dblclick="setEditable"> {{ object[labelFieldName] }} </label>
           <input
@@ -52,6 +52,13 @@ export default {
     idx: { type: Number, required: true },
     imageFieldName: { type: String, required: true },
     labelFieldName: { type: String, required: true },
+    orderFieldName: {
+      type: String,
+      required: false,
+      default() {
+        return "orderId"
+      },
+    },
     showOrderNumber: { type: Boolean, required: false, default: true },
     showRemoveButton: { type: Boolean, required: false, default: true },
     allowEditLabel: { type: Boolean, required: true },

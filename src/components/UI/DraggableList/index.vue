@@ -17,6 +17,7 @@
           :object="object"
           :idx="idx"
           class="list-group-item"
+          :order-field-name="orderFieldName"
           :image-field-name="imageFieldName"
           :label-field-name="labelFieldName"
           :allow-edit-label="allowEditLabel"
