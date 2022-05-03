@@ -16,6 +16,7 @@ export const state = () => ({
   auctionWonTemplate: "",
   seoData: {},
   emailTemplates: {},
+  artistOrder: [],
 })
 
 export const actions = {
@@ -24,6 +25,15 @@ export const actions = {
       .get("/cms/settings")
       .then((res) => {
         commit("setAll", { data: res.data, artists: rootState.resources.artists.artistOrder })
+      })
+      .catch((error) => Promise.reject(error))
+  },
+
+  async fetchArtistOrder({ commit }) {
+    return this.$axios
+      .get("/artists/sortOrder")
+      .then((res) => {
+        commit("setArtistOrder", res.data)
       })
       .catch((error) => Promise.reject(error))
   },
@@ -191,6 +201,9 @@ export const mutations = {
       if (state.seoData.artists[artist.slug] == undefined) state.seoData.artists[artist.slug] = ""
     })
   },
+  setArtistOrder(state, artistOrder) {
+    state.artistOrder = artistOrder
+  },
   setEmailTemplates(state, emailTemplates) {
     state.emailTemplates = emailTemplates
   },
@@ -260,5 +273,8 @@ export const getters = {
   },
   emailTemplates(state) {
     return state.emailTemplates
+  },
+  artistOrder(state) {
+    return state.artistOrder
   },
 }
