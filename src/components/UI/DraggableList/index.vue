@@ -94,6 +94,7 @@ export default {
   },
 
   mounted() {
+    if (this.value == undefined) return
     this.editedObjectArray = this.value.map((o) => ({ ...o }))
     this.editedObjectArray.sort((a, b) => a[this.orderFieldName] - b[this.orderFieldName])
   },
