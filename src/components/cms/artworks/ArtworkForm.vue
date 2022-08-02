@@ -70,7 +70,7 @@
                       <div v-show="editedArtwork.salesFlag === 'For Sale'">
                         <DropDown v-model="editedArtwork.buyNowFlag" :options="buyNowOptions" title="Buy Now Option" />
                       </div>
-                      <div v-show="editedArtwork.buyNowFlag === 'Buy Now'">
+                      <div v-show="['Buy Now', 'Auction'].includes(editedArtwork.buyNowFlag)">
                         <DropDown v-model="editedArtwork.shippingType" :options="shippingTypes" title="Shipping Type" />
                       </div>
                       <div v-show="editedArtwork.shippingType === 'Flat Rate'">
