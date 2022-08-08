@@ -11,7 +11,7 @@
               fixed
               hover
               :fields="fields"
-              :items="followers"
+              :items="artistFollowers"
               :per-page="perPage"
               :current-page="currentPage"
               :sort-by.sync="sortBy"
@@ -19,24 +19,10 @@
               :sort-compare="customSortCompare"
             >
               <template v-slot:cell(id)="data">
-                <a :href="data.item.stripeUrl" target="_blank" class="text-primary">
-                  {{ data.item.id }}
-                </a>
+                {{ data.item.slug }}
               </template>
               <template v-slot:cell(dateCompleted)="data">
-                {{ data.item.dateCompleted | formatDateTime }}
-              </template>
-              <template v-slot:cell(artistName)="data">
-                <nuxt-link :to="`/cms/artists/${data.item.artwork.artistSlug}/edit`" class="text-primary">
-                  {{ data.item.artwork.artistName }}
-                </nuxt-link>
-              </template>
-              <template v-slot:cell(artwork)="data">
-                <nuxt-link :to="data.item.artwork.url" class="text-primary">
-                  <b-img float rounded="0" :src="data.item.artwork.thumbUrl" />
-
-                  {{ data.item.artwork.title }}
-                </nuxt-link>
+                {{ data.item.followers }}
               </template>
               <template v-slot:cell(action)="data">
                 <button class="btn btn btn-success btn-icon btn-secondary">
@@ -77,22 +63,16 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "artistEmails", sortable: true },
-        { key: "artworkEmails", sortable: true },
+        { key: "slug", sortable: true },
+        { key: "followers", sortable: true },
         { key: "action", sortable: false },
       ],
     }
   },
   computed: {
-    ...mapGetters("cms/dashboard", ["followers"]),
+    ...mapGetters("cms/dashboard", ["followers", "artistFollowers"]),
     rows() {
-      return this.followers.length
-    },
-    artistEmails() {
-      return this.followers.artistEmails
-    },
-    artworkEmails() {
-      return this.followers.artworkEmails
+      return this.artistFollowers.length
     },
   },
   methods: {
