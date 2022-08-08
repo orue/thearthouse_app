@@ -11,7 +11,7 @@
               fixed
               hover
               :fields="fields"
-              :items="Followers"
+              :items="followers"
               :per-page="perPage"
               :current-page="currentPage"
               :sort-by.sync="sortBy"
@@ -77,18 +77,22 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "artwork", sortable: true },
-        { key: "id", label: "Order Id", sortable: true },
-        { key: "artistName", sortable: true },
-        { key: "dateCompleted", sortable: true },
+        { key: "artistEmails", sortable: true },
+        { key: "artworkEmails", sortable: true },
         { key: "action", sortable: false },
       ],
     }
   },
   computed: {
-    ...mapGetters("cms/dashboard", ["Followers"]),
+    ...mapGetters("cms/dashboard", ["followers"]),
     rows() {
-      return this.Followers.length
+      return this.followers.length
+    },
+    artistEmails() {
+      return this.followers.artistEmails
+    },
+    artworkEmails() {
+      return this.followers.artworkEmails
     },
   },
   methods: {
