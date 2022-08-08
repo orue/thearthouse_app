@@ -11,7 +11,7 @@
               fixed
               hover
               :fields="fields"
-              :items="artistFollowers"
+              :items="followers"
               :per-page="perPage"
               :current-page="currentPage"
               :sort-by.sync="sortBy"
@@ -54,11 +54,15 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-
 export default {
   name: "FollowersTable",
   layout: "dashboard",
+  props: {
+    followers: {
+      type: Array,
+      required: true,
+    },
+  },
   data: function () {
     return {
       sortBy: "name",
@@ -77,9 +81,8 @@ export default {
     }
   },
   computed: {
-    ...mapGetters("cms/dashboard", ["followers", "artistFollowers"]),
     rows() {
-      return 3
+      return this.followers.length
     },
   },
   methods: {
