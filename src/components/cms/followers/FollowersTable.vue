@@ -18,6 +18,12 @@
               :sort-desc.sync="sortDesc"
               :sort-compare="customSortCompare"
             >
+              <template v-slot:cell(coverImageUrl)="data">
+                <b-img thumbnail float rounded="0" :src="data.item.coverImageUrl" />
+                <span class="title">
+                  {{ data.item.name }}
+                </span>
+              </template>
               <template v-slot:cell(id)="data">
                 {{ data.item.slug }}
               </template>
@@ -26,7 +32,7 @@
               </template>
               <template v-slot:cell(action)="data">
                 <button class="btn btn btn-success btn-icon btn-secondary">
-                  <a target="_blank" :href="data.item.stripeUrl">
+                  <a target="_blank" :href="data.item.coverImageUrl">
                     <i class="fas fa-eye" />
                   </a>
                 </button>
@@ -63,8 +69,9 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
+        { key: "coverImageUrl", label: "Name", sortable: true },
         { key: "slug", sortable: true },
-        { key: "followers", sortable: true },
+        { key: "followerCount", label: "Followers", sortable: true },
         { key: "action", sortable: false },
       ],
     }
@@ -72,7 +79,7 @@ export default {
   computed: {
     ...mapGetters("cms/dashboard", ["followers", "artistFollowers"]),
     rows() {
-      return this.artistFollowers.length
+      return 3
     },
   },
   methods: {

@@ -80,9 +80,7 @@ export const getters = {
     return state.followers
   },
   artistFollowers(state) {
-    return state.followers.artistEmails.map((ae) => {
-      return { slug: ae.slug, followers: ae.emails.length }
-    })
+    return state.followers.artistEmails
   },
   order(state) {
     return state.order
