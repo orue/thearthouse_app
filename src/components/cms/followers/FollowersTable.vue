@@ -30,9 +30,10 @@
               <template v-slot:cell(dateCompleted)="data">
                 {{ data.item.followers }}
               </template>
+              // eslint-disable-next-line vue/no-unused-vars
               <template v-slot:cell(action)="data">
                 <button class="btn btn btn-success btn-icon btn-secondary">
-                  <a target="_blank" :href="data.item.coverImageUrl">
+                  <a @click="ShowFollowersDetail">
                     <i class="fas fa-eye" />
                   </a>
                 </button>
@@ -49,18 +50,31 @@
         </div>
       </div>
     </div>
-    <div />
+
+    <div>
+      <FollowersDetailModal />
+    </div>
   </section>
 </template>
 
 <script>
+import FollowersDetailModal from "./FollowersDetailModal"
+
 export default {
   name: "FollowersTable",
+  components: { FollowersDetailModal },
   layout: "dashboard",
   props: {
     followers: {
       type: Array,
       required: true,
+    },
+    nameField: {
+      type: String,
+      required: false,
+      default() {
+        return "Artist"
+      },
     },
   },
   data: function () {
@@ -73,8 +87,8 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: "Name", sortable: true },
-        { key: "slug", sortable: true },
+        { key: "coverImageUrl", label: this.nameField, sortable: true },
+        // { key: "publishedArtworksCount", label: "Published Artworks", sortable: true },
         { key: "followerCount", label: "Followers", sortable: true },
         { key: "action", sortable: false },
       ],
@@ -92,6 +106,9 @@ export default {
       } else {
         return false
       }
+    },
+    ShowFollowersDetail() {
+      this.$bvModal.show("modal-show-followers")
     },
   },
 }
