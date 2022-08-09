@@ -47,7 +47,7 @@
         </li>
         <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/followers/">
-            <i class="ti-announcement menu-icon text-primary" />
+            <i class="ti-heart menu-icon text-primary" />
             <span class="menu-title">Followers</span>
           </nuxt-link>
         </li>
