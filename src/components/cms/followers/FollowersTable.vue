@@ -32,7 +32,11 @@
               </template>
               // eslint-disable-next-line vue/no-unused-vars
               <template v-slot:cell(action)="data" class="col-sm-3">
-                <FollowersDetailButtons :followers="data.item.followerEmails" @ShowFollowersDetail="ShowFollowersDetail" />
+                <FollowersDetailButtons
+                  :followers="data.item.followerEmails"
+                  :title="data.item.name"
+                  @ShowFollowersDetail="ShowFollowersDetail"
+                />
               </template>
             </b-table>
             <b-pagination
@@ -45,7 +49,7 @@
           </div>
         </div>
       </div>
-      <FollowersDetailModal :followers="selectedFollowers" />
+      <FollowersDetailModal :followers="selectedFollowers" :item-type="itemType" :title="selectedTitle" />
     </div>
   </section>
 </template>
@@ -63,7 +67,7 @@ export default {
       type: Array,
       required: true,
     },
-    nameField: {
+    itemType: {
       type: String,
       required: false,
       default() {
@@ -81,10 +85,11 @@ export default {
       filterByFormatted: true,
       sortable: true,
       fields: [
-        { key: "coverImageUrl", label: this.nameField, sortable: true },
+        { key: "coverImageUrl", label: this.itemType, sortable: true },
         { key: "followerCount", label: "Followers", sortable: true },
         { key: "action", sortable: false },
       ],
+      selectedTitle: [],
       selectedFollowers: [],
     }
   },
@@ -101,8 +106,9 @@ export default {
         return false
       }
     },
-    ShowFollowersDetail(followers) {
+    ShowFollowersDetail(followers, title) {
       this.selectedFollowers = followers
+      this.selectedTitle = title
       this.$bvModal.show("modal-show-followers")
     },
   },

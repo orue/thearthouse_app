@@ -12,6 +12,7 @@
       title="Followers"
     >
       <form ref="form">
+        {{ itemType }} : {{ title }}
         <hr />
         <ul ref="followerList">
           <li v-for="follower in followers" :key="follower">
@@ -20,20 +21,16 @@
         </ul>
       </form>
 
-      <template #modal-footer="{ ok, cancel }">
-        <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
-          {{ copyButtonText }}
-        </b-button>
-        <b-button size="sm" :variant="exportButtonVariant" @click="exportFollowers">
-          {{ exportButtonText }}
-        </b-button>
+      <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
+        {{ copyButtonText }}
+      </b-button>
+      <b-button size="sm" :variant="exportButtonVariant" @click="exportFollowers">
+        {{ exportButtonText }}
+      </b-button>
 
-        <!-- Emulate built in modal footer ok and cancel button actions -->
+      <template #modal-footer="{ ok }">
         <b-button size="sm" variant="success" @click="ok()">
-          OK
-        </b-button>
-        <b-button size="sm" variant="danger" @click="cancel()">
-          Cancel
+          Close
         </b-button>
       </template>
     </b-modal>
@@ -46,6 +43,14 @@ export default {
   props: {
     followers: {
       type: Array,
+      required: true,
+    },
+    itemType: {
+      type: String,
+      required: true,
+    },
+    title: {
+      type: String,
       required: true,
     },
   },

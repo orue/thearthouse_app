@@ -4,12 +4,12 @@
       <b-tab active>
         <template slot="title"><i class="ti-eye" />Artist Followers</template>
         <CMSTableHeader title="Artist Followers" button-text="" button-to="" />
-        <FollowersTable :followers="artistFollowers" name-field="Artist" />
+        <FollowersTable :followers="artistFollowers" item-type="Artist" />
       </b-tab>
       <b-tab>
         <template slot="title"><i class="ti-eye" />Saved Artworks</template>
         <CMSTableHeader title="Saved Artworks" button-text="" button-to="" />
-        <FollowersTable :followers="savedArtworks" name-field="Artwork" />
+        <FollowersTable :followers="savedArtworks" item-type="Artwork" />
       </b-tab>
     </b-tabs>
     <div />

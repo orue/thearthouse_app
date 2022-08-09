@@ -21,6 +21,13 @@ export default {
         return []
       },
     },
+    title: {
+      type: String,
+      required: false,
+      default() {
+        return ""
+      },
+    },
   },
   data() {
     return {
@@ -29,7 +36,7 @@ export default {
   },
   methods: {
     ShowFollowersDetail() {
-      this.$emit("ShowFollowersDetail", this.followers)
+      this.$emit("ShowFollowersDetail", this.followers, this.title)
     },
   },
 }
