@@ -13,7 +13,11 @@
     >
       <form ref="form">
         <hr />
-        {{ followers }}
+        <ul>
+          <li v-for="follower in followers" :key="follower">
+            {{ follower }}
+          </li>
+        </ul>
       </form>
     </b-modal>
   </div>
