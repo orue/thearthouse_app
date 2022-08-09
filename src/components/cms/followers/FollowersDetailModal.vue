@@ -20,12 +20,14 @@
         </ul>
       </form>
 
-      <!-- Button with custom close trigger value -->
-      <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
-        {{ copyButtonText }}
-      </b-button>
-
       <template #modal-footer="{ ok, cancel }">
+        <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
+          {{ copyButtonText }}
+        </b-button>
+        <b-button size="sm" :variant="exportButtonVariant" @click="exportFollowers">
+          {{ exportButtonText }}
+        </b-button>
+
         <!-- Emulate built in modal footer ok and cancel button actions -->
         <b-button size="sm" variant="success" @click="ok()">
           OK
@@ -50,6 +52,7 @@ export default {
   data() {
     return {
       copied: false,
+      exported: false,
     }
   },
   computed: {
@@ -58,6 +61,12 @@ export default {
     },
     copyButtonText() {
       return this.copied == true ? "Copied!" : "Copy to Clipboard"
+    },
+    exportButtonVariant() {
+      return this.exported == true ? "success" : "outline-success"
+    },
+    exportButtonText() {
+      return this.exported == true ? "Exported!" : "Export Text File"
     },
   },
   methods: {
@@ -73,6 +82,9 @@ export default {
           console.log("error")
         }
       )
+    },
+    exportFollowers() {
+      this.exported = true
     },
   },
 }
