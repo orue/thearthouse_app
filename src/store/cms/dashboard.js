@@ -80,7 +80,10 @@ export const getters = {
     return state.followers
   },
   artistFollowers(state) {
-    return state.followers.artistEmails
+    return state.followers.artistFollowers
+  },
+  savedArtworks(state) {
+    return state.followers.savedArtworks
   },
   order(state) {
     return state.order

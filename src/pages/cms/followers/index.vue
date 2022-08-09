@@ -4,12 +4,12 @@
       <b-tab active>
         <template slot="title"><i class="ti-eye" />Artist Followers</template>
         <CMSTableHeader title="Artist Followers" button-text="" button-to="" />
-        <FollowersTable :followers="artistFollowers" />
+        <FollowersTable :followers="artistFollowers" name-field="Artist" />
       </b-tab>
       <b-tab>
-        <template slot="title"><i class="ti-eye" />Artwork Followers</template>
-        <CMSTableHeader title="Artwork Followers" button-text="" button-to="" />
-        <FollowersTable :followers="artistFollowers" />
+        <template slot="title"><i class="ti-eye" />Saved Artworks</template>
+        <CMSTableHeader title="Saved Artworks" button-text="" button-to="" />
+        <FollowersTable :followers="savedArtworks" name-field="Artwork" />
       </b-tab>
     </b-tabs>
     <div />
@@ -29,7 +29,7 @@ export default {
     await store.dispatch("cms/dashboard/fetchFollowers")
   },
   computed: {
-    ...mapGetters("cms/dashboard", ["followers", "artistFollowers"]),
+    ...mapGetters("cms/dashboard", ["followers", "artistFollowers", "savedArtworks"]),
     rows() {
       return 3
     },
