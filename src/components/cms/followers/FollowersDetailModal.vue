@@ -5,17 +5,15 @@
       header-bg-variant="success"
       header-text-variant="light"
       button-size="sm"
-      ok-title="Apply"
       ok-variant="success"
       hide-backdrop
       class="modal-xl"
       content-class="shadow"
       title="Followers"
-      @hide="onModalHide"
     >
-      <form ref="form" @submit.stop.prevent="handleNext">
+      <form ref="form">
         <hr />
-        {{ data }}
+        {{ followers }}
       </form>
     </b-modal>
   </div>
@@ -25,12 +23,9 @@
 export default {
   name: "FollowersDetail",
   props: {
-    data: {
+    followers: {
       type: Array,
-      required: false,
-      default() {
-        return ["a@b.c", "d@e.f"]
-      },
+      required: true,
     },
   },
   data() {
@@ -39,10 +34,8 @@ export default {
     }
   },
   methods: {
-    onModalHide(e) {
-      if (e.trigger === "cancel") {
-        this.removeFilters()
-      }
+    ShowFollowersDetail() {
+      this.$bvModal.show("modal-show-followers")
     },
   },
 }

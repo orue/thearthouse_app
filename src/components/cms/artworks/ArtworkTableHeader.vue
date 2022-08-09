@@ -3,9 +3,9 @@
     <div class="col-md-12 grid-margin">
       <div class="row">
         <div class="col-4 col-xl-5 mb-4 mb-xl-0">
-          <h4 class="font-weight-bold">
+          <h3 class="font-weight-bold">
             Artworks
-          </h4>
+          </h3>
           <h4 class="font-weight-normal mb-0">
             {{ filter }}
           </h4>

@@ -31,12 +31,8 @@
                 {{ data.item.followers }}
               </template>
               // eslint-disable-next-line vue/no-unused-vars
-              <template v-slot:cell(action)="data">
-                <button class="btn btn btn-success btn-icon btn-secondary">
-                  <a @click="ShowFollowersDetail">
-                    <i class="fas fa-eye" />
-                  </a>
-                </button>
+              <template v-slot:cell(action)="data" class="col-sm-3">
+                <FollowersDetailButtons :followers="data.item.followerEmails" @ShowFollowersDetail="ShowFollowersDetail" />
               </template>
             </b-table>
             <b-pagination
@@ -49,20 +45,18 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <div>
-      <FollowersDetailModal />
+      <FollowersDetailModal :followers="selectedFollowers" />
     </div>
   </section>
 </template>
 
 <script>
 import FollowersDetailModal from "./FollowersDetailModal"
+import FollowersDetailButtons from "./FollowersDetailButtons"
 
 export default {
   name: "FollowersTable",
-  components: { FollowersDetailModal },
+  components: { FollowersDetailModal, FollowersDetailButtons },
   layout: "dashboard",
   props: {
     followers: {
@@ -88,10 +82,10 @@ export default {
       sortable: true,
       fields: [
         { key: "coverImageUrl", label: this.nameField, sortable: true },
-        // { key: "publishedArtworksCount", label: "Published Artworks", sortable: true },
         { key: "followerCount", label: "Followers", sortable: true },
         { key: "action", sortable: false },
       ],
+      selectedFollowers: [],
     }
   },
   computed: {
@@ -107,7 +101,8 @@ export default {
         return false
       }
     },
-    ShowFollowersDetail() {
+    ShowFollowersDetail(followers) {
+      this.selectedFollowers = followers
       this.$bvModal.show("modal-show-followers")
     },
   },
