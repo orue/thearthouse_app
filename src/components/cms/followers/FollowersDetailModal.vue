@@ -13,12 +13,27 @@
     >
       <form ref="form">
         <hr />
-        <ul>
+        <ul ref="followerList">
           <li v-for="follower in followers" :key="follower">
             {{ follower }}
           </li>
         </ul>
       </form>
+
+      <!-- Button with custom close trigger value -->
+      <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
+        {{ copyButtonText }}
+      </b-button>
+
+      <template #modal-footer="{ ok, cancel }">
+        <!-- Emulate built in modal footer ok and cancel button actions -->
+        <b-button size="sm" variant="success" @click="ok()">
+          OK
+        </b-button>
+        <b-button size="sm" variant="danger" @click="cancel()">
+          Cancel
+        </b-button>
+      </template>
     </b-modal>
   </div>
 </template>
@@ -34,12 +49,30 @@ export default {
   },
   data() {
     return {
-      artistName: this.initialArtistName,
+      copied: false,
     }
+  },
+  computed: {
+    copyButtonVariant() {
+      return this.copied == true ? "success" : "outline-success"
+    },
+    copyButtonText() {
+      return this.copied == true ? "Copied!" : "Copy to Clipboard"
+    },
   },
   methods: {
     ShowFollowersDetail() {
       this.$bvModal.show("modal-show-followers")
+    },
+    updateClipboard() {
+      navigator.clipboard.writeText(this.followers.join(",")).then(
+        () => {
+          this.copied = true
+        },
+        () => {
+          console.log("error")
+        }
+      )
     },
   },
 }
