@@ -4,6 +4,10 @@
   "description": "The Art House Gallery",
   "author": "Carlos Orue",
   "private": true,
+  "engines": {
+    "node": "14",
+    "npm": "8"
+  },
   "scripts": {
     "clean:public": "rimraf \"public/**/*.*!(md)\" && rimraf \"public/_nuxt\"",
     "clean:functions": "rimraf \"functions/node_modules\" && rimraf \"functions/.nuxt\"",
