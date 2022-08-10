@@ -49,7 +49,13 @@
           </div>
         </div>
       </div>
-      <FollowersDetailModal :followers="selectedFollowers" :item-type="itemType" :title="selectedTitle" />
+      <FollowersDetailModal
+        :followers="selectedFollowers"
+        :item-type="itemType"
+        :title="selectedTitle"
+        @ExportFollowers="ExportFollowers"
+      />
+      <a id="downloadLink" download hidden />
     </div>
   </section>
 </template>
@@ -110,6 +116,53 @@ export default {
       this.selectedFollowers = followers
       this.selectedTitle = title
       this.$bvModal.show("modal-show-followers")
+    },
+    async ExportFollowers() {
+      const payload = {
+        artistSlugs: [],
+        artworkUrls: undefined,
+      }
+      console.log("ExportFollowers - FollowersTable", { itemType: this.itemType, title: this.selectedTitle })
+
+      const res = await this.$axios.post("/dashboard/followers/export", payload)
+      const targetUrl = res.data
+      console.log({ targetUrl })
+      await this.downloadFile(targetUrl)
+
+      this.$bvModal.hide("modal-show-followers")
+    },
+    async downloadFile(targetUrl) {
+      const targetFileName = targetUrl.split("/").pop()
+      console.log({ targetFileName })
+
+      const fireStorage = require("firebase/app").storage()
+      const fileRef = fireStorage.ref().child(targetUrl)
+      console.log({ fileRef })
+
+      fileRef
+        .getDownloadURL()
+        .then(function (url) {
+          console.log({ url })
+          var xhr = new XMLHttpRequest()
+          xhr.responseType = "blob"
+          xhr.onload = function (event) {
+            var blob = xhr.response
+            console.log({ blob })
+          }
+          xhr.open("GET", url)
+          xhr.send()
+
+          const link = document.getElementById("downloadLink")
+          console.log({ link })
+          link.href = url
+          link.setAttribute("download", targetFileName)
+          link.click()
+        })
+        .catch(function (error) {
+          console.error("getDownloadURL error: ", { error })
+          debugger
+          //   this.$snotify.error(error.message)
+        })
     },
   },
 }

@@ -24,12 +24,11 @@
       <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
         {{ copyButtonText }}
       </b-button>
-      <b-button size="sm" :variant="exportButtonVariant" @click="exportFollowers">
-        {{ exportButtonText }}
-        <a id="downloadLink" download hidden />
-      </b-button>
 
       <template #modal-footer="{ ok }">
+        <b-button size="sm" :variant="exportButtonVariant" @click="exportFollowers">
+          {{ exportButtonText }}
+        </b-button>
         <b-button size="sm" variant="success" @click="ok()">
           Close
         </b-button>
@@ -89,47 +88,9 @@ export default {
         }
       )
     },
-    async exportFollowers() {
-      const payload = {
-        artistSlugs: [],
-        artworkUrls: undefined,
-      }
-      const res = await this.$axios.post("/dashboard/followers/export", payload)
-      const targetUrl = res.data
-      console.log({ targetUrl })
-      await this.downloadFile(targetUrl)
-    },
-    async downloadFile(targetUrl) {
-      const targetFileName = targetUrl.split("/").pop()
-      console.log({ targetFileName })
-
-      const fireStorage = require("firebase/app").storage()
-      const fileRef = fireStorage.ref().child(targetUrl)
-      console.log({ fileRef })
-
-      fileRef
-        .getDownloadURL()
-        .then(function (url) {
-          console.log({ url })
-          var xhr = new XMLHttpRequest()
-          xhr.responseType = "blob"
-          xhr.onload = function (event) {
-            var blob = xhr.response
-            console.log({ blob })
-          }
-          xhr.open("GET", url)
-          xhr.send()
-
-          const link = document.getElementById("downloadLink")
-          console.log({ link })
-          link.href = url
-          link.setAttribute("download", targetFileName)
-          link.click()
-        })
-        .catch(function (error) {
-          console.error("getDownloadURL error: ", { error })
-          //   this.$snotify.error(error.message)
-        })
+    exportFollowers() {
+      console.log("ExportFollowers - FollowersDetailModal", { itemType: this.itemType, title: this.title })
+      this.$emit("ExportFollowers")
     },
   },
 }
