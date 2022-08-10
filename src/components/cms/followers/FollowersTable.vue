@@ -89,7 +89,7 @@ export default {
         { key: "followerCount", label: "Followers", sortable: true },
         { key: "action", sortable: false },
       ],
-      selectedTitle: [],
+      selectedTitle: "",
       selectedFollowers: [],
     }
   },
