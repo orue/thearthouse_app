@@ -189,6 +189,14 @@
 
                       <div class="form-group row" />
                     </b-tab>
+                    <b-tab lazy>
+                      <template slot="title"> <i class="ti-gallery" />Video</template>
+                      <div>
+                        <p>Paste the video URL here and click SAVE when done editing.</p>
+                        <InputControl v-model="editedArtwork.videoUrl" />
+                      </div>
+                      <div class="form-group row" />
+                    </b-tab>
                   </b-tabs>
                 </b-tab>
 
@@ -296,7 +304,7 @@ export default {
     ]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
     showShipping() {
-        return ["For Sale", "Auction"].includes(this.editedArtwork.salesFlag)        
+      return ["For Sale", "Auction"].includes(this.editedArtwork.salesFlag)
     },
     artistUrl() {
       return `artists/${this.artistSlug}`
