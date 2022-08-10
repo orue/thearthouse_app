@@ -55,12 +55,13 @@
                   </vueper-slides>
                 </div>
               </div>
-              <div class="row b-flex justify-content-around p-2">
+              <div class="row b-flex justify-content-around p-2 pt-4">
                 <nuxt-link v-show="hasDimensions" class="btn text-primary p-2" :to="previewUrl">
-                  <i class="ti-eye" /> Enter the Viewing Room
+                  <i class="ti-eye p-2" />Viewing Room
                 </nuxt-link>
+                <div class="btn text-primary p-2"><i class="ti-video-clapper p-2" />Video</div>
                 <a href="#" class="btn text-primary p-2" @click="favoriteArtwork"
-                  ><i class="ti-heart" /> {{ favoriteArtworkMessage }}
+                  ><i class="ti-heart p-2" /> {{ favoriteArtworkMessage }}
                 </a>
                 <social-modal :title="artwork.title" />
               </div>
