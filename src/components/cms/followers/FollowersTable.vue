@@ -1,5 +1,6 @@
 <template>
   <section class="tables">
+    <FollowersTableHeader :title="mainTitle" :button-text="exportAllBtnText" @ExportFollowers="ExportFollowers" />
     <div class="row">
       <div class="col-lg-12 grid-margin stretch-card">
         <div class="card">
@@ -61,12 +62,13 @@
 </template>
 
 <script>
+import FollowersTableHeader from "./FollowersTableHeader"
 import FollowersDetailModal from "./FollowersDetailModal"
 import FollowersDetailButtons from "./FollowersDetailButtons"
 
 export default {
   name: "FollowersTable",
-  components: { FollowersDetailModal, FollowersDetailButtons },
+  components: { FollowersTableHeader, FollowersDetailModal, FollowersDetailButtons },
   layout: "dashboard",
   props: {
     followers: {
@@ -102,6 +104,12 @@ export default {
   computed: {
     rows() {
       return this.followers.length
+    },
+    exportAllBtnText() {
+      return `Export all ${this.itemType}s`
+    },
+    mainTitle() {
+      return this.itemType == "Artist" ? "Artist Followers" : "Saved Artworks"
     },
   },
   methods: {
