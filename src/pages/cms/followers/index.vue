@@ -27,9 +27,6 @@ export default {
   },
   computed: {
     ...mapGetters("cms/dashboard", ["followers", "artistFollowers", "savedArtworks"]),
-    rows() {
-      return 3
-    },
   },
 }
 </script>

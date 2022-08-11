@@ -14,11 +14,11 @@
 export default {
   name: "FollowersDetail",
   props: {
-    followers: {
-      type: Array,
+    url: {
+      type: String,
       required: false,
       default() {
-        return []
+        return ""
       },
     },
     title: {
@@ -26,6 +26,13 @@ export default {
       required: false,
       default() {
         return ""
+      },
+    },
+    followers: {
+      type: Array,
+      required: false,
+      default() {
+        return []
       },
     },
   },
@@ -36,7 +43,7 @@ export default {
   },
   methods: {
     ShowFollowersDetail() {
-      this.$emit("ShowFollowersDetail", this.followers, this.title)
+      this.$emit("ShowFollowersDetail", this.url, this.title, this.followers)
     },
   },
 }

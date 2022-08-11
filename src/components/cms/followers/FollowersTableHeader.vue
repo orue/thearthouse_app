@@ -6,7 +6,6 @@
           <h3 class="font-weight-bold">
             {{ title }}
           </h3>
-          <nuxt-link v-show="showAllLink" :to="showAllLinkHref">remove filter</nuxt-link>
         </div>
         <div class="col-12 col-xl-7">
           <div class="d-flex align-items-center justify-content-between flex-wrap">
@@ -31,38 +30,20 @@ export default {
   name: "FollowersTableHeader",
   props: {
     title: { type: String, required: true },
-    buttonText: {
-      type: String,
-      required: false,
-      default() {
-        return "Add"
-      },
-    },
-    buttonTo: {
-      type: String,
-      required: false,
-      default() {
-        return "new"
-      },
-    },
-    showAllLink: {
-      type: Boolean,
-      required: false,
-      default() {
-        return false
-      },
-    },
-    showAllLinkHref: {
-      type: String,
-      required: false,
-      default() {
-        return ""
-      },
+    buttonText: { type: String, required: true },
+    itemType: { type: String, required: true },
+  },
+  computed: {
+    exportPayload() {
+      const payload = {}
+      const payloadKey = this.itemType.toLowerCase() + "Urls"
+      payload[payloadKey] = []
+      return payload
     },
   },
   methods: {
     ExportFollowers() {
-      this.$emit("ExportFollowers", {})
+      this.$emit("ExportFollowers", this.exportPayload)
     },
   },
 }

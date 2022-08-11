@@ -1,6 +1,11 @@
 <template>
   <section class="tables">
-    <FollowersTableHeader :title="mainTitle" :button-text="exportAllBtnText" @ExportFollowers="ExportFollowers" />
+    <FollowersTableHeader
+      :title="mainTitle"
+      :item-type="itemType"
+      :button-text="exportAllBtnText"
+      @ExportFollowers="ExportFollowers"
+    />
     <div class="row">
       <div class="col-lg-12 grid-margin stretch-card">
         <div class="card">
@@ -34,8 +39,9 @@
               // eslint-disable-next-line vue/no-unused-vars
               <template v-slot:cell(action)="data" class="col-sm-3">
                 <FollowersDetailButtons
-                  :followers="data.item.followerEmails"
+                  :url="data.item.url"
                   :title="data.item.name"
+                  :followers="data.item.followerEmails"
                   @ShowFollowersDetail="ShowFollowersDetail"
                 />
               </template>
@@ -51,9 +57,10 @@
         </div>
       </div>
       <FollowersDetailModal
-        :followers="selectedFollowers"
-        :item-type="itemType"
+        :url="selectedUrl"
         :title="selectedTitle"
+        :item-type="itemType"
+        :followers="selectedFollowers"
         @ExportFollowers="ExportFollowers"
       />
       <a id="downloadLink" download hidden />
@@ -97,6 +104,7 @@ export default {
         { key: "followerCount", label: "Followers", sortable: true },
         { key: "action", sortable: false },
       ],
+      selectedUrl: "",
       selectedTitle: "",
       selectedFollowers: [],
     }
@@ -120,21 +128,17 @@ export default {
         return false
       }
     },
-    ShowFollowersDetail(followers, title) {
+    ShowFollowersDetail(url, title, followers) {
+      this.selectedUrl = url
       this.selectedFollowers = followers
       this.selectedTitle = title
       this.$bvModal.show("modal-show-followers")
     },
-    async ExportFollowers() {
-      const payload = {
-        artistSlugs: [],
-        artworkUrls: undefined,
-      }
-      console.log("ExportFollowers - FollowersTable", { itemType: this.itemType, title: this.selectedTitle })
+    async ExportFollowers(payload) {
+      console.log("ExportFollowers - FollowersTable", { itemType: this.itemType, title: this.selectedTitle, payload })
 
       const res = await this.$axios.post("/dashboard/followers/export", payload)
       const targetUrl = res.data
-      console.log({ targetUrl })
       await this.downloadFile(targetUrl)
 
       this.$bvModal.hide("modal-show-followers")

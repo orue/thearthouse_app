@@ -53,6 +53,10 @@ export default {
       type: String,
       required: true,
     },
+    url: {
+      type: String,
+      required: true,
+    },
   },
   data() {
     return {
@@ -73,6 +77,12 @@ export default {
     exportButtonText() {
       return this.exported == true ? "Exported!" : "Export Text File"
     },
+    exportPayload() {
+      const payload = {}
+      const payloadKey = this.itemType == "Artist" ? "artistUrls" : "artworkUrls"
+      payload[payloadKey] = [this.url]
+      return payload
+    },
   },
   methods: {
     ShowFollowersDetail() {
@@ -90,7 +100,7 @@ export default {
     },
     exportFollowers() {
       console.log("ExportFollowers - FollowersDetailModal", { itemType: this.itemType, title: this.title })
-      this.$emit("ExportFollowers")
+      this.$emit("ExportFollowers", this.exportPayload)
     },
   },
 }
