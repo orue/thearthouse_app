@@ -21,11 +21,10 @@
         </ul>
       </form>
 
-      <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
-        {{ copyButtonText }}
-      </b-button>
-
       <template #modal-footer="{ ok }">
+        <b-button size="sm" :variant="copyButtonVariant" @click="updateClipboard">
+          {{ copyButtonText }}
+        </b-button>
         <b-button size="sm" :variant="exportButtonVariant" @click="exportFollowers">
           {{ exportButtonText }}
         </b-button>
