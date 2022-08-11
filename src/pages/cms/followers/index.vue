@@ -3,12 +3,10 @@
     <b-tabs content-class="mt-3" :lazy="true">
       <b-tab active>
         <template slot="title"><i class="ti-eye" />Artist Followers</template>
-        <!-- <FollowersTableHeader title="Artist Followers" button-text="Export All" button-to=" " /> -->
         <FollowersTable :followers="artistFollowers" item-type="Artist" />
       </b-tab>
       <b-tab>
         <template slot="title"><i class="ti-eye" />Saved Artworks</template>
-        <!-- <FollowersTableHeader title="Saved Artworks" button-text="Export All" button-to=" " /> -->
         <FollowersTable :followers="savedArtworks" item-type="Artwork" />
       </b-tab>
     </b-tabs>

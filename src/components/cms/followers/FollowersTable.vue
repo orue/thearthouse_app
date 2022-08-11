@@ -141,36 +141,26 @@ export default {
     },
     async downloadFile(targetUrl) {
       const targetFileName = targetUrl.split("/").pop()
-      console.log({ targetFileName })
-
       const fireStorage = require("firebase/app").storage()
       const fileRef = fireStorage.ref().child(targetUrl)
-      console.log({ fileRef })
+      console.log({ targetUrl, targetFileName, fileRef })
 
-      fileRef
-        .getDownloadURL()
-        .then(function (url) {
-          console.log({ url })
-          var xhr = new XMLHttpRequest()
-          xhr.responseType = "blob"
-          xhr.onload = function (event) {
-            var blob = xhr.response
-            console.log({ blob })
-          }
-          xhr.open("GET", url)
-          xhr.send()
+      const url = await fileRef.getDownloadURL()
+      console.log({ url })
+      var xhr = new XMLHttpRequest()
+      xhr.responseType = "blob"
+      xhr.onload = function (event) {
+        var blob = xhr.response
+        console.log({ blob })
+      }
+      xhr.open("GET", url)
+      xhr.send()
 
-          const link = document.getElementById("downloadLink")
-          console.log({ link })
-          link.href = url
-          link.setAttribute("download", targetFileName)
-          link.click()
-        })
-        .catch(function (error) {
-          console.error("getDownloadURL error: ", { error })
-          debugger
-          //   this.$snotify.error(error.message)
-        })
+      const link = document.getElementById("downloadLink")
+      console.log({ link })
+      link.href = url
+      link.setAttribute("download", targetFileName)
+      link.click()
     },
   },
 }
