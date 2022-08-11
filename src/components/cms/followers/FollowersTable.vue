@@ -135,8 +135,6 @@ export default {
       this.$bvModal.show("modal-show-followers")
     },
     async ExportFollowers(payload) {
-      console.log("ExportFollowers - FollowersTable", { itemType: this.itemType, title: this.selectedTitle, payload })
-
       const res = await this.$axios.post("/dashboard/followers/export", payload)
       const targetUrl = res.data
       await this.downloadFile(targetUrl)
@@ -147,21 +145,17 @@ export default {
       const targetFileName = targetUrl.split("/").pop()
       const fireStorage = require("firebase/app").storage()
       const fileRef = fireStorage.ref().child(targetUrl)
-      console.log({ targetUrl, targetFileName, fileRef })
 
       const url = await fileRef.getDownloadURL()
-      console.log({ url })
       var xhr = new XMLHttpRequest()
       xhr.responseType = "blob"
       xhr.onload = function (event) {
         var blob = xhr.response
-        console.log({ blob })
       }
       xhr.open("GET", url)
       xhr.send()
 
       const link = document.getElementById("downloadLink")
-      console.log({ link })
       link.href = url
       link.setAttribute("download", targetFileName)
       link.click()

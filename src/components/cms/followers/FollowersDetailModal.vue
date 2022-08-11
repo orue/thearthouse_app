@@ -99,7 +99,6 @@ export default {
       )
     },
     exportFollowers() {
-      console.log("ExportFollowers - FollowersDetailModal", { itemType: this.itemType, title: this.title })
       this.$emit("ExportFollowers", this.exportPayload)
     },
   },
