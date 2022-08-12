@@ -78,7 +78,6 @@
                         <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
                       </div>
                       <InputControl v-model="editedArtwork.location" title="Artwork location" />
-                      <SwitchControl v-model="editedArtwork.allowLocalPickup" title="Allow local pickup?" />
                     </div>
                   </div>
                   <hr />

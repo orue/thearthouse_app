@@ -139,9 +139,6 @@
                 <li>
                   <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
                 </li>
-                <li>
-                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
-                </li>
               </ul>
               <client-only>
                 <div v-if="showCurrentAuction" class="pt-2">
