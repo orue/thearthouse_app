@@ -7,6 +7,7 @@
     <DashboardMetric title="Exhibitions" :metric="metrics.exhibitionsCount" url="/cms/exhibitions" icon="ti-gallery" />
     <DashboardMetric title="Auctions" :metric="metrics.auctionsCount" url="/cms/auctions" icon="ti-hand-stop" />
     <DashboardMetric title="Orders" :metric="metrics.ordersCount" url="/cms/orders" icon="ti-shopping-cart" />
+    <DashboardMetric title="Followers" :metric="metrics.followersCount" url="/cms/followers" icon="ti-heart" />
   </div>
 </template>
 

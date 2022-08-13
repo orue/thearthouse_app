@@ -1,5 +1,6 @@
 export const state = () => ({
   metrics: {},
+  followers: [],
   orders: [],
   order: {},
 })
@@ -22,6 +23,16 @@ export const actions = {
         const orders = res.data
         commit("setOrders", orders)
         return state.orders
+      })
+      .catch((error) => Promise.reject(error))
+  },
+  async fetchFollowers({ commit, state }) {
+    await this.$axios
+      .get("/dashboard/followers")
+      .then((res) => {
+        const followers = res.data
+        commit("setFollowers", followers)
+        return state.followers
       })
       .catch((error) => Promise.reject(error))
   },
@@ -50,6 +61,9 @@ export const mutations = {
         return a.dateCompleted <= b.dateCompleted ? 1 : -1
       })
   },
+  setFollowers(state, followers) {
+    state.followers = followers
+  },
   setOrder(state, order) {
     state.order = order
   },
@@ -61,6 +75,15 @@ export const getters = {
   },
   orders(state) {
     return state.orders
+  },
+  followers(state) {
+    return state.followers
+  },
+  artistFollowers(state) {
+    return state.followers.artistFollowers
+  },
+  savedArtworks(state) {
+    return state.followers.savedArtworks
   },
   order(state) {
     return state.order
