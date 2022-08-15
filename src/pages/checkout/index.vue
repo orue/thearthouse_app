@@ -160,7 +160,7 @@
                       <TextModal :html-content="termsOfUseText" title="Return Policy and Terms of Use" />
                     </div>
                     <div class="form-check col-md-12 pl-5 mt-5">
-                      <b-form-checkbox id="signup" v-model="signup" variant="warning">
+                      <b-form-checkbox id="signup" v-model="mailingList" variant="warning">
                         <div class="row">
                           <span class="pl-3 mt-1">Join our mailing list</span>
                         </div>
