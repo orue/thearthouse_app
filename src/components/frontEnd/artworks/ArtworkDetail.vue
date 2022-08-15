@@ -59,7 +59,9 @@
                 <nuxt-link v-show="hasDimensions" class="btn text-primary p-2" :to="previewUrl">
                   <i class="ti-eye p-2" />Viewing Room
                 </nuxt-link>
-                <div class="btn text-primary p-2"><i class="ti-video-clapper p-2" />Video</div>
+                <div v-show="artwork.videoUrl" class="btn text-primary p-2">
+                  <i class="ti-video-clapper p-2" :to="videoUrl" />Video
+                </div>
                 <a href="#" class="btn text-primary p-2" @click="favoriteArtwork"
                   ><i class="ti-heart p-2" /> {{ favoriteArtworkMessage }}
                 </a>
@@ -267,6 +269,7 @@ export default {
     artwork: { type: Object, required: true },
     artist: { type: Object, required: true },
     previewUrl: { type: String, required: true },
+    videoUrl: { type: String, required: true },
   },
   data: function () {
     return {
