@@ -48,7 +48,8 @@ export default {
   },
   computed: {
     artworkPrice() {
-      if (this.artwork.price == "0" || this.artwork.price == "") return this.artwork.salesFlag
+      const price = this.artwork.price
+      if (price == undefined || price == null || price == "0" || price == "") return this.artwork.salesFlag || ""
       else return `$${this.artwork.price}`
     },
   },
