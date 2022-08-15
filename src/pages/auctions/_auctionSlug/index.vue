@@ -63,6 +63,7 @@
                 :artist-name="''"
                 :show-price="true"
                 :image-field-name="'thumbUrl_265x'"
+                :is-auction="true"
               />
             </div>
           </div>
