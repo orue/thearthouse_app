@@ -7,7 +7,7 @@
         { text: artwork.title, url: '' },
       ]"
     />
-    <ArtworkDetail :artwork="artwork" :artist="artist" :preview-url="previewUrl" />
+    <ArtworkDetail :artwork="artwork" :artist="artist" :preview-url="previewUrl" :video-url="videoUrl" />
     <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
   </div>
 </template>
@@ -64,6 +64,9 @@ export default {
     },
     previewUrl() {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
+    },
+    videoUrl() {
+      return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/video`
     },
     imageUrls() {
       if (this.artwork.images) {
