@@ -159,6 +159,13 @@
                       </b-form-checkbox>
                       <TextModal :html-content="termsOfUseText" title="Return Policy and Terms of Use" />
                     </div>
+                    <div class="form-check col-md-12 pl-5 mt-5">
+                      <b-form-checkbox id="signup" v-model="signup" variant="warning">
+                        <div class="row">
+                          <span class="pl-3 mt-1">Join our mailing list</span>
+                        </div>
+                      </b-form-checkbox>
+                    </div>
                   </div>
                 </div>
               </tab-content>
@@ -189,6 +196,7 @@ import Email from "@/components/UI/Email"
 import TextModal from "@/components/UI/TextModal"
 import StripeCC from "@/components/frontEnd/orders/StripeCC"
 import Messages from "@/mixins/Messages"
+import MailChimp from "@/mixins/MailChimp"
 
 export default {
   name: "Checkout",
@@ -228,6 +236,7 @@ export default {
       phoneNumber: {},
       tempPhone: "",
       checkingOut: false,
+      mailingList: true,
     }
   },
   computed: {
@@ -505,6 +514,16 @@ export default {
           console.error({ error })
           self.$snotify.error(error)
         })
+      this.subscribe()
+    },
+    subscribe() {
+      if (this.mailingList) {
+        MailChimp.subscribe(this.$axios, this.email).catch((error) => {
+          Messages.LogError(this.$axios, "mailchimp subscribe error", error, {
+            email: this.email,
+          })
+        })
+      }
     },
   },
 }
