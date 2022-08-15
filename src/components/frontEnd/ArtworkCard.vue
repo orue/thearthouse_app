@@ -6,12 +6,11 @@
         <b-card-sub-title> {{ artwork.title }}, {{ artwork.publishYear }} </b-card-sub-title>
         <b-card-text v-show="showPrice" class="pt-1">
           <div v-if="isAuction">
-            <span v-if="artwork.currentBid > 0">Current Bid: {{ artwork.currentBid }} </span>
-            <span v-else>Starting Bid: {{ artwork.startingBid }}</span>
+            <span v-if="artwork.currentBid > 0">Current Bid: ${{ artwork.currentBid }} </span>
+            <span v-else>Starting Bid: ${{ artwork.startingBid }}</span>
           </div>
           <div v-else>
-            <span v-if="artworkPrice !== ''">${{ artworkPrice }}</span>
-            <span v-else>{{ artwork.salesFlag }}</span>
+            <span>{{ artworkPrice }}</span>
           </div>
         </b-card-text>
       </b-card-body>
@@ -49,18 +48,8 @@ export default {
   },
   computed: {
     artworkPrice() {
-      if (this.artwork.price === "0") {
-        return ""
-      }
-      if (this.artwork.salesFlag === "For Sale") {
-        if (this.artwork.buyNowFlag === "Buy Now") {
-          return this.artwork.price
-        } else if (this.artwork.buyNowFlag === "Contact Gallery") {
-          return `${this.artwork.price} + S/H`
-        } else return ""
-      } else {
-        return ""
-      }
+      if (this.artwork.price == "0" || this.artwork.price == "") return this.artwork.salesFlag
+      else return `$${this.artwork.price}`
     },
   },
 }
