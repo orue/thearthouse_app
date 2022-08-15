@@ -5,8 +5,14 @@
         <b-card-title class="pt-2">{{ artistName }}</b-card-title>
         <b-card-sub-title> {{ artwork.title }}, {{ artwork.publishYear }} </b-card-sub-title>
         <b-card-text v-show="showPrice" class="pt-1">
-          <span v-if="artworkPrice !== ''">${{ artworkPrice }}</span>
-          <span v-else>{{ artwork.salesFlag }}</span>
+          <div v-if="isAuction">
+            <span v-if="artwork.currentBid > 0">Current Bid: {{ artwork.currentBid }} </span>
+            <span v-else>Starting Bid: {{ artwork.startingBid }}</span>
+          </div>
+          <div v-else>
+            <span v-if="artworkPrice !== ''">${{ artworkPrice }}</span>
+            <span v-else>{{ artwork.salesFlag }}</span>
+          </div>
         </b-card-text>
       </b-card-body>
     </b-card>
@@ -31,6 +37,13 @@ export default {
       required: false,
       default() {
         return true
+      },
+    },
+    isAuction: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
       },
     },
   },
