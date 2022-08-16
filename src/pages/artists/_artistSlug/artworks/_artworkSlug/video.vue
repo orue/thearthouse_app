@@ -36,7 +36,7 @@
           <div class="row b-flex">
             <div class="card-title py-4 pl-4">
               <h4>
-                Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
+                Select another artwork by <span class="text-primary">{{ artist.name }}</span>
               </h4>
             </div>
           </div>
