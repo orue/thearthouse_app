@@ -59,9 +59,9 @@
                 <nuxt-link v-show="hasDimensions" class="btn text-primary p-2" :to="previewUrl">
                   <i class="ti-eye p-2" />Viewing Room
                 </nuxt-link>
-                <div v-show="artwork.videoUrl" class="btn text-primary p-2">
+                <nuxt-link v-show="artwork.videoUrl" class="btn text-primary p-2" :to="videoUrl">
                   <i class="ti-video-clapper p-2" :to="videoUrl" />Video
-                </div>
+                </nuxt-link>
                 <a href="#" class="btn text-primary p-2" @click="favoriteArtwork"
                   ><i class="ti-heart p-2" /> {{ favoriteArtworkMessage }}
                 </a>
