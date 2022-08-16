@@ -8,13 +8,38 @@
         { text: 'Video', url: '' },
       ]"
     />
-    <section class="ptb-60 d-block d-sm-block d-md-none">
-      <div class="container" oncontextmenu="return false">
+    <section class="ptb-60 d-none d-sm-none d-md-block">
+      <div class="container">
         <div class="section-title">
-          <h2><span class="dot" />{{ artwork.title }}</h2>
+          <h2><span class="dot" /> Video</h2>
         </div>
         <div class="p-3 text-center">
-          <p>HELLO, NEWMAN - videoUrl = {{ videoUrl }}</p>
+          <h3>
+            <span>{{ artwork.title }}</span> by <span class="text-primary">{{ artist.name }}</span>
+          </h3>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <client-only>
+              <div class="embed-responsive embed-responsive-16by9">
+                <iframe
+                  :src="artwork.videoUrl"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                />
+              </div>
+            </client-only>
+          </div>
+        </div>
+        <hr />
+        <div class="container-fluid">
+          <div class="row b-flex">
+            <div class="card-title py-4 pl-4">
+              <h4>
+                Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
+              </h4>
+            </div>
+          </div>
         </div>
       </div>
     </section>
