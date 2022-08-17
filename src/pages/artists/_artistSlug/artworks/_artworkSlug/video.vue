@@ -58,6 +58,7 @@ export default {
   components: { ArtworkCardGroup, BreadCrumbs },
   async middleware({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
+    await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
   },
   computed: {
     ...mapState({
@@ -65,10 +66,7 @@ export default {
         return state.frontEnd.artworks.artwork
       },
       artworks: (state) => {
-        const artworks = state.frontEnd.artworks.artworkPreviewData || []
-        return artworks.map((a) => {
-          return { ...a, url: `${a.url}/preview` }
-        })
+        return state.frontEnd.artworks.artworkPreviewData || []
       },
       artist: (state) => {
         return state.frontEnd.artworks.artist

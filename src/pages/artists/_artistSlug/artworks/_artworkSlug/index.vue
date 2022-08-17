@@ -26,6 +26,7 @@ export default {
   components: { BreadCrumbs, ArtworkDetail, ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
+    await store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
   data: function () {
