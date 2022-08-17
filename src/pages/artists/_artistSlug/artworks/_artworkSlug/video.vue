@@ -39,7 +39,7 @@
                 Select another artwork by <span class="text-primary">{{ artist.name }}</span>
               </h4>
             </div>
-            <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="thumbUrl" />
+            <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" image-field-name="thumbUrl" />
           </div>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default {
   components: { ArtworkCardGroup, BreadCrumbs },
   async middleware({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
-    await store.dispatch("frontEnd/artworks/fetchViewingRoomData", params.artistSlug)
+    await store.dispatch("frontEnd/artworks/fetchArtworkCardGroupData", params.artistSlug)
   },
   computed: {
     ...mapState({
@@ -66,12 +66,15 @@ export default {
         return state.frontEnd.artworks.artwork
       },
       artworks: (state) => {
-        return state.frontEnd.artworks.artworkPreviewData || []
+        return state.frontEnd.artworks.artworkCardGroupData || []
       },
       artist: (state) => {
         return state.frontEnd.artworks.artist
       },
     }),
+    otherArtworks() {
+      return this.artworks.filter((a) => a.id !== this.artwork.id).slice(0, 10)
+    },
     videoUrl() {
       return this.artwork.videoUrl || ""
     },
