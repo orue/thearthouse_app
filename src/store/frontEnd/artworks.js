@@ -2,7 +2,7 @@ export const state = () => ({
   artworks: [],
   artwork: {},
   artist: {},
-  artworkPreviewData: [],
+  artworkCardGroupData: [],
 })
 
 export const actions = {
@@ -18,13 +18,13 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
 
-  async fetchViewingRoomData({ commit, state }, artistSlug) {
+  async fetchArtworkCardGroupData({ commit, state }, artistSlug) {
     const url = `/artists/${artistSlug}/artworks/viewingRoom`
     await this.$axios
       .get(url)
       .then((res) => {
         const artworks = res.data
-        commit("setArtworkPreviewData", artworks)
+        commit("setArtworkCardGroupData", artworks)
         return state.artworks
       })
       .catch((error) => {
@@ -69,8 +69,8 @@ export const mutations = {
     state.artworks = artworks
   },
 
-  setArtworkPreviewData(state, artworkPreviewData) {
-    state.artworkPreviewData = artworkPreviewData
+  setArtworkCardGroupData(state, artworkCardGroupData) {
+    state.artworkCardGroupData = artworkCardGroupData
   },
 
   setArtwork(state, artwork) {
