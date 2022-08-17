@@ -35,7 +35,7 @@ export default {
       else return ""
     },
     currentTime() {
-      return moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
+      return moments.UTCTime()
     },
   },
 }
