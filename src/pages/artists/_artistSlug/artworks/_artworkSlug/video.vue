@@ -35,10 +35,14 @@
         <div class="container-fluid">
           <div class="row b-flex">
             <div class="card-title py-4 pl-4">
-              <h4>
-                Select another artwork by <span class="text-primary">{{ artist.name }}</span>
-              </h4>
+              <h3 class="d-flex justify-content-between">
+                Other Artworks by
+                <nuxt-link :to="artist.url" class="pl-2">
+                  {{ artist.name }}
+                </nuxt-link>
+              </h3>
             </div>
+
             <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" image-field-name="thumbUrl" />
           </div>
         </div>
@@ -97,9 +101,15 @@ export default {
   border: 1px solid #df8023;
 }
 .section-title h2 .dot::before {
-  // background: #222222;
   background: #df8023;
 }
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  background: transparent;
+}
+
 @media (min-width: 34em) {
   .card-columns {
     -webkit-column-count: 3;
