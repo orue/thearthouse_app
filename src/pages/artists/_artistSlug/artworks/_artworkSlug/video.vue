@@ -39,6 +39,7 @@
                 Select another artwork by <span class="text-primary">{{ artist.name }}</span>
               </h4>
             </div>
+            <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="thumbUrl" />
           </div>
         </div>
       </div>
@@ -48,12 +49,13 @@
 
 <script>
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
+import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup.vue"
 
 import { mapState } from "vuex"
 
 export default {
   name: "ArtworkVideo",
-  components: { BreadCrumbs },
+  components: { ArtworkCardGroup, BreadCrumbs },
   async middleware({ store, params }) {
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
@@ -61,6 +63,12 @@ export default {
     ...mapState({
       artwork: (state) => {
         return state.frontEnd.artworks.artwork
+      },
+      artworks: (state) => {
+        const artworks = state.frontEnd.artworks.artworkPreviewData || []
+        return artworks.map((a) => {
+          return { ...a, url: `${a.url}/preview` }
+        })
       },
       artist: (state) => {
         return state.frontEnd.artworks.artist
