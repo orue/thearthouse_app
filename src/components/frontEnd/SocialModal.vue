@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a v-b-modal.modal-social-share href="#" class="btn text-primary p-2"><i class="ti-share" /> Share</a>
+    <a v-b-modal.modal-social-share href="#" class="btn text-primary p-2"><i class="ti-share p-2" /> Share</a>
 
     <b-modal
       id="modal-social-share"
