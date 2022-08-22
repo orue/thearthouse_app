@@ -47,9 +47,14 @@ export default {
     },
   },
   computed: {
-    artworkPrice() {
+    isForSale() {
       const price = this.artwork.price
-      if (price == undefined || price == null || price == "0" || price == "") return this.artwork.salesFlag || ""
+      if (["not for sale", "sold", "contact gallery"].includes(this.artwork.salesFlag.toLowerCase())) return false
+      else if (price == undefined || price == null || price == "0" || price == "") return false
+      else return true
+    },
+    artworkPrice() {
+      if (!this.isForSale) return this.artwork.salesFlag || ""
       else return `$${this.artwork.price}`
     },
   },
