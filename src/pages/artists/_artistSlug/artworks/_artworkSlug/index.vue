@@ -109,13 +109,15 @@ export default {
       // })
       return currentAuction
     },
+    currentTime() {
+      return moments.UTCTime()
+    },
     showUpcomingAuction() {
-      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
       return (
         this.artwork.auction &&
         this.artwork.startingBid > 0 &&
         this.artwork.salesFlag !== "Sold" &&
-        this.artwork.auction.eventStartDate > currentTime
+        this.artwork.auction.eventStartDate > this.currentTime
       )
     },
     showBuyNow() {
