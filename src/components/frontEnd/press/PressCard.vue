@@ -2,7 +2,7 @@
   <div class="single-blog-post">
     <div class="blog-image">
       <nuxt-link :to="item.url">
-        <img :src="item.featureImageUrl" :alt="item.title" />
+        <img :src="item.featureImageUrls[0]" :alt="item.title" />
       </nuxt-link>
     </div>
     <div class="blog-post-content">
