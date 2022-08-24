@@ -31,7 +31,7 @@ export default {
   },
   computed: {
     featureImageUrls() {
-      if (this.item.featureImageUrls) return this.item.featureImageUrls
+      if (this.item.featureImages) return this.item.featureImages.map((fi) => fi.imageUrl)
       if (this.item.featureImageUrl) return [this.item.featureImageUrl]
       return []
     },

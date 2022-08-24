@@ -12,7 +12,7 @@
         <div class="row">
           <div class="col-lg-12 col-md-12">
             <div class="blog-details">
-              <Banner :bgImages="featureImageUrls" />
+              <Banner :bg-images="featureImageUrls" />
               <div class="article-content">
                 <ul class="entry-meta">
                   <li><i class="fas fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
@@ -57,7 +57,8 @@ export default {
       },
     }),
     featureImageUrls() {
-      return this.pressItem.featureImageUrls || [this.pressItem.featureImageUrl]
+      if (this.pressItem.featureImages) return this.pressItem.featureImages.map((fi) => fi.imageUrl)
+      else return [this.pressItem.featureImageUrl]
     },
   },
   head() {
