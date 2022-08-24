@@ -52,6 +52,10 @@ export const actions = {
     await this.$axios.$delete(`/press/${deletedPressItem.id}`)
     commit("removePressItem", deletedPressItem)
   },
+  async addImage({ commit }, { pressItem, image }) {
+    await this.$axios.$patch(`/press/${pressItem.id}/images`, { image })
+    commit("addImage", image)
+  },
   async createThumbnails({ commit, state }, { imageUrl }) {
     try {
       const thumbResizeResponse = await this.$axios.post("/images/resize", {
@@ -106,6 +110,16 @@ export const mutations = {
   setPageNum(state, newPage) {
     state.pagination.pageNum = newPage
   },
+  addImage(state, image) {
+    if (state.pressItem.featureImages == undefined) {
+      state.pressItem.featureImages = []
+      if (state.pressItem.featureImageUrl) {
+        // todo: make thumbnails if needed
+        state.pressItem.featureImages.push({ imageUrl: state.pressItem.featureImageUrl })
+      }
+    }
+    state.pressItem.featureImages.push(image)
+  },
 }
 
 export const getters = {
@@ -117,5 +131,13 @@ export const getters = {
   },
   getCurrentPage(state) {
     return state.pagination.pageNum
+  },
+  featureImages(state) {
+    if (state.pressItem.featureImages) return state.pressItem.featureImages
+    if (state.pressItem.featureImageUrl) return [{ imageUrl: state.pressItem.featureImageUrl }]
+    return []
+  },
+  featureImageUrls(state, getters) {
+    return getters.featureImages.map((fi) => fi.imageUrl)
   },
 }

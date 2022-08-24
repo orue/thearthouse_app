@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex"
+import { mapState, mapGetters } from "vuex"
 
 import Banner from "@/components/landing/Banner"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
@@ -56,6 +56,7 @@ export default {
         return state.frontEnd.press.pressItem
       },
     }),
+    ...mapGetters("frontEnd/press", ["featureImages"]),
     featureImageUrls() {
       if (this.pressItem.featureImages) return this.pressItem.featureImages.map((fi) => fi.imageUrl)
       else return [this.pressItem.featureImageUrl]

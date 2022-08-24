@@ -66,3 +66,14 @@ export const mutations = {
     Vue.set(state.pagination, "pageCount", pageCount)
   },
 }
+
+export const getters = {
+  featureImages(state) {
+    if (state.pressItem.featureImages) return state.pressItem.featureImages
+    if (state.pressItem.featureImageUrl) return [{ imageUrl: state.pressItem.featureImageUrl }]
+    return []
+  },
+  featureImageUrls(state, getters) {
+    return getters.featureImages.map((fi) => fi.imageUrl)
+  },
+}
