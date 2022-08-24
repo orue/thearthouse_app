@@ -12,9 +12,7 @@
         <div class="row">
           <div class="col-lg-12 col-md-12">
             <div class="blog-details">
-              <div class="article-img">
-                <img :src="featureImageUrls[0]" :alt="pressItem.title" />
-              </div>
+              <Banner :bgImages="featureImageUrls" />
               <div class="article-content">
                 <ul class="entry-meta">
                   <li><i class="fas fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
@@ -38,12 +36,13 @@
 <script>
 import { mapState } from "vuex"
 
+import Banner from "@/components/landing/Banner"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "ShowPressItem",
-  components: { CKViewer, BreadCrumbs },
+  components: { CKViewer, BreadCrumbs, Banner },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/press/fetchPressItemBySlug", params.slug)
     const pressItem = store.state.frontEnd.press.pressItem
