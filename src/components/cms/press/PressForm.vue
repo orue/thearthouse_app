@@ -9,7 +9,7 @@
             </h3>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img :src="editedPress.thumbUrl" class="press-img-profile" />
+                <b-img :src="thumbUrl" class="press-img-profile" />
               </div>
               <div class="press-title">
                 <p class="mt-3 mt-lg-0">Event Date: {{ editedPress.eventDate | formatDate }}</p>
@@ -157,6 +157,9 @@ export default {
       return `press/${this.editedPress.id}`
     },
     ...mapGetters("resources", ["pressCategories"]),
+    thumbUrl() {
+      return this.editedPress.featureImages[0].imageUrl
+    },
   },
   created() {
     if (this.editedPress.eventDate) this.editedPress.eventDate = moments.ToDateTimeString(this.editedPress.eventDate)
