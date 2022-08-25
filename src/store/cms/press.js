@@ -52,8 +52,8 @@ export const actions = {
     await this.$axios.$delete(`/press/${deletedPressItem.id}`)
     commit("removePressItem", deletedPressItem)
   },
-  async addImage({ commit }, { pressItem, image }) {
-    await this.$axios.$patch(`/press/${pressItem.id}/images`, { image })
+  async addImage({ commit, state }, imageUrl) {
+    const image = await this.$axios.$patch(`/press/${state.pressItem.id}/images`, { imageUrl })
     commit("addImage", image)
   },
   async createThumbnails({ commit, state }, { imageUrl }) {
