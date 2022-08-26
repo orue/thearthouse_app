@@ -158,7 +158,10 @@ export default {
     },
     ...mapGetters("resources", ["pressCategories"]),
     thumbUrl() {
-      return this.editedPress.featureImages[0].imageUrl
+      if (this.editedPress.featureImages && this.editedPress.featureImages[0] && this.editedPress.featureImages[0].imageUrl)
+        return this.editedPress.featureImages[0].imageUrl
+      else if (this.editedPress.thumbUrl) return this.editedPress.thumbUrl
+      else return ""
     },
   },
   created() {
@@ -195,7 +198,7 @@ export default {
       this.uploadingFile = true
     },
     fileUploadFinished(newImage) {
-      console.log("fileUploadFinished")
+      console.log("fileUploadFinished", { newImage })
       this.editedPress.featureImages.push(newImage)
       this.uploadingFile = false
     },
