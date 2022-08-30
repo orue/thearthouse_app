@@ -12,9 +12,7 @@
         <div class="row">
           <div class="col-lg-12 col-md-12">
             <div class="blog-details">
-              <div class="article-img">
-                <img :src="pressItem.featureImageUrl" :alt="pressItem.title" />
-              </div>
+              <Banner :bg-images="featureImageUrls" />
               <div class="article-content">
                 <ul class="entry-meta">
                   <li><i class="fas fa-calendar" /> {{ pressItem.eventDate | formatDate }}</li>
@@ -36,14 +34,15 @@
 </template>
 
 <script>
-import { mapState } from "vuex"
+import { mapState, mapGetters } from "vuex"
 
+import Banner from "@/components/landing/Banner"
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import CKViewer from "@/components/UI/CKEditor/CKViewer"
 
 export default {
   name: "ShowPressItem",
-  components: { CKViewer, BreadCrumbs },
+  components: { CKViewer, BreadCrumbs, Banner },
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/press/fetchPressItemBySlug", params.slug)
     const pressItem = store.state.frontEnd.press.pressItem
@@ -57,6 +56,11 @@ export default {
         return state.frontEnd.press.pressItem
       },
     }),
+    ...mapGetters("frontEnd/press", ["featureImages"]),
+    featureImageUrls() {
+      if (this.pressItem.featureImages) return this.pressItem.featureImages.map((fi) => fi.imageUrl)
+      else return [this.pressItem.featureImageUrl]
+    },
   },
   head() {
     return {

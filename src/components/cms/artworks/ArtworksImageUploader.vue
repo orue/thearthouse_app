@@ -106,6 +106,7 @@ export default {
           this.uploading = true
           this.$emit("fileUploadStarted")
           const imagePath = `${this.targetFolder}/${file.name}`
+
           const storage = require("firebase/app").storage()
           const storageRef = storage.ref()
           const imageRef = storageRef.child(imagePath)
@@ -120,7 +121,7 @@ export default {
           this.$emit("fileUploadFinished", newImage)
         } catch (error) {
           this.$emit("fileUploadError", fileName)
-          console.error(error)
+          console.log(error)
         }
       }
       this.$refs.dropzone.removeFile(file)
