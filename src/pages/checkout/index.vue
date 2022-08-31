@@ -159,8 +159,8 @@
                       </b-form-checkbox>
                       <TextModal :html-content="termsOfUseText" title="Return Policy and Terms of Use" />
                     </div>
-                    <div class="form-check col-md-12 pl-5 mt-5">
-                      <b-form-checkbox id="signup" v-model="mailingList" variant="warning">
+                    <div v-show="showSubscribeBox" class="form-check col-md-12 pl-5 mt-5">
+                      <b-form-checkbox id="signup" v-model="subscribeToMailingList" variant="warning">
                         <div class="row">
                           <span class="pl-3 mt-1">Join our mailing list</span>
                         </div>
@@ -236,7 +236,7 @@ export default {
       phoneNumber: {},
       tempPhone: "",
       checkingOut: false,
-      mailingList: true,
+      subscribeToMailingList: true,
     }
   },
   computed: {
@@ -245,6 +245,9 @@ export default {
         return state.user ? state.user.user : {}
       },
     }),
+    showSubscribeBox() {
+      return this.user.email && this.user.isSubscribed != true
+    },
     termsOfUse() {
       return this.$store.getters["cms/settings/termsOfUse"]
     },
@@ -517,12 +520,14 @@ export default {
       this.subscribe()
     },
     subscribe() {
-      if (this.mailingList) {
-        MailChimp.subscribe(this.$axios, this.email).catch((error) => {
-          Messages.LogError(this.$axios, "mailchimp subscribe error", error, {
-            email: this.email,
+      if (this.showSubscribeBox == true) {
+        if (this.subscribeToMailingList == true) {
+          MailChimp.subscribe(this.$axios, this.email).catch((error) => {
+            Messages.LogError(this.$axios, "mailchimp subscribe error", error, {
+              email: this.email,
+            })
           })
-        })
+        }
       }
     },
   },
