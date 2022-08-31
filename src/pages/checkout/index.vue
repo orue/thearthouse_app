@@ -246,7 +246,7 @@ export default {
       },
     }),
     showSubscribeBox() {
-      return this.user.email && this.user.isSubscribed != true
+      return this.email > "" && this.user.isSubscribed != true
     },
     termsOfUse() {
       return this.$store.getters["cms/settings/termsOfUse"]
