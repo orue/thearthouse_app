@@ -70,15 +70,14 @@
                       <div v-show="editedArtwork.salesFlag === 'For Sale'">
                         <DropDown v-model="editedArtwork.buyNowFlag" :options="buyNowOptions" title="Buy Now Option" />
                       </div>
-                      <div v-show="editedArtwork.buyNowFlag === 'Buy Now'">
+                      <div v-show="showShipping">
                         <DropDown v-model="editedArtwork.shippingType" :options="shippingTypes" title="Shipping Type" />
                       </div>
-                      <div v-show="editedArtwork.shippingType === 'Flat Rate'">
+                      <div v-show="showShipping && editedArtwork.shippingType === 'Flat Rate'">
                         <InputControl v-model="editedArtwork.domesticShipping" :title="'Domestic Shipping'" />
                         <InputControl v-model="editedArtwork.internationalShipping" :title="'International Shipping'" />
                       </div>
                       <InputControl v-model="editedArtwork.location" title="Artwork location" />
-                      <SwitchControl v-model="editedArtwork.allowLocalPickup" title="Allow local pickup?" />
                     </div>
                   </div>
                   <hr />
@@ -189,6 +188,14 @@
 
                       <div class="form-group row" />
                     </b-tab>
+                    <b-tab lazy>
+                      <template slot="title"> <i class="ti-gallery" />Video</template>
+                      <div>
+                        <p>Paste the video URL here and click SAVE when done editing.</p>
+                        <InputControl v-model="editedArtwork.videoUrl" />
+                      </div>
+                      <div class="form-group row" />
+                    </b-tab>
                   </b-tabs>
                 </b-tab>
 
@@ -295,6 +302,9 @@ export default {
       "shippingTypes",
     ]),
     ...mapGetters({ artworkImages: "cms/artworks/getArtworkImages" }),
+    showShipping() {
+      return ["For Sale", "Auction"].includes(this.editedArtwork.salesFlag)
+    },
     artistUrl() {
       return `artists/${this.artistSlug}`
     },

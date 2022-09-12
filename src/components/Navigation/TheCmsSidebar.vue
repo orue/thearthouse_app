@@ -46,6 +46,12 @@
           </nuxt-link>
         </li>
         <li class="nav-item">
+          <nuxt-link class="nav-link" to="/cms/followers/">
+            <i class="ti-heart menu-icon text-primary" />
+            <span class="menu-title">Followers</span>
+          </nuxt-link>
+        </li>
+        <li class="nav-item">
           <nuxt-link class="nav-link" to="/cms/seo/">
             <i class="ti-target menu-icon text-primary" />
             <span class="menu-title">SEO</span>

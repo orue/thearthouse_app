@@ -7,7 +7,7 @@
         { text: artwork.title, url: '' },
       ]"
     />
-    <ArtworkDetail :artwork="artwork" :artist="artist" :preview-url="previewUrl" />
+    <ArtworkDetail :artwork="artwork" :artist="artist" :preview-url="previewUrl" :video-url="videoUrl" />
     <ArtworkCardGroup :artworks="otherArtworks" :artist-name="artist.name" :image-field-name="'thumbUrl_265x'" />
   </div>
 </template>
@@ -26,6 +26,7 @@ export default {
   components: { BreadCrumbs, ArtworkDetail, ArtworkCardGroup },
   async fetch({ store, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
+    await store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
   },
   data: function () {
@@ -64,6 +65,9 @@ export default {
     },
     previewUrl() {
       return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/preview`
+    },
+    videoUrl() {
+      return `/artists/${this.artwork.artist.slug}/artworks/${this.artwork.slug}/video`
     },
     imageUrls() {
       if (this.artwork.images) {
@@ -109,13 +113,15 @@ export default {
       // })
       return currentAuction
     },
+    currentTime() {
+      return moments.UTCTime()
+    },
     showUpcomingAuction() {
-      const currentTime = moments.ToString(Date.now(), "YYYY-MM-DD HH:mm:ss")
       return (
         this.artwork.auction &&
         this.artwork.startingBid > 0 &&
         this.artwork.salesFlag !== "Sold" &&
-        this.artwork.auction.eventStartDate > currentTime
+        this.artwork.auction.eventStartDate > this.currentTime
       )
     },
     showBuyNow() {

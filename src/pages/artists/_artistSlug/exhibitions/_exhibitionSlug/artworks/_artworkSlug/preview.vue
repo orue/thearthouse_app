@@ -66,7 +66,7 @@ export default {
         return state.frontEnd.exhibitions.exhibition || {}
       },
       artworks: (state) => {
-        return state.frontEnd.artworks.artworkPreviewData || []
+        return state.frontEnd.artworks.artworkCardGroupData || []
       },
       wall: (state) => {
         return state.frontEnd.artworks.wall

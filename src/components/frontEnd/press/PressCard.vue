@@ -2,7 +2,7 @@
   <div class="single-blog-post">
     <div class="blog-image">
       <nuxt-link :to="item.url">
-        <img :src="item.featureImageUrl" :alt="item.title" />
+        <img :src="featureImageUrls[0]" :alt="item.title" />
       </nuxt-link>
     </div>
     <div class="blog-post-content">
@@ -28,6 +28,13 @@
 export default {
   props: {
     item: { required: true, type: Object },
+  },
+  computed: {
+    featureImageUrls() {
+      if (this.item.featureImages) return this.item.featureImages.map((fi) => fi.imageUrl)
+      if (this.item.featureImageUrl) return [this.item.featureImageUrl]
+      return []
+    },
   },
 }
 </script>

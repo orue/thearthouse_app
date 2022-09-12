@@ -55,12 +55,15 @@
                   </vueper-slides>
                 </div>
               </div>
-              <div class="row b-flex justify-content-around p-2">
+              <div class="row b-flex justify-content-around p-2 pt-4">
                 <nuxt-link v-show="hasDimensions" class="btn text-primary p-2" :to="previewUrl">
-                  <i class="ti-eye" /> Enter the Viewing Room
+                  <i class="ti-eye p-2" />Viewing Room
+                </nuxt-link>
+                <nuxt-link v-show="artwork.videoUrl" class="btn text-primary p-2" :to="videoUrl">
+                  <i class="ti-video-clapper p-2" :to="videoUrl" />Video
                 </nuxt-link>
                 <a href="#" class="btn text-primary p-2" @click="favoriteArtwork"
-                  ><i class="ti-heart" /> {{ favoriteArtworkMessage }}
+                  ><i class="ti-heart p-2" /> {{ favoriteArtworkMessage }}
                 </a>
                 <social-modal :title="artwork.title" />
               </div>
@@ -135,9 +138,6 @@
                 </li>
                 <li>
                   <span v-show="artwork.shippingType && !showCurrentAuction">Shipping: {{ artwork.shippingType }}</span>
-                </li>
-                <li>
-                  <span v-show="artwork.allowLocalPickup && !showCurrentAuction"> Local pickup is available </span>
                 </li>
               </ul>
               <client-only>
@@ -266,6 +266,7 @@ export default {
     artwork: { type: Object, required: true },
     artist: { type: Object, required: true },
     previewUrl: { type: String, required: true },
+    videoUrl: { type: String, required: true },
   },
   data: function () {
     return {
