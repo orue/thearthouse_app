@@ -1,12 +1,12 @@
 <template>
   <b-form-group horizontal :label="title">
-    <dropzone
-      id="dropzone"
-      ref="dropzone"
-      :options="dropzoneOptions"
-      :destroy-dropzone="true"
-      @vdropzone-complete="afterComplete"
-      @vdropzone-files-added="$emit('fileUploadStarted')"
+    <DropZoneLoader
+      v-model="dropzoneUrl"
+      :target-folder="targetFolder"
+      :dispatch-action="dispatchAction"
+      @fileUploadStarted="fileUploadStarted"
+      @fileUploadFinished="fileUploadFinished"
+      @fileUploadError="fileUploadError"
     />
     <hr />
     <ArtworksImageSelector
@@ -19,14 +19,14 @@
 </template>
 
 <script>
-import Dropzone from "nuxt-dropzone"
 import "nuxt-dropzone/dropzone.css"
 import ArtworksImageSelector from "./ArtworksImageSelector.vue"
+import DropZoneLoader from "../../UI/DropZoneLoader.vue"
 
 export default {
   name: "ImageUploader",
   components: {
-    Dropzone,
+    DropZoneLoader,
     ArtworksImageSelector,
   },
   props: {
@@ -56,26 +56,11 @@ export default {
   },
   data() {
     return {
-      dropzoneOptions: {
-        url: "https://httpbin.org/post",
-        thumbnailHeight: 120,
-        createImageThumbnails: true,
-        addRemoveLinks: false,
-        acceptedFiles: ".jpg, .jpeg, .png",
-        maxFilesize: 30,
-        dictDefaultMessage: `<p class='text-default'><i class='fa fa-cloud-upload mr-2'></i> Drag Images or Click Here</p>
-        <p class="form-text">Allowed Files: .jpg, .jpeg, .png</p>
-        <p class="form-text">Max File Size: 30MB</p>`,
-      },
       editedImages: [],
       selectedImageUrl: "",
       uploading: false,
+      dropzoneUrl: "",
     }
-  },
-  computed: {
-    rootStorageUrl() {
-      return process.env.fileBaseUrl
-    },
   },
   watch: {
     editedImages(newArtworks) {
@@ -86,45 +71,23 @@ export default {
     },
   },
   mounted() {
-    const dropZone = this.$refs.dropzone.dropzone
     this.value.forEach((image) => {
       this.editedImages.push(image)
-
-      if (this.showExisting) {
-        const imageName = image.imageName
-        const mockFile = { name: imageName, type: "image/png", size: 123 }
-        dropZone.options.addedfile.call(dropZone, mockFile)
-        dropZone.options.thumbnail.call(dropZone, mockFile, image.imageUrl, null, true)
-      }
     })
   },
   methods: {
-    async afterComplete(file) {
-      if (file.accepted === true) {
-        const fileName = file.name
-        try {
-          this.uploading = true
-          this.$emit("fileUploadStarted")
-          const imagePath = `${this.targetFolder}/${file.name}`
-
-          const storage = require("firebase/app").storage()
-          const storageRef = storage.ref()
-          const imageRef = storageRef.child(imagePath)
-
-          await imageRef.put(file)
-          const absoluteImagePath = `${this.rootStorageUrl}/${imagePath}`
-          const thumbUrls = await this.$store.dispatch(this.dispatchAction, absoluteImagePath)
-
-          const newImage = { fileName, imageUrl: absoluteImagePath, ...thumbUrls }
-          this.editedImages.push(newImage)
-          this.uploading = false
-          this.$emit("fileUploadFinished", newImage)
-        } catch (error) {
-          this.$emit("fileUploadError", fileName)
-          console.log(error)
-        }
-      }
-      this.$refs.dropzone.removeFile(file)
+    fileUploadStarted() {
+      this.uploading = true
+      this.$emit("fileUploadStarted")
+    },
+    fileUploadFinished(newImage) {
+      this.uploading = false
+      this.editedImages.push(newImage)
+      this.$emit("fileUploadFinished", newImage)
+    },
+    fileUploadError(fileName) {
+      this.uploading = false
+      this.$emit("fileUploadError", fileName)
     },
     removeImage(urlToRemove) {
       this.editedImages = this.editedImages.filter((image) => {
