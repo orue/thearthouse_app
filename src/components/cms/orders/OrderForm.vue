@@ -4,7 +4,46 @@
       <div class="col-10 grid-margin">
         <div class="card">
           <div class="card-body">
-            hello world
+            <h2 class="card-title">Order Details - {{ order.id }}</h2>
+            <hr />
+            <b-form @submit.prevent="onSave">
+              <b-tabs content-class="mt-3" :lazy="true">
+                <!-- Info Tab -->
+                <b-tab active>
+                  <template slot="title"> <i class="ti-eye" />Order Details</template>
+                  <div class="form-group row">
+                    <div class="col-sm-3">
+                      <h6>General Info</h6>
+                    </div>
+                    <div class="col-sm-6">
+                      {{ order }}
+                    </div>
+                  </div>
+                </b-tab>
+                <!-- End Info Tab -->
+
+                <b-tab>
+                  <template slot="title"> <i class="ti-menu-alt" /> Shipping Information </template>
+                  <InputControl :v-model="editedOrder.trackingNumber" title="Tracking Number" />
+                </b-tab>
+                <b-tab>
+                  <template slot="title"> <i class="ti-file" /> Notes </template>
+                  <CKEditor
+                    v-model="editedOrder.notes"
+                    :body="editedOrder.notes"
+                    :image-folder="targetFolder"
+                    title="Notes"
+                  />
+                </b-tab>
+                <hr />
+                <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
+                  Save
+                </b-btn>
+                <b-btn variant="light" @click="onCancelEdit">
+                  Cancel
+                </b-btn>
+              </b-tabs>
+            </b-form>
           </div>
         </div>
       </div>
@@ -29,6 +68,9 @@ export default {
   computed: {
     dateFormat() {
       return moments.dateFormat
+    },
+    targetFolder() {
+      return `artists/${this.order.id}`
     },
   },
   created() {
