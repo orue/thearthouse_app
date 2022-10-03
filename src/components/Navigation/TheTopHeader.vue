@@ -64,7 +64,7 @@ export default {
       return this.$nuxt.context.route.fullPath || ""
     },
     cmsPath() {
-      if (this.currentPath.includes("cms")) return undefined
+      if (this.currentPath.includes("cms")) return ""
       const pathParts = this.currentPath.split("/")
       if (pathParts[1] == "artists") {
         const artistSlug = pathParts[2]

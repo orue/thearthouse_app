@@ -4,25 +4,7 @@
       <div class="col-10 grid-margin">
         <div class="card">
           <div class="card-body">
-            <h3 class="card-title">
-              order {{ orderId }}
-            </h3>
-            <div class="d-lg-flex justify-content-start">
-              <div class="mt-3 mt-lg-0">
-                <b-img :key="editedOrder.thumbUrl" :src="editedOrder.thumbUrl" class="exhibition-img-profile" />
-              </div>
-              <div class="exhibition-title">
-                <p class="mt-3 mt-lg-0">Event Dates: {{ eventDates[0] }} - {{ eventDates[1] }}</p>
-                <div class="d-flex align-items-center">
-                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0">{{ editedOrder.title }}</h3>
-                </div>
-              </div>
-            </div>
-            <hr />
-            <b-form @submit.prevent="onSave">
-                <b-btn variant="light" @click="onCancelEdit">Cancel</b-btn>
-
-            </b-form>
+            hello world
           </div>
         </div>
       </div>
@@ -31,26 +13,13 @@
 </template>
 
 <script>
-import InputControl from "@/components/UI/InputControl"
-import CKEditor from "@/components/UI/CKEditor"
 const moments = require("@/mixins/moments").default
 
 export default {
-  layout: "dashboard",
   name: "OrderForm",
-
-  components: {
-    InputControl,
-    CKEditor,
-  },
-
   props: {
-    coverImageAction: { type: String, required: true },
     order: { type: Object, required: true },
-    allArtworks: { type: Array, required: true },
-
   },
-
   data() {
     return {
       editedOrder: { ...this.order },

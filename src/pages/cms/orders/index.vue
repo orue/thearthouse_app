@@ -7,7 +7,6 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
 import OrdersTable from "@/components/cms/orders/OrdersTable"
 import CMSTableHeader from "@/components/cms/CMSTableHeader"
 

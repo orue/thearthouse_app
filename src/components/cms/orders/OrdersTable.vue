@@ -40,9 +40,9 @@
               </template>
               <template v-slot:cell(action)="data">
                 <button class="btn btn btn-success btn-icon btn-secondary">
-                  <a target="_blank" :href="data.item.stripeUrl">
+                  <nuxt-link :to="data.item.orderUrl">
                     <i class="fas fa-eye" />
-                  </a>
+                  </nuxt-link>
                 </button>
               </template>
             </b-table>
