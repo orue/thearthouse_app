@@ -10,24 +10,34 @@
               <b-tabs content-class="mt-3" :lazy="true">
                 <!-- Info Tab -->
                 <b-tab active>
-                  <template slot="title"> <i class="ti-eye" />Order Details</template>
+                  <template slot="title"> <i class="ti-eye" />General Info</template>
                   <div class="form-group row">
-                    <div class="col-sm-3">
-                      <h6>General Info</h6>
-                    </div>
-                    <div class="col-sm-6">
-                      {{ order }}
-                    </div>
+                    <div class="col-sm-6">id: {{ order.id }}</div>
+                    <div class="col-sm-6">userId: {{ order.userId }}</div>
+
+                    <hr />
+                    <div class="col-sm-6">artwork: {{ order.artwork.title }} by {{ order.artwork.artistName }}</div>
+                    <div class="col-sm-6">image: {{ order.artwork.thumbUrl }}</div>
+
+                    <hr />
+                    <div class="col-sm-6">artworkPrice: {{ order.artworkPrice }}</div>
+                    <div class="col-sm-6">shippingPrice: {{ order.shippingPrice }}</div>
+                    <div class="col-sm-6">totalPrice: {{ order.totalPrice }}</div>
+                    <hr />
+                    <div class="col-sm-6">stripeUrl: {{ order.stripeUrl }}</div>
                   </div>
                 </b-tab>
                 <!-- End Info Tab -->
 
                 <b-tab>
                   <template slot="title"> <i class="ti-menu-alt" /> Shipping Information </template>
+
+                  <InputControl :v-model="editedOrder.shippingMethod" title="Shipping Method" />
+                  <Address :v-model="editedOrder.shippingAddress" />
+                  <InputControl :v-model="editedOrder.trackingCarrier" title="Carrier" />
                   <InputControl :v-model="editedOrder.trackingNumber" title="Tracking Number" />
-                </b-tab>
-                <b-tab>
-                  <template slot="title"> <i class="ti-file" /> Notes </template>
+                  <hr />
+                  Notes:
                   <CKEditor
                     v-model="editedOrder.notes"
                     :body="editedOrder.notes"
@@ -53,9 +63,17 @@
 
 <script>
 const moments = require("@/mixins/moments").default
+import InputControl from "@/components/UI/InputControl"
+import CKEditor from "@/components/UI/CKEditor"
+import Address from "@/components/UI/Address"
 
 export default {
   name: "OrderForm",
+  components: {
+    InputControl,
+    CKEditor,
+    Address,
+  },
   props: {
     order: { type: Object, required: true },
   },
@@ -63,6 +81,10 @@ export default {
     return {
       editedOrder: { ...this.order },
       saving: false,
+      shippingAddress: {
+        ...this.order.shippingAddress,
+        key: 1,
+      },
     }
   },
   computed: {
