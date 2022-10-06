@@ -38,7 +38,7 @@ export const actions = {
   },
   async fetchOrderById({ commit, state }, { orderId }) {
     await this.$axios
-      .get(`/orders/${orderId}`)
+      .get(`/cms/orders/${orderId}`)
       .then((res) => {
         const order = res.data
         commit("setOrder", order)
