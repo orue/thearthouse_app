@@ -21,8 +21,8 @@
             <hr />
             <b-form @submit.prevent="onSave">
               <b-tabs content-class="mt-3" :lazy="false">
-                <!-- Info Tab -->
-                <b-tab>
+                <!-- Start General Info Tab -->
+                <b-tab active>
                   <template slot="title"> <i class="ti-eye" />General Info</template>
                   <div class="form-group row">
                     <div class="col-sm-12">id: {{ order.id }}</div>
@@ -40,9 +40,10 @@
                     <div class="col-sm-12">stripeUrl: {{ order.stripeUrl }}</div>
                   </div>
                 </b-tab>
-                <!-- End Info Tab -->
+                <!-- End General Info Tab -->
 
-                <b-tab active>
+                <!-- Start Shipping Tab -->
+                <b-tab>
                   <template slot="title"> <i class="ti-menu-alt" /> Shipping Information </template>
 
                   <Address
@@ -53,18 +54,22 @@
                     @AddressValid="SetShippingAddressValid"
                   />
                   <hr />
+                  <h4 class="mb-3 text-primary">Tracking Info</h4>
                   <InputControl :v-model="editedOrder.shippingMethod" title="Shipping Method" />
                   <InputControl :v-model="editedOrder.trackingCarrier" title="Carrier" />
                   <InputControl :v-model="editedOrder.trackingNumber" title="Tracking Number" />
                   <hr />
-                  Notes:
+                  <h4 class="mb-3 text-primary">Shipping Notes</h4>
                   <CKEditor
                     v-model="editedOrder.notes"
                     :body="editedOrder.notes"
                     :image-folder="targetFolder"
                     title="Notes"
+                    placeholder="Optional notes for this order"
                   />
                 </b-tab>
+                <!-- End Shipping Tab -->
+
                 <hr />
                 <b-btn variant="success" :disabled="saving" class="mr-2" type="submit">
                   Save
@@ -101,10 +106,7 @@ export default {
     return {
       editedOrder: { ...this.order, emailSent: false },
       saving: false,
-      shippingAddress: {
-        ...this.order.shippingAddress,
-        key: 1,
-      },
+      shippingAddress: {},
       shippingAddressValid: true,
     }
   },
@@ -118,6 +120,12 @@ export default {
   },
   created() {
     if (this.order.orderDate) this.orderDate = moments.ToDateTimeString(this.orderDate)
+  },
+  mounted() {
+    this.shippingAddress = {
+      ...this.order.shippingAddress,
+      key: 1,
+    }
   },
   methods: {
     async onSave() {
