@@ -4,36 +4,56 @@
       <div class="col-10 grid-margin">
         <div class="card">
           <div class="card-body">
-            <h2 class="card-title">Order Details - {{ order.id }}</h2>
+            <div class="d-lg-flex justify-content-start">
+              <div class="mt-3 mt-lg-0">
+                <b-img thumbnail rounded="0" :src="order.artwork.thumbUrl" class="cms-img-artwork" />
+              </div>
+              <div class="pl-1">
+                <h6 class="mt-3 mt-lg-0">Order {{ order.id }}</h6>
+                <div class="d-flex align-items-center">
+                  <h3 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pt-2">{{ order.artwork.title }}</h3>
+                </div>
+                <div class="d-flex align-items-center">
+                  <h4 class="mb-0 mr-2 text-muted mt-3 mt-lg-0 pub-year">{{ order.artwork.artistName }}</h4>
+                </div>
+              </div>
+            </div>
             <hr />
             <b-form @submit.prevent="onSave">
-              <b-tabs content-class="mt-3" :lazy="true">
+              <b-tabs content-class="mt-3" :lazy="false">
                 <!-- Info Tab -->
-                <b-tab active>
+                <b-tab>
                   <template slot="title"> <i class="ti-eye" />General Info</template>
                   <div class="form-group row">
-                    <div class="col-sm-6">id: {{ order.id }}</div>
-                    <div class="col-sm-6">userId: {{ order.userId }}</div>
+                    <div class="col-sm-12">id: {{ order.id }}</div>
+                    <div class="col-sm-12">userId: {{ order.userId }}</div>
 
                     <hr />
-                    <div class="col-sm-6">artwork: {{ order.artwork.title }} by {{ order.artwork.artistName }}</div>
-                    <div class="col-sm-6">image: {{ order.artwork.thumbUrl }}</div>
+                    <div class="col-sm-12">artwork: {{ order.artwork.title }} by {{ order.artwork.artistName }}</div>
+                    <div class="col-sm-12">image: {{ order.artwork.thumbUrl }}</div>
 
                     <hr />
-                    <div class="col-sm-6">artworkPrice: {{ order.artworkPrice }}</div>
-                    <div class="col-sm-6">shippingPrice: {{ order.shippingPrice }}</div>
-                    <div class="col-sm-6">totalPrice: {{ order.totalPrice }}</div>
+                    <div class="col-sm-12">artworkPrice: {{ order.artworkPrice }}</div>
+                    <div class="col-sm-12">shippingPrice: {{ order.shippingPrice }}</div>
+                    <div class="col-sm-12">totalPrice: {{ order.totalPrice }}</div>
                     <hr />
-                    <div class="col-sm-6">stripeUrl: {{ order.stripeUrl }}</div>
+                    <div class="col-sm-12">stripeUrl: {{ order.stripeUrl }}</div>
                   </div>
                 </b-tab>
                 <!-- End Info Tab -->
 
-                <b-tab>
+                <b-tab active>
                   <template slot="title"> <i class="ti-menu-alt" /> Shipping Information </template>
 
+                  <Address
+                    :key="shippingAddress.key"
+                    :v-model="shippingAddress"
+                    :initial-value="shippingAddress"
+                    title="Shipping Address"
+                    @AddressValid="SetShippingAddressValid"
+                  />
+                  <hr />
                   <InputControl :v-model="editedOrder.shippingMethod" title="Shipping Method" />
-                  <Address :v-model="editedOrder.shippingAddress" />
                   <InputControl :v-model="editedOrder.trackingCarrier" title="Carrier" />
                   <InputControl :v-model="editedOrder.trackingNumber" title="Tracking Number" />
                   <hr />
@@ -79,12 +99,13 @@ export default {
   },
   data() {
     return {
-      editedOrder: { ...this.order },
+      editedOrder: { ...this.order, emailSent: false },
       saving: false,
       shippingAddress: {
         ...this.order.shippingAddress,
         key: 1,
       },
+      shippingAddressValid: true,
     }
   },
   computed: {
@@ -111,6 +132,9 @@ export default {
         this.$snotify.error(error.message, { timeout: 3000 })
       }
       this.saving = false
+    },
+    SetShippingAddressValid(newValue) {
+      this.shippingAddressValid = newValue
     },
     onCancelEdit() {
       this.$emit("cancelEdit", this.editedOrder)
