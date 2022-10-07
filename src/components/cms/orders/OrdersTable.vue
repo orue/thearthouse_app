@@ -86,7 +86,7 @@ export default {
     }
   },
   computed: {
-    ...mapGetters("cms/dashboard", ["orders"]),
+    ...mapGetters("cms/orders", ["orders"]),
     rows() {
       return this.orders.length
     },

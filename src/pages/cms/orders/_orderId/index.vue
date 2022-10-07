@@ -11,12 +11,12 @@ export default {
   components: { OrderForm },
 
   async fetch({ store, params }) {
-    await store.dispatch("cms/dashboard/fetchOrderById", { orderId: params.orderId })
+    await store.dispatch("cms/orders/fetchOrderById", { orderId: params.orderId })
   },
 
   computed: {
     ...mapGetters({
-      order: "cms/dashboard/order",
+      order: "cms/orders/order",
     }),
     referrer() {
       if (this.$nuxt.context.from && this.$nuxt.context.from.fullPath) return this.$nuxt.context.from.fullPath

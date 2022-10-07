@@ -15,7 +15,7 @@ export default {
   components: { OrdersTable, CMSTableHeader },
   layout: "dashboard",
   async middleware({ store }) {
-    await store.dispatch("cms/dashboard/fetchOrders")
+    await store.dispatch("cms/orders/fetchOrders")
   },
 }
 </script>
