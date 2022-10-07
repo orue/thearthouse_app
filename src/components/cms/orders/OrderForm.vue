@@ -55,14 +55,14 @@
                   />
                   <hr />
                   <h4 class="mb-3 text-primary">Tracking Info</h4>
-                  <InputControl v-model="editedOrder.shippingMethod" title="Shipping Method" />
-                  <InputControl v-model="editedOrder.trackingCarrier" title="Carrier" />
-                  <InputControl v-model="editedOrder.trackingNumber" title="Tracking Number" />
+                  <InputControl v-model="editedOrder.shipping.shippingMethod" title="Shipping Method" />
+                  <InputControl v-model="editedOrder.shipping.carrier" title="Carrier" />
+                  <InputControl v-model="editedOrder.shipping.trackingNumber" title="Tracking Number" />
                   <hr />
                   <h4 class="mb-3 text-primary">Shipping Notes</h4>
                   <CKEditor
-                    v-model="editedOrder.notes"
-                    :body="editedOrder.notes"
+                    v-model="editedOrder.shipping.notes"
+                    :body="editedOrder.shipping.notes"
                     :image-folder="targetFolder"
                     title="Notes"
                     placeholder="Optional notes for this order"
@@ -120,6 +120,12 @@ export default {
   },
   created() {
     if (this.order.orderDate) this.orderDate = moments.ToDateTimeString(this.orderDate)
+    this.editedOrder.shipping = this.editedOrder.shipping || {
+      shippingMethod: "",
+      carrier: "",
+      trackingNumber: "",
+      notes: "",
+    }
   },
   mounted() {
     this.shippingAddress = {
