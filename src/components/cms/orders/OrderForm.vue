@@ -48,16 +48,16 @@
 
                   <Address
                     :key="shippingAddress.key"
-                    :v-model="shippingAddress"
+                    v-model="shippingAddress"
                     :initial-value="shippingAddress"
                     title="Shipping Address"
                     @AddressValid="SetShippingAddressValid"
                   />
                   <hr />
                   <h4 class="mb-3 text-primary">Tracking Info</h4>
-                  <InputControl :v-model="editedOrder.shippingMethod" title="Shipping Method" />
-                  <InputControl :v-model="editedOrder.trackingCarrier" title="Carrier" />
-                  <InputControl :v-model="editedOrder.trackingNumber" title="Tracking Number" />
+                  <InputControl v-model="editedOrder.shippingMethod" title="Shipping Method" />
+                  <InputControl v-model="editedOrder.trackingCarrier" title="Carrier" />
+                  <InputControl v-model="editedOrder.trackingNumber" title="Tracking Number" />
                   <hr />
                   <h4 class="mb-3 text-primary">Shipping Notes</h4>
                   <CKEditor
@@ -131,7 +131,7 @@ export default {
     async onSave() {
       this.saving = true
       try {
-        await this.$store.dispatch("store/cms/orders/patchOrder", {
+        await this.$store.dispatch("cms/orders/patchOrder", {
           ...this.editedOrder,
           orderDate: moments.LocalToUTCTime(this.order.orderDate),
         })

@@ -47,7 +47,7 @@ export const actions = {
       .catch((error) => Promise.reject(error))
   },
   async patchOrder({ commit, state }, order) {
-    return this.$axios.patch(`/cms/order/${order.id}`, order).then((res) => {
+    return this.$axios.patch(`/cms/orders/${order.id}`, order).then((res) => {
       commit("setOrder", { ...order })
       return state.order
     })
