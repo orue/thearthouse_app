@@ -19,9 +19,7 @@
               :sort-compare="customSortCompare"
             >
               <template v-slot:cell(id)="data">
-                <a :href="data.item.orderUrl" class="text-primary">
-                  {{ data.item.id }}
-                </a>
+                {{ data.item.id }}
               </template>
 
               <template v-slot:cell(dateCompleted)="data">
@@ -40,6 +38,16 @@
 
                   {{ data.item.artwork.title }}
                 </nuxt-link>
+              </template>
+
+              <template v-slot:cell(shippingEmailSent)="data">
+                <span class="title">
+                  {{ data.item.shippingEmailSent ? "yes" : "no" }}
+                </span>
+              </template>
+
+              <template v-slot:cell(trackingNumber)="data">
+                {{ data.item.trackingNumber }}
               </template>
 
               <template v-slot:cell(action)="data">
@@ -90,6 +98,8 @@ export default {
         { key: "artistName", label: "Artist", sortable: true },
         { key: "id", label: "Order Id", sortable: true },
         { key: "dateCompleted", sortable: true },
+        { key: "trackingNumber", sortable: true },
+        { key: "shippingEmailSent", sortable: true },
         { key: "action", sortable: false },
       ],
     }

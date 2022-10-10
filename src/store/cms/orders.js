@@ -52,6 +52,9 @@ export const actions = {
       return state.order
     })
   },
+  async sendOrderStatusEmail({ commit, state }, orderId) {
+    await this.$axios.post(`/cms/orders/${orderId}/sendEmail`)
+  },
 }
 
 export const mutations = {

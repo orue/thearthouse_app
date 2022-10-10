@@ -7,6 +7,7 @@ import { mapGetters } from "vuex"
 import OrderForm from "@/components/cms/orders/OrderForm"
 
 export default {
+  name: "CMSOrderPage",
   layout: "dashboard",
   components: { OrderForm },
 
