@@ -19,18 +19,21 @@
               :sort-compare="customSortCompare"
             >
               <template v-slot:cell(id)="data">
-                <a :href="data.item.stripeUrl" target="_blank" class="text-primary">
+                <a :href="data.item.orderUrl" class="text-primary">
                   {{ data.item.id }}
                 </a>
               </template>
+
               <template v-slot:cell(dateCompleted)="data">
                 {{ data.item.dateCompleted | formatDateTime }}
               </template>
+
               <template v-slot:cell(artistName)="data">
                 <nuxt-link :to="`/cms/artists/${data.item.artwork.artistSlug}/edit`" class="text-primary">
                   {{ data.item.artwork.artistName }}
                 </nuxt-link>
               </template>
+
               <template v-slot:cell(artwork)="data">
                 <nuxt-link :to="data.item.artwork.url" class="text-primary">
                   <b-img float rounded="0" :src="data.item.artwork.thumbUrl" />
@@ -38,11 +41,17 @@
                   {{ data.item.artwork.title }}
                 </nuxt-link>
               </template>
+
               <template v-slot:cell(action)="data">
                 <button class="btn btn btn-success btn-icon btn-secondary">
                   <nuxt-link :to="data.item.orderUrl">
                     <i class="fas fa-eye" />
                   </nuxt-link>
+                </button>
+                <button class="btn btn btn-blue">
+                  <a target="_blank" :href="data.item.stripeUrl">
+                    <b-img src="@/static/stripe_logo.png" alt="s" />
+                  </a>
                 </button>
               </template>
             </b-table>
@@ -78,8 +87,8 @@ export default {
       sortable: true,
       fields: [
         { key: "artwork", sortable: true },
+        { key: "artistName", label: "Artist", sortable: true },
         { key: "id", label: "Order Id", sortable: true },
-        { key: "artistName", sortable: true },
         { key: "dateCompleted", sortable: true },
         { key: "action", sortable: false },
       ],
@@ -112,8 +121,8 @@ a:visited {
 }
 .table td img {
   object-fit: contain;
-  height: 80px;
-  width: 80px;
+  height: 42px;
+  width: 42px;
   border-radius: 100%;
 }
 i {
