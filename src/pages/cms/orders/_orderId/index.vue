@@ -28,5 +28,10 @@ export default {
       this.$router.push(this.referrer)
     },
   },
+  head() {
+    return {
+      title: "CMS Order - The Art House Gallery",
+    }
+  },
 }
 </script>

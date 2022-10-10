@@ -17,5 +17,10 @@ export default {
   async middleware({ store }) {
     await store.dispatch("cms/orders/fetchOrders")
   },
+  head() {
+    return {
+      title: "CMS Orders - The Art House Gallery",
+    }
+  },
 }
 </script>
