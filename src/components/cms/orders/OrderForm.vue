@@ -87,14 +87,15 @@
                 <!-- Start Shipping Tab -->
                 <b-tab>
                   <template slot="title"> <i class="ti-package" /> Shipping Information </template>
-
-                  <Address
-                    :key="shippingAddress.key"
-                    v-model="shippingAddress"
-                    :initial-value="shippingAddress"
-                    title="Shipping Address"
-                    @AddressValid="SetShippingAddressValid"
-                  />
+                  <client-only>
+                    <Address
+                      :key="shippingAddress.key"
+                      v-model="shippingAddress"
+                      :initial-value="shippingAddress"
+                      title="Shipping Address"
+                      @AddressValid="SetShippingAddressValid"
+                    />
+                  </client-only>
                   <hr />
                   <h4 class="mb-3 text-primary">Tracking Info</h4>
                   <InputControl v-model="shipping.shippingMethod" title="Shipping Method" />
