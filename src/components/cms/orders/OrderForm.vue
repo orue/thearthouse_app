@@ -102,7 +102,7 @@
                   <InputControl v-model="shipping.carrier" title="Carrier" />
                   <InputControl v-model="shipping.trackingNumber" title="Tracking Number" />
                   <hr />
-                  <h4 class="mb-3 text-primary">Shipping Notes</h4>
+                  <h4 class="mb-3 text-primary">Shipping Notes (not included in email)</h4>
                   <CKEditor
                     v-model="shipping.notes"
                     :body="shipping.notes"
@@ -110,8 +110,8 @@
                     title="Notes"
                     placeholder="Optional notes for this order"
                   />
-                  <b-btn variant="primary" :disabled="!enableSendEmail" @click="sendEmail">
-                    Send Email
+                  <b-btn variant="primary mt-4" :disabled="!enableSendEmail" @click="sendEmail">
+                    {{ sendEmailMessage }}
                   </b-btn>
                 </b-tab>
                 <!-- End Shipping Tab -->
@@ -152,7 +152,7 @@ export default {
   },
   data() {
     return {
-      editedOrder: { ...this.order, emailSent: false },
+      editedOrder: { ...this.order },
       editedUser: { ...(this.order || {}).user },
       saving: false,
       shipping: {},
@@ -170,6 +170,12 @@ export default {
     enableSendEmail() {
       const orderShipping = this.order.shipping || {}
       return orderShipping.trackingNumber > "" && orderShipping.carrier > "" && this.shipping.dateEmailed == undefined
+    },
+    sendEmailMessage() {
+      if (this.shipping.dateEmailed) {
+        const dateEmailed = moments.ToDateTimeString(this.shipping.dateEmailed)
+        return `email sent ${dateEmailed}`
+      } else return "Send Email"
     },
   },
   created() {
@@ -220,17 +226,9 @@ export default {
 }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .ck-editor__editable:not(.ck-editor__nested-editable) {
-  min-height: 400px;
-}
-
-.exhibition-img-profile {
-  width: 130px;
-  height: 130px;
-  object-fit: contain;
-}
-.exhibition-title {
-  padding: 0 0 0 1rem;
+  min-height: 200px;
+  height: 200px;
 }
 </style>
