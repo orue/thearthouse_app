@@ -5,6 +5,7 @@
         <b-form-input
           :value="value"
           :placeholder="placeholder"
+          :disabled="disabled"
           @keydown.enter.prevent="() => {}"
           @input="$emit('input', $event)"
         />
@@ -39,6 +40,13 @@ export default {
       required: false,
       default() {
         return ""
+      },
+    },
+    disabled: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
       },
     },
   },
