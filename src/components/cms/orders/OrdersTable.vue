@@ -42,7 +42,7 @@
 
               <template v-slot:cell(shippingEmailSent)="data">
                 <span class="title">
-                  {{ data.item.shippingEmailSent ? "yes" : "no" }}
+                  {{ data.item.emailSent }}
                 </span>
               </template>
 
@@ -99,7 +99,7 @@ export default {
         { key: "id", label: "Order Id", sortable: true },
         { key: "dateCompleted", sortable: true },
         { key: "trackingNumber", sortable: true },
-        { key: "shippingEmailSent", sortable: true },
+        { key: "emailSent", sortable: true },
         { key: "action", sortable: false },
       ],
     }

@@ -83,7 +83,9 @@ export const getters = {
     return state.metrics
   },
   orders(state) {
-    return state.orders
+    return state.orders.map((o) => {
+      return { ...o, emailSent: o.dateEmailed !== undefined ? "yes" : "no" }
+    })
   },
   followers(state) {
     return state.followers
