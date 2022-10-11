@@ -30,14 +30,11 @@
                     </div>
 
                     <div class="col-sm-6">
-                      <InputControl v-model="order.id" title="Order Id" :disabled="false" />
-                      <InputControl v-model="order.userId" title="User Id" :disabled="false" />
-
-                      <hr />
+                      <InputControl v-model="order.id" title="Order Id" :disabled="true" />
                       <InputControl
                         :value="`${order.artwork.title} by ${order.artwork.artistName}`"
                         title="Artwork"
-                        :disabled="false"
+                        :disabled="true"
                       />
 
                       <hr />
@@ -58,9 +55,9 @@
                       <h6>Pricing</h6>
                     </div>
                     <div class="col-sm-6">
-                      <InputControl :value="order.artworkPrice.toString()" title="Artwork Price" :disabled="false" />
-                      <InputControl :value="order.shippingPrice.toString()" title="Shipping Price" :disabled="false" />
-                      <InputControl :value="order.totalPrice.toString()" title="Total Price" :disabled="false" />
+                      <InputControl :value="order.artworkPrice.toString()" title="Artwork Price" :disabled="true" />
+                      <InputControl :value="order.shippingPrice.toString()" title="Shipping Price" :disabled="true" />
+                      <InputControl :value="order.totalPrice.toString()" title="Total Price" :disabled="true" />
 
                       <hr />
                       stripeUrl: <a class="text-primary" target="_blank" :href="order.stripeUrl">{{ order.stripeUrl }} </a>
@@ -69,9 +66,27 @@
                 </b-tab>
                 <!-- End General Info Tab -->
 
+                <!-- Start User Info Tab -->
+                <b-tab>
+                  <template slot="title"> <i class="ti-face-smile" />User Info</template>
+                  <div class="form-group row">
+                    <div class="col-sm-3">
+                      <h6>User Contact Info</h6>
+                    </div>
+
+                    <div class="col-sm-6">
+                      <InputControl v-model="order.userId" title="User Id" :disabled="true" />
+                      <InputControl v-model="editedUser.name" title="Name" :disabled="true" />
+                      <InputControl v-model="editedUser.email" title="Email" :disabled="true" />
+                      <InputControl v-model="editedUser.phone" title="Phone" :disabled="true" />
+                    </div>
+                  </div>
+                </b-tab>
+                <!-- End User Info Tab -->
+
                 <!-- Start Shipping Tab -->
                 <b-tab>
-                  <template slot="title"> <i class="ti-menu-alt" /> Shipping Information </template>
+                  <template slot="title"> <i class="ti-package" /> Shipping Information </template>
 
                   <Address
                     :key="shippingAddress.key"
@@ -125,6 +140,7 @@ import Address from "@/components/UI/Address"
 
 export default {
   name: "OrderForm",
+  layout: "dashboard",
   components: {
     InputControl,
     CKEditor,
@@ -136,6 +152,7 @@ export default {
   data() {
     return {
       editedOrder: { ...this.order, emailSent: false },
+      editedUser: { ...(this.order || {}).user },
       saving: false,
       shipping: {},
       shippingAddress: {},
@@ -150,9 +167,8 @@ export default {
       return `artists/${this.order.id}`
     },
     enableSendEmail() {
-      return (
-        this.order.shipping.trackingNumber > "" && this.order.shipping.carrier > "" && this.shipping.dateEmailed == undefined
-      )
+      const orderShipping = this.order.shipping || {}
+      return orderShipping.trackingNumber > "" && orderShipping.carrier > "" && this.shipping.dateEmailed == undefined
     },
   },
   created() {
@@ -193,7 +209,7 @@ export default {
     },
     async sendEmail() {
       try {
-        await this.$store.dispatch("cms/orders/sendOrderStatusEmail", this.order)
+        await this.$store.dispatch("cms/orders/sendOrderStatusEmail", this.order.id)
         this.$snotify.success("Email Sent")
       } catch (error) {
         this.$snotify.error(error.response.data)
