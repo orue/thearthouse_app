@@ -36,8 +36,14 @@ export default {
     ...mapGetters("orders", ["order"]),
   },
   async middleware({ store, redirect, params, query }) {
+    const storedOrder = store.state.orders.order
     const orderId = query.orderId
-    await store.dispatch("orders/fetchOrder", orderId)
+    if (storedOrder && storedOrder.id) return
+
+    if (orderId !== undefined) {
+      console.log("fetching order")
+      await store.dispatch("orders/fetchOrder", orderId)
+    }
   },
   async mounted() {
     if (this.order.id === undefined) {
