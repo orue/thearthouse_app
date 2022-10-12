@@ -30,7 +30,7 @@
     "vue-social-sharing": "^3.0.4",
     "vuejs-paginate": "^2.1.0",
     "vuelidate": "^0.7.5",
-    "moment-timezone": "^0.5.33"
+    "moment-timezone": "^0.5.35"
   },
   "devDependencies": {
     "firebase-functions-test": "^0.1.6"
