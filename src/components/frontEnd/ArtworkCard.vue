@@ -49,6 +49,7 @@ export default {
   computed: {
     isForSale() {
       const price = this.artwork.price
+      if (this.artwork.salesFlag == undefined) return false
       if (["not for sale", "sold", "contact gallery"].includes(this.artwork.salesFlag.toLowerCase())) return false
       else if (price == undefined || price == null || price == "0" || price == "") return false
       else return true

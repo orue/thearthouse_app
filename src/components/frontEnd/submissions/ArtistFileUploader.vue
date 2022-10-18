@@ -78,7 +78,7 @@ export default {
         },
         false
       )
-      const fireStorage = require("firebase/app").storage()
+      const fireStorage = this.$fire.storage
       const uploadTask = fireStorage.ref().child(targetFilePath).put(file, metadata)
 
       const fileBaseUrl = process.env.fileBaseUrl

@@ -143,7 +143,7 @@ export default {
     },
     async downloadFile(targetUrl) {
       const targetFileName = targetUrl.split("/").pop()
-      const fireStorage = require("firebase/app").storage()
+      const fireStorage = this.$fire.storage()
       const fileRef = fireStorage.ref().child(targetUrl)
 
       const url = await fileRef.getDownloadURL()
