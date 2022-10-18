@@ -3,8 +3,15 @@
 > The Art House Gallery
 
 ---
-## Build Setup
+## Requirements
 
+package.json script use `firebase-tools` being installed globally: 
+
+```bash
+npm install -g firebase-tools@8.10.0
+```
+
+## Build Setup
 
 ```bash
 # install dependencies
@@ -55,3 +62,5 @@ $ yarn deploy:dev
      - runs `firebase deploy --only hosting && firebase deploy --only functions:nuxtssr`
      - deploys the files in the "public" folder
      - use the `only` flag because without it, the deploy would overwrite functions that get deployed by the api
+
+
