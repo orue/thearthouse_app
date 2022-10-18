@@ -131,7 +131,7 @@ export default {
     // const editor = ckeditor.editor
     // const defaultConfig = editor.defaultConfig
     // this.toolbarItems = Array.from(defaultConfig.toolbar.items)
-    // this.fireStore = this.$fireStorage
+    // this.fireStore = this.$fire.storage
     // this.editorConfig.extraValues.imageFolder = this.imageFolder
   },
   methods: {
