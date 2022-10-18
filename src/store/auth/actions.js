@@ -127,14 +127,14 @@ export default {
   },
 
   async loginWithGoogle() {
-    const authObj = this.$fire.authObj
-    var googleProvider = new authObj.GoogleAuthProvider()
+    const providerClass = this.$fireModule.auth.GoogleAuthProvider
+    var googleProvider = new providerClass()
     await this.dispatch("auth/loginWithCredentials", googleProvider)
   },
 
   async loginWithFacebook() {
-    const authObj = this.$fire.authObj
-    var facebookProvider = new authObj.FacebookAuthProvider()
+    const providerClass = this.$fireModule.auth.FacebookAuthProvider
+    var facebookProvider = new providerClass()
     await this.dispatch("auth/loginWithCredentials", facebookProvider)
   },
 
