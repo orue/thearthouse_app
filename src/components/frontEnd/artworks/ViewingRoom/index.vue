@@ -264,7 +264,7 @@ export default {
       this.loadingImage = false
     },
     async downloadImage(targetImageUrl, targetImageName) {
-      const fireStorage = require("firebase/app").storage()
+      const fireStorage = this.$fire.storage
       const fileRef = fireStorage.ref().child(targetImageUrl)
       fileRef
         .getDownloadURL()
