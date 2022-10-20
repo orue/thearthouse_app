@@ -4,6 +4,10 @@
   "description": "The Art House Gallery",
   "author": "Carlos Orue",
   "private": true,
+  "engines": {
+    "node": "14",
+    "npm": "8"
+  },  
   "scripts": {
     "clean:public": "rimraf \"public/**/*.*!(md)\" && rimraf \"public/_nuxt\"",
     "clean:functions": "rimraf \"functions/node_modules\" && rimraf \"functions/.nuxt\"",
@@ -12,8 +16,6 @@
     "copy:nuxt": "mkdir -p public && mkdir -p public/_nuxt && cp -r functions/.nuxt/dist/* public/_nuxt",
     "copy:static": "cp -r src/static/* public",
     "copy": "yarn copy:nuxt && yarn copy:static",
-    "lint": "eslint --ext .js,.vue --ignore-path .gitignore .",
-    "lintfix": "eslint --fix --ext .js,.vue --ignore-path .gitignore .",
     "use:dev": "cp dev.env .env && firebase use dev",
     "use:prod": "cp prod.env .env && firebase use prod",
     "use:local": "cp local.env .env && firebase use dev",
@@ -33,21 +35,7 @@
     "deploy:prod": "yarn use:prod && firebase deploy --only hosting && firebase deploy --only functions:nuxtssr",
     "start:firebase": "firebase serve --only functions,hosting",
     "start:dev": "firebase use dev && firebase serve --only functions,hosting",
-    "start:prod": "firebase use prod && firebase serve --only functions,hosting",
-    "winlocal": "yarn clean && xcopy local.env .env /Y && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
-    "windev": "yarn clean && yarn winuse:dev && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
-    "wintest": "yarn clean && yarn winuse:test && cross-env NODE_ENV=development nodemon src/server/index.js --watch server",
-    "wincopy": "yarn wincopy:nuxt && yarn wincopy:static",
-    "wincopy:nuxt": "xcopy \"functions\\.nuxt\\dist\\*\" \"public\\_nuxt\\\" /E /Y",
-    "wincopy:static": "xcopy \"src\\static\\*\" \"public\\\" /E /Y",
-    "winbuild:dev": "yarn winuse:dev && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy:dev": "yarn winuse:dev && firebase deploy --only functions:nuxtssr && firebase deploy --only hosting",
-    "winbuild+deploy:dev": "taskkill /f /im code.exe && yarn winbuild:dev && yarn windeploy:dev && code .",
-    "winbuild:prod": "yarn winuse:prod && yarn clean && yarn build && yarn wincopy && cd functions && npm install",
-    "windeploy:prod": "yarn winuse:prod && firebase deploy --only functions:nuxtssr && firebase deploy --only hosting",
-    "winuse:dev": "xcopy dev.env .env /Y && firebase use dev",
-    "winuse:test": "xcopy test.env .env /Y && firebase use test",
-    "winuse:prod": "xcopy prod.env .env /Y && firebase use prod"
+    "start:prod": "firebase use prod && firebase serve --only functions,hosting"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-vue": "^1.0.1",
