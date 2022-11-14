@@ -2,14 +2,37 @@
 
 > The Art House Gallery
 
+repos: 
+
+| repo | description | url | 
+| ---- | ----------- | --- |
+| thearthouse_app | Nuxtjs front end | https://github.com/orue/thearthouse_app | 
+| thearthouse_api | express back end | https://github.com/mrreband/thearthouse_api | 
+| gallery_email | email templates |  https://github.com/orue/gallery-email | 
+| arthouse-resources | utilities for management | https://github.com/mrreband/arthouse-resources |
+
 ---
 ## Requirements
 
-package.json script use `firebase-tools` being installed globally: 
+package.json script use `firebase-tools` being installed globally. 
 
 ```bash
+# install firebase-tools cli
 npm install -g firebase-tools@8.10.0
+
+# after installing, login to your firebase account
+firebase login
 ```
+
+package scripts use bash scripting -- for windows machines, set your default script shell to a bash executable (e.g. git bash)
+
+```bash
+npm config set script-shell "C:\\Program Files\\git\\bin\\bash.exe"
+```
+
+package scripts use `yarn` at the root level but `npm` inside the functions folder
+
+---
 
 ## Build Setup
 
@@ -62,5 +85,4 @@ $ yarn deploy:dev
      - runs `firebase deploy --only hosting && firebase deploy --only functions:nuxtssr`
      - deploys the files in the "public" folder
      - use the `only` flag because without it, the deploy would overwrite functions that get deployed by the api
-
 
