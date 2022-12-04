@@ -303,6 +303,8 @@ export default {
       this.saving = true
       try {
         this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
+        this.editedArtist.coverImageUrl = this.coverImage.imageUrl
+
         await this.$store.dispatch("cms/artworks/updateArtworkOrder", {
           artistId: this.editedArtist.id,
           artworks: this.publishedArtworks,
@@ -328,9 +330,6 @@ export default {
     },
     onCancelNew() {
       this.$emit("cancelNew", this.editedArtist)
-    },
-    updateSelectedFileUrl: function (url) {
-      this.editedArtist.coverImageUrl = url
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url

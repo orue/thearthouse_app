@@ -115,6 +115,23 @@
             <div v-show="!editedUser.savedArtworks">
               <p>All artworks that you favorite will appear here.</p>
             </div>
+
+            <hr />
+            <div>
+              <h4 class="text-primary py-2">Saved Events</h4>
+              <div class="row">
+                <div
+                  v-for="event in editedUser.savedEvents"
+                  :key="event.id"
+                  class="col-lg-4 col-md-4 d-flex align-items-stretch"
+                >
+                  <EventCard :event="event" />
+                </div>
+              </div>
+            </div>
+            <div v-show="!editedUser.savedArtworks">
+              <p>All artworks that you favorite will appear here.</p>
+            </div>
           </b-tab>
 
           <b-tab>
@@ -143,10 +160,11 @@ import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
 import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
 import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
 import ArtworkCard from "@/components/user/ArtworkCard.vue"
+import EventCard from "@/components/user/EventCard.vue"
 
 export default {
   name: "Profile",
-  components: { ChangeEmailModal, OrdersTable, OrderDetail, ArtworkCard, BreadCrumbs },
+  components: { ChangeEmailModal, OrdersTable, OrderDetail, ArtworkCard, EventCard, BreadCrumbs },
   data() {
     return {
       editedUser: { savedArtists: [], savedArtworks: [], orders: [] },

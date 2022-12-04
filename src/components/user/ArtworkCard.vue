@@ -8,15 +8,15 @@
       </div>
 
       <div class="blog-post-content">
-        <h5 v-show="artwork.artistName">
-          {{ artwork.artistName }}
-        </h5>
-
         <h3>
           <nuxt-link :to="artwork.url">
             {{ artwork.title }}
           </nuxt-link>
         </h3>
+
+        <h5 v-show="artwork.artistName">
+          {{ artwork.artistName }}
+        </h5>
       </div>
     </div>
   </div>
