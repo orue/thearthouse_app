@@ -52,7 +52,7 @@
     "cross-env": "^7.0.2",
     "dotenv": "^8.2.0",
     "dragula": "^3.7.2",
-    "express": "^4.17.1",
+    "express": "^4.17.3",
     "firebase": "^9.12.1",
     "firebaseui": "^4.5.0",
     "jquery": "^3.5.0",
