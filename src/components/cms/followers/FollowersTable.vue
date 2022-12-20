@@ -41,7 +41,7 @@
                 <FollowersDetailButtons
                   :url="data.item.url"
                   :title="data.item.name"
-                  :followers="data.item.followerEmails"
+                  :followers="data.item.followers"
                   @ShowFollowersDetail="ShowFollowersDetail"
                 />
               </template>
