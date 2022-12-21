@@ -117,7 +117,10 @@ export default {
       return `Export all ${this.itemType}s`
     },
     mainTitle() {
-      return this.itemType == "Artist" ? "Artist Followers" : "Saved Artworks"
+      if (this.itemType == "Artist") return "Artist Followers"
+      else if (this.itemType == "Artwork") return "Saved Artworks"
+      else if (this.itemType == "Event") return "Saved Events"
+      else return ""
     },
   },
   methods: {

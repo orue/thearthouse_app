@@ -48,4 +48,7 @@ export const getters = {
   savedArtworks(state) {
     return state.followers.savedArtworks
   },
+  savedEvents(state) {
+    return state.followers.savedEvents
+  },
 }

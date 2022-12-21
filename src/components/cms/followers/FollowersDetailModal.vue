@@ -84,7 +84,7 @@ export default {
     },
     exportPayload() {
       const payload = {}
-      const payloadKey = this.itemType == "Artist" ? "artistUrls" : "artworkUrls"
+      const payloadKey = this.itemType == "Artist" ? "artistUrls" : this.itemType == "Artwork" ? "artworkUrls" : "eventUrls"
       payload[payloadKey] = [this.url]
       return payload
     },
@@ -98,7 +98,7 @@ export default {
         await navigator.clipboard.writeText(this.clipboardText)
         this.copied = true
       } catch (error) {
-        this.$snotify.error(error.message) 
+        this.$snotify.error(error.message)
         console.error("error setting clipboard", { error })
       }
     },
