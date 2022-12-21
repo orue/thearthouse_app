@@ -41,7 +41,7 @@
                 <FollowersDetailButtons
                   :url="data.item.url"
                   :title="data.item.name"
-                  :followers="data.item.followerEmails"
+                  :followers="data.item.followers"
                   @ShowFollowersDetail="ShowFollowersDetail"
                 />
               </template>
@@ -117,7 +117,10 @@ export default {
       return `Export all ${this.itemType}s`
     },
     mainTitle() {
-      return this.itemType == "Artist" ? "Artist Followers" : "Saved Artworks"
+      if (this.itemType == "Artist") return "Artist Followers"
+      else if (this.itemType == "Artwork") return "Saved Artworks"
+      else if (this.itemType == "Event") return "Saved Events"
+      else return ""
     },
   },
   methods: {
@@ -143,7 +146,7 @@ export default {
     },
     async downloadFile(targetUrl) {
       const targetFileName = targetUrl.split("/").pop()
-      const fireStorage = this.$fire.storage()
+      const fireStorage = this.$fire.storage
       const fileRef = fireStorage.ref().child(targetUrl)
 
       const url = await fileRef.getDownloadURL()
@@ -157,6 +160,7 @@ export default {
 
       const link = document.getElementById("downloadLink")
       link.href = url
+      // link.setAttribute("Content-Disposition", `attachment; filename=${targetFileName}`)
       link.setAttribute("download", targetFileName)
       link.click()
     },

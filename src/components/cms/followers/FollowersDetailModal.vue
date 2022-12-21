@@ -15,9 +15,7 @@
         {{ itemType }} : {{ title }}
         <hr />
         <ul ref="followerList">
-          <li v-for="follower in followers" :key="follower">
-            {{ follower }}
-          </li>
+          <li v-for="follower in followers" :key="follower.email">{{ follower.name }}, {{ follower.email }}</li>
         </ul>
       </form>
 
@@ -64,11 +62,20 @@ export default {
     }
   },
   computed: {
+    followerStrings() {
+      return this.followers.map((f) => {
+        return `${f.name},${f.email}`
+      })
+    },
+    clipboardText() {
+      return ["Name,Email", ...this.followerStrings].join("\n")
+    },
     copyButtonVariant() {
       return this.copied == true ? "success" : "outline-success"
     },
     copyButtonText() {
-      return this.copied == true ? "Copied!" : "Copy to Clipboard"
+      return "Copy to Clipboard"
+      // return this.copied == true ? "Copied!" : "Copy to Clipboard"
     },
     exportButtonVariant() {
       return this.exported == true ? "success" : "outline-success"
@@ -78,7 +85,7 @@ export default {
     },
     exportPayload() {
       const payload = {}
-      const payloadKey = this.itemType == "Artist" ? "artistUrls" : "artworkUrls"
+      const payloadKey = this.itemType == "Artist" ? "artistUrls" : this.itemType == "Artwork" ? "artworkUrls" : "eventUrls"
       payload[payloadKey] = [this.url]
       return payload
     },
@@ -87,15 +94,15 @@ export default {
     ShowFollowersDetail() {
       this.$bvModal.show("modal-show-followers")
     },
-    updateClipboard() {
-      navigator.clipboard.writeText(this.followers.join(",")).then(
-        () => {
-          this.copied = true
-        },
-        () => {
-          console.log("error")
-        }
-      )
+    async updateClipboard() {
+      try {
+        await navigator.clipboard.writeText(this.clipboardText)
+        this.copied = true
+        this.$snotify.success("copied to clipboard")
+      } catch (error) {
+        this.$snotify.error(error.message)
+        console.error("error setting clipboard", { error })
+      }
     },
     exportFollowers() {
       this.$emit("ExportFollowers", this.exportPayload)
