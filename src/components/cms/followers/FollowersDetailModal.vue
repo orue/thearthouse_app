@@ -85,7 +85,7 @@ export default {
     },
     exportPayload() {
       const payload = {}
-      const payloadKey = this.itemType == "Artist" ? "artistUrls" : this.itemType == "Artwork" ? "artworkUrls" : "ev"
+      const payloadKey = this.itemType == "Artist" ? "artistUrls" : this.itemType == "Artwork" ? "artworkUrls" : "eventUrls"
       payload[payloadKey] = [this.url]
       return payload
     },

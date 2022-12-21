@@ -160,6 +160,7 @@ export default {
 
       const link = document.getElementById("downloadLink")
       link.href = url
+      link.setAttribute("Content-Disposition", `attachment; filename=${targetFileName}`)
       link.setAttribute("download", targetFileName)
       link.click()
     },
