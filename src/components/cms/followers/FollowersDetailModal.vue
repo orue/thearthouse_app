@@ -74,7 +74,8 @@ export default {
       return this.copied == true ? "success" : "outline-success"
     },
     copyButtonText() {
-      return this.copied == true ? "Copied!" : "Copy to Clipboard"
+      return "Copy to Clipboard"
+      // return this.copied == true ? "Copied!" : "Copy to Clipboard"
     },
     exportButtonVariant() {
       return this.exported == true ? "success" : "outline-success"
@@ -84,7 +85,7 @@ export default {
     },
     exportPayload() {
       const payload = {}
-      const payloadKey = this.itemType == "Artist" ? "artistUrls" : this.itemType == "Artwork" ? "artworkUrls" : "eventUrls"
+      const payloadKey = this.itemType == "Artist" ? "artistUrls" : this.itemType == "Artwork" ? "artworkUrls" : "ev"
       payload[payloadKey] = [this.url]
       return payload
     },
@@ -97,6 +98,7 @@ export default {
       try {
         await navigator.clipboard.writeText(this.clipboardText)
         this.copied = true
+        this.$snotify.success("copied to clipboard")
       } catch (error) {
         this.$snotify.error(error.message)
         console.error("error setting clipboard", { error })
