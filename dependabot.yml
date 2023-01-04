@@ -20,6 +20,7 @@ updates:
       - dependency-name: "sass-loader"
       - dependency-name: "vue-template-compiler"
       - dependency-name: "vuetable-2"
+      - dependency-name: "nuxtjs"
   # functions folder uses npm
   - package-ecosystem: "npm"
     directory: "/functions"
