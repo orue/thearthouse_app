@@ -26,16 +26,6 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
-  async fetchFollowers({ commit, state }) {
-    await this.$axios
-      .get("/dashboard/followers")
-      .then((res) => {
-        const followers = res.data
-        commit("setFollowers", followers)
-        return state.followers
-      })
-      .catch((error) => Promise.reject(error))
-  },
   async fetchOrderById({ commit, state }, { orderId }) {
     await this.$axios
       .get(`/cms/orders/${orderId}`)

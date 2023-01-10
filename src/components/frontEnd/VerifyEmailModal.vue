@@ -13,24 +13,30 @@
       header-bg-variant="warning"
       header-text-variant="light"
       button-size="sm"
-      hide-footer
       hide-header
+      ok-only
       no-close-on-esc
       no-close-on-backdrop
       class="modal-xl"
       content-class="shadow"
       title="Verify Your Email Address"
+      ok-title="Continue"
+      ok-variant="primary"
+      @hide="cancelVerify"
     >
       <b-form-group>
         Please check your email for a link to verify your account.
       </b-form-group>
       <hr />
-      <b-form-group>
+      <p>
+        Account verification is only required for purchasing items or placing bids in auctions.
+      </p>
+      <!-- <b-form-group>
         <b-link class="text-primary" @click="resendVerificationEmail">
           Click here to resend a verification email
         </b-link>
-        <br />(NOTE: any older emails will no longer be valid)
-      </b-form-group>
+        (NOTE: any older emails will no longer be valid)
+      </b-form-group> -->
     </b-modal>
   </div>
 </template>
@@ -47,8 +53,8 @@ export default {
     ...mapGetters({ artistNameSlugs: "cms/artists/artistNameSlugs", artistSlugNames: "cms/artists/artistSlugNames" }),
   },
   methods: {
-    cancelModal() {
-      this.$emit("cancelModal")
+    cancelVerify() {
+      this.$emit("cancelVerify")
     },
     resendVerificationEmail() {
       console.log("resent email")

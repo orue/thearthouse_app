@@ -17,15 +17,16 @@
               <div class="col-md-6">
                 <h4 class="pb-2">Account Details</h4>
 
-                <h6 class="my-2">{{ editedUser.name }}</h6>
+                <div class="my-1 py-2">Name: {{ editedUser.name }}</div>
                 <div class="row">
-                  <span class="text-muted pl-3">{{ email }}</span>
+                  <span class="text-muted pl-3">Email Address: {{ email }}</span>
                   <a v-b-modal.modal-prevent-closing Class="text-primary pl-2">Edit</a>
                 </div>
                 <ChangeEmailModal :email="editedUser.email" @updateEmail="updateEmail" />
                 <div class="my-1 py-2">
+                  Password Reset:
                   <b-link class="text-primary" @click="forgotPassword">
-                    Reset Password
+                    Click Here to reset your password
                   </b-link>
                 </div>
               </div>
@@ -54,7 +55,11 @@
 
             <b-form>
               <b-form-group v-show="user && user.emailVerified" class="text-muted" label="Email has been verified" />
-              <b-form-group v-show="user && !user.emailVerified" label="No -- verify your email" @click="verifyEmail" />
+              <b-form-group v-show="user && !user.emailVerified">
+                Email Verified?
+                <b-link class="text-primary" @click="verifyEmail">No -- verify your email</b-link>
+              </b-form-group>
+              <verify-email-modal :show-modal="showVerifyEmailModal" @cancelVerify="cancelVerify" />
             </b-form>
             <hr />
             <div class="mt-5">
@@ -157,6 +162,7 @@ import { mapGetters, mapState } from "vuex"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import ChangeEmailModal from "@/components/user/ChangeEmailModal.vue"
+import VerifyEmailModal from "@/components/frontEnd/VerifyEmailModal"
 import OrdersTable from "@/components/frontEnd/orders/OrdersTable.vue"
 import OrderDetail from "@/components/frontEnd/orders/OrderDetail.vue"
 import ArtworkCard from "@/components/user/ArtworkCard.vue"
@@ -164,11 +170,12 @@ import EventCard from "@/components/user/EventCard.vue"
 
 export default {
   name: "Profile",
-  components: { ChangeEmailModal, OrdersTable, OrderDetail, ArtworkCard, EventCard, BreadCrumbs },
+  components: { ChangeEmailModal, OrdersTable, OrderDetail, ArtworkCard, EventCard, BreadCrumbs, VerifyEmailModal },
   data() {
     return {
       editedUser: { savedArtists: [], savedArtworks: [], orders: [] },
       selectedOrder: {},
+      showVerifyEmailModal: false,
     }
   },
   computed: {
@@ -211,11 +218,8 @@ export default {
       this.selectedOrder = order
     },
     async verifyEmail() {
-      this.$store.dispatch("auth/verifyEmail").then(() => {
-        this.$snotify.success("Please check your email for a link to verify your account.", {
-          duration: 3000,
-        })
-      })
+      this.$store.dispatch("auth/verifyEmail")
+      this.showVerifyEmailModal = true
     },
     async updateEmail(newEmail) {
       this.editedUser.email = newEmail
@@ -267,6 +271,9 @@ export default {
       } else {
         this.$snotify.error("Please enter a valid email")
       }
+    },
+    cancelVerify() {
+      this.showVerifyEmailModal = false
     },
   },
 

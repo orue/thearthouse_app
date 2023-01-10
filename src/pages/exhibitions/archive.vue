@@ -41,7 +41,6 @@
 
 <script>
 import { mapState } from "vuex"
-import moments from "@/mixins/moments"
 
 import BreadCrumbs from "@/components/UI/BreadCrumbs"
 import EventCard from "~/components/frontEnd/event/EventCard"
@@ -71,8 +70,8 @@ export default {
         state.frontEnd.exhibitions.exhibitions.map((i) => {
           return {
             ...i,
-            eventStartDate: moments.formatDate(i.eventStartDate),
-            eventEndDate: moments.formatDate(i.eventEndDate),
+            eventStartDate: i.eventStartDate,
+            eventEndDate: i.eventEndDate,
             url: `/exhibitions/${i.slug}`,
           }
         }),

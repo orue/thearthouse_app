@@ -93,7 +93,7 @@ export default {
 
       await user.updateProfile({ displayName })
       await dispatch("verifyEmail")
-      return { email: user.email, emailVerified: user.emailVerified }
+      return { email: user.email, emailVerified: user.emailVerified, name: displayName }
     } catch (error) {
       return Promise.reject(error)
     }
