@@ -63,7 +63,7 @@
             <b-btn class="btn btn-warning rounded-0 text-white" @click="signUp"> Signup </b-btn>
 
             <nuxt-link to="/" class="return-store"> Return to Our Gallery </nuxt-link>
-            <verify-email-modal :show-modal="showVerifyEmailModal" />
+            <verify-email-modal :show-modal="showVerifyEmailModal" @cancelVerify="cancelVerify" />
           </form>
         </div>
       </div>
@@ -108,11 +108,11 @@ export default {
 
         this.emailAddress = user.email
         this.emailVerified = user.emailVerified
-        console.log("signup complete", {
-          emailAddress: this.emailAddress,
-          emailVerified: this.emailVerified,
-          showVerifyEmailModal: this.showVerifyEmailModal,
-        })
+        // console.log("signup complete", {
+        //   emailAddress: this.emailAddress,
+        //   emailVerified: this.emailVerified,
+        //   showVerifyEmailModal: this.showVerifyEmailModal,
+        // })
         this.waitForVerified()
       } catch (error) {
         this.$snotify.error(error.message, { duration: 5000 })
@@ -147,6 +147,9 @@ export default {
           self.waitForVerified()
         }
       }, 2000)
+    },
+    cancelVerify() {
+      this.$router.push("/")
     },
   },
 }
