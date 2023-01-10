@@ -7,6 +7,7 @@
           :artist-name="artwork.artistName || artistName"
           :show-price="showPrice"
           :image-field-name="imageFieldName"
+          :is-auction="isAuction"
         />
       </div>
     </b-card-group>
@@ -34,6 +35,13 @@ export default {
       required: false,
       default() {
         return true
+      },
+    },
+    isAuction: {
+      type: Boolean,
+      required: false,
+      default() {
+        return false
       },
     },
   },

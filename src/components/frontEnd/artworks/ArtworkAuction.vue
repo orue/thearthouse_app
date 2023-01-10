@@ -118,7 +118,7 @@ export default {
   },
   async created() {
     const bidsUrl = this.bidInfoUrl + "/bids"
-    this.$fireDb.ref(bidsUrl).on(
+    this.$fire.database.ref(bidsUrl).on(
       "child_added",
       (snapshot, previousKey) => {
         this.bids[snapshot.key] = snapshot.val()
@@ -129,7 +129,7 @@ export default {
     )
 
     const currentBidIdUrl = this.bidInfoUrl + "/currentBidId"
-    this.$fireDb.ref(currentBidIdUrl).on(
+    this.$fire.database.ref(currentBidIdUrl).on(
       "value",
       (snapshot) => {
         this.currentBidId = snapshot.val()

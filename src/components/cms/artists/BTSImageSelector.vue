@@ -60,7 +60,7 @@ export default {
     selectImage(img) {
       this.selectedImageUrl = img.imageUrl
       this.selectedImageTitle = img.title
-      this.$emit("input", img.imageUrl)
+      this.$emit("input", img.imageUrl || "")
     },
     removeImage(img) {
       this.$emit("removeImage", img.imageUrl)

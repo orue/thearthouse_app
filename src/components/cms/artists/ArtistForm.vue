@@ -53,6 +53,7 @@
                       <InputControl v-model="editedArtist.nationality" :title="'Nationality'" />
                       <InputControl v-model="editedArtist.basedIn" :title="'Based In'" />
                       <DropDown v-model="editedArtist.gender" title="Gender" :options="gender" />
+                      <SwitchControl v-model="editedArtist.isPublished" :title="'Published'" />
                     </div>
                   </div>
                 </b-tab>
@@ -302,6 +303,8 @@ export default {
       this.saving = true
       try {
         this.editedArtist.coverImageArtworkId = this.coverImage.artworkId
+        this.editedArtist.coverImageUrl = this.coverImage.imageUrl
+
         await this.$store.dispatch("cms/artworks/updateArtworkOrder", {
           artistId: this.editedArtist.id,
           artworks: this.publishedArtworks,
@@ -327,9 +330,6 @@ export default {
     },
     onCancelNew() {
       this.$emit("cancelNew", this.editedArtist)
-    },
-    updateSelectedFileUrl: function (url) {
-      this.editedArtist.coverImageUrl = url
     },
     updateSelectedImage: function (url) {
       this.selectedImageUrl = url

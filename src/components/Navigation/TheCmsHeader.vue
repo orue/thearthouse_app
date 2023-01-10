@@ -99,7 +99,7 @@ export default {
       document.querySelector("#sidebar").classList.toggle("active")
     },
     logout() {
-      this.$fireAuth.signOut()
+      this.$fire.auth.signOut()
       document.cookie = "__session=; path=/;"
       window.location.replace("/")
     },

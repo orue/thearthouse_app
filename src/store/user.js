@@ -20,9 +20,9 @@ export const actions = {
     try {
       const payload = {}
       payload[artistSlug] = follow
-      await this.$axios.patch(`/users/${state.user.id}/artists/follow`, payload)
-      if (follow) commit("followArtist", artistSlug)
-      else commit("unfollowArtist", artistSlug)
+      const result = await this.$axios.patch(`/users/${state.user.id}/artists/follow`, payload)
+      const savedArtists = result.data
+      commit("setFollowedArtists", savedArtists)
     } catch (error) {
       Promise.reject(error)
     }
@@ -43,9 +43,10 @@ export const actions = {
     try {
       const payload = {}
       payload[artworkUrl] = favorite
-      await this.$axios.patch(`/users/${state.user.id}/artworks/favorite`, payload)
-      if (favorite) commit("saveArtwork", artworkUrl)
-      else commit("unsaveArtwork", artworkUrl)
+
+      const result = await this.$axios.patch(`/users/${state.user.id}/artworks/favorite`, payload)
+      const favoriteArtworks = result.data
+      commit("setFavoriteArtworks", favoriteArtworks)
     } catch (error) {
       Promise.reject(error)
     }
@@ -203,13 +204,9 @@ export const mutations = {
   setUser(state, user) {
     state.user = user
   },
-  followArtist(state, artistSlug) {
-    if (!state.user.savedArtistSlugs) state.user.savedArtistSlugs = []
-    state.user.savedArtistSlugs.push(artistSlug)
-  },
-  unfollowArtist(state, artistSlug) {
-    if (!state.user.savedArtistSlugs) state.user.savedArtistSlugs = []
-    state.user.savedArtistSlugs = state.user.savedArtistSlugs.filter((a) => a !== artistSlug)
+  setFollowedArtists(state, savedArtists) {
+    state.user.savedArtists = savedArtists
+    state.user.savedArtistSlugs = savedArtists.map((a) => a.slug)
   },
   followEvent(state, { eventType, eventUrl }) {
     const eventListName = getEventListName(eventType)
@@ -221,13 +218,9 @@ export const mutations = {
     if (!state.user[eventListName]) state.user[eventListName] = []
     state.user[eventListName] = state.user[eventListName].filter((a) => a !== eventUrl)
   },
-  saveArtwork(state, artworkUrl) {
-    if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
-    state.user.savedArtworkUrls.push(artworkUrl)
-  },
-  unsaveArtwork(state, artworkUrl) {
-    if (!state.user.savedArtworkUrls) state.user.savedArtworkUrls = []
-    state.user.savedArtworkUrls = state.user.savedArtworkUrls.filter((a) => a != artworkUrl)
+  setFavoriteArtworks(state, artworks) {
+    state.user.savedArtworks = artworks
+    state.user.savedArtworkUrls = artworks.map((a) => a.url)
   },
   setOrder(state, order) {
     state.order = order

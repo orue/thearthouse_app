@@ -36,9 +36,10 @@
         <div class="container-fluid">
           <div class="row b-flex">
             <div class="card-title py-4 pl-4">
-              <h4>
-                Select another artwork by <span class="text-primary">{{ artist.name }}</span> to see it in the Viewing Room
-              </h4>
+              <h3 class="d-flex justify-content-between">
+                Select another artwork by <span class="text-primary pr-2 pl-2">{{ artist.name }}</span> to see it in the
+                Viewing Room
+              </h3>
             </div>
             <ArtworkCardGroup :artworks="artworks" :artist-name="artist.name" image-field-name="thumbUrl" />
           </div>

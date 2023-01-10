@@ -9,7 +9,7 @@
             </h3>
             <div class="d-lg-flex justify-content-start">
               <div class="mt-3 mt-lg-0">
-                <b-img :src="editedPress.thumbUrl" class="press-img-profile" />
+                <b-img :src="thumbUrl" class="press-img-profile" />
               </div>
               <div class="press-title">
                 <p class="mt-3 mt-lg-0">Event Date: {{ editedPress.eventDate | formatDate }}</p>
@@ -50,16 +50,25 @@
                   </div>
                 </b-tab>
                 <b-tab>
-                  <template slot="title"> <i class="ti-image" />Featured Image</template>
+                  <template slot="title"> <i class="ti-image" />Featured Images</template>
                   <div class="col-md-6">
                     <b-form-group horizontal label="Set featured image">
-                      <ImageCropper
-                        class="cropper"
-                        :original-server-image-url="press.imageUrl"
-                        :aspect-ratio="aspectRatio"
+                      <ArtworksImageUploader
+                        v-model="editedPress.featureImages"
+                        :title="'Featured Image'"
                         :target-folder="imageFolder"
-                        :cover-image-action="'cms/press/createThumbnails'"
-                        @fileUploaded="updateSelectedFileUrl"
+                        :dispatch-action="'cms/press/addImage'"
+                        @fileUploadStarted="fileUploadStarted"
+                        @fileUploadFinished="fileUploadFinished"
+                        @fileUploadError="showUploadErrorMessage"
+                      />
+                      <DraggableList
+                        v-model="editedPress.featureImages"
+                        :image-field-name="'imageUrl'"
+                        :label-field-name="'fileName'"
+                        :title="'Image Order'"
+                        :show-add-more-button="false"
+                        :allow-edit-label="false"
                       />
                     </b-form-group>
                   </div>
@@ -84,8 +93,9 @@
 </template>
 
 <script>
+import ArtworksImageUploader from "@/components/cms/artworks/ArtworksImageUploader"
+import DraggableList from "@/components/UI/DraggableList"
 import InputControl from "@/components/UI/InputControl"
-import ImageCropper from "@/components/UI/ImageCropper"
 import DropDown from "@/components/UI/DropDown"
 import CKEditor from "@/components/UI/CKEditor"
 import DatePicker from "@/components/UI/DatePicker"
@@ -100,7 +110,8 @@ export default {
     InputControl,
     CKEditor,
     DropDown,
-    ImageCropper,
+    ArtworksImageUploader,
+    DraggableList,
     DatePicker,
   },
 
@@ -128,15 +139,17 @@ export default {
   data() {
     return {
       editedPress: this.press
-        ? { ...this.press }
+        ? { ...this.press, featureImages: this.press.featureImages || [] }
         : {
             title: "",
             published: false,
             body: "",
+            featureImages: [],
           },
       aspectRatio: 8 / 6,
       saving: false,
       currentCancelButton: this.cancelButton,
+      uploadingFile: false,
     }
   },
   computed: {
@@ -144,9 +157,16 @@ export default {
       return `press/${this.editedPress.id}`
     },
     ...mapGetters("resources", ["pressCategories"]),
+    thumbUrl() {
+      if (this.editedPress.featureImages && this.editedPress.featureImages[0] && this.editedPress.featureImages[0].imageUrl)
+        return this.editedPress.featureImages[0].imageUrl
+      else if (this.editedPress.thumbUrl) return this.editedPress.thumbUrl
+      else return ""
+    },
   },
   created() {
     if (this.editedPress.eventDate) this.editedPress.eventDate = moments.ToDateTimeString(this.editedPress.eventDate)
+    if (this.editedPress.featureImages == undefined) this.editedPress.featureImages = []
   },
   methods: {
     onSave() {
@@ -172,6 +192,20 @@ export default {
       this.editedPress.imageUrl = imageUrl
       this.editedPress.thumbUrl = thumbUrl
       this.editedPress.featureImageUrl = featureImageUrl
+    },
+    fileUploadStarted() {
+      console.log("fileUploadStarted")
+      this.uploadingFile = true
+    },
+    fileUploadFinished(newImage) {
+      console.log("fileUploadFinished", { newImage })
+      this.editedPress.featureImages.push(newImage)
+      this.uploadingFile = false
+    },
+    showUploadErrorMessage(fileName) {
+      this.uploadingFile = false
+      const errorMessage = `A network error occurred when uploading ${fileName}.`
+      this.$snotify.error(errorMessage, { duration: 10000 })
     },
   },
 }

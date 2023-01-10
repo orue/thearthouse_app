@@ -178,7 +178,7 @@ export default {
 
       const targetPath = `${this.targetFolder}/${this.baseFileName}${this.croppedFileSuffix}_${ts}.${this.fileExtension}`
 
-      const fireStorage = require("firebase/app").storage()
+      const fireStorage = this.$fire.storage
       const bucketName = fireStorage.ref().bucket
       const storageRef = fireStorage.ref().child(targetPath)
 

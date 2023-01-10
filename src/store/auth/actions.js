@@ -44,7 +44,7 @@ export default {
   },
 
   async refreshToken({ commit, state }) {
-    const currentUser = this.$fireAuth.currentUser
+    const currentUser = this.$fire.auth.currentUser
     if (currentUser) {
       const currentToken = await currentUser.getIdToken(true)
 
@@ -59,7 +59,7 @@ export default {
         console.log("refreshToken action - no state.user defined")
       }
     } else {
-      console.log("refreshToken action - no fireAuth.currentUser defined")
+      console.log("refreshToken action - no fire.auth.currentUser defined")
     }
   },
 
@@ -69,12 +69,12 @@ export default {
       url,
       handleCodeInApp: false,
     }
-    return this.$fireAuth.sendPasswordResetEmail(form.email, actionCodeSettings)
+    return this.$fire.auth.sendPasswordResetEmail(form.email, actionCodeSettings)
   },
 
   async signInAnonymously({ commit }) {
     try {
-      const anonymousUser = (await this.$fireAuth.signInAnonymously()).user
+      const anonymousUser = (await this.$fire.auth.signInAnonymously()).user
       commit("setAnonymousUser", anonymousUser)
       await this.$axios.post(`/users/${anonymousUser.uid}`, { anonymousUser: true })
 
@@ -87,60 +87,59 @@ export default {
 
   async createUser({ dispatch }, form) {
     try {
-      const userCredential = await this.$fireAuth.createUserWithEmailAndPassword(form.email, form.password)
+      const userCredential = await this.$fire.auth.createUserWithEmailAndPassword(form.email, form.password)
       const user = userCredential.user
       const displayName = `${form.name}`
 
       await user.updateProfile({ displayName })
       await dispatch("verifyEmail")
-
-      return true
+      return { email: user.email, emailVerified: user.emailVerified }
     } catch (error) {
       return Promise.reject(error)
     }
   },
 
   async verifyEmail() {
-    const url = `${process.env.rootUrl}/profile?emailVerified=true`
+    const url = `${process.env.rootUrl}/login`
     var actionCodeSettings = {
       url,
       handleCodeInApp: false,
     }
 
-    const user = this.$fireAuth.currentUser
+    const user = this.$fire.auth.currentUser
     await user.sendEmailVerification(actionCodeSettings)
   },
 
   async updateEmail({ dispatch }, newEmail) {
-    const user = this.$fireAuth.currentUser
+    const user = this.$fire.auth.currentUser
     await user.updateEmail(newEmail)
     dispatch("updateEmail", newEmail)
   },
 
   async loginWithEmail({ dispatch }, form) {
-    const fireUser = await this.$fireAuth.signInWithEmailAndPassword(form.email, form.password)
+    const fireUser = await this.$fire.auth.signInWithEmailAndPassword(form.email, form.password)
     const userId = fireUser.uid
     return fireUser
   },
 
   async loginWithCredentials({ commit }, provider) {
-    await this.$fireAuth.signInWithPopup(provider)
+    await this.$fire.auth.signInWithPopup(provider)
   },
 
   async loginWithGoogle() {
-    const authObj = this.$fireAuthObj
-    var googleProvider = new authObj.GoogleAuthProvider()
+    const providerClass = this.$fireModule.auth.GoogleAuthProvider
+    var googleProvider = new providerClass()
     await this.dispatch("auth/loginWithCredentials", googleProvider)
   },
 
   async loginWithFacebook() {
-    const authObj = this.$fireAuthObj
-    var facebookProvider = new authObj.FacebookAuthProvider()
+    const providerClass = this.$fireModule.auth.FacebookAuthProvider
+    var facebookProvider = new providerClass()
     await this.dispatch("auth/loginWithCredentials", facebookProvider)
   },
 
   deleteUser({ commit }) {
-    const user = this.$fireAuth.currentUser
+    const user = this.$fire.auth.currentUser
     user
       .delete()
       .then(function () {

@@ -1,7 +1,6 @@
 export const state = () => ({
   metrics: {},
-  orders: [],
-  order: {},
+  followers: [],
 })
 
 export const actions = {
@@ -15,23 +14,13 @@ export const actions = {
       })
       .catch((error) => Promise.reject(error))
   },
-  async fetchOrders({ commit, state }) {
+  async fetchFollowers({ commit, state }) {
     await this.$axios
-      .get("/cms/orders")
+      .get("/dashboard/followers")
       .then((res) => {
-        const orders = res.data
-        commit("setOrders", orders)
-        return state.orders
-      })
-      .catch((error) => Promise.reject(error))
-  },
-  async fetchOrderById({ commit, state }, { orderId }) {
-    await this.$axios
-      .get(`/orders/${orderId}`)
-      .then((res) => {
-        const order = res.data
-        commit("setOrder", order)
-        return state.order
+        const followers = res.data
+        commit("setFollowers", followers)
+        return state.followers
       })
       .catch((error) => Promise.reject(error))
   },
@@ -41,17 +30,8 @@ export const mutations = {
   setMetrics(state, metrics) {
     state.metrics = metrics
   },
-  setOrders(state, orders) {
-    state.orders = orders
-      .filter((order) => {
-        return order.dateCompleted !== undefined
-      })
-      .sort((a, b) => {
-        return a.dateCompleted <= b.dateCompleted ? 1 : -1
-      })
-  },
-  setOrder(state, order) {
-    state.order = order
+  setFollowers(state, followers) {
+    state.followers = followers
   },
 }
 
@@ -59,10 +39,16 @@ export const getters = {
   metrics(state) {
     return state.metrics
   },
-  orders(state) {
-    return state.orders
+  followers(state) {
+    return state.followers
   },
-  order(state) {
-    return state.order
+  artistFollowers(state) {
+    return state.followers.artistFollowers
+  },
+  savedArtworks(state) {
+    return state.followers.savedArtworks
+  },
+  savedEvents(state) {
+    return state.followers.savedEvents
   },
 }
