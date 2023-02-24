@@ -74,6 +74,7 @@
 <script>
 import { mapGetters } from "vuex"
 const artists = require("@/assets/artists.json")
+// todo: need a way to filter out artists that are marked isPublished === false in firestore
 
 export default {
   data() {

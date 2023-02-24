@@ -127,7 +127,7 @@ export default {
   async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     const artist = store.state.frontEnd.artists.artist
-    if (artist && artist.published === false) {
+    if (artist && artist.isPublished === false) {
       return redirect("/artists")
     }
   },
