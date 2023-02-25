@@ -24,10 +24,14 @@ import ArtworkCardGroup from "@/components/frontEnd/ArtworkCardGroup"
 export default {
   name: "Artwork",
   components: { BreadCrumbs, ArtworkDetail, ArtworkCardGroup },
-  async fetch({ store, params }) {
+  async middleware({ store, redirect, params }) {
     await store.dispatch("frontEnd/artists/fetchArtistBySlug", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworks", params.artistSlug)
     await store.dispatch("frontEnd/artworks/fetchArtworkBySlug", params)
+    const artist = store.state.frontEnd.artists.artist
+    if (artist && artist.isPublished === false) {
+      return redirect("/")
+    }
   },
   data: function () {
     return {
