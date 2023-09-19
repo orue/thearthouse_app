@@ -3,6 +3,7 @@ import { getUserFromCookie } from "@/helpers"
 export const actions = {
   async nuxtServerInit({ dispatch }, { req }) {
     await dispatch("resources/fetchAll")
+    await dispatch("frontEnd/artists/fetchArtists")
     // user initialization
     const results = getUserFromCookie(req)
     if (results) {

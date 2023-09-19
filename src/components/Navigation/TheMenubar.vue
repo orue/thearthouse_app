@@ -17,8 +17,8 @@
                 <li class="nav-item p-relative">
                   <nuxt-link to="/artists" class="nav-link">Artists <i class="fas fa-chevron-down" /></nuxt-link>
                   <ul class="dropdown-menu">
-                    <li v-for="artist in artists" :key="artist.name" class="nav-item">
-                      <nuxt-link :to="artist.url" class="nav-link">{{ artist.name }}</nuxt-link>
+                    <li v-for="artist in artists" :key="artist.id" class="nav-item">
+                      <nuxt-link :to="`/artists/${artist.slug}`" class="nav-link">{{ artist.name }}</nuxt-link>
                     </li>
                   </ul>
                 </li>
@@ -72,18 +72,24 @@
 </template>
 
 <script>
-import { mapGetters } from "vuex"
-const artists = require("@/assets/artists.json")
+import { mapGetters, mapState } from "vuex"
+// const artists = require("@/assets/artists.json")
 // todo: need a way to filter out artists that are marked isPublished === false in firestore
 
 export default {
   data() {
     return {
       isSticky: false,
-      artists: artists,
+      // artists: artists,
     }
   },
-  computed: { ...mapGetters("user", ["itemsInCart"]), ...mapGetters("auth", ["isLoggedIn"]) },
+  computed: {
+    ...mapGetters("user", ["itemsInCart"]),
+    ...mapGetters("auth", ["isLoggedIn"]),
+    ...mapState({
+      artists: (state) => state.frontEnd.artists.artists,
+    }),
+  },
   mounted() {
     const that = this
     window.addEventListener("scroll", () => {
