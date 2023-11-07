@@ -5,11 +5,6 @@
     "url": "/artists"
   },
   {
-    "name": "Sarah J. Berman",
-    "slug": "sarah-j-berman",
-    "url": "/artists/sarah-j-berman"
-  },
-  {
     "name": "Stasi Bobo-Ligon",
     "slug": "stasi-bobo-ligon",
     "url": "/artists/stasi-bobo-ligon"
@@ -28,6 +23,16 @@
     "name": "Rebecca Gray",
     "slug": "rebecca-gray",
     "url": "/artists/rebecca-gray"
+  },
+  {
+    "name": "Ken Hogrefe",
+    "slug": "ken-hogrefe",
+    "url": "/artists/ken-hogrefe"
+  },
+  {
+    "name": "Sarah J. Berman",
+    "slug": "sarah-j-berman",
+    "url": "/artists/sarah-j-berman"
   },
   {
     "name": "Hannah Seki",
