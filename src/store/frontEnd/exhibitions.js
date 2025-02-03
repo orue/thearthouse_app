@@ -20,7 +20,7 @@ export const actions = {
       ...filter,
       published: 1,
     }
-    let url = "/exhibitions"
+    let url = "/exhibitions/all"
     if (filter.archive) {
       url = "/exhibitions/archive"
       delete filter.archive
