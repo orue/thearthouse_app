@@ -103,11 +103,12 @@
                     <span v-show="!isNaN(artwork.depth)"> x <strong>D:</strong> {{ artwork.depth | formatNumber }} in.</span>
                   </span>
                 </li>
+                <!-- TODO: Don't show depth with blanck or 0 -->
                 <li v-show="hasDimensions">
                   <span>
                     <strong>H:</strong> {{ (artwork.height * 2.54) | formatNumber }} cm. x <strong>W:</strong>
                     {{ (artwork.width * 2.54) | formatNumber }} cm.
-                    <span v-show="!isNaN(artwork.depth)">
+                    <span v-if="!isNaN(artwork.depth) || artwork.depth != 0">
                       x <strong>D:</strong> {{ (artwork.depth * 2.54) | formatNumber }} cm.</span
                     >
                   </span>
