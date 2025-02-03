@@ -86,6 +86,7 @@ export default {
 <style lang="scss" scope>
 .single-blog-post {
   max-height: 100%;
+  overflow-wrap: anywhere;
 }
 .single-blog-post .blog-image {
   position: relative;
